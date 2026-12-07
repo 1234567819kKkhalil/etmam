@@ -1,0 +1,1521 @@
+{
+  "@@locale": "ar",
+  "appName": "إتمام",
+  "splashTagline": "منصّة الفرص التجارية في الخليج",
+  "welcomeTitle": "كل الفرص التجارية\nبمكان واحد",
+  "welcomeSubtitle": "بيع واشترِ وأجّر المشاريع، سوم على الفرص، واطلب تمويل لصفقتك مباشرة.",
+  "categorySaleProjects": "مشاريع البيع والتقبيل",
+  "categoryRent": "إيجار وتنازل",
+  "categoryAuction": "السوم المباشر",
+  "categoryFinancing": "التمويل والحلول المالية",
+  "createAccount": "إنشاء حساب",
+  "login": "تسجيل الدخول",
+  "browseAsGuest": "تصفّح كزائر",
+  "welcomeBack": "أهلاً بعودتك",
+  "loginSubtitle": "سجّل دخولك برقم جوالك وكلمة المرور",
+  "phone": "رقم الجوال",
+  "password": "كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "genericError": "صار خطأ، حاول مرة ثانية",
+  "home": "الرئيسية",
+  "profile": "حسابي",
+  "comingSoon": "قيد البناء",
+  "continueAction": "متابعة",
+  "stepOf": "{current} / {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accountTypeTitle": "اختر نوع حسابك",
+  "accountTypeSubtitle": "اختر النوع المناسب لنشاطك، وبتقدر تغيّره لاحقاً.",
+  "accountTypeRecommended": "موصى به",
+  "accountTypeChangeLater": "بتقدر تغيّر نوع حسابك بأي وقت من الإعدادات",
+  "accountTypeSellerBuyer": "بائع / مشتري",
+  "accountTypeSellerBuyerDesc": "اعرض مشروعك للبيع، سوم، واشترِ فرص جاهزة",
+  "accountTypeFinancier": "تمويل مالي",
+  "accountTypeFinancierDesc": "اطلب عملاء لبنك أو لشركتك",
+  "accountTypeVisitor": "زائر",
+  "accountTypeVisitorDesc": "تصفّح المشاريع والسوم بدون ما تسجّل",
+  "accountTypeBusiness": "الوكلاء والموزعين والمنتجات",
+  "accountTypeBusinessDesc": "اعرض وكالتك أو خدمات التوزيع أو منتجاتك بالجملة",
+  "accountTypeSaudiFactory": "المصانع السعودية",
+  "accountTypeSaudiFactoryDesc": "اعرض مصنعك ومنتجاتك للتجار بالكويت",
+  "registerTitle": "إنشاء حساب",
+  "registerSubtitle": "4 بيانات بس وبتصير جاهز",
+  "addPhoto": "أضف صورتك الشخصية",
+  "changePhoto": "تغيير الصورة",
+  "photoHint": "اختياري · بتزيد ثقة المشترين فيك",
+  "fullName": "الاسم الكامل",
+  "fullNameHint": "اكتب اسمك الكامل",
+  "country": "الدولة",
+  "selectCountry": "اختر الدولة",
+  "city": "المدينة",
+  "choose": "اختر",
+  "cityRequired": "اختر المدينة",
+  "passwordHint": "8 أحرف على الأقل",
+  "bio": "نبذة عنك (اختياري)",
+  "bioHint": "عرّف عن حالك بسطرين: شو مجالك؟ وشو بتدور عليه؟",
+  "termsPrefix": "أوافق على ",
+  "termsAndConditions": "الشروط والأحكام",
+  "termsAnd": " و",
+  "privacyPolicy": "سياسة الخصوصية",
+  "termsRequired": "لازم توافق على الشروط والأحكام عشان تكمل",
+  "registerLaterNote": "باقي البيانات (الإيميل، الواتساب، الهوية) بنطلبها لما تضيف إعلان أو تسوم أول مرة.",
+  "haveAccount": "عندك حساب؟  ",
+  "loginLink": "سجّل دخول",
+  "createAccountAction": "إنشاء الحساب",
+  "registerSuccessTitle": "تم إنشاء حسابك\nفي منصة إتمام",
+  "registerSuccessBody": "أهلاً فيك يا {name}! تصفّح كل الفرص هلأ، ولما تضيف إعلان أو تسوم بنطلب منك تكمّل باقي بياناتك.",
+  "@registerSuccessBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "startNow": "ابدأ الآن",
+  "change": "تغيير",
+  "confirm": "تأكيد",
+  "showMore": "+ المزيد",
+  "showLess": "إخفاء",
+  "businessKindTitle": "شو نوع نشاطك؟",
+  "businessKindSubtitle": "اختر النوع عشان نجهّزلك الخطوات المناسبة",
+  "kindAgency": "وكالة",
+  "kindAgencyDesc": "عندك وكالة حصرية أو علامة تجارية",
+  "kindDistributor": "موزّع",
+  "kindDistributorDesc": "شركة توزيع بتغطي مناطق وقنوات بيع",
+  "kindProducts": "منتجات بالجملة",
+  "kindProductsDesc": "مصنع أو مورد بيبيع كميات وجملة",
+  "businessTitleAgency": "إنشاء حساب وكالة",
+  "businessTitleDistributor": "إنشاء حساب موزّع",
+  "businessTitleProducts": "إنشاء حساب منتجات",
+  "businessTitleFactory": "إنشاء حساب مصنع",
+  "stepProgress": "الخطوة {current} من {total} · {title}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "nextTo": "التالي · {title}",
+  "@nextTo": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "stepAgencyPerson": "بيانات ممثل الوكالة",
+  "stepResponsiblePerson": "بيانات الشخص المسؤول",
+  "stepAgencyCompany": "بيانات الوكالة",
+  "stepDistributorCompany": "بيانات شركة التوزيع",
+  "stepProductsCompany": "بيانات المصنع / المورد",
+  "stepFactoryCompany": "بيانات المصنع",
+  "stepOperations": "القدرة التشغيلية",
+  "stepVerification": "بيانات التوثيق",
+  "stepVerificationOptional": "بيانات التوثيق (اختياري)",
+  "sectionAccountData": "بيانات إنشاء الحساب",
+  "sectionAgencyPersonSub": "بيانات ممثل الوكالة اللي بيدير الحساب",
+  "sectionDistributorPersonSub": "الشخص اللي بيدير حساب التوزيع",
+  "sectionProductsPersonSub": "الشخص اللي بيدير حساب المنتجات",
+  "sectionFactoryPersonSub": "الشخص اللي بيدير حساب المصنع",
+  "agencyPhoto": "صورتك الشخصية",
+  "agencyPhotoHint": "صورة ممثل الوكالة نفسه",
+  "agencyRepName": "الاسم الكامل لممثل الوكالة",
+  "personNameHelper": "اسم الشخص اللي بيدير الحساب",
+  "jobTitle": "الصفة / المسمى الوظيفي",
+  "jobTitleRequired": "اختر الصفة",
+  "phoneWhatsapp": "رقم الجوال (واتساب)",
+  "phoneOtpHelper": "أساسي للتفعيل برمز التحقق (OTP) وللتواصل معك",
+  "sectionDistributorCompany": "بيانات شركة / مؤسسة التوزيع",
+  "sectionAgencyCompanySub": "بيانات الشركة اللي بتظهر ع بطاقاتك",
+  "sectionDistributorCompanySub": "بيانات الشركة اللي بتظهر للمصانع والوكالات",
+  "sectionProductsCompanySub": "مخصصة لبيع الكميات والجملة",
+  "sectionFactoryCompanySub": "بتظهر للتجار بالكويت",
+  "companyLogo": "شعار الشركة (Logo)",
+  "uploadCompanyLogo": "ارفع شعار الشركة",
+  "companyLogoHintAgency": "بيرفع مصداقية حسابك ع البطاقات · PNG أو JPG",
+  "companyLogoHintDistributor": "بيظهر ع بطاقتك للمصانع · PNG أو JPG",
+  "factoryLogoOptional": "شعار المصنع أو الشركة (Logo) · اختياري",
+  "uploadLogo": "ارفع الشعار",
+  "logoOptionalHint": "اختياري وقت التسجيل · PNG أو JPG",
+  "logoUploaded": "تم رفع الشعار",
+  "tapToChange": "اضغط للتغيير",
+  "logoRequired": "ارفع شعار الشركة",
+  "agencyCompanyName": "اسم الشركة / المؤسسة الرسمي",
+  "distributorCompanyName": "اسم شركة / مؤسسة التوزيع",
+  "factoryCompanyName": "اسم المصنع / الشركة / المؤسسة",
+  "companyNameHint": "اكتب الاسم الرسمي",
+  "companyNameRequired": "اكتب اسم الشركة",
+  "brandName": "اسم العلامة التجارية (Brand Name) · اختياري",
+  "brandNameHint": "إذا اسم الماركة غير اسم السجل التجاري",
+  "countryAndCity": "الدولة والمدينة",
+  "headquarters": "المقر الرئيسي (الدولة والمدينة)",
+  "establishedYear": "سنة التأسيس / بداية النشاط",
+  "establishedYearHint": "مثلاً 2015",
+  "establishedYearHelper": "بتعطي ثقة فورية للمصانع والوكالات",
+  "establishedYearInvalid": "اكتب سنة صحيحة",
+  "coverageAreas": "مناطق التغطية الفعلية",
+  "coverageHelper": "بتقدر تختار أكثر من مدينة أو منطقة",
+  "coverageRequired": "اختر منطقة وحدة على الأقل",
+  "sector": "القطاع",
+  "sectorProducts": "القطاع / مجال المنتجات",
+  "distributorSectors": "القطاعات / المجالات اللي بتوزّع فيها",
+  "industryType": "نوع الصناعة",
+  "selectedSector": "القطاع المختار",
+  "selectedIndustry": "الصناعة المختارة",
+  "sectorsSelectedCount": "{count} قطاعات مختارة",
+  "@sectorsSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseSector": "اختر القطاع",
+  "chooseSectors": "اختر القطاعات",
+  "chooseIndustry": "اختر نوع الصناعة",
+  "sectorRequired": "اختر القطاع",
+  "industryRequired": "اختر نوع الصناعة",
+  "agencySectorHelper": "بتختار قطاع واحد بس، وبيظهر ع بطاقات وكالتك",
+  "singleSectorHelper": "بتختار قطاع واحد بس",
+  "multiSectorHelper": "بتقدر تختار أكثر من قطاع",
+  "singleIndustryHelper": "بتختار نوع صناعة واحد بس",
+  "sheetAgencySector": "اختر قطاع وكالتك",
+  "sheetDistributorSectors": "اختر القطاعات اللي بتوزّع فيها",
+  "sheetProductsSector": "اختر قطاع منتجاتك",
+  "sheetIndustry": "اختر نوع الصناعة",
+  "sheetSingleSectorSub": "قطاع واحد بس، وبتقدر تغيّره بعدين من الإعدادات",
+  "sheetMultiSectorSub": "بتقدر تختار أكثر من قطاع",
+  "sheetIndustrySub": "نوع صناعة واحد بس، وبتقدر تغيّره بعدين من الإعدادات",
+  "confirmSector": "تأكيد القطاع",
+  "confirmSectors": "تأكيد القطاعات",
+  "confirmIndustry": "تأكيد الصناعة",
+  "supplierType": "نوع المورد",
+  "facilityType": "نوع المنشأة",
+  "supplierTypeRequired": "اختر النوع",
+  "shippingScope": "نطاق التوريد / الشحن",
+  "shippingHelper": "بتقدر تختار أكثر من نطاق",
+  "shippingRequired": "اختر نطاق واحد على الأقل",
+  "sectionOperationsSub": "بتبيّن للمصانع قديش بتقدر توزّع",
+  "fleetSize": "حجم الأسطول (عدد السيارات)",
+  "fleetSizeHint": "مثلاً 18 سيارة",
+  "pointsOfSale": "عدد نقاط البيع المغطاة",
+  "pointsOfSaleHint": "مثلاً 220 نقطة بيع",
+  "numberRequired": "اكتب رقم",
+  "channels": "قنوات التوزيع اللي بتغطيها",
+  "channelsHelper": "بتقدر تختار أكثر من قناة",
+  "channelsRequired": "اختر قناة وحدة على الأقل",
+  "sectionVerificationAgencySub": "بنوثّق حسابك عشان يظهر عليه علامة التوثيق",
+  "sectionVerificationOptionalSub": "اختيارية وقت التسجيل · للحصول على شارة «موثّق»",
+  "crNumber": "رقم السجل التجاري",
+  "crNumberHint": "مثلاً 1010 456 789",
+  "crNumberRequired": "اكتب رقم السجل التجاري",
+  "crFileAgency": "صورة السجل التجاري أو شهادة تسجيل العلامة التجارية",
+  "crFileDistributor": "صورة السجل التجاري (PDF / صورة)",
+  "crFileIndustrial": "صورة السجل التجاري أو الرخصة الصناعية (PDF / صورة)",
+  "uploadCrFile": "ارفع صورة السجل",
+  "crFileHint": "PDF أو صورة · حجم أقصى 10 MB",
+  "crFileRequired": "ارفع صورة السجل التجاري",
+  "fileTooLarge": "الملف أكبر من 10 MB، اختر ملف أصغر",
+  "fileUploadedMeta": "{type} · {size} · تم الرفع",
+  "@fileUploadedMeta": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoteAgency": "بنراجع بيانات التوثيق خلال 24 ساعة، وبعدها بيظهر على حساب الوكالة علامة التوثيق.",
+  "reviewNoteDistributor": "بتقدر تتخطّى التوثيق هلأ وتكمّله بعدين من الإعدادات، بس شارة «موثّق» بتزيد ثقة المصانع فيك.",
+  "reviewNoteProducts": "بتقدر تتخطّى التوثيق هلأ وتكمّله بعدين من الإعدادات، بس شارة «موثّق» بتزيد ثقة التجار بمنتجاتك.",
+  "reviewNoteFactory": "بتقدر تتخطّى التوثيق هلأ وتكمّله بعدين من الإعدادات، بس شارة «موثّق» بتزيد ثقة التجار الكويتيين بمصنعك.",
+  "submitAgency": "إنشاء حساب الوكالة",
+  "submitDistributor": "إنشاء حساب الموزّع",
+  "submitGeneric": "إنشاء الحساب",
+  "skipVerification": "تخطّي التوثيق وإنشاء الحساب",
+  "otpTitle": "رمز التحقق",
+  "otpSentPhone": "أرسلنا رمز تفعيل {account} لجوالك المنتهي بـ {digits}",
+  "@otpSentPhone": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "otpSentWhatsapp": "أرسلنا رمز تفعيل {account} لواتسابك المنتهي بـ {digits}",
+  "@otpSentWhatsapp": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "otpAccountAgency": "حساب الوكالة",
+  "otpAccountDistributor": "حساب الموزّع",
+  "otpAccountProducts": "حساب المنتجات",
+  "otpAccountFactory": "حساب المصنع",
+  "otpStepAccount": "1 · بيانات الحساب",
+  "otpStepCode": "2 · رمز التحقق",
+  "otpStepDone": "3 · تم الانضمام",
+  "otpEnterCode": "دخّل الرمز",
+  "otpResendIn": "ما وصلك؟ بتقدر تعيد الإرسال بعد",
+  "otpResend": "ما وصلك؟ أعد إرسال الرمز",
+  "otpResent": "أرسلنا رمز جديد",
+  "otpChangeNumber": "تغيير الرقم",
+  "joinTitle": "شكراً لك على انضمامك\nفي منصة إتمام",
+  "joinBodyAgency": "أهلاً فيك يا {name}، حساب وكالة «{company}» صار جاهز. بنراجع بيانات التوثيق خلال 24 ساعة وبيظهر ع حسابك علامة التوثيق.",
+  "@joinBodyAgency": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "joinBodyDistributor": "أهلاً فيك يا {name}، حساب الموزّع «{company}» صار جاهز، وصار فيك تتواصل مع المصانع والوكالات.",
+  "@joinBodyDistributor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "joinBodyProducts": "أهلاً فيك يا {name}، حساب «{company}» صار جاهز، وصار فيك تعرض منتجاتك للتجار بالجملة.",
+  "@joinBodyProducts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "joinBodyFactory": "أهلاً فيك يا {name}، حساب «{company}» صار جاهز، وصار فيك توصل للتجار بالكويت.",
+  "@joinBodyFactory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotSubtitle": "دخّل رقم جوالك وبنرسلك رمز تحقق",
+  "resetStepPhone": "1 · رقم الجوال",
+  "resetStepPassword": "3 · كلمة جديدة",
+  "resetSmsNote": "الرمز بيوصلك برسالة نصية على نفس الرقم",
+  "rememberedIt": "تذكرتها؟  ",
+  "sendCode": "إرسال الرمز",
+  "resetCodeSent": "أرسلنا رمز من {length} أرقام على رقمك المنتهي بـ {digits}",
+  "@resetCodeSent": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      },
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "newPasswordTitle": "كلمة مرور جديدة",
+  "newPasswordSubtitle": "اختر كلمة مرور قوية ما استخدمتها قبل",
+  "newPasswordLabel": "كلمة المرور الجديدة",
+  "confirmPasswordLabel": "تأكيد كلمة المرور",
+  "passwordRuleLength": "8 أحرف على الأقل",
+  "passwordRuleUpperDigit": "حرف كبير ورقم",
+  "passwordRuleMatch": "الكلمتين متطابقتين",
+  "savePassword": "حفظ كلمة المرور",
+  "passwordChangedTitle": "تم تغيير كلمة المرور",
+  "passwordChangedBody": "سجّل دخولك هلأ بكلمة المرور الجديدة.",
+  "homeGreeting": "أهلاً {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingGuest": "أهلاً فيك",
+  "homeSubtitle": "شو بتدوّر عليه اليوم؟",
+  "homeSearchHint": "ابحث عن مشروع، سوم أو برقم الإعلان…",
+  "notifications": "الإشعارات",
+  "search": "البحث",
+  "chooseCountry": "اختر دولتك",
+  "addYourStory": "أضف قصتك",
+  "seeAll": "عرض الكل",
+  "categories": "الأقسام",
+  "categorySales": "مشاريع البيع والتقبيل",
+  "categorySalesHint": "مطاعم، محلات، مقاهي",
+  "categoryPrivate": "المشاريع الخاصة",
+  "categoryPrivateHint": "بيانات سرّية بموافقة المالك",
+  "categoryRentals": "إيجار وتنازل",
+  "categoryRentalsHint": "شقق، فلل، مكاتب، شاليهات",
+  "categoryAuctions": "السوم المباشر",
+  "categoryAuctionsHint": "زايد على المشاريع",
+  "categoryFinance": "التمويل والحلول",
+  "categoryFinancingHint": "تمويل، تقسيط، حلول للشركات",
+  "categorySold": "تم البيع",
+  "categorySoldHint": "صفقات تمّت على إتمام",
+  "categoryAgencies": "الوكالات والتوزيع",
+  "categoryAgenciesHint": "وكالات، موزعين، ومنتجات جملة",
+  "categorySaudiIndustries": "الصناعات والمنتجات السعودية",
+  "categorySaudiIndustriesHint": "مصانع سعودية بتورّد للكويت",
+  "newTag": "جديد",
+  "endingSoonTitle": "{count, plural, =1{مزاد بينتهي خلال ساعة!} =2{مزادين بينتهوا خلال ساعة!} other{{count} مزادات تنتهي خلال ساعة!}}",
+  "@endingSoonTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "endingSoonSection": "سوم ينتهي قريباً",
+  "bidNow": "زايد الحين",
+  "highestBid": "أعلى سوم",
+  "unitHour": "س",
+  "unitMinute": "د",
+  "unitSecond": "ث",
+  "allProjects": "كل المشاريع",
+  "seeAllProjects": "عرض كل المشاريع",
+  "filterAll": "الكل",
+  "filterSale": "البيع والتقبيل",
+  "filterPrivate": "الخاصة",
+  "filterRent": "إيجار",
+  "filterAuction": "سوم",
+  "filterFinancing": "التمويل",
+  "filterSold": "تم البيع",
+  "filterAgencies": "وكالات",
+  "filterDistributors": "موزعين",
+  "filterProducts": "منتجات",
+  "filterSaudiFactories": "مصانع سعودية",
+  "filterPrice": "السعر",
+  "priceUnder": "أقل من {amount}",
+  "@priceUnder": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeForSale": "للبيع",
+  "badgePrivate": "خاص",
+  "badgeFinancing": "تمويل",
+  "badgeAgency": "وكالة",
+  "badgeDistributor": "موزّع",
+  "badgeProduct": "منتج",
+  "badgeFactory": "مصنع",
+  "priceOnRequest": "السعر عند التواصل",
+  "lastBid": "آخر سوم {amount}",
+  "@lastBid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "perMonth": "شهري",
+  "perYear": "سنوي",
+  "noListingsTitle": "ما في إعلانات بهالفلتر",
+  "noListingsBody": "جرّب نوع تاني أو ارفع سقف السعر",
+  "clearFilters": "امسح الفلاتر",
+  "retry": "حاول مرة ثانية",
+  "addYourListing": "أضف إعلانك",
+  "myDeals": "صفقاتي",
+  "messages": "الرسائل",
+  "listingDetails": "تفاصيل الإعلان",
+  "auctionDetails": "تفاصيل السوم",
+  "priceFilterTitle": "حدّد سقف السعر",
+  "priceFilterSubtitle": "العملة بتتغيّر تلقائياً حسب دولتك",
+  "priceLessThan": "أقل من",
+  "quickPicks": "سريع",
+  "currency": "العملة",
+  "applyFilter": "تطبيق الفلتر",
+  "clearFilter": "إلغاء الفلتر",
+  "more": "المزيد",
+  "close": "إغلاق",
+  "like": "إعجاب",
+  "viewListing": "شوف الإعلان",
+  "storyReplyHint": "رد على الستوري…",
+  "storyReplySent": "انبعت ردّك",
+  "storyReport": "الإبلاغ عن القصة",
+  "storyReported": "وصلنا بلاغك، شكراً إلك",
+  "storyMute": "كتم القصص",
+  "storyMuted": "ما رح تشوف قصص {name} بالشريط",
+  "@storyMuted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storyPublished": "انشرت قصتك 🎉",
+  "storyAddText": "نص",
+  "storyTextHint": "اكتب كلمتين عن إعلانك…",
+  "storySticker": "ملصق",
+  "storyLinkListing": "اربط إعلان",
+  "storyLinkListingHint": "اللي بيشوف القصة بيقدر يفتح الإعلان",
+  "storyUnlinkListing": "شيل الربط",
+  "storyLinkedTo": "مرتبطة بإعلان: {title}",
+  "@storyLinkedTo": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "storyMusic": "موسيقى",
+  "storyFromGallery": "من المعرض",
+  "storyAddImage": "أضف صورة",
+  "storyPublishNow": "نشر الآن ←",
+  "storyPublishToStory": "نشر في قصتك",
+  "financingTitle": "التمويل والحلول المالية",
+  "financingIndividualsHint": "تواصل مباشرة مع ممولين أفراد ومندوبي بنوك",
+  "financingCompaniesHint": "جهات وشركات بتموّل الشركات والمشاريع",
+  "financingIndividualsTab": "الأفراد",
+  "financingCompaniesTab": "الشركات",
+  "searchFinanciersHint": "ابحث باسم الممول أو البنك…",
+  "searchCompaniesHint": "ابحث باسم الشركة أو نوع التمويل…",
+  "financiersCount": "{count, plural, =0{ما في ممولين} =1{ممول واحد متاح} =2{ممولين متاحين} few{{count} ممولين متاحين} other{{count} ممول متاح}}",
+  "@financiersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financingCompaniesCount": "{count, plural, =0{ما في جهات تمويل} =1{جهة تمويل وحدة} =2{جهتين تمويل} few{{count} جهات تمويل} other{{count} جهة تمويل}}",
+  "@financingCompaniesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financingViaBank": "بنك",
+  "financingViaCompany": "شركة",
+  "financingIndividual": "فرد",
+  "financingTagCompanies": "شركات",
+  "advertiserDetails": "تفاصيل المعلن",
+  "noFinanciersTitle": "ما لقينا معلنين",
+  "noFinanciersBody": "جرّب كلمة تانية أو غيّر الدولة والمدينة",
+  "resetFilter": "مسح الفلتر",
+  "filterAdvertisers": "فلترة المعلنين",
+  "filterAdvertisersHint": "اختر الدولة والمدينة اللي بدك تشوف معلنينها",
+  "showAdvertisers": "عرض المعلنين",
+  "allCities": "كل المدن",
+  "clear": "مسح",
+  "financingTypeLabel": "نوع التمويل",
+  "individualFinancing": "تمويل أفراد",
+  "companyFinancing": "تمويل شركات",
+  "financesVia": "يموّل عن طريق",
+  "employer": "جهة العمل",
+  "companySizes": "حجم الشركات",
+  "license": "الترخيص",
+  "phoneNumber": "رقم الجوال",
+  "cityAndCountry": "المدينة والدولة",
+  "adDate": "تاريخ الإعلان",
+  "adText": "نص الإعلان",
+  "contactViaChat": "تواصل عبر الشات",
+  "contactViaWhatsApp": "تواصل عبر واتساب",
+  "financingWhatsAppMessage": "مرحبا {name}، شفت إعلان التمويل تبعك على إتمام وحابب أستفسر.",
+  "@financingWhatsAppMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsAppUnavailable": "ما قدرنا نفتح واتساب على جهازك",
+  "projectCategory": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "@projectCategory": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "projectCategoryShort": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "@projectCategoryShort": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsCount": "{count, plural, =0{ما في مشاريع} =1{مشروع واحد} =2{مشروعين} few{{formatted} مشاريع} other{{formatted} مشروع}}",
+  "@projectsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsSectionsCount": "{count, plural, =1{قسم واحد} =2{قسمين} few{{count} أقسام} other{{count} قسم}}",
+  "@projectsSectionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allTypes": "كل الأنواع",
+  "projectsSearchHint": "ابحث بالاسم، المدينة أو رقم الإعلان…",
+  "filter": "فلتر",
+  "sortBy": "ترتيب",
+  "sortNewest": "الأحدث",
+  "sortPriceLow": "الأقل سعراً",
+  "sortPriceHigh": "الأعلى سعراً",
+  "sortMostViewed": "الأكثر مشاهدة",
+  "noProjectsTitle": "ما لقينا مشاريع",
+  "noProjectsBody": "جرّب كلمة تانية أو خفّف الفلتر",
+  "filterTitle": "الفلتر",
+  "filterSubtitle": "حدّد اللي بدك ياه وبنطلعلك النتائج",
+  "filterSections": "الأقسام",
+  "filterSectionsHint": "كل الأقسام ({count}) · بتقدر تختار أكتر من قسم",
+  "@filterSectionsHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterCountryHint": "العملة بتتغيّر حسب الدولة",
+  "filterCitiesOf": "مدن {country}",
+  "@filterCitiesOf": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseCountryFirst": "اختر الدولة أول عشان تطلعلك مدنها",
+  "priceCapLabel": "أقل من {amount} {currency}",
+  "@priceCapLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "priceCapOff": "بدون سقف للسعر",
+  "priceCapHint": "السعر بعملة الدولة المختارة · اضغط ✎ لتعدّل المبلغ",
+  "editAmount": "تعديل المبلغ",
+  "verifiedOnlyTitle": "المعلنين الموثوقين فقط ✓",
+  "verifiedOnlyHint": "إعلانات من حسابات موثّقة بالهوية والسجل التجاري",
+  "showProjectsCount": "{count, plural, =0{ما في نتائج} =1{عرض مشروع واحد} =2{عرض مشروعين} few{عرض {formatted} مشاريع} other{عرض {formatted} مشروع}}",
+  "@showProjectsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "showResults": "عرض النتائج",
+  "clearAll": "مسح الكل",
+  "sellerSection": "المعلن",
+  "verifiedMemberSince": "موثّق · عضو منذ {year}",
+  "@verifiedMemberSince": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "memberSince": "عضو منذ {year}",
+  "@memberSince": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerProfile": "بروفايل البائع",
+  "chatWithSeller": "شات مع المعلن",
+  "adNumber": "رقم الإعلان",
+  "viewsLabel": "مشاهدة",
+  "askingPrice": "السعر المطلوب",
+  "negotiable": "قابل للتفاوض",
+  "projectStatus": "حالة المشروع",
+  "projectStage": "مرحلة المشروع",
+  "stageStopped": "واقف",
+  "stagePartial": "تشغيل جزئي",
+  "stageOperating": "تشغيل فعلي",
+  "offeredShare": "نسبة الحصة المعروضة",
+  "shareFull": "{percent}% · بيع كامل",
+  "@shareFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sharePartial": "{percent}% · بيع جزئي",
+  "@sharePartial": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "rentTitle": "الإيجار والعقد",
+  "annualRent": "الإيجار السنوي",
+  "contractRemaining": "مدة العقد المتبقية",
+  "rentRemaining": "باقي لانتهاء الإيجار السنوي",
+  "hostingTitle": "الاستضافة والتكاليف",
+  "hostingAnnual": "تكلفة السيرفرات السنوية",
+  "prepaidSubscriptions": "اشتراكات مدفوعة مقدماً",
+  "hostingRemaining": "باقي لتجديد الاستضافة",
+  "monthsLeft": "{count, plural, =0{انتهت المدة} =1{باقي شهر} =2{باقي شهرين} few{باقي {count} أشهر} other{باقي {count} شهر}}",
+  "@monthsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "endsOn": "ينتهي {date}",
+  "@endsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredOn": "انتهت {date}",
+  "@expiredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paidMonths": "مدفوع {paid} من {total} شهر",
+  "@paidMonths": {
+    "placeholders": {
+      "paid": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fullDescription": "الوصف الكامل",
+  "saleIncludes": "يشمل البيع",
+  "saleReason": "سبب البيع",
+  "licenses": "التراخيص",
+  "licenseActive": "ساري",
+  "licenseInactive": "غير ساري",
+  "attachedDocuments": "المستندات المرفقة من البائع",
+  "filesCount": "{count, plural, =1{ملف واحد} =2{ملفين} few{{count} ملفات} other{{count} ملف}}",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewFile": "عرض",
+  "documentImage": "صورة",
+  "mapLocation": "الموقع على الخريطة",
+  "openInMaps": "فتح في الخرائط",
+  "reportAd": "الإبلاغ عن الإعلان",
+  "callAction": "اتصال",
+  "whatsappAction": "واتساب",
+  "chatAction": "تواصل بالشات",
+  "favoriteAdded": "انضاف للمفضلة",
+  "favoriteRemoved": "انشال من المفضلة",
+  "linkCopied": "تم نسخ رابط الإعلان",
+  "share": "مشاركة",
+  "favorite": "المفضلة",
+  "projectWhatsAppMessage": "مرحبا، شفت إعلانك «{title}» (#{number}) على إتمام وحابب أستفسر.",
+  "@projectWhatsAppMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTitle": "ليش بدك تبلّغ عن الإعلان؟",
+  "reportWrongInfo": "معلومات غير صحيحة",
+  "reportDuplicate": "إعلان مكرر",
+  "reportSold": "المشروع انباع",
+  "reportScam": "احتيال أو نصب",
+  "reportOtherReason": "سبب آخر",
+  "reportSent": "وصلنا بلاغك، شكراً إلك",
+  "sendReport": "إرسال البلاغ",
+  "callUnavailable": "ما قدرنا نفتح الاتصال",
+  "mapsUnavailable": "ما قدرنا نفتح الخرائط",
+  "documentUnavailable": "الملف لسا مش متاح",
+  "sortEndingSoon": "ينتهي قريبًا",
+  "endingSoonBadge": "ينتهي قريباً",
+  "endingSoonFilterHint": "اعرض السوم اللي باقي على نهايته أقل من 24 ساعة",
+  "auctionsTitle": "السوم المباشر",
+  "auctionsCount": "{count, plural, =0{ما في سوم شغّال} =1{سوم واحد شغّال} =2{سومين شغّالين} few{{formatted} سومات شغّالة} other{{formatted} سوم شغّال}}",
+  "@auctionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "allSections": "كل الأقسام",
+  "auctionsFilterTitle": "فلتر السوم",
+  "auctionsFilterSubtitle": "حدّد القسم والدولة والسعر وبنطلعلك السوم الشغّال",
+  "showAuctionsCount": "{count, plural, =0{ما في نتائج} =1{عرض سوم واحد} =2{عرض سومين} few{عرض {formatted} سومات} other{عرض {formatted} سوم}}",
+  "@showAuctionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "noAuctionsTitle": "ما لقينا سوم",
+  "highestBidCaption": "أعلى سوم · {currency}",
+  "@highestBidCaption": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "liveAuction": "سوم مباشر",
+  "currentBid": "السوم الحالي",
+  "auctionDetailsTitle": "تفاصيل السوم",
+  "auctionEndsIn": "ينتهي السوم خلال",
+  "auctionEnded": "انتهى السوم",
+  "unitDay": "يوم",
+  "unitHourFull": "ساعة",
+  "unitMinuteFull": "دقيقة",
+  "unitSecondFull": "ثانية",
+  "openingPrice": "سعر الافتتاح {amount}",
+  "@openingPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "minIncrement": "أقل زيادة",
+  "bidsCountLabel": "عدد السومات",
+  "biddersLabel": "المزايدين",
+  "bidsCount": "{count} سوم",
+  "@bidsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biddersCount": "{count} مزايد",
+  "@biddersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bidHistory": "سجل السوم",
+  "topBid": "الأعلى",
+  "placeBid": "قدّم سومك",
+  "currentBidTop": "السوم الحالي (الأعلى)",
+  "minAllowedIncrement": "أقل زيادة مسموحة",
+  "minAllowedBid": "أقل مبلغ تقدر تسومه",
+  "yourBidAmount": "مبلغ سومك",
+  "bidHint": "لازم يكون سومك أعلى من السوم الحالي بـ {amount} على الأقل",
+  "@bidHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bidTooLow": "المبلغ أقل من المسموح. ما بنقبل سوم أقل من {amount}، ارفع المبلغ وجرّب مرة ثانية",
+  "@bidTooLow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bidValid": "مبلغ صحيح · سومك رح يصير الأعلى بالمزاد",
+  "confirmBid": "تأكيد السوم",
+  "bidCommitment": "بالضغط على تأكيد السوم، أنت ملتزم بالشراء إذا رسى السوم عليك",
+  "bidThanksTitle": "شكراً لإضافة سومك!",
+  "bidThanksBody": "سومك انضاف بنجاح وصار هو الأعلى حالياً على الإعلان. رح نبلّغك فوراً إذا حدا سام أعلى منك.",
+  "yourBid": "سومك",
+  "done": "تمام",
+  "followAuction": "متابعة السوم",
+  "bidderAnonymous": "مزايد {number}",
+  "@bidderAnonymous": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentCategory": "{key, select, apartment{شقق} villa{فيلا} land{أراضي} chalet{شاليهات} room{غرف} shop{محلات} other{أخرى}}",
+  "@rentCategory": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "rentDuration": "{key, select, daily{يومي} monthly{شهري} yearly{سنوي} other{-}}",
+  "@rentDuration": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "rentUnit": "{key, select, daily{يوم} nightly{ليلة} monthly{شهر} yearly{سنة} other{-}}",
+  "@rentUnit": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePer": "{currency} / {unit}",
+  "@pricePer": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsTitle": "الإيجار",
+  "rentalsCount": "{count, plural, =0{ما في إعلانات} =1{إعلان واحد} =2{إعلانين} few{{formatted} إعلانات} other{{formatted} إعلان}}",
+  "@rentalsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "allRentSections": "كل أقسام الإيجار",
+  "rentFilterTitle": "فلتر الإيجار",
+  "rentFilterSubtitle": "حدّد القسم والمدة والسعر وبنطلعلك الإيجارات",
+  "rentSections": "أقسام الإيجار",
+  "rentSectionsHint": "{count} أقسام · بتقدر تختار أكثر من قسم",
+  "@rentSectionsHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentDurations": "مدة الإيجار",
+  "rentDurationsHint": "بتقدر تختار أكثر من مدة",
+  "showRentalsCount": "{count, plural, =0{ما في نتائج} =1{عرض إعلان واحد} =2{عرض إعلانين} few{عرض {formatted} إعلانات} other{عرض {formatted} إعلان}}",
+  "@showRentalsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "noRentalsTitle": "ما لقينا إيجارات",
+  "rentPrice": "سعر الإيجار",
+  "rentOptionsCount": "{count, plural, =1{خيار واحد} =2{خيارين} few{{count} خيارات} other{{count} خيار}}",
+  "@rentOptionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentOptionsHint": "المدد اللي حددها المعلن",
+  "amenities": "المرافق والمزايا",
+  "rentTerms": "شروط الإيجار",
+  "rentBadge": "إيجار",
+  "rentWhatsAppMessage": "مرحبا، شفت إعلان الإيجار «{title}» (#{number}) على إتمام وحابب أستفسر.",
+  "@rentWhatsAppMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "privateProjectsTitle": "المشاريع الخاصة",
+  "privateProjectsCount": "{count, plural, =0{ما في مشاريع خاصة} =1{مشروع خاص واحد} =2{مشروعين خاصين} few{{formatted} مشاريع خاصة} other{{formatted} مشروع خاص}}",
+  "@privateProjectsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "privateFilterTitle": "فلتر المشاريع الخاصة",
+  "showPrivateCount": "{count, plural, =0{ما في نتائج} =1{عرض مشروع خاص واحد} other{عرض {formatted} مشروع خاص}}",
+  "@showPrivateCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "soldTitle": "تم البيع",
+  "soldCount": "{count, plural, =0{ما في مشاريع مباعة} =1{مشروع مباع واحد} =2{مشروعين مباعين} few{{formatted} مشاريع مباعة} other{{formatted} مشروع مباع}}",
+  "@soldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "soldFilterTitle": "فلتر المشاريع المباعة",
+  "showSoldCount": "{count, plural, =0{ما في نتائج} =1{عرض مشروع مباع واحد} other{عرض {formatted} مشروع مباع}}",
+  "@showSoldCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "privateBadge": "مشروع خاص",
+  "soldBadge": "مباع",
+  "soldSealCaption": "SOLD · ETMAM",
+  "soldPriceCaption": "سعر البيع · {currency}",
+  "@soldPriceCaption": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedPhotosTitle": "الصور مقفولة",
+  "lockedPhotosBody": "تواصل مع المعلن عشان تشوفها",
+  "projectDescription": "وصف المشروع",
+  "rememberMe": "تذكّرني",
+  "noAccount": "ما عندك حساب؟  ",
+  "createNewAccountLink": "أنشئ حساب جديد",
+  "sellerListingsTitle": "إعلانات البائع",
+  "sellerLocation": "{country} · {city}",
+  "@sellerLocation": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingsCountParen": "({count} تقييم)",
+  "@ratingsCountParen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingsCount": "{count} تقييم",
+  "@ratingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statActiveListings": "إعلان نشط",
+  "statCompletedDeals": "صفقة تمت",
+  "statHandovers": "تقبيل",
+  "chatWithSellerAction": "تواصل بالشات",
+  "trustResponseRate": "معدل الرد",
+  "trustResponseTime": "سرعة الرد",
+  "trustIdentity": "هوية المعلن",
+  "identityVerified": "موثّق",
+  "identityNotVerified": "غير موثّق",
+  "responseWithinHour": "خلال ساعة",
+  "responseWithinHours": "خلال {hours} ساعات",
+  "@responseWithinHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "responseWithinDay": "خلال يوم",
+  "responseWithinDays": "خلال أيام",
+  "aboutSeller": "نبذة عن البائع",
+  "sellerTabListings": "الإعلانات ({count})",
+  "@sellerTabListings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sellerTabSold": "تم البيع ({count})",
+  "@sellerTabSold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sellerTabReviews": "التقييمات",
+  "kindCount": "{label} ({count})",
+  "@kindCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sellerKindAll": "الكل",
+  "sellerKindSale": "بيع وتقبيل",
+  "sellerKindAuction": "سوم",
+  "sellerKindPrivate": "خاص",
+  "sellerKindRent": "إيجار",
+  "viewAllListings": "عرض كل الإعلانات ({count})",
+  "@viewAllListings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateSellerCta": "قيّم تعاملك مع البائع",
+  "reportSeller": "الإبلاغ عن البائع",
+  "reportSellerHint": "في مشكلة أو تصرف مخالف؟ بلّغنا",
+  "sellerNoListings": "ما في إعلانات هون لسا",
+  "sellerNoReviews": "ما في تقييمات لسا، كون أول واحد بيقيّم",
+  "sortLabel": "ترتيب: {sort} ▾",
+  "@sortLabel": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "listingsCount": "{count} إعلان",
+  "@listingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activeListingsCount": "{count} إعلان نشط",
+  "@activeListingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingMore": "بيتحمّل المزيد…",
+  "follow": "متابعة",
+  "unfollow": "إلغاء المتابعة",
+  "followingNow": "صرت تتابع {name}",
+  "@followingNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "followingNowBody": "بيوصلك إشعار لما ينزّل مشروع جديد",
+  "unfollowedSeller": "ألغيت متابعة {name}",
+  "@unfollowedSeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "إلغاء",
+  "rateSellerTitle": "قيّم البائع",
+  "aboutDeal": "عن صفقة: {title} · #{number}",
+  "@aboutDeal": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "howWasDealing": "كيف كان تعاملك؟",
+  "ratingLabel": "{label} · {stars} من 5",
+  "@ratingLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingWord": "{stars, plural, =1{سيء} =2{مقبول} =3{جيد} =4{جيد جداً} other{ممتاز}}",
+  "@ratingWord": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "pickStars": "اختر عدد النجوم",
+  "whatDidYouLike": "شو عجبك؟",
+  "tagPoliteDealing": "تعامل راقي",
+  "tagFastReply": "رد سريع",
+  "tagAccurateInfo": "معلومات دقيقة",
+  "tagPunctual": "التزام بالمواعيد",
+  "tagCompletePapers": "أوراق مكتملة",
+  "tagOther": "أخرى",
+  "writeComment": "اكتب تعليقك",
+  "commentHint": "احكِ عن تجربتك مع البائع…",
+  "sendRating": "إرسال التقييم",
+  "ratingPublicNote": "تقييمك بيظهر باسمك على بروفايل البائع",
+  "ratingThanksTitle": "شكراً على تقييمك!",
+  "ratingThanksBody": "تقييمك بيساعد باقي المستخدمين يتعاملوا بثقة على إتمام.",
+  "backToProfile": "رجوع للبروفايل",
+  "charsCount": "{count} / {max}",
+  "@charsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "shareSellerTitle": "مشاركة بروفايل البائع",
+  "shareTelegram": "تيليجرام",
+  "shareX": "X",
+  "shareSnapchat": "سناب شات",
+  "shareWhatsApp": "واتساب",
+  "shareMore": "المزيد",
+  "shareEmail": "إيميل",
+  "shareInstagram": "انستقرام",
+  "shareMessages": "رسائل",
+  "copyLink": "نسخ الرابط",
+  "profileLinkCopied": "تم نسخ رابط البروفايل",
+  "profileQrTitle": "رمز QR للبروفايل",
+  "profileQrHint": "خليه يمسحه بالكاميرا ويفتح البروفايل مباشرة",
+  "shareSellerMessage": "شوف بروفايل {name} على إتمام: {link}",
+  "@shareSellerMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAppUnavailable": "التطبيق مش موجود على جهازك، نسخنا الرابط بداله",
+  "reportChooseReason": "اختر سبب الإبلاغ عن «{name}»",
+  "@reportChooseReason": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonWrongInfo": "معلومات الإعلان غير صحيحة",
+  "reasonPrepayment": "طلب تحويل مبلغ قبل المعاينة",
+  "reasonFraud": "احتيال أو انتحال شخصية",
+  "reasonRude": "أسلوب تعامل غير لائق",
+  "reasonSpam": "إعلان مكرر أو مزعج",
+  "reasonOther": "سبب آخر",
+  "reportDetailsLabel": "اكتب تفاصيل أكثر (اختياري)",
+  "reportDetailsHint": "احكِ شو صار معك…",
+  "reportPrivacyNote": "بلاغك سري، وما بنبلّغ البائع مين اللي أرسله",
+  "reportSentTitle": "وصل بلاغك للإدارة",
+  "reportSentBody": "شكراً إنك بتساعدنا نخلي إتمام آمن للجميع. فريقنا رح يراجع البلاغ خلال 24 ساعة، وبنبلّغك بالنتيجة.",
+  "reportNumber": "رقم البلاغ",
+  "trackMyReports": "تابع بلاغك من «بلاغاتي»",
+  "callSellerTitle": "الاتصال بالبائع",
+  "usuallyReplies": "بيرد عادةً {time}",
+  "@usuallyReplies": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "copyNumber": "نسخ الرقم",
+  "callNow": "اتصل الآن",
+  "noPrepaymentWarning": "لا تحوّل أي مبلغ قبل معاينة المشروع والتأكد من الأوراق",
+  "numberCopied": "تم نسخ الرقم",
+  "newMessagesCount": "{count, plural, =0{ما في رسائل جديدة} =1{عندك رسالة جديدة} =2{عندك رسالتين جديدتين} few{عندك {count} رسائل جديدة} other{عندك {count} رسالة جديدة}}",
+  "@newMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSearchHint": "ابحث بالاسم أو رقم الإعلان…",
+  "onlineNow": "متصلين الآن",
+  "chatsAll": "الكل",
+  "chatsUnread": "غير مقروءة",
+  "chatsArchived": "المؤرشفة",
+  "typingNow": "يكتب الآن",
+  "youPrefix": "أنت: {text}",
+  "@youPrefix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceMessage": "رسالة صوتية",
+  "photoMessage": "📷 صورة",
+  "yesterday": "أمس",
+  "today": "اليوم",
+  "noChats": "ما في محادثات لسا",
+  "noChatsBody": "ابدأ محادثة من أي إعلان أو من بروفايل البائع",
+  "noUnreadChats": "كل رسائلك مقروءة 👌",
+  "noArchivedChats": "ما في محادثات مؤرشفة",
+  "noChatResults": "ما لقينا محادثات بهالبحث",
+  "startChatHint": "ابدأ محادثة جديدة من صفحة أي إعلان أو بروفايل بائع",
+  "lastSeenToday": "آخر ظهور اليوم {time}",
+  "@lastSeenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeenOn": "آخر ظهور {date}",
+  "@lastSeenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineStatus": "متصل الآن",
+  "chatStartedAboutListing": "بدأت محادثة جديدة عن إعلان · اليوم",
+  "viewListingArrow": "عرض الإعلان ←",
+  "viewListingAction": "عرض الإعلان",
+  "autoWelcomeAt": "رسالة ترحيب تلقائية · {time}",
+  "@autoWelcomeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "messageHint": "اكتب رسالتك…",
+  "chatEmptyTitle": "بداية محادثتك مع {name}",
+  "@chatEmptyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEmptyBody": "هاي أول محادثة بينكم. اسأله عن أي إعلان من إعلاناته، أو اتفقوا على موعد معاينة.",
+  "chatTrust": "معلن موثّق · {rating} ★ · {deals} صفقات",
+  "@chatTrust": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "deals": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSafety": "🔒 لا تحوّل أي مبلغ قبل المعاينة والتأكد من الأوراق",
+  "quickListingAvailable": "الإعلان لسا متاح؟",
+  "quickViewing": "📅 بدي موعد معاينة",
+  "quickMoreDetails": "💬 ممكن تفاصيل أكثر؟",
+  "quickLocation": "📍 ممكن ترسلي الموقع؟",
+  "quickYourListings": "📋 إعلاناتك المتاحة؟",
+  "quickSalam": "السلام عليكم 👋",
+  "voiceComingSoon": "الرسائل الصوتية قريباً",
+  "messageFailed": "ما انبعتت · اضغط لتعيد الإرسال",
+  "menuViewProfile": "عرض بروفايل البائع",
+  "menuSearch": "البحث في المحادثة",
+  "menuMedia": "الصور والروابط المرسلة",
+  "menuMute": "كتم الإشعارات",
+  "menuPin": "تثبيت المحادثة",
+  "menuUnpin": "إلغاء التثبيت",
+  "menuArchive": "أرشفة المحادثة",
+  "menuDelete": "حذف المحادثة",
+  "menuBlock": "حظر المستخدم",
+  "menuReport": "الإبلاغ عن المستخدم",
+  "cancel": "إلغاء",
+  "searchResultOf": "نتيجة {index} من {total}",
+  "@searchResultOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noSearchResults": "ما في نتائج",
+  "mediaTitle": "الصور والروابط",
+  "withUser": "مع {name}",
+  "@withUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mediaPhotosTab": "صور وفيديوهات ({count})",
+  "@mediaPhotosTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaLinksTab": "روابط ({count})",
+  "@mediaLinksTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thisWeek": "هذا الأسبوع",
+  "earlier": "أقدم",
+  "noMedia": "ما في صور أو روابط لسا",
+  "muteTitle": "كتم إشعارات {name}",
+  "@muteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "muteSubtitle": "ما رح توصلك إشعارات رسائله خلال هالمدة",
+  "muteHour": "ساعة واحدة",
+  "muteEightHours": "8 ساعات",
+  "muteWeek": "أسبوع",
+  "muteAlways": "دائماً",
+  "muteAction": "كتم الإشعارات",
+  "unmute": "إلغاء الكتم",
+  "deleteChatTitle": "حذف المحادثة؟",
+  "deleteChatBody": "رح تنحذف كل الرسائل والصور من عندك بس، وما بتقدر ترجعها. {name} رح تضل المحادثة عنده.",
+  "@deleteChatBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockUserTitle": "حظر {name}؟",
+  "@blockUserTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockUserBody": "ما رح يقدر يراسلك أو يتصل فيك، وما رح تشوف إعلاناته. بتقدر تلغي الحظر من الإعدادات بأي وقت.",
+  "chatPinned": "تم تثبيت المحادثة",
+  "chatPinnedBody": "بتضل فوق بقائمة الرسائل",
+  "chatUnpinned": "ألغيت تثبيت المحادثة",
+  "chatArchived": "تمت أرشفة المحادثة",
+  "chatArchivedBody": "بتلاقيها بتاب «المؤرشفة»",
+  "chatMuted": "تم كتم إشعارات المحادثة",
+  "chatMutedBody": "ما رح توصلك إشعارات رسائله",
+  "chatUnmuted": "رجعت إشعارات المحادثة",
+  "chatDeleted": "تم حذف المحادثة",
+  "userBlocked": "تم حظر {name}",
+  "@userBlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userBlockedBody": "بتقدر تلغي الحظر من الإعدادات بأي وقت",
+  "callUser": "اتصال",
+  "sendMessage": "إرسال",
+  "attachPhoto": "إرفاق صورة",
+  "chatPhotoFailed": "ما قدرنا نفتح الصورة",
+  "linkUnavailable": "ما قدرنا نفتح الرابط"
+}

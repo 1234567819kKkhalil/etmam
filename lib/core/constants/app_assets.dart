@@ -1,0 +1,133 @@
+/// مسارات الأيقونات والصور. كلها مصدّرة من فيجما كـ SVG.
+abstract final class AppIcons {
+  static const String _path = 'assets/icons';
+
+  // الشعار (ألوانه ثابتة، ما بينصبغ)
+  static const String logoMark = '$_path/logo_mark.svg';
+  static const String logoMarkWhite = '$_path/logo_mark_white.svg';
+
+  // أيقونات بخط واحد (بتنصبغ بأي لون عن طريق AppIcon)
+  static const String arrowBack = '$_path/arrow_back.svg';
+  static const String arrowNext = '$_path/arrow_next.svg';
+  static const String briefcase = '$_path/briefcase.svg';
+  static const String building = '$_path/building.svg';
+  static const String camera = '$_path/camera.svg';
+  static const String check = '$_path/check.svg';
+  static const String chevronDown = '$_path/chevron_down.svg';
+  static const String coins = '$_path/coins.svg';
+  static const String eye = '$_path/eye.svg';
+  static const String eyeOff = '$_path/eye_off.svg';
+  static const String factory = '$_path/factory.svg';
+  static const String gavel = '$_path/gavel.svg';
+  static const String handshake = '$_path/handshake.svg';
+  static const String lock = '$_path/lock.svg';
+  static const String phone = '$_path/phone.svg';
+  static const String plus = '$_path/plus.svg';
+  static const String search = '$_path/search.svg';
+  static const String store = '$_path/store.svg';
+  static const String truck = '$_path/truck.svg';
+  static const String user = '$_path/user.svg';
+  static const String star = '$_path/star.svg';
+  static const String file = '$_path/file.svg';
+  static const String x = '$_path/x.svg';
+  static const String clock = '$_path/clock.svg';
+  static const String list = '$_path/list.svg';
+  static const String info = '$_path/info.svg';
+  static const String share = '$_path/share.svg';
+  static const String starFilled = '$_path/star_filled.svg';
+  static const String flag = '$_path/flag.svg';
+  static const String copy = '$_path/copy.svg';
+  static const String userPlus = '$_path/user_plus.svg';
+
+  // تطبيقات المشاركة (شيت «مشاركة بروفايل البائع»)
+  static const String send = '$_path/send.svg';
+  static const String mail = '$_path/mail.svg';
+  static const String message = '$_path/message.svg';
+  static const String instagram = '$_path/instagram.svg';
+
+  // الشات (CH01–CH16)
+  static const String pin = '$_path/pin.svg';
+  static const String archive = '$_path/archive.svg';
+  static const String bellOff = '$_path/bell_off.svg';
+  static const String trash = '$_path/trash.svg';
+  static const String ban = '$_path/ban.svg';
+  static const String mic = '$_path/mic.svg';
+  static const String play = '$_path/play.svg';
+  static const String checkDouble = '$_path/check_double.svg';
+  static const String chevronUp = '$_path/chevron_up.svg';
+  static const String image = '$_path/image.svg';
+  static const String link = '$_path/link.svg';
+
+  // الرئيسية والبوتم نفيجيشن والستوري
+  static const String bell = '$_path/bell.svg';
+  static const String mapPin = '$_path/map_pin.svg';
+  static const String home = '$_path/home.svg';
+  static const String chat = '$_path/chat.svg';
+  static const String shield = '$_path/shield.svg';
+  static const String more = '$_path/more.svg';
+
+  /// قلب الستوري (فاضي / معبّى).
+  static const String like = '$_path/like.svg';
+  static const String likeFilled = '$_path/like_filled.svg';
+
+  // التمويل
+  static const String sliders = '$_path/sliders.svg';
+  static const String whatsapp = '$_path/whatsapp.svg';
+
+  /// شارة التوثيق البنفسجية (بألوانها، ما بتنصبغ: استعملها بـ SvgPicture).
+  static const String verified = '$_path/verified.svg';
+
+  // أيقونات القطاعات والصناعات (من نافذة «اختر القطاع» بفيجما)
+  static const String apple = '$_path/apple.svg';
+  static const String car = '$_path/car.svg';
+  static const String construction = '$_path/construction.svg';
+  static const String cosmetics = '$_path/cosmetics.svg';
+  static const String cup = '$_path/cup.svg';
+  static const String dairy = '$_path/dairy.svg';
+  static const String dateFruit = '$_path/date_fruit.svg';
+  static const String furniture = '$_path/furniture.svg';
+  static const String heart = '$_path/heart.svg';
+  static const String medical = '$_path/medical.svg';
+  static const String restaurant = '$_path/restaurant.svg';
+  static const String shirt = '$_path/shirt.svg';
+  static const String smartphone = '$_path/smartphone.svg';
+  static const String sparkle = '$_path/sparkle.svg';
+}
+
+/// صور تجريبية من فيجما للـ Fake data (الرئيسية والستوري).
+/// بتنشال لما يركب الـ API الحقيقي.
+abstract final class DemoImages {
+  static const String _path = 'assets/images/demo';
+
+  static const String grillRestaurant = '$_path/grill_restaurant.jpg';
+  static const String restaurantChain = '$_path/restaurant_chain.jpg';
+  static const String coffee = '$_path/coffee.jpg';
+  static const String apartment = '$_path/apartment.jpg';
+  static const String landCruiser = '$_path/land_cruiser.jpg';
+  static const String villa = '$_path/villa.jpg';
+  static const String avatarKhaled = '$_path/avatar_khaled.jpg';
+  static const String avatarSara = '$_path/avatar_sara.jpg';
+  static const String avatarFahad = '$_path/avatar_fahad.jpg';
+  static const String avatarAbdullah = '$_path/avatar_abdullah.jpg';
+  static const String financierAbdulaziz = '$_path/financier_abdulaziz.jpg';
+  static const String financierSara = '$_path/financier_sara.jpg';
+  static const String financierFahad = '$_path/financier_fahad.jpg';
+  static const String financierMohammed = '$_path/financier_mohammed.jpg';
+
+  // مشاريع البيع والتقبيل (معارض صور D01–D31)
+  static const String kitchen = '$_path/kitchen.jpg';
+  static const String sweets = '$_path/sweets.jpg';
+  static const String salonWomen = '$_path/salon_women.jpg';
+  static const String perfumeShop = '$_path/perfume_shop.jpg';
+  static const String jewelry = '$_path/jewelry.jpg';
+  static const String store = '$_path/store.jpg';
+  static const String office = '$_path/office.jpg';
+  static const String barber = '$_path/barber.jpg';
+  static const String factory = '$_path/factory.jpg';
+  static const String land = '$_path/land.jpg';
+  static const String chalet = '$_path/chalet.jpg';
+  static const String bedroom = '$_path/bedroom.jpg';
+  static const String pilates = '$_path/pilates.jpg';
+  static const String waterBottle = '$_path/water_bottle.jpg';
+  static const String avatarSaeed = '$_path/avatar_saeed.jpg';
+}

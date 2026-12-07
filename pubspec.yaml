@@ -1,0 +1,68 @@
+name: etmam
+description: "إتمام | ETMAM - منصة الفرص التجارية والمشاريع القائمة"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+# باقي الباكجات بتنضاف تلقائياً من setup.bat (flutter pub add) عشان تنزل آخر نسخة متوافقة
+dependencies:
+  cached_network_image: ^4.1.1
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  file_picker: ^13.5.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.5.1
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  get_it: ^9.3.0
+  go_router: ^18.1.5
+  google_fonts: ^9.0.0
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  url_launcher: ^6.3.2
+  # مشاركة بروفايل البائع (قائمة المشاركة تبعت الجهاز) وكود QR
+  share_plus: ^11.0.0
+  qr_flutter: ^4.1.0
+  json_annotation: ^4.12.0
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  bloc_test: ^10.0.1
+  build_runner: ^2.16.1
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.1
+  json_serializable: ^6.15.2
+  mocktail: ^1.0.5
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/images/demo/
+    - assets/icons/
+
+# أيقونة التطبيق (الشعار الأبيض على بنفسجي إتمام). بعد أي تعديل عليها:
+# dart pub global activate flutter_launcher_icons   (مرة وحدة بس)
+# dart pub global run flutter_launcher_icons
+# الأداة global ومش dev dependency عشان ما تنزّل نسخ باكجات المشروع (xml وغيرها).
+# الملفات بـ assets/launcher ومش داخلة بالـ assets تبع التطبيق عشان ما تكبّر حجمه.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/launcher/app_icon.png"
+  adaptive_icon_background: "#4B0F8C"
+  adaptive_icon_foreground: "assets/launcher/app_icon_foreground.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
