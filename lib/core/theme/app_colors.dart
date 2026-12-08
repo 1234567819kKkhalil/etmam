@@ -176,6 +176,19 @@ abstract final class AppColors {
     end: Alignment.bottomRight,
   );
 
+  // ---------- الإشعارات (فيجما NT01–NT02) ----------
+  /// خلفية الإشعار المقروء (#FBFAFE)، والجديد أبيض مع [softShadow].
+  static const Color surfaceRead = Color(0xFFFBFAFE);
+
+  /// ظل كروت الإشعارات (#3B1C7A بشفافية 6%).
+  static const Color softShadow = Color(0x0F3B1C7A);
+
+  /// خلفية أيقونة «بدأ سوم على مشروع بتتابعه» (#F3EAFD).
+  static const Color violetSoft = Color(0xFFF3EAFD);
+
+  /// شارة «نزّل مشروع جديد» على صورة المعلن (#933EEF).
+  static const Color newListingBadge = Color(0xFF933EEF);
+
   // ألوان ما بتتغيّر مع الهوية
   static const Color white = Color(0xFFFFFFFF);
   static const Color whatsapp = Color(0xFF25D366);

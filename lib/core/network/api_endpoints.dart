@@ -72,4 +72,10 @@ abstract final class ApiEndpoints {
   static String chatMute(String id) => '/chats/$id/mute';
   static String chatMedia(String id) => '/chats/$id/media';
   static String blockUser(String userId) => '/users/$userId/block';
+
+  // ---------- الإشعارات (NT01–NT02) ----------
+  /// GET ?category=auction → {data: [...], unread_counts: {all: 5, auction: 3, ...}}
+  static const String notifications = '/notifications';
+  static String notificationRead(String id) => '/notifications/$id/read';
+  static const String notificationsReadAll = '/notifications/read-all';
 }

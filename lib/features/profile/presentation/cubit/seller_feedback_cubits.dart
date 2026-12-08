@@ -83,7 +83,7 @@ class RateSellerCubit extends Cubit<RateSellerState> {
       ),
     );
     if (isClosed) return result.isRight();
-    return result.fold(
+    return result.fold<bool>(
       (failure) {
         emit(state.copyWith(status: SubmitStatus.failure, errorMessage: failure.message));
         return false;
@@ -159,7 +159,7 @@ class ReportSellerCubit extends Cubit<ReportSellerState> {
     final result = await _repository.report(
       ReportSellerParams(sellerId: sellerId, reason: reason, details: state.details),
     );
-    return result.fold(
+    return result.fold<String?>(
       (failure) {
         if (!isClosed) emit(state.copyWith(status: SubmitStatus.failure, errorMessage: failure.message));
         return null;

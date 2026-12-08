@@ -193,7 +193,7 @@ class LockedPhotosOverlay extends StatelessWidget {
                   height: 52,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
-                  child: const AppIcon(AppIcons.lock, size: 24, color: AppColors.primary),
+                  child: const AppIcon(AppIcons.lock, color: AppColors.primary),
                 ),
                 const SizedBox(height: 8),
                 Text(

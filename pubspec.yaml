@@ -29,7 +29,7 @@ dependencies:
   intl: ^0.20.3
   url_launcher: ^6.3.2
   # مشاركة بروفايل البائع (قائمة المشاركة تبعت الجهاز) وكود QR
-  share_plus: ^11.0.0
+  share_plus: ^13.3.1
   qr_flutter: ^4.1.0
   json_annotation: ^4.12.0
   shared_preferences: ^2.5.6

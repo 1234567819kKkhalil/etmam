@@ -58,6 +58,10 @@ abstract final class AppIcons {
   static const String image = '$_path/image.svg';
   static const String link = '$_path/link.svg';
 
+  // الإشعارات (NT01–NT02)
+  static const String settings = '$_path/settings.svg';
+  static const String trophy = '$_path/trophy.svg';
+
   // الرئيسية والبوتم نفيجيشن والستوري
   static const String bell = '$_path/bell.svg';
   static const String mapPin = '$_path/map_pin.svg';

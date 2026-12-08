@@ -35,13 +35,11 @@ class _ConversationPageState extends State<ConversationPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _keys[messageId]?.currentContext;
       if (target == null || !target.mounted) return;
-      unawaited(
-        Scrollable.ensureVisible(
-          target,
-          alignment: 0.5,
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-        ),
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
       );
     });
   }

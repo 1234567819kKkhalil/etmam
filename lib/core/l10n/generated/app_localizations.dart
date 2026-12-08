@@ -167,13 +167,13 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBack.
   ///
   /// In ar, this message translates to:
-  /// **'أهلاً فيك من جديد'**
+  /// **'أهلاً بعودتك'**
   String get welcomeBack;
 
   /// No description provided for @loginSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'سجّل دخولك برقم الجوال وكلمة المرور'**
+  /// **'سجّل دخولك برقم جوالك وكلمة المرور'**
   String get loginSubtitle;
 
   /// No description provided for @phone.
@@ -3349,6 +3349,1260 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'وصف المشروع'**
   String get projectDescription;
+
+  /// No description provided for @rememberMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكّرني'**
+  String get rememberMe;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما عندك حساب؟  '**
+  String get noAccount;
+
+  /// No description provided for @createNewAccountLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حساب جديد'**
+  String get createNewAccountLink;
+
+  /// No description provided for @sellerListingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات البائع'**
+  String get sellerListingsTitle;
+
+  /// No description provided for @sellerLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'{country} · {city}'**
+  String sellerLocation(String country, String city);
+
+  /// No description provided for @ratingsCountParen.
+  ///
+  /// In ar, this message translates to:
+  /// **'({count} تقييم)'**
+  String ratingsCountParen(int count);
+
+  /// No description provided for @ratingsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} تقييم'**
+  String ratingsCount(int count);
+
+  /// No description provided for @statActiveListings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان نشط'**
+  String get statActiveListings;
+
+  /// No description provided for @statCompletedDeals.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفقة تمت'**
+  String get statCompletedDeals;
+
+  /// No description provided for @statHandovers.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبيل'**
+  String get statHandovers;
+
+  /// No description provided for @chatWithSellerAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل بالشات'**
+  String get chatWithSellerAction;
+
+  /// No description provided for @trustResponseRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'معدل الرد'**
+  String get trustResponseRate;
+
+  /// No description provided for @trustResponseTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرعة الرد'**
+  String get trustResponseTime;
+
+  /// No description provided for @trustIdentity.
+  ///
+  /// In ar, this message translates to:
+  /// **'هوية المعلن'**
+  String get trustIdentity;
+
+  /// No description provided for @identityVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get identityVerified;
+
+  /// No description provided for @identityNotVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير موثّق'**
+  String get identityNotVerified;
+
+  /// No description provided for @responseWithinHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلال ساعة'**
+  String get responseWithinHour;
+
+  /// No description provided for @responseWithinHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلال {hours} ساعات'**
+  String responseWithinHours(int hours);
+
+  /// No description provided for @responseWithinDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلال يوم'**
+  String get responseWithinDay;
+
+  /// No description provided for @responseWithinDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلال أيام'**
+  String get responseWithinDays;
+
+  /// No description provided for @aboutSeller.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عن البائع'**
+  String get aboutSeller;
+
+  /// No description provided for @sellerTabListings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات ({count})'**
+  String sellerTabListings(int count);
+
+  /// No description provided for @sellerTabSold.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم البيع ({count})'**
+  String sellerTabSold(int count);
+
+  /// No description provided for @sellerTabReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get sellerTabReviews;
+
+  /// No description provided for @kindCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label} ({count})'**
+  String kindCount(String label, int count);
+
+  /// No description provided for @sellerKindAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get sellerKindAll;
+
+  /// No description provided for @sellerKindSale.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع وتقبيل'**
+  String get sellerKindSale;
+
+  /// No description provided for @sellerKindAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'سوم'**
+  String get sellerKindAuction;
+
+  /// No description provided for @sellerKindPrivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاص'**
+  String get sellerKindPrivate;
+
+  /// No description provided for @sellerKindRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيجار'**
+  String get sellerKindRent;
+
+  /// No description provided for @viewAllListings.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كل الإعلانات ({count})'**
+  String viewAllListings(int count);
+
+  /// No description provided for @rateSellerCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيّم تعاملك مع البائع'**
+  String get rateSellerCta;
+
+  /// No description provided for @reportSeller.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن البائع'**
+  String get reportSeller;
+
+  /// No description provided for @reportSellerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'في مشكلة أو تصرف مخالف؟ بلّغنا'**
+  String get reportSellerHint;
+
+  /// No description provided for @sellerNoListings.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في إعلانات هون لسا'**
+  String get sellerNoListings;
+
+  /// No description provided for @sellerNoReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في تقييمات لسا، كون أول واحد بيقيّم'**
+  String get sellerNoReviews;
+
+  /// No description provided for @sortLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب: {sort} ▾'**
+  String sortLabel(String sort);
+
+  /// No description provided for @listingsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} إعلان'**
+  String listingsCount(int count);
+
+  /// No description provided for @activeListingsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} إعلان نشط'**
+  String activeListingsCount(int count);
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيتحمّل المزيد…'**
+  String get loadingMore;
+
+  /// No description provided for @follow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get follow;
+
+  /// No description provided for @unfollow.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء المتابعة'**
+  String get unfollow;
+
+  /// No description provided for @followingNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرت تتابع {name}'**
+  String followingNow(String name);
+
+  /// No description provided for @followingNowBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيوصلك إشعار لما ينزّل مشروع جديد'**
+  String get followingNowBody;
+
+  /// No description provided for @unfollowedSeller.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغيت متابعة {name}'**
+  String unfollowedSeller(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get undo;
+
+  /// No description provided for @rateSellerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيّم البائع'**
+  String get rateSellerTitle;
+
+  /// No description provided for @aboutDeal.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن صفقة: {title} · #{number}'**
+  String aboutDeal(String title, String number);
+
+  /// No description provided for @howWasDealing.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كان تعاملك؟'**
+  String get howWasDealing;
+
+  /// No description provided for @ratingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{label} · {stars} من 5'**
+  String ratingLabel(String label, int stars);
+
+  /// No description provided for @ratingWord1.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيء'**
+  String get ratingWord1;
+
+  /// No description provided for @ratingWord2.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get ratingWord2;
+
+  /// No description provided for @ratingWord3.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيد'**
+  String get ratingWord3;
+
+  /// No description provided for @ratingWord4.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيد جداً'**
+  String get ratingWord4;
+
+  /// No description provided for @ratingWord5.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممتاز'**
+  String get ratingWord5;
+
+  /// No description provided for @pickStars.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر عدد النجوم'**
+  String get pickStars;
+
+  /// No description provided for @whatDidYouLike.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو عجبك؟'**
+  String get whatDidYouLike;
+
+  /// No description provided for @tagPoliteDealing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعامل راقي'**
+  String get tagPoliteDealing;
+
+  /// No description provided for @tagFastReply.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد سريع'**
+  String get tagFastReply;
+
+  /// No description provided for @tagAccurateInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات دقيقة'**
+  String get tagAccurateInfo;
+
+  /// No description provided for @tagPunctual.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزام بالمواعيد'**
+  String get tagPunctual;
+
+  /// No description provided for @tagCompletePapers.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوراق مكتملة'**
+  String get tagCompletePapers;
+
+  /// No description provided for @tagOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get tagOther;
+
+  /// No description provided for @writeComment.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب تعليقك'**
+  String get writeComment;
+
+  /// No description provided for @commentHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكِ عن تجربتك مع البائع…'**
+  String get commentHint;
+
+  /// No description provided for @sendRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال التقييم'**
+  String get sendRating;
+
+  /// No description provided for @ratingPublicNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك بيظهر باسمك على بروفايل البائع'**
+  String get ratingPublicNote;
+
+  /// No description provided for @ratingThanksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكراً على تقييمك!'**
+  String get ratingThanksTitle;
+
+  /// No description provided for @ratingThanksBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك بيساعد باقي المستخدمين يتعاملوا بثقة على إتمام.'**
+  String get ratingThanksBody;
+
+  /// No description provided for @backToProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع للبروفايل'**
+  String get backToProfile;
+
+  /// No description provided for @charsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} / {max}'**
+  String charsCount(int count, int max);
+
+  /// No description provided for @shareSellerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة بروفايل البائع'**
+  String get shareSellerTitle;
+
+  /// No description provided for @shareTelegram.
+  ///
+  /// In ar, this message translates to:
+  /// **'تيليجرام'**
+  String get shareTelegram;
+
+  /// No description provided for @shareX.
+  ///
+  /// In ar, this message translates to:
+  /// **'X'**
+  String get shareX;
+
+  /// No description provided for @shareSnapchat.
+  ///
+  /// In ar, this message translates to:
+  /// **'سناب شات'**
+  String get shareSnapchat;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get shareWhatsApp;
+
+  /// No description provided for @shareMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get shareMore;
+
+  /// No description provided for @shareEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيميل'**
+  String get shareEmail;
+
+  /// No description provided for @shareInstagram.
+  ///
+  /// In ar, this message translates to:
+  /// **'انستقرام'**
+  String get shareInstagram;
+
+  /// No description provided for @shareMessages.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل'**
+  String get shareMessages;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get copyLink;
+
+  /// No description provided for @profileLinkCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ رابط البروفايل'**
+  String get profileLinkCopied;
+
+  /// No description provided for @profileQrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز QR للبروفايل'**
+  String get profileQrTitle;
+
+  /// No description provided for @profileQrHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'خليه يمسحه بالكاميرا ويفتح البروفايل مباشرة'**
+  String get profileQrHint;
+
+  /// No description provided for @shareSellerMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوف بروفايل {name} على إتمام: {link}'**
+  String shareSellerMessage(String name, String link);
+
+  /// No description provided for @shareAppUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق مش موجود على جهازك، نسخنا الرابط بداله'**
+  String get shareAppUnavailable;
+
+  /// No description provided for @reportChooseReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر سبب الإبلاغ عن «{name}»'**
+  String reportChooseReason(String name);
+
+  /// No description provided for @reasonWrongInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات الإعلان غير صحيحة'**
+  String get reasonWrongInfo;
+
+  /// No description provided for @reasonPrepayment.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تحويل مبلغ قبل المعاينة'**
+  String get reasonPrepayment;
+
+  /// No description provided for @reasonFraud.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتيال أو انتحال شخصية'**
+  String get reasonFraud;
+
+  /// No description provided for @reasonRude.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسلوب تعامل غير لائق'**
+  String get reasonRude;
+
+  /// No description provided for @reasonSpam.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان مكرر أو مزعج'**
+  String get reasonSpam;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get reasonOther;
+
+  /// No description provided for @reportDetailsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب تفاصيل أكثر (اختياري)'**
+  String get reportDetailsLabel;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكِ شو صار معك…'**
+  String get reportDetailsHint;
+
+  /// No description provided for @reportPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغك سري، وما بنبلّغ البائع مين اللي أرسله'**
+  String get reportPrivacyNote;
+
+  /// No description provided for @reportSentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل بلاغك للإدارة'**
+  String get reportSentTitle;
+
+  /// No description provided for @reportSentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكراً إنك بتساعدنا نخلي إتمام آمن للجميع. فريقنا رح يراجع البلاغ خلال 24 ساعة، وبنبلّغك بالنتيجة.'**
+  String get reportSentBody;
+
+  /// No description provided for @reportNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم البلاغ'**
+  String get reportNumber;
+
+  /// No description provided for @trackMyReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع بلاغك من «بلاغاتي»'**
+  String get trackMyReports;
+
+  /// No description provided for @callSellerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال بالبائع'**
+  String get callSellerTitle;
+
+  /// No description provided for @usuallyReplies.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيرد عادةً {time}'**
+  String usuallyReplies(String time);
+
+  /// No description provided for @copyNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرقم'**
+  String get copyNumber;
+
+  /// No description provided for @callNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل الآن'**
+  String get callNow;
+
+  /// No description provided for @noPrepaymentWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تحوّل أي مبلغ قبل معاينة المشروع والتأكد من الأوراق'**
+  String get noPrepaymentWarning;
+
+  /// No description provided for @numberCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الرقم'**
+  String get numberCopied;
+
+  /// No description provided for @newMessagesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{ما في رسائل جديدة} =1{عندك رسالة جديدة} =2{عندك رسالتين جديدتين} few{عندك {count} رسائل جديدة} other{عندك {count} رسالة جديدة}}'**
+  String newMessagesCount(int count);
+
+  /// No description provided for @chatSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم أو رقم الإعلان…'**
+  String get chatSearchHint;
+
+  /// No description provided for @onlineNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متصلين الآن'**
+  String get onlineNow;
+
+  /// No description provided for @chatsAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get chatsAll;
+
+  /// No description provided for @chatsUnread.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مقروءة'**
+  String get chatsUnread;
+
+  /// No description provided for @chatsArchived.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤرشفة'**
+  String get chatsArchived;
+
+  /// No description provided for @typingNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب الآن'**
+  String get typingNow;
+
+  /// No description provided for @youPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت: {text}'**
+  String youPrefix(String text);
+
+  /// No description provided for @voiceMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة صوتية'**
+  String get voiceMessage;
+
+  /// No description provided for @photoMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'📷 صورة'**
+  String get photoMessage;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get yesterday;
+
+  /// No description provided for @today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get today;
+
+  /// No description provided for @noChats.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في محادثات لسا'**
+  String get noChats;
+
+  /// No description provided for @noChatsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ محادثة من أي إعلان أو من بروفايل البائع'**
+  String get noChatsBody;
+
+  /// No description provided for @noUnreadChats.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل رسائلك مقروءة 👌'**
+  String get noUnreadChats;
+
+  /// No description provided for @noArchivedChats.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في محادثات مؤرشفة'**
+  String get noArchivedChats;
+
+  /// No description provided for @noChatResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لقينا محادثات بهالبحث'**
+  String get noChatResults;
+
+  /// No description provided for @startChatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ محادثة جديدة من صفحة أي إعلان أو بروفايل بائع'**
+  String get startChatHint;
+
+  /// No description provided for @lastSeenToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ظهور اليوم {time}'**
+  String lastSeenToday(String time);
+
+  /// No description provided for @lastSeenOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر ظهور {date}'**
+  String lastSeenOn(String date);
+
+  /// No description provided for @onlineStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'متصل الآن'**
+  String get onlineStatus;
+
+  /// No description provided for @chatStartedAboutListing.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت محادثة جديدة عن إعلان · اليوم'**
+  String get chatStartedAboutListing;
+
+  /// No description provided for @viewListingArrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الإعلان ←'**
+  String get viewListingArrow;
+
+  /// No description provided for @viewListingAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الإعلان'**
+  String get viewListingAction;
+
+  /// No description provided for @autoWelcomeAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة ترحيب تلقائية · {time}'**
+  String autoWelcomeAt(String time);
+
+  /// No description provided for @messageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالتك…'**
+  String get messageHint;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية محادثتك مع {name}'**
+  String chatEmptyTitle(String name);
+
+  /// No description provided for @chatEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاي أول محادثة بينكم. اسأله عن أي إعلان من إعلاناته، أو اتفقوا على موعد معاينة.'**
+  String get chatEmptyBody;
+
+  /// No description provided for @chatTrust.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلن موثّق · {rating} ★ · {deals} صفقات'**
+  String chatTrust(String rating, String deals);
+
+  /// No description provided for @chatSafety.
+  ///
+  /// In ar, this message translates to:
+  /// **'🔒 لا تحوّل أي مبلغ قبل المعاينة والتأكد من الأوراق'**
+  String get chatSafety;
+
+  /// No description provided for @quickListingAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلان لسا متاح؟'**
+  String get quickListingAvailable;
+
+  /// No description provided for @quickViewing.
+  ///
+  /// In ar, this message translates to:
+  /// **'📅 بدي موعد معاينة'**
+  String get quickViewing;
+
+  /// No description provided for @quickMoreDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'💬 ممكن تفاصيل أكثر؟'**
+  String get quickMoreDetails;
+
+  /// No description provided for @quickLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'📍 ممكن ترسلي الموقع؟'**
+  String get quickLocation;
+
+  /// No description provided for @quickYourListings.
+  ///
+  /// In ar, this message translates to:
+  /// **'📋 إعلاناتك المتاحة؟'**
+  String get quickYourListings;
+
+  /// No description provided for @quickSalam.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلام عليكم 👋'**
+  String get quickSalam;
+
+  /// No description provided for @voiceComingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل الصوتية قريباً'**
+  String get voiceComingSoon;
+
+  /// No description provided for @messageFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما انبعتت · اضغط لتعيد الإرسال'**
+  String get messageFailed;
+
+  /// No description provided for @menuViewProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض بروفايل البائع'**
+  String get menuViewProfile;
+
+  /// No description provided for @menuSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث في المحادثة'**
+  String get menuSearch;
+
+  /// No description provided for @menuMedia.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور والروابط المرسلة'**
+  String get menuMedia;
+
+  /// No description provided for @menuMute.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتم الإشعارات'**
+  String get menuMute;
+
+  /// No description provided for @menuPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت المحادثة'**
+  String get menuPin;
+
+  /// No description provided for @menuUnpin.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التثبيت'**
+  String get menuUnpin;
+
+  /// No description provided for @menuArchive.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة المحادثة'**
+  String get menuArchive;
+
+  /// No description provided for @menuDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المحادثة'**
+  String get menuDelete;
+
+  /// No description provided for @menuBlock.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر المستخدم'**
+  String get menuBlock;
+
+  /// No description provided for @menuReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإبلاغ عن المستخدم'**
+  String get menuReport;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @searchResultOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتيجة {index} من {total}'**
+  String searchResultOf(int index, int total);
+
+  /// No description provided for @noSearchResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في نتائج'**
+  String get noSearchResults;
+
+  /// No description provided for @mediaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور والروابط'**
+  String get mediaTitle;
+
+  /// No description provided for @withUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع {name}'**
+  String withUser(String name);
+
+  /// No description provided for @mediaPhotosTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور وفيديوهات ({count})'**
+  String mediaPhotosTab(int count);
+
+  /// No description provided for @mediaLinksTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'روابط ({count})'**
+  String mediaLinksTab(int count);
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع'**
+  String get thisWeek;
+
+  /// No description provided for @earlier.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقدم'**
+  String get earlier;
+
+  /// No description provided for @noMedia.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في صور أو روابط لسا'**
+  String get noMedia;
+
+  /// No description provided for @muteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتم إشعارات {name}'**
+  String muteTitle(String name);
+
+  /// No description provided for @muteSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما رح توصلك إشعارات رسائله خلال هالمدة'**
+  String get muteSubtitle;
+
+  /// No description provided for @muteHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة واحدة'**
+  String get muteHour;
+
+  /// No description provided for @muteEightHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 ساعات'**
+  String get muteEightHours;
+
+  /// No description provided for @muteWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get muteWeek;
+
+  /// No description provided for @muteAlways.
+  ///
+  /// In ar, this message translates to:
+  /// **'دائماً'**
+  String get muteAlways;
+
+  /// No description provided for @muteAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتم الإشعارات'**
+  String get muteAction;
+
+  /// No description provided for @unmute.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكتم'**
+  String get unmute;
+
+  /// No description provided for @deleteChatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المحادثة؟'**
+  String get deleteChatTitle;
+
+  /// No description provided for @deleteChatBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رح تنحذف كل الرسائل والصور من عندك بس، وما بتقدر ترجعها. {name} رح تضل المحادثة عنده.'**
+  String deleteChatBody(String name);
+
+  /// No description provided for @blockUserTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حظر {name}؟'**
+  String blockUserTitle(String name);
+
+  /// No description provided for @blockUserBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما رح يقدر يراسلك أو يتصل فيك، وما رح تشوف إعلاناته. بتقدر تلغي الحظر من الإعدادات بأي وقت.'**
+  String get blockUserBody;
+
+  /// No description provided for @chatPinned.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تثبيت المحادثة'**
+  String get chatPinned;
+
+  /// No description provided for @chatPinnedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتضل فوق بقائمة الرسائل'**
+  String get chatPinnedBody;
+
+  /// No description provided for @chatUnpinned.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألغيت تثبيت المحادثة'**
+  String get chatUnpinned;
+
+  /// No description provided for @chatArchived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت أرشفة المحادثة'**
+  String get chatArchived;
+
+  /// No description provided for @chatArchivedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتلاقيها بتاب «المؤرشفة»'**
+  String get chatArchivedBody;
+
+  /// No description provided for @chatMuted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم كتم إشعارات المحادثة'**
+  String get chatMuted;
+
+  /// No description provided for @chatMutedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما رح توصلك إشعارات رسائله'**
+  String get chatMutedBody;
+
+  /// No description provided for @chatUnmuted.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجعت إشعارات المحادثة'**
+  String get chatUnmuted;
+
+  /// No description provided for @chatDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المحادثة'**
+  String get chatDeleted;
+
+  /// No description provided for @userBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حظر {name}'**
+  String userBlocked(String name);
+
+  /// No description provided for @userBlockedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتقدر تلغي الحظر من الإعدادات بأي وقت'**
+  String get userBlockedBody;
+
+  /// No description provided for @callUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get callUser;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get sendMessage;
+
+  /// No description provided for @attachPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرفاق صورة'**
+  String get attachPhoto;
+
+  /// No description provided for @chatPhotoFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرنا نفتح الصورة'**
+  String get chatPhotoFailed;
+
+  /// No description provided for @linkUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرنا نفتح الرابط'**
+  String get linkUnavailable;
+
+  /// No description provided for @newNotificationsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{ما في إشعارات جديدة} =1{عندك إشعار جديد} =2{عندك إشعارين جداد} few{عندك {count} إشعارات جديدة} other{عندك {count} إشعار جديد}}'**
+  String newNotificationsCount(int count);
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get markAllRead;
+
+  /// No description provided for @notifTabAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get notifTabAll;
+
+  /// No description provided for @notifTabAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'السوم'**
+  String get notifTabAuction;
+
+  /// No description provided for @notifTabMessages.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل'**
+  String get notifTabMessages;
+
+  /// No description provided for @notifTabFollowing.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابَعين'**
+  String get notifTabFollowing;
+
+  /// No description provided for @notifTabAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get notifTabAccount;
+
+  /// No description provided for @notifRaiseBid.
+  ///
+  /// In ar, this message translates to:
+  /// **'زد سومك'**
+  String get notifRaiseBid;
+
+  /// No description provided for @notifViewAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوف السوم'**
+  String get notifViewAuction;
+
+  /// No description provided for @notifContactSeller.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع البائع'**
+  String get notifContactSeller;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في إشعارات هون'**
+  String get noNotifications;
+
+  /// No description provided for @noNotificationsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول ما يصير اشي جديد بتلاقيه هون'**
+  String get noNotificationsBody;
+
+  /// No description provided for @allMarkedRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الإشعارات صارت مقروءة'**
+  String get allMarkedRead;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الإشعارات'**
+  String get notificationSettings;
+
+  /// No description provided for @timeNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get timeNow;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} د'**
+  String minutesShort(int count);
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} س'**
+  String hoursShort(int count);
 }
 
 class _AppLocalizationsDelegate

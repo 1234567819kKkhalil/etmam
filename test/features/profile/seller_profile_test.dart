@@ -67,7 +67,7 @@ void main() {
   });
 
   test('SP02 pages through all listings and sorts by price', () async {
-    final cubit = SellerListingsCubit(repository, sellerId: sellerId, perPage: 12);
+    final cubit = SellerListingsCubit(repository, sellerId: sellerId);
     await cubit.load();
     expect(cubit.state.items, hasLength(12));
     await cubit.loadMore();

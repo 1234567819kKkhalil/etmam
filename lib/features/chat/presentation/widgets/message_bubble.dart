@@ -99,7 +99,7 @@ class MessageBubble extends StatelessWidget {
     bottomEnd: Radius.circular(mine ? 20 : 6),
   );
 
-  static BoxDecoration decoration(bool mine) => BoxDecoration(
+  static BoxDecoration decoration({required bool mine}) => BoxDecoration(
     gradient: mine ? AppColors.bubbleGradient : null,
     color: mine ? null : AppColors.white,
     borderRadius: _radius(mine),
@@ -158,7 +158,7 @@ class _TextBubble extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(maxWidth: MessageBubble.maxWidth + 28),
       padding: EdgeInsets.fromLTRB(14, listing == null ? 10 : 8, 14, 8),
-      decoration: MessageBubble.decoration(mine),
+      decoration: MessageBubble.decoration(mine: mine),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +275,7 @@ class _ListingCardBubble extends StatelessWidget {
     return Container(
       width: 260,
       padding: const EdgeInsets.all(8),
-      decoration: MessageBubble.decoration(true),
+      decoration: MessageBubble.decoration(mine: true),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -406,7 +406,7 @@ class _VoiceBubble extends StatelessWidget {
     final bars = _bars;
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 14, 8),
-      decoration: MessageBubble.decoration(mine),
+      decoration: MessageBubble.decoration(mine: mine),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -473,7 +473,7 @@ class _ImageBubble extends StatelessWidget {
     final mine = message.isMine;
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: MessageBubble.decoration(mine),
+      decoration: MessageBubble.decoration(mine: mine),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: SizedBox(
@@ -515,7 +515,7 @@ class TypingBubble extends StatelessWidget {
         width: 61,
         height: 31,
         alignment: Alignment.center,
-        decoration: MessageBubble.decoration(false),
+        decoration: MessageBubble.decoration(mine: false),
         child: const TypingDots(color: AppColors.textMuted, size: 6),
       ),
     );

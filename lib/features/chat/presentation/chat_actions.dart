@@ -110,8 +110,9 @@ abstract final class ChatActions {
       builder: (_) => MuteSheet(name: conversation.user.name),
     );
     if (duration == null || !context.mounted) return;
-    if (!await cubit.mute(duration)) return _failed(context, cubit);
+    final ok = await cubit.mute(duration);
     if (!context.mounted) return;
+    if (!ok) return _failed(context, cubit);
     showEtmamToast(
       context,
       title: l10n.chatMuted,
@@ -124,8 +125,9 @@ abstract final class ChatActions {
 
   /// CH09.
   static Future<void> _togglePin(BuildContext context, ConversationCubit cubit) async {
-    if (!await cubit.togglePin()) return _failed(context, cubit);
+    final ok = await cubit.togglePin();
     if (!context.mounted) return;
+    if (!ok) return _failed(context, cubit);
     final l10n = context.l10n;
     final pinned = cubit.state.conversation?.pinned ?? false;
     showEtmamToast(
@@ -140,8 +142,9 @@ abstract final class ChatActions {
 
   /// CH13.
   static Future<void> _archive(BuildContext context, ConversationCubit cubit) async {
-    if (!await cubit.archive()) return _failed(context, cubit);
+    final ok = await cubit.archive();
     if (!context.mounted) return;
+    if (!ok) return _failed(context, cubit);
     final l10n = context.l10n;
     showEtmamToast(
       context,
@@ -165,8 +168,9 @@ abstract final class ChatActions {
       confirmLabel: l10n.menuDelete,
     );
     if (!confirmed || !context.mounted) return;
-    if (!await cubit.delete()) return _failed(context, cubit);
+    final ok = await cubit.delete();
     if (!context.mounted) return;
+    if (!ok) return _failed(context, cubit);
     unawaited(HapticFeedback.mediumImpact());
     showEtmamToast(context, title: l10n.chatDeleted, icon: AppIcons.trash);
     context.pop();
@@ -184,8 +188,9 @@ abstract final class ChatActions {
       confirmLabel: l10n.menuBlock,
     );
     if (!confirmed || !context.mounted) return;
-    if (!await cubit.block()) return _failed(context, cubit);
+    final ok = await cubit.block();
     if (!context.mounted) return;
+    if (!ok) return _failed(context, cubit);
     unawaited(HapticFeedback.mediumImpact());
     showEtmamToast(context, title: l10n.userBlocked(name), subtitle: l10n.userBlockedBody, icon: AppIcons.ban);
     context.pop();

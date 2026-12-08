@@ -1228,14 +1228,11 @@
       }
     }
   },
-  "ratingWord": "{stars, plural, =1{سيء} =2{مقبول} =3{جيد} =4{جيد جداً} other{ممتاز}}",
-  "@ratingWord": {
-    "placeholders": {
-      "stars": {
-        "type": "int"
-      }
-    }
-  },
+  "ratingWord1": "سيء",
+  "ratingWord2": "مقبول",
+  "ratingWord3": "جيد",
+  "ratingWord4": "جيد جداً",
+  "ratingWord5": "ممتاز",
   "pickStars": "اختر عدد النجوم",
   "whatDidYouLike": "شو عجبك؟",
   "tagPoliteDealing": "تعامل راقي",
@@ -1517,5 +1514,43 @@
   "sendMessage": "إرسال",
   "attachPhoto": "إرفاق صورة",
   "chatPhotoFailed": "ما قدرنا نفتح الصورة",
-  "linkUnavailable": "ما قدرنا نفتح الرابط"
+  "linkUnavailable": "ما قدرنا نفتح الرابط",
+  "newNotificationsCount": "{count, plural, =0{ما في إشعارات جديدة} =1{عندك إشعار جديد} =2{عندك إشعارين جداد} few{عندك {count} إشعارات جديدة} other{عندك {count} إشعار جديد}}",
+  "@newNotificationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markAllRead": "تحديد الكل كمقروء",
+  "notifTabAll": "الكل",
+  "notifTabAuction": "السوم",
+  "notifTabMessages": "الرسائل",
+  "notifTabFollowing": "المتابَعين",
+  "notifTabAccount": "الحساب",
+  "notifRaiseBid": "زد سومك",
+  "notifViewAuction": "شوف السوم",
+  "notifContactSeller": "تواصل مع البائع",
+  "noNotifications": "ما في إشعارات هون",
+  "noNotificationsBody": "أول ما يصير اشي جديد بتلاقيه هون",
+  "allMarkedRead": "كل الإشعارات صارت مقروءة",
+  "notificationSettings": "إعدادات الإشعارات",
+  "timeNow": "الآن",
+  "minutesShort": "{count} د",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{count} س",
+  "@hoursShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -44,10 +44,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get browseAsGuest => 'تصفّح كزائر';
 
   @override
-  String get welcomeBack => 'أهلاً فيك من جديد';
+  String get welcomeBack => 'أهلاً بعودتك';
 
   @override
-  String get loginSubtitle => 'سجّل دخولك برقم الجوال وكلمة المرور';
+  String get loginSubtitle => 'سجّل دخولك برقم جوالك وكلمة المرور';
 
   @override
   String get phone => 'رقم الجوال';
@@ -2026,4 +2026,731 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectDescription => 'وصف المشروع';
+
+  @override
+  String get rememberMe => 'تذكّرني';
+
+  @override
+  String get noAccount => 'ما عندك حساب؟  ';
+
+  @override
+  String get createNewAccountLink => 'أنشئ حساب جديد';
+
+  @override
+  String get sellerListingsTitle => 'إعلانات البائع';
+
+  @override
+  String sellerLocation(String country, String city) {
+    return '$country · $city';
+  }
+
+  @override
+  String ratingsCountParen(int count) {
+    return '($count تقييم)';
+  }
+
+  @override
+  String ratingsCount(int count) {
+    return '$count تقييم';
+  }
+
+  @override
+  String get statActiveListings => 'إعلان نشط';
+
+  @override
+  String get statCompletedDeals => 'صفقة تمت';
+
+  @override
+  String get statHandovers => 'تقبيل';
+
+  @override
+  String get chatWithSellerAction => 'تواصل بالشات';
+
+  @override
+  String get trustResponseRate => 'معدل الرد';
+
+  @override
+  String get trustResponseTime => 'سرعة الرد';
+
+  @override
+  String get trustIdentity => 'هوية المعلن';
+
+  @override
+  String get identityVerified => 'موثّق';
+
+  @override
+  String get identityNotVerified => 'غير موثّق';
+
+  @override
+  String get responseWithinHour => 'خلال ساعة';
+
+  @override
+  String responseWithinHours(int hours) {
+    return 'خلال $hours ساعات';
+  }
+
+  @override
+  String get responseWithinDay => 'خلال يوم';
+
+  @override
+  String get responseWithinDays => 'خلال أيام';
+
+  @override
+  String get aboutSeller => 'نبذة عن البائع';
+
+  @override
+  String sellerTabListings(int count) {
+    return 'الإعلانات ($count)';
+  }
+
+  @override
+  String sellerTabSold(int count) {
+    return 'تم البيع ($count)';
+  }
+
+  @override
+  String get sellerTabReviews => 'التقييمات';
+
+  @override
+  String kindCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get sellerKindAll => 'الكل';
+
+  @override
+  String get sellerKindSale => 'بيع وتقبيل';
+
+  @override
+  String get sellerKindAuction => 'سوم';
+
+  @override
+  String get sellerKindPrivate => 'خاص';
+
+  @override
+  String get sellerKindRent => 'إيجار';
+
+  @override
+  String viewAllListings(int count) {
+    return 'عرض كل الإعلانات ($count)';
+  }
+
+  @override
+  String get rateSellerCta => 'قيّم تعاملك مع البائع';
+
+  @override
+  String get reportSeller => 'الإبلاغ عن البائع';
+
+  @override
+  String get reportSellerHint => 'في مشكلة أو تصرف مخالف؟ بلّغنا';
+
+  @override
+  String get sellerNoListings => 'ما في إعلانات هون لسا';
+
+  @override
+  String get sellerNoReviews => 'ما في تقييمات لسا، كون أول واحد بيقيّم';
+
+  @override
+  String sortLabel(String sort) {
+    return 'ترتيب: $sort ▾';
+  }
+
+  @override
+  String listingsCount(int count) {
+    return '$count إعلان';
+  }
+
+  @override
+  String activeListingsCount(int count) {
+    return '$count إعلان نشط';
+  }
+
+  @override
+  String get loadingMore => 'بيتحمّل المزيد…';
+
+  @override
+  String get follow => 'متابعة';
+
+  @override
+  String get unfollow => 'إلغاء المتابعة';
+
+  @override
+  String followingNow(String name) {
+    return 'صرت تتابع $name';
+  }
+
+  @override
+  String get followingNowBody => 'بيوصلك إشعار لما ينزّل مشروع جديد';
+
+  @override
+  String unfollowedSeller(String name) {
+    return 'ألغيت متابعة $name';
+  }
+
+  @override
+  String get undo => 'إلغاء';
+
+  @override
+  String get rateSellerTitle => 'قيّم البائع';
+
+  @override
+  String aboutDeal(String title, String number) {
+    return 'عن صفقة: $title · #$number';
+  }
+
+  @override
+  String get howWasDealing => 'كيف كان تعاملك؟';
+
+  @override
+  String ratingLabel(String label, int stars) {
+    return '$label · $stars من 5';
+  }
+
+  @override
+  String get ratingWord1 => 'سيء';
+
+  @override
+  String get ratingWord2 => 'مقبول';
+
+  @override
+  String get ratingWord3 => 'جيد';
+
+  @override
+  String get ratingWord4 => 'جيد جداً';
+
+  @override
+  String get ratingWord5 => 'ممتاز';
+
+  @override
+  String get pickStars => 'اختر عدد النجوم';
+
+  @override
+  String get whatDidYouLike => 'شو عجبك؟';
+
+  @override
+  String get tagPoliteDealing => 'تعامل راقي';
+
+  @override
+  String get tagFastReply => 'رد سريع';
+
+  @override
+  String get tagAccurateInfo => 'معلومات دقيقة';
+
+  @override
+  String get tagPunctual => 'التزام بالمواعيد';
+
+  @override
+  String get tagCompletePapers => 'أوراق مكتملة';
+
+  @override
+  String get tagOther => 'أخرى';
+
+  @override
+  String get writeComment => 'اكتب تعليقك';
+
+  @override
+  String get commentHint => 'احكِ عن تجربتك مع البائع…';
+
+  @override
+  String get sendRating => 'إرسال التقييم';
+
+  @override
+  String get ratingPublicNote => 'تقييمك بيظهر باسمك على بروفايل البائع';
+
+  @override
+  String get ratingThanksTitle => 'شكراً على تقييمك!';
+
+  @override
+  String get ratingThanksBody =>
+      'تقييمك بيساعد باقي المستخدمين يتعاملوا بثقة على إتمام.';
+
+  @override
+  String get backToProfile => 'رجوع للبروفايل';
+
+  @override
+  String charsCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get shareSellerTitle => 'مشاركة بروفايل البائع';
+
+  @override
+  String get shareTelegram => 'تيليجرام';
+
+  @override
+  String get shareX => 'X';
+
+  @override
+  String get shareSnapchat => 'سناب شات';
+
+  @override
+  String get shareWhatsApp => 'واتساب';
+
+  @override
+  String get shareMore => 'المزيد';
+
+  @override
+  String get shareEmail => 'إيميل';
+
+  @override
+  String get shareInstagram => 'انستقرام';
+
+  @override
+  String get shareMessages => 'رسائل';
+
+  @override
+  String get copyLink => 'نسخ الرابط';
+
+  @override
+  String get profileLinkCopied => 'تم نسخ رابط البروفايل';
+
+  @override
+  String get profileQrTitle => 'رمز QR للبروفايل';
+
+  @override
+  String get profileQrHint => 'خليه يمسحه بالكاميرا ويفتح البروفايل مباشرة';
+
+  @override
+  String shareSellerMessage(String name, String link) {
+    return 'شوف بروفايل $name على إتمام: $link';
+  }
+
+  @override
+  String get shareAppUnavailable =>
+      'التطبيق مش موجود على جهازك، نسخنا الرابط بداله';
+
+  @override
+  String reportChooseReason(String name) {
+    return 'اختر سبب الإبلاغ عن «$name»';
+  }
+
+  @override
+  String get reasonWrongInfo => 'معلومات الإعلان غير صحيحة';
+
+  @override
+  String get reasonPrepayment => 'طلب تحويل مبلغ قبل المعاينة';
+
+  @override
+  String get reasonFraud => 'احتيال أو انتحال شخصية';
+
+  @override
+  String get reasonRude => 'أسلوب تعامل غير لائق';
+
+  @override
+  String get reasonSpam => 'إعلان مكرر أو مزعج';
+
+  @override
+  String get reasonOther => 'سبب آخر';
+
+  @override
+  String get reportDetailsLabel => 'اكتب تفاصيل أكثر (اختياري)';
+
+  @override
+  String get reportDetailsHint => 'احكِ شو صار معك…';
+
+  @override
+  String get reportPrivacyNote => 'بلاغك سري، وما بنبلّغ البائع مين اللي أرسله';
+
+  @override
+  String get reportSentTitle => 'وصل بلاغك للإدارة';
+
+  @override
+  String get reportSentBody =>
+      'شكراً إنك بتساعدنا نخلي إتمام آمن للجميع. فريقنا رح يراجع البلاغ خلال 24 ساعة، وبنبلّغك بالنتيجة.';
+
+  @override
+  String get reportNumber => 'رقم البلاغ';
+
+  @override
+  String get trackMyReports => 'تابع بلاغك من «بلاغاتي»';
+
+  @override
+  String get callSellerTitle => 'الاتصال بالبائع';
+
+  @override
+  String usuallyReplies(String time) {
+    return 'بيرد عادةً $time';
+  }
+
+  @override
+  String get copyNumber => 'نسخ الرقم';
+
+  @override
+  String get callNow => 'اتصل الآن';
+
+  @override
+  String get noPrepaymentWarning =>
+      'لا تحوّل أي مبلغ قبل معاينة المشروع والتأكد من الأوراق';
+
+  @override
+  String get numberCopied => 'تم نسخ الرقم';
+
+  @override
+  String newMessagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عندك $count رسالة جديدة',
+      few: 'عندك $count رسائل جديدة',
+      two: 'عندك رسالتين جديدتين',
+      one: 'عندك رسالة جديدة',
+      zero: 'ما في رسائل جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSearchHint => 'ابحث بالاسم أو رقم الإعلان…';
+
+  @override
+  String get onlineNow => 'متصلين الآن';
+
+  @override
+  String get chatsAll => 'الكل';
+
+  @override
+  String get chatsUnread => 'غير مقروءة';
+
+  @override
+  String get chatsArchived => 'المؤرشفة';
+
+  @override
+  String get typingNow => 'يكتب الآن';
+
+  @override
+  String youPrefix(String text) {
+    return 'أنت: $text';
+  }
+
+  @override
+  String get voiceMessage => 'رسالة صوتية';
+
+  @override
+  String get photoMessage => '📷 صورة';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get noChats => 'ما في محادثات لسا';
+
+  @override
+  String get noChatsBody => 'ابدأ محادثة من أي إعلان أو من بروفايل البائع';
+
+  @override
+  String get noUnreadChats => 'كل رسائلك مقروءة 👌';
+
+  @override
+  String get noArchivedChats => 'ما في محادثات مؤرشفة';
+
+  @override
+  String get noChatResults => 'ما لقينا محادثات بهالبحث';
+
+  @override
+  String get startChatHint =>
+      'ابدأ محادثة جديدة من صفحة أي إعلان أو بروفايل بائع';
+
+  @override
+  String lastSeenToday(String time) {
+    return 'آخر ظهور اليوم $time';
+  }
+
+  @override
+  String lastSeenOn(String date) {
+    return 'آخر ظهور $date';
+  }
+
+  @override
+  String get onlineStatus => 'متصل الآن';
+
+  @override
+  String get chatStartedAboutListing => 'بدأت محادثة جديدة عن إعلان · اليوم';
+
+  @override
+  String get viewListingArrow => 'عرض الإعلان ←';
+
+  @override
+  String get viewListingAction => 'عرض الإعلان';
+
+  @override
+  String autoWelcomeAt(String time) {
+    return 'رسالة ترحيب تلقائية · $time';
+  }
+
+  @override
+  String get messageHint => 'اكتب رسالتك…';
+
+  @override
+  String chatEmptyTitle(String name) {
+    return 'بداية محادثتك مع $name';
+  }
+
+  @override
+  String get chatEmptyBody =>
+      'هاي أول محادثة بينكم. اسأله عن أي إعلان من إعلاناته، أو اتفقوا على موعد معاينة.';
+
+  @override
+  String chatTrust(String rating, String deals) {
+    return 'معلن موثّق · $rating ★ · $deals صفقات';
+  }
+
+  @override
+  String get chatSafety =>
+      '🔒 لا تحوّل أي مبلغ قبل المعاينة والتأكد من الأوراق';
+
+  @override
+  String get quickListingAvailable => 'الإعلان لسا متاح؟';
+
+  @override
+  String get quickViewing => '📅 بدي موعد معاينة';
+
+  @override
+  String get quickMoreDetails => '💬 ممكن تفاصيل أكثر؟';
+
+  @override
+  String get quickLocation => '📍 ممكن ترسلي الموقع؟';
+
+  @override
+  String get quickYourListings => '📋 إعلاناتك المتاحة؟';
+
+  @override
+  String get quickSalam => 'السلام عليكم 👋';
+
+  @override
+  String get voiceComingSoon => 'الرسائل الصوتية قريباً';
+
+  @override
+  String get messageFailed => 'ما انبعتت · اضغط لتعيد الإرسال';
+
+  @override
+  String get menuViewProfile => 'عرض بروفايل البائع';
+
+  @override
+  String get menuSearch => 'البحث في المحادثة';
+
+  @override
+  String get menuMedia => 'الصور والروابط المرسلة';
+
+  @override
+  String get menuMute => 'كتم الإشعارات';
+
+  @override
+  String get menuPin => 'تثبيت المحادثة';
+
+  @override
+  String get menuUnpin => 'إلغاء التثبيت';
+
+  @override
+  String get menuArchive => 'أرشفة المحادثة';
+
+  @override
+  String get menuDelete => 'حذف المحادثة';
+
+  @override
+  String get menuBlock => 'حظر المستخدم';
+
+  @override
+  String get menuReport => 'الإبلاغ عن المستخدم';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String searchResultOf(int index, int total) {
+    return 'نتيجة $index من $total';
+  }
+
+  @override
+  String get noSearchResults => 'ما في نتائج';
+
+  @override
+  String get mediaTitle => 'الصور والروابط';
+
+  @override
+  String withUser(String name) {
+    return 'مع $name';
+  }
+
+  @override
+  String mediaPhotosTab(int count) {
+    return 'صور وفيديوهات ($count)';
+  }
+
+  @override
+  String mediaLinksTab(int count) {
+    return 'روابط ($count)';
+  }
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String get earlier => 'أقدم';
+
+  @override
+  String get noMedia => 'ما في صور أو روابط لسا';
+
+  @override
+  String muteTitle(String name) {
+    return 'كتم إشعارات $name';
+  }
+
+  @override
+  String get muteSubtitle => 'ما رح توصلك إشعارات رسائله خلال هالمدة';
+
+  @override
+  String get muteHour => 'ساعة واحدة';
+
+  @override
+  String get muteEightHours => '8 ساعات';
+
+  @override
+  String get muteWeek => 'أسبوع';
+
+  @override
+  String get muteAlways => 'دائماً';
+
+  @override
+  String get muteAction => 'كتم الإشعارات';
+
+  @override
+  String get unmute => 'إلغاء الكتم';
+
+  @override
+  String get deleteChatTitle => 'حذف المحادثة؟';
+
+  @override
+  String deleteChatBody(String name) {
+    return 'رح تنحذف كل الرسائل والصور من عندك بس، وما بتقدر ترجعها. $name رح تضل المحادثة عنده.';
+  }
+
+  @override
+  String blockUserTitle(String name) {
+    return 'حظر $name؟';
+  }
+
+  @override
+  String get blockUserBody =>
+      'ما رح يقدر يراسلك أو يتصل فيك، وما رح تشوف إعلاناته. بتقدر تلغي الحظر من الإعدادات بأي وقت.';
+
+  @override
+  String get chatPinned => 'تم تثبيت المحادثة';
+
+  @override
+  String get chatPinnedBody => 'بتضل فوق بقائمة الرسائل';
+
+  @override
+  String get chatUnpinned => 'ألغيت تثبيت المحادثة';
+
+  @override
+  String get chatArchived => 'تمت أرشفة المحادثة';
+
+  @override
+  String get chatArchivedBody => 'بتلاقيها بتاب «المؤرشفة»';
+
+  @override
+  String get chatMuted => 'تم كتم إشعارات المحادثة';
+
+  @override
+  String get chatMutedBody => 'ما رح توصلك إشعارات رسائله';
+
+  @override
+  String get chatUnmuted => 'رجعت إشعارات المحادثة';
+
+  @override
+  String get chatDeleted => 'تم حذف المحادثة';
+
+  @override
+  String userBlocked(String name) {
+    return 'تم حظر $name';
+  }
+
+  @override
+  String get userBlockedBody => 'بتقدر تلغي الحظر من الإعدادات بأي وقت';
+
+  @override
+  String get callUser => 'اتصال';
+
+  @override
+  String get sendMessage => 'إرسال';
+
+  @override
+  String get attachPhoto => 'إرفاق صورة';
+
+  @override
+  String get chatPhotoFailed => 'ما قدرنا نفتح الصورة';
+
+  @override
+  String get linkUnavailable => 'ما قدرنا نفتح الرابط';
+
+  @override
+  String newNotificationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عندك $count إشعار جديد',
+      few: 'عندك $count إشعارات جديدة',
+      two: 'عندك إشعارين جداد',
+      one: 'عندك إشعار جديد',
+      zero: 'ما في إشعارات جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifTabAll => 'الكل';
+
+  @override
+  String get notifTabAuction => 'السوم';
+
+  @override
+  String get notifTabMessages => 'الرسائل';
+
+  @override
+  String get notifTabFollowing => 'المتابَعين';
+
+  @override
+  String get notifTabAccount => 'الحساب';
+
+  @override
+  String get notifRaiseBid => 'زد سومك';
+
+  @override
+  String get notifViewAuction => 'شوف السوم';
+
+  @override
+  String get notifContactSeller => 'تواصل مع البائع';
+
+  @override
+  String get noNotifications => 'ما في إشعارات هون';
+
+  @override
+  String get noNotificationsBody => 'أول ما يصير اشي جديد بتلاقيه هون';
+
+  @override
+  String get allMarkedRead => 'كل الإشعارات صارت مقروءة';
+
+  @override
+  String get notificationSettings => 'إعدادات الإشعارات';
+
+  @override
+  String get timeNow => 'الآن';
+
+  @override
+  String minutesShort(int count) {
+    return '$count د';
+  }
+
+  @override
+  String hoursShort(int count) {
+    return '$count س';
+  }
 }

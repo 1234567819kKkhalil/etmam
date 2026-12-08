@@ -42,6 +42,8 @@ import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
 import 'package:etmam/features/home/presentation/pages/add_story_page.dart';
 import 'package:etmam/features/home/presentation/pages/home_page.dart';
 import 'package:etmam/features/home/presentation/pages/story_viewer_page.dart';
+import 'package:etmam/features/notifications/presentation/cubit/notifications_cubit.dart';
+import 'package:etmam/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:etmam/features/onboarding/presentation/pages/splash_page.dart';
 import 'package:etmam/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
@@ -538,9 +540,25 @@ abstract final class AppRouter {
         ],
       ),
 
+      // ---------- الإشعارات (NT01–NT02) ----------
+      GoRoute(
+        path: AppRoutes.notifications,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<NotificationsCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const NotificationsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+
       // ---------- شاشات لسا ما انبنت (بتنبني بالتاسكات الجاية) ----------
       _placeholder(AppRoutes.search, (l10n) => l10n.search),
-      _placeholder(AppRoutes.notifications, (l10n) => l10n.notifications),
       _placeholder(AppRoutes.addListing, (l10n) => l10n.addYourListing),
       _placeholder(
         AppRoutes.listings,

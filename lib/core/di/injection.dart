@@ -25,6 +25,14 @@ import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
 import 'package:etmam/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:etmam/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:etmam/features/auth/presentation/forgot_password/cubit/forgot_password_cubit.dart';
+import 'package:etmam/features/chat/data/datasources/chat_fake_data_source.dart';
+import 'package:etmam/features/chat/data/datasources/chat_remote_data_source.dart';
+import 'package:etmam/features/chat/data/repositories/chat_repository_impl.dart';
+import 'package:etmam/features/chat/domain/entities/chat.dart';
+import 'package:etmam/features/chat/domain/repositories/chat_repository.dart';
+import 'package:etmam/features/chat/presentation/cubit/chat_media_cubit.dart';
+import 'package:etmam/features/chat/presentation/cubit/chats_cubit.dart';
+import 'package:etmam/features/chat/presentation/cubit/conversation_cubit.dart';
 import 'package:etmam/features/financing/data/datasources/financing_fake_data_source.dart';
 import 'package:etmam/features/financing/data/datasources/financing_remote_data_source.dart';
 import 'package:etmam/features/financing/data/repositories/financing_repository_impl.dart';
@@ -38,14 +46,11 @@ import 'package:etmam/features/home/data/repositories/home_repository_impl.dart'
 import 'package:etmam/features/home/domain/repositories/home_repository.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_cubit.dart';
 import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
-import 'package:etmam/features/chat/data/datasources/chat_fake_data_source.dart';
-import 'package:etmam/features/chat/data/datasources/chat_remote_data_source.dart';
-import 'package:etmam/features/chat/data/repositories/chat_repository_impl.dart';
-import 'package:etmam/features/chat/domain/entities/chat.dart';
-import 'package:etmam/features/chat/domain/repositories/chat_repository.dart';
-import 'package:etmam/features/chat/presentation/cubit/chat_media_cubit.dart';
-import 'package:etmam/features/chat/presentation/cubit/chats_cubit.dart';
-import 'package:etmam/features/chat/presentation/cubit/conversation_cubit.dart';
+import 'package:etmam/features/notifications/data/datasources/notifications_fake_data_source.dart';
+import 'package:etmam/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:etmam/features/notifications/data/repositories/notifications_repository_impl.dart';
+import 'package:etmam/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:etmam/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:etmam/features/profile/data/datasources/seller_fake_data_source.dart';
 import 'package:etmam/features/profile/data/datasources/seller_remote_data_source.dart';
 import 'package:etmam/features/profile/data/repositories/seller_repository_impl.dart';
@@ -88,6 +93,7 @@ Future<void> configureDependencies() async {
   _registerRentals();
   _registerSellers();
   _registerChat();
+  _registerNotifications();
 }
 
 Future<void> _registerCore() async {
@@ -297,4 +303,14 @@ void _registerChat() {
     ..registerFactoryParam<ChatMediaCubit, String, void>(
       (conversationId, _) => ChatMediaCubit(getIt(), conversationId: conversationId),
     );
+}
+
+/// الإشعارات (NT01–NT02).
+void _registerNotifications() {
+  getIt
+    ..registerLazySingleton<NotificationsRemoteDataSource>(
+      () => Env.useFakeData ? NotificationsFakeDataSource() : NotificationsRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(getIt()))
+    ..registerFactory<NotificationsCubit>(() => NotificationsCubit(getIt()));
 }

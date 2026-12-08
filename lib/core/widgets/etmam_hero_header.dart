@@ -44,7 +44,6 @@ class EtmamHeroHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
-    final hasBottom = progress != null || bottom != null;
 
     // مع الشعار (فيجما 65:174): الشعار 16 تحت الستاتس بار، العنوان 24 تحته، و38 تحت لآخر الهيدر
     // مع الخطوات (فيجما 65:290): الشرايط 18 تحت الوصف، و21 تحت التسميات لآخر الهيدر

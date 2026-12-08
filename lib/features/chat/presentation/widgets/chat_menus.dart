@@ -21,7 +21,6 @@ Future<ChatMenuAction?> showChatOptionsMenu(BuildContext context, {required Conv
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: AppColors.shade.withValues(alpha: 0.25),
-    transitionDuration: const Duration(milliseconds: 200),
     pageBuilder: (context, _, _) => _OptionsMenu(conversation: conversation),
     transitionBuilder: (context, animation, _, child) {
       final curve = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
@@ -55,7 +54,6 @@ class _OptionsMenu extends StatelessWidget {
         child: Material(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(20),
-          elevation: 0,
           child: Container(
             width: 250,
             padding: const EdgeInsets.all(8),

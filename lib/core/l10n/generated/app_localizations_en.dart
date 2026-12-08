@@ -2009,4 +2009,728 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectDescription => 'Project description';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get noAccount => 'Don\'t have an account?  ';
+
+  @override
+  String get createNewAccountLink => 'Create a new account';
+
+  @override
+  String get sellerListingsTitle => 'Seller listings';
+
+  @override
+  String sellerLocation(String country, String city) {
+    return '$country · $city';
+  }
+
+  @override
+  String ratingsCountParen(int count) {
+    return '($count reviews)';
+  }
+
+  @override
+  String ratingsCount(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String get statActiveListings => 'Active listings';
+
+  @override
+  String get statCompletedDeals => 'Deals done';
+
+  @override
+  String get statHandovers => 'Handovers';
+
+  @override
+  String get chatWithSellerAction => 'Chat with seller';
+
+  @override
+  String get trustResponseRate => 'Response rate';
+
+  @override
+  String get trustResponseTime => 'Response time';
+
+  @override
+  String get trustIdentity => 'Seller identity';
+
+  @override
+  String get identityVerified => 'Verified';
+
+  @override
+  String get identityNotVerified => 'Not verified';
+
+  @override
+  String get responseWithinHour => 'Within an hour';
+
+  @override
+  String responseWithinHours(int hours) {
+    return 'Within $hours hours';
+  }
+
+  @override
+  String get responseWithinDay => 'Within a day';
+
+  @override
+  String get responseWithinDays => 'Within days';
+
+  @override
+  String get aboutSeller => 'About the seller';
+
+  @override
+  String sellerTabListings(int count) {
+    return 'Listings ($count)';
+  }
+
+  @override
+  String sellerTabSold(int count) {
+    return 'Sold ($count)';
+  }
+
+  @override
+  String get sellerTabReviews => 'Reviews';
+
+  @override
+  String kindCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get sellerKindAll => 'All';
+
+  @override
+  String get sellerKindSale => 'Sale';
+
+  @override
+  String get sellerKindAuction => 'Auction';
+
+  @override
+  String get sellerKindPrivate => 'Private';
+
+  @override
+  String get sellerKindRent => 'Rent';
+
+  @override
+  String viewAllListings(int count) {
+    return 'View all listings ($count)';
+  }
+
+  @override
+  String get rateSellerCta => 'Rate your deal with the seller';
+
+  @override
+  String get reportSeller => 'Report seller';
+
+  @override
+  String get reportSellerHint => 'Something wrong? Let us know';
+
+  @override
+  String get sellerNoListings => 'No listings here yet';
+
+  @override
+  String get sellerNoReviews => 'No reviews yet, be the first';
+
+  @override
+  String sortLabel(String sort) {
+    return 'Sort: $sort ▾';
+  }
+
+  @override
+  String listingsCount(int count) {
+    return '$count listings';
+  }
+
+  @override
+  String activeListingsCount(int count) {
+    return '$count active listings';
+  }
+
+  @override
+  String get loadingMore => 'Loading more…';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get unfollow => 'Unfollow';
+
+  @override
+  String followingNow(String name) {
+    return 'You are following $name';
+  }
+
+  @override
+  String get followingNowBody => 'You will be notified about new projects';
+
+  @override
+  String unfollowedSeller(String name) {
+    return 'You unfollowed $name';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get rateSellerTitle => 'Rate the seller';
+
+  @override
+  String aboutDeal(String title, String number) {
+    return 'About: $title · #$number';
+  }
+
+  @override
+  String get howWasDealing => 'How was your experience?';
+
+  @override
+  String ratingLabel(String label, int stars) {
+    return '$label · $stars of 5';
+  }
+
+  @override
+  String get ratingWord1 => 'Poor';
+
+  @override
+  String get ratingWord2 => 'Fair';
+
+  @override
+  String get ratingWord3 => 'Good';
+
+  @override
+  String get ratingWord4 => 'Very good';
+
+  @override
+  String get ratingWord5 => 'Excellent';
+
+  @override
+  String get pickStars => 'Pick a rating';
+
+  @override
+  String get whatDidYouLike => 'What did you like?';
+
+  @override
+  String get tagPoliteDealing => 'Polite';
+
+  @override
+  String get tagFastReply => 'Fast reply';
+
+  @override
+  String get tagAccurateInfo => 'Accurate info';
+
+  @override
+  String get tagPunctual => 'Punctual';
+
+  @override
+  String get tagCompletePapers => 'Complete papers';
+
+  @override
+  String get tagOther => 'Other';
+
+  @override
+  String get writeComment => 'Write a comment';
+
+  @override
+  String get commentHint => 'Tell us about your experience…';
+
+  @override
+  String get sendRating => 'Send review';
+
+  @override
+  String get ratingPublicNote =>
+      'Your review shows with your name on the profile';
+
+  @override
+  String get ratingThanksTitle => 'Thanks for your review!';
+
+  @override
+  String get ratingThanksBody =>
+      'Your review helps everyone deal with confidence on Etmam.';
+
+  @override
+  String get backToProfile => 'Back to profile';
+
+  @override
+  String charsCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get shareSellerTitle => 'Share seller profile';
+
+  @override
+  String get shareTelegram => 'Telegram';
+
+  @override
+  String get shareX => 'X';
+
+  @override
+  String get shareSnapchat => 'Snapchat';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareMore => 'More';
+
+  @override
+  String get shareEmail => 'Email';
+
+  @override
+  String get shareInstagram => 'Instagram';
+
+  @override
+  String get shareMessages => 'Messages';
+
+  @override
+  String get copyLink => 'Copy link';
+
+  @override
+  String get profileLinkCopied => 'Profile link copied';
+
+  @override
+  String get profileQrTitle => 'Profile QR code';
+
+  @override
+  String get profileQrHint => 'Scan it with the camera to open the profile';
+
+  @override
+  String shareSellerMessage(String name, String link) {
+    return 'Check out $name on Etmam: $link';
+  }
+
+  @override
+  String get shareAppUnavailable =>
+      'App not available, we copied the link instead';
+
+  @override
+  String reportChooseReason(String name) {
+    return 'Choose why you are reporting «$name»';
+  }
+
+  @override
+  String get reasonWrongInfo => 'Listing info is wrong';
+
+  @override
+  String get reasonPrepayment => 'Asked for money before viewing';
+
+  @override
+  String get reasonFraud => 'Fraud or impersonation';
+
+  @override
+  String get reasonRude => 'Inappropriate behavior';
+
+  @override
+  String get reasonSpam => 'Duplicate or spam listing';
+
+  @override
+  String get reasonOther => 'Other reason';
+
+  @override
+  String get reportDetailsLabel => 'More details (optional)';
+
+  @override
+  String get reportDetailsHint => 'Tell us what happened…';
+
+  @override
+  String get reportPrivacyNote => 'Your report is confidential';
+
+  @override
+  String get reportSentTitle => 'Your report was received';
+
+  @override
+  String get reportSentBody =>
+      'Thanks for helping keep Etmam safe. Our team will review it within 24 hours.';
+
+  @override
+  String get reportNumber => 'Report number';
+
+  @override
+  String get trackMyReports => 'Track it in «My reports»';
+
+  @override
+  String get callSellerTitle => 'Call the seller';
+
+  @override
+  String usuallyReplies(String time) {
+    return 'Usually replies $time';
+  }
+
+  @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get callNow => 'Call now';
+
+  @override
+  String get noPrepaymentWarning =>
+      'Never pay before viewing the project and papers';
+
+  @override
+  String get numberCopied => 'Number copied';
+
+  @override
+  String newMessagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count new messages',
+      one: 'You have 1 new message',
+      zero: 'No new messages',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSearchHint => 'Search by name or listing number…';
+
+  @override
+  String get onlineNow => 'Online now';
+
+  @override
+  String get chatsAll => 'All';
+
+  @override
+  String get chatsUnread => 'Unread';
+
+  @override
+  String get chatsArchived => 'Archived';
+
+  @override
+  String get typingNow => 'typing…';
+
+  @override
+  String youPrefix(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get voiceMessage => 'Voice message';
+
+  @override
+  String get photoMessage => '📷 Photo';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get noChats => 'No conversations yet';
+
+  @override
+  String get noChatsBody => 'Start a chat from any listing or seller profile';
+
+  @override
+  String get noUnreadChats => 'All caught up 👌';
+
+  @override
+  String get noArchivedChats => 'No archived conversations';
+
+  @override
+  String get noChatResults => 'No conversations match your search';
+
+  @override
+  String get startChatHint =>
+      'Start a new chat from any listing or seller profile';
+
+  @override
+  String lastSeenToday(String time) {
+    return 'Last seen today $time';
+  }
+
+  @override
+  String lastSeenOn(String date) {
+    return 'Last seen $date';
+  }
+
+  @override
+  String get onlineStatus => 'Online';
+
+  @override
+  String get chatStartedAboutListing => 'New chat about a listing · Today';
+
+  @override
+  String get viewListingArrow => 'View listing ←';
+
+  @override
+  String get viewListingAction => 'View listing';
+
+  @override
+  String autoWelcomeAt(String time) {
+    return 'Auto welcome message · $time';
+  }
+
+  @override
+  String get messageHint => 'Write a message…';
+
+  @override
+  String chatEmptyTitle(String name) {
+    return 'Start of your chat with $name';
+  }
+
+  @override
+  String get chatEmptyBody =>
+      'This is your first chat. Ask about any listing or set a viewing.';
+
+  @override
+  String chatTrust(String rating, String deals) {
+    return 'Verified · $rating ★ · $deals deals';
+  }
+
+  @override
+  String get chatSafety =>
+      '🔒 Never pay before viewing and checking the papers';
+
+  @override
+  String get quickListingAvailable => 'Is it still available?';
+
+  @override
+  String get quickViewing => '📅 I want a viewing';
+
+  @override
+  String get quickMoreDetails => '💬 More details please?';
+
+  @override
+  String get quickLocation => '📍 Can you send the location?';
+
+  @override
+  String get quickYourListings => '📋 Your available listings?';
+
+  @override
+  String get quickSalam => 'Hello 👋';
+
+  @override
+  String get voiceComingSoon => 'Voice messages are coming soon';
+
+  @override
+  String get messageFailed => 'Not sent · tap to retry';
+
+  @override
+  String get menuViewProfile => 'View seller profile';
+
+  @override
+  String get menuSearch => 'Search in chat';
+
+  @override
+  String get menuMedia => 'Shared photos & links';
+
+  @override
+  String get menuMute => 'Mute notifications';
+
+  @override
+  String get menuPin => 'Pin chat';
+
+  @override
+  String get menuUnpin => 'Unpin chat';
+
+  @override
+  String get menuArchive => 'Archive chat';
+
+  @override
+  String get menuDelete => 'Delete chat';
+
+  @override
+  String get menuBlock => 'Block user';
+
+  @override
+  String get menuReport => 'Report user';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String searchResultOf(int index, int total) {
+    return 'Result $index of $total';
+  }
+
+  @override
+  String get noSearchResults => 'No results';
+
+  @override
+  String get mediaTitle => 'Photos & links';
+
+  @override
+  String withUser(String name) {
+    return 'with $name';
+  }
+
+  @override
+  String mediaPhotosTab(int count) {
+    return 'Photos & videos ($count)';
+  }
+
+  @override
+  String mediaLinksTab(int count) {
+    return 'Links ($count)';
+  }
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get earlier => 'Earlier';
+
+  @override
+  String get noMedia => 'No photos or links yet';
+
+  @override
+  String muteTitle(String name) {
+    return 'Mute $name';
+  }
+
+  @override
+  String get muteSubtitle => 'You will not get notifications during this time';
+
+  @override
+  String get muteHour => '1 hour';
+
+  @override
+  String get muteEightHours => '8 hours';
+
+  @override
+  String get muteWeek => '1 week';
+
+  @override
+  String get muteAlways => 'Always';
+
+  @override
+  String get muteAction => 'Mute';
+
+  @override
+  String get unmute => 'Unmute';
+
+  @override
+  String get deleteChatTitle => 'Delete chat?';
+
+  @override
+  String deleteChatBody(String name) {
+    return 'All messages will be deleted for you only. $name keeps the chat.';
+  }
+
+  @override
+  String blockUserTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockUserBody =>
+      'They will not be able to message or call you. You can unblock from settings.';
+
+  @override
+  String get chatPinned => 'Chat pinned';
+
+  @override
+  String get chatPinnedBody => 'It stays on top of your messages';
+
+  @override
+  String get chatUnpinned => 'Chat unpinned';
+
+  @override
+  String get chatArchived => 'Chat archived';
+
+  @override
+  String get chatArchivedBody => 'Find it in «Archived»';
+
+  @override
+  String get chatMuted => 'Chat muted';
+
+  @override
+  String get chatMutedBody => 'You will not get notifications';
+
+  @override
+  String get chatUnmuted => 'Chat unmuted';
+
+  @override
+  String get chatDeleted => 'Chat deleted';
+
+  @override
+  String userBlocked(String name) {
+    return '$name blocked';
+  }
+
+  @override
+  String get userBlockedBody => 'You can unblock from settings';
+
+  @override
+  String get callUser => 'Call';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String get attachPhoto => 'Attach photo';
+
+  @override
+  String get chatPhotoFailed => 'Could not open the photo';
+
+  @override
+  String get linkUnavailable => 'Could not open the link';
+
+  @override
+  String newNotificationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count new notifications',
+      one: 'You have 1 new notification',
+      zero: 'No new notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get notifTabAll => 'All';
+
+  @override
+  String get notifTabAuction => 'Auctions';
+
+  @override
+  String get notifTabMessages => 'Messages';
+
+  @override
+  String get notifTabFollowing => 'Following';
+
+  @override
+  String get notifTabAccount => 'Account';
+
+  @override
+  String get notifRaiseBid => 'Raise your bid';
+
+  @override
+  String get notifViewAuction => 'View auction';
+
+  @override
+  String get notifContactSeller => 'Contact seller';
+
+  @override
+  String get noNotifications => 'No notifications here';
+
+  @override
+  String get noNotificationsBody => 'New updates will show up here';
+
+  @override
+  String get allMarkedRead => 'All notifications marked as read';
+
+  @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get timeNow => 'Now';
+
+  @override
+  String minutesShort(int count) {
+    return '${count}m';
+  }
+
+  @override
+  String hoursShort(int count) {
+    return '${count}h';
+  }
 }

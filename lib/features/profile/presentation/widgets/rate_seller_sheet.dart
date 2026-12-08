@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
+import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
@@ -92,7 +93,7 @@ class RateSellerSheet extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                   decoration: BoxDecoration(color: AppColors.ratingSoft, borderRadius: BorderRadius.circular(999)),
                   child: Text(
-                    state.stars == 0 ? l10n.pickStars : l10n.ratingLabel(l10n.ratingWord(state.stars), state.stars),
+                    state.stars == 0 ? l10n.pickStars : l10n.ratingLabel(_ratingWord(l10n, state.stars), state.stars),
                     style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ratingInk),
                   ),
                 ),
@@ -160,7 +161,7 @@ class _StarPicker extends StatelessWidget {
           Semantics(
             button: true,
             selected: star <= value,
-            label: context.l10n.ratingWord(star),
+            label: _ratingWord(context.l10n, star),
             child: GestureDetector(
               onTap: () {
                 unawaited(HapticFeedback.lightImpact());
@@ -233,3 +234,12 @@ class _TagChip extends StatelessWidget {
     );
   }
 }
+
+/// وصف عدد النجوم: «سيء» لـ 1 ... «ممتاز» لـ 5.
+String _ratingWord(AppLocalizations l10n, int stars) => switch (stars) {
+  <= 1 => l10n.ratingWord1,
+  2 => l10n.ratingWord2,
+  3 => l10n.ratingWord3,
+  4 => l10n.ratingWord4,
+  _ => l10n.ratingWord5,
+};

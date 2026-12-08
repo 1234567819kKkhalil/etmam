@@ -37,7 +37,7 @@ abstract final class SellerModels {
         count: rating['count'] as int? ?? 0,
         breakdown: {
           for (final entry in _map(rating['breakdown']).entries)
-            if (int.tryParse(entry.key) case final stars?) stars: entry.value as int? ?? 0,
+            ?int.tryParse(entry.key): entry.value as int? ?? 0,
         },
       ),
       listingCounts: SellerListingCounts(

@@ -8,9 +8,8 @@ import 'package:etmam/features/home/domain/entities/listing_kind.dart';
 /// كل التغييرات (رسائل، تثبيت، أرشفة، كتم، حذف، حظر) بتنحفظ هون طول ما التطبيق شغّال.
 /// لتشغيل الـ API الحقيقي: flutter run --dart-define=FAKE_DATA=false
 class ChatFakeDataSource implements ChatRemoteDataSource {
-  ChatFakeDataSource({DateTime Function()? clock, Duration latency = const Duration(milliseconds: 450)})
-    : _clock = clock ?? DateTime.now,
-      _latency = latency;
+  ChatFakeDataSource({DateTime Function()? clock, this._latency = const Duration(milliseconds: 450)})
+    : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
   final Duration _latency;

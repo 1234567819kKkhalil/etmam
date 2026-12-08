@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
@@ -141,7 +139,7 @@ class _TypingDotsState extends State<TypingDots> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
-    unawaited(_controller.repeat());
+    _controller.repeat();
   }
 
   @override

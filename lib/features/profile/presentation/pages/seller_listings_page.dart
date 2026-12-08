@@ -62,7 +62,7 @@ class SellerListingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final profile = context.select((SellerProfileCubit cubit) => cubit.state.profile);
+    final profile = context.select<SellerProfileCubit, SellerProfile?>((cubit) => cubit.state.profile);
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(

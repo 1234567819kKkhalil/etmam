@@ -11,9 +11,8 @@ import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
 /// أي بائع تاني بياخد نفس البيانات باسمه وصورته (من تفاصيل الإعلانات).
 /// لتشغيل الـ API الحقيقي: flutter run --dart-define=FAKE_DATA=false
 class SellerFakeDataSource implements SellerRemoteDataSource {
-  SellerFakeDataSource({DateTime Function()? clock, Duration latency = const Duration(milliseconds: 600)})
-    : _clock = clock ?? DateTime.now,
-      _latency = latency;
+  SellerFakeDataSource({DateTime Function()? clock, this._latency = const Duration(milliseconds: 600)})
+    : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
   final Duration _latency;

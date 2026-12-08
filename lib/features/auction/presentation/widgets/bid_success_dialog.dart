@@ -16,7 +16,7 @@ Future<bool?> showBidSuccessDialog(BuildContext context, {required ProjectDetail
     barrierColor: AppColors.shade.withValues(alpha: 0.55),
     transitionDuration: const Duration(milliseconds: 320),
     pageBuilder: (_, _, _) => _BidSuccessDialog(project: project, amount: amount),
-    transitionsBuilder: (_, animation, _, child) {
+    transitionBuilder: (_, animation, _, child) {
       final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn);
       return FadeTransition(
         opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
@@ -43,7 +43,6 @@ class _BidSuccessDialog extends StatelessWidget {
         child: Material(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(28),
-          elevation: 0,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 28),
             decoration: BoxDecoration(

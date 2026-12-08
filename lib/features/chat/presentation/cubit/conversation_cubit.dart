@@ -143,7 +143,7 @@ class ConversationCubit extends Cubit<ConversationState> {
   }
 
   /// إعادة إرسال رسالة نصية فشلت.
-  Future<bool> retry(ChatMessage failed) async {
+  Future<bool> retry(ChatMessage failed) {
     emit(state.copyWith(messages: state.messages.where((message) => message.id != failed.id).toList()));
     return failed.kind == MessageKind.image && failed.imageUrl != null
         ? sendImage(failed.imageUrl!)

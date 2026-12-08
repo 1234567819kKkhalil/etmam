@@ -93,7 +93,7 @@ class _ToastHostState extends State<_ToastHost> with SingleTickerProviderStateMi
   void initState() {
     super.initState();
     widget.controller._hide = _hide;
-    unawaited(_animation.forward());
+    _animation.forward();
     _timer = Timer(widget.duration, _hide);
   }
 

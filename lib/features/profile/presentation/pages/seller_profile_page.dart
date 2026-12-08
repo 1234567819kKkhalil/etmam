@@ -32,7 +32,7 @@ class SellerProfilePage extends StatefulWidget {
 }
 
 class _SellerProfilePageState extends State<SellerProfilePage> {
-  final _reviewsKey = GlobalKey();
+  final GlobalKey _reviewsKey = GlobalKey();
   SellerTab _tab = SellerTab.listings;
 
   /// فيجما: الغلاف 210 والهوية بتطلع فوقه بـ 54.
@@ -47,7 +47,7 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
         // التقييمات تحت بنفس الصفحة: بننزل عليها
         final target = _reviewsKey.currentContext;
         if (target != null) {
-          unawaited(Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic));
+          Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
         }
         return;
       case SellerTab.sold:
