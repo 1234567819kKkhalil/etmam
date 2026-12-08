@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:etmam/core/network/api_endpoints.dart';
 import 'package:etmam/core/network/paginated.dart';
 import 'package:etmam/features/profile/data/models/seller_models.dart';
+import 'package:etmam/features/profile/domain/entities/followed_seller.dart';
 import 'package:etmam/features/profile/domain/entities/seller_feedback.dart';
 import 'package:etmam/features/profile/domain/entities/seller_listing.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
@@ -14,6 +15,10 @@ abstract interface class SellerRemoteDataSource {
   Future<Paginated<SellerReview>> getReviews(String sellerId, {int page = 1});
 
   Future<void> setFollowing(String sellerId, {required bool following});
+
+  Future<List<FollowedSeller>> getFollowing({FollowingSort sort = FollowingSort.newest, String query = ''});
+
+  Future<void> setFollowNotifications(String sellerId, {required bool enabled});
 
   Future<void> rate(RateSellerParams params);
 
@@ -60,6 +65,20 @@ class SellerRemoteDataSourceImpl implements SellerRemoteDataSource {
     final path = ApiEndpoints.sellerFollow(sellerId);
     await (following ? _dio.post<void>(path) : _dio.delete<void>(path));
   }
+
+  @override
+  Future<List<FollowedSeller>> getFollowing({FollowingSort sort = FollowingSort.newest, String query = ''}) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiEndpoints.myFollowing,
+      queryParameters: {'sort': sort.apiValue, if (query.trim().isNotEmpty) 'q': query.trim()},
+    );
+    final data = response.data?['data'];
+    return data is List ? data.whereType<Map<String, dynamic>>().map(SellerModels.followed).toList() : const [];
+  }
+
+  @override
+  Future<void> setFollowNotifications(String sellerId, {required bool enabled}) =>
+      _dio.patch<void>(ApiEndpoints.sellerFollow(sellerId), data: {'notify': enabled});
 
   @override
   Future<void> rate(RateSellerParams params) async {

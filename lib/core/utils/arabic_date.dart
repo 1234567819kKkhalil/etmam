@@ -15,6 +15,17 @@ abstract final class ArabicDate {
     'ديسمبر',
   ];
 
+  static const List<String> _weekdays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+
+  /// «20 نوفمبر» (بدون السنة).
+  static String dayMonth(DateTime date) => '${date.day} ${_months[date.month - 1]}';
+
+  /// «ديسمبر 2026» (عنوان التقويم).
+  static String monthYear(DateTime date) => '${_months[date.month - 1]} ${date.year}';
+
+  /// «الثلاثاء».
+  static String weekday(DateTime date) => _weekdays[date.weekday - 1];
+
   static String long(DateTime date) => '${date.day} ${_months[date.month - 1]} ${date.year}';
 
   /// اليوم برقمين مثل التراخيص بفيجما («03 فبراير 2027»).

@@ -16,9 +16,14 @@ class ChatUser extends Equatable {
     this.completedDeals = 0,
   });
 
+  /// محادثة «دعم إتمام» المباشرة (ST11-1).
+  static const String supportId = 'etmam-support';
+
   final String id;
   final String name;
   final String? avatarUrl;
+
+  bool get isSupport => id == supportId;
 
   /// لزر الاتصال بالتوب بار (null = ما بيظهر رقمه).
   final String? phone;

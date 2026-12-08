@@ -1552,5 +1552,903 @@
         "type": "int"
       }
     }
+  },
+  "followingTitle": "المتابَعين",
+  "followingSubtitle": "{count, plural, =0{لسا ما تابعت أي بائع} =1{بتتابع بائع واحد · بيوصلك إشعار لما ينزّل إعلان جديد} =2{بتتابع بائعين · بيوصلك إشعار لما ينزلوا إعلان جديد} few{بتتابع {count} بائعين · بيوصلك إشعار لما ينزلوا إعلان جديد} other{بتتابع {count} بائع · بيوصلك إشعار لما ينزلوا إعلان جديد}}",
+  "@followingSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSellersHint": "ابحث عن بائع…",
+  "sortHasNew": "فيه جديد",
+  "sortTopRated": "الأعلى تقييماً",
+  "followedButton": "متابَع",
+  "sellerListingsCount": "{count, plural, few{{count} إعلانات} other{{count} إعلان}}",
+  "@sellerListingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newListingsBadge": "{count} إعلان جديد",
+  "@newListingsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unfollowTitle": "إلغاء متابعة {name}؟",
+  "@unfollowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unfollowBody": "ما رح توصلك إشعارات إعلاناته الجديدة، وبتقدر ترجع تتابعه من بروفايله بأي وقت.",
+  "muteInsteadOfUnfollow": "بدل الإلغاء: وقّف الإشعارات بس",
+  "keepFollowing": "خليني متابع",
+  "unfollowedToastBody": "ما رح يوصلك إشعار من إعلاناته",
+  "undoAction": "تراجع",
+  "followNotificationsOff": "وقّفنا إشعارات {name}",
+  "@followNotificationsOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "followNotificationsOn": "رجعت إشعارات {name}",
+  "@followNotificationsOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noFollowingTitle": "لسا ما تابعت حدا",
+  "noFollowingBody": "تابع البائعين اللي عاجبينك من بروفايلهم، وبيوصلك إشعار أول ما ينزلوا مشروع جديد.",
+  "browseProjects": "تصفّح المشاريع",
+  "noFollowingResults": "ما لقينا بائع بهالاسم",
+  "dealsSubtitle": "كل سوماتك وإعلاناتك بمكان واحد",
+  "dealsSubtitleEmpty": "لسا ما ضفت ولا إعلان",
+  "statMyAds": "إعلاناتي",
+  "statReceived": "طلبات وصلتني",
+  "statMyBids": "مساوماتي",
+  "tabReceived": "طلبات المساومة",
+  "phaseLive": "شغّالة ({count})",
+  "@phaseLive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phaseEnded": "منتهية ({count})",
+  "@phaseEnded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bidOutbid": "تم تجاوز سومك",
+  "bidLeading": "أنت الأعلى",
+  "bidWon": "فزت بالسوم 🎉",
+  "bidLost": "رسى على مزايد ثاني",
+  "timeLeftClock": "باقي {time}",
+  "@timeLeftClock": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLeftDays": "{count, plural, =1{باقي يوم} =2{باقي يومين} few{باقي {count} أيام} other{باقي {count} يوم}}",
+  "@timeLeftDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeLeftHours": "{count, plural, =1{باقي ساعة} =2{باقي ساعتين} few{باقي {count} ساعات} other{باقي {count} ساعة}}",
+  "@timeLeftHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auctionEndedAt": "انتهى السوم · {date}",
+  "@auctionEndedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endedOn": "انتهى {date}",
+  "@endedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "finalPrice": "السعر النهائي",
+  "contactSellerToComplete": "تواصل مع البائع لإتمام الصفقة",
+  "noLiveBids": "ما عندك سوم شغّال",
+  "noEndedBids": "ما عندك سوم منتهي",
+  "noBidsBody": "سوم على أي مشروع من «السوم المباشر» وبيطلع هون",
+  "newBidChip": "سوم جديد",
+  "receivedBidsCount": "{count, plural, =1{سوم واحد} =2{سومتين} few{{count} سومات} other{{count} سومة}}",
+  "@receivedBidsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openingPriceLabel": "سعر الافتتاح",
+  "viewBids": "شوف السومات ({count})",
+  "@viewBids": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "acceptedBidLabel": "السوم المقبول",
+  "buyerLabel": "المشتري",
+  "bidsLabel": "السومات",
+  "contactTopBidder": "تواصل مع أعلى مزايد",
+  "endedNoSale": "انتهى بدون بيع",
+  "noLiveAuctions": "ما في سوم شغّال على إعلاناتك",
+  "noEndedAuctions": "ما في سوم منتهي",
+  "noAuctionsBody": "لما تعرض مشروعك بالسوم، السومات اللي بتوصلك بتطلع هون",
+  "yourAdChip": "إعلانك",
+  "auctionLiveChip": "السوم شغّال",
+  "receivedBidsTitle": "السومات اللي وصلتك ({count})",
+  "@receivedBidsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "topBadge": "الأعلى",
+  "acceptNote": "لما تقبل سوم بينتهي السوم فوراً، وبيوصل إشعار للمزايد الفائز وبتكملوا الصفقة بالشات.",
+  "acceptTopBid": "قبول أعلى سوم · {amount}",
+  "@acceptTopBid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "endAuctionAction": "إنهاء السوم",
+  "extendAuctionAction": "تمديد السوم",
+  "acceptBidTitle": "تقبل سوم {name}؟",
+  "@acceptBidTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptBidCaption": "أعلى سوم من بين {count} سومة",
+  "@acceptBidCaption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "acceptBidBody": "بعد القبول السوم بينتهي فوراً وما بتقدر تتراجع. وبيوصل إشعار لـ{name} عشان تكمّلوا الصفقة.",
+  "@acceptBidBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmAccept": "تأكيد القبول",
+  "acceptedTitle": "مبروك! قبلت السوم 🎉",
+  "acceptedBody": "بعتنا إشعار لـ{name}، وهلأ بتقدروا تتفقوا على التفاصيل وتكمّلوا الصفقة.",
+  "@acceptedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerVerified": "المشتري · موثّق",
+  "projectLabel": "المشروع",
+  "adNumberLabel": "رقم الإعلان",
+  "chatWithName": "تواصل مع {name} بالشات",
+  "@chatWithName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToRequests": "رجوع لطلبات المساومة",
+  "extendTitle": "حدّد موعد انتهاء السوم الجديد",
+  "currentEndLabel": "الموعد الحالي:",
+  "dateLabel": "التاريخ",
+  "timeLabel": "الساعة",
+  "amShort": "ص",
+  "pmShort": "م",
+  "extendSummary": "رح تزوّد مدة السوم {duration}",
+  "@extendSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "newEndAt": "بينتهي السوم الجديد: {date}",
+  "@newEndAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmNewEnd": "تأكيد الموعد الجديد",
+  "extendMustBeLater": "اختار موعد بعد الموعد الحالي",
+  "durationDays": "{count, plural, =1{يوم} =2{يومين} few{{count} أيام} other{{count} يوم}}",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{count, plural, =1{ساعة} =2{ساعتين} few{{count} ساعات} other{{count} ساعة}}",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{count, plural, =1{دقيقة} =2{دقيقتين} few{{count} دقائق} other{{count} دقيقة}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auctionExtended": "تم تمديد السوم",
+  "auctionExtendedBody": "بينتهي {date}",
+  "@auctionExtendedBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endAuctionTitle": "متأكد بدك تنهي السوم؟",
+  "endAuctionBody": "السوم رح يتسكّر بدون بيع، والـ{count} سومة اللي وصلتك رح تتلغى، وبيوصل إشعار لكل المزايدين.",
+  "@endAuctionBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auctionEndedToast": "تم إنهاء السوم",
+  "auctionEndedToastBody": "وصل إشعار لكل المزايدين على {title}",
+  "@auctionEndedToastBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "myBidHistory": "سجل سوماتي على المشروع",
+  "youAt": "أنت · {time}",
+  "@youAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nameAt": "{name} · {time}",
+  "@nameAt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "viewFullProject": "عرض تفاصيل المشروع كاملة",
+  "raiseBidMin": "زد سومك · أقل مبلغ {amount}",
+  "@raiseBidMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayAt": "أمس · {time}",
+  "@yesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adsFilterAll": "الكل ({count})",
+  "@adsFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsFilterActive": "نشط ({count})",
+  "@adsFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsFilterPaused": "موقف مؤقت ({count})",
+  "@adsFilterPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsFilterReview": "قيد المراجعة ({count})",
+  "@adsFilterReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adsFilterClosed": "مباع / تم التأجير ({count})",
+  "@adsFilterClosed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adStatusActive": "نشط",
+  "adStatusPaused": "موقف مؤقت",
+  "adStatusReview": "قيد المراجعة",
+  "adStatusSold": "مباع ✓",
+  "adStatusRented": "تم التأجير ✓",
+  "adTypeSale": "بيع وتقبيل",
+  "adTypeRent": "إيجار",
+  "adMeta": "{category} · رقم {number}",
+  "@adMeta": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "priceLabel": "السعر",
+  "rentLabel": "الإيجار",
+  "salePriceLabel": "سعر البيع",
+  "pricePerUnit": "{price} / {unit}",
+  "@pricePerUnit": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "markSold": "علّم كمباع",
+  "markRented": "علّم كمؤجّر",
+  "detailsAction": "تفاصيل",
+  "pauseAd": "إيقاف مؤقت",
+  "reactivateAd": "إعادة تفعيل الإعلان",
+  "deleteAction": "حذف",
+  "viewSaleDetails": "عرض تفاصيل البيع",
+  "viewRentDetails": "عرض تفاصيل التأجير",
+  "pausedNote": "الإعلان مخفي عن المشترين لحد ما ترجع تفعّله",
+  "reviewNote": "الإدارة بتراجع إعلانك وبينزل خلال 24 ساعة",
+  "noAdsTitle": "لسا ما ضفت ولا إعلان",
+  "noAdsBody": "عندك مشروع بدك تبيعه أو تأجره أو تعرضه بالسوم؟ ضيف إعلانك الأول وخلّي المشترين يشوفوه.",
+  "addFirstAd": "أضف إعلانك الأول",
+  "noAdsInFilter": "ما في إعلانات بهالحالة",
+  "adMarkedSold": "علّمنا الإعلان كمباع 🎉",
+  "adMarkedRented": "علّمنا الإعلان كمؤجّر 🎉",
+  "adClosedBody": "اختفى من البحث، وبتلاقيه بـ«مباع / تم التأجير»",
+  "adPausedToast": "وقّفنا الإعلان مؤقتاً",
+  "adReactivated": "رجع إعلانك ظاهر للمشترين",
+  "adDeleted": "انحذف الإعلان",
+  "adRepublished": "انبعت إعلانك للمراجعة",
+  "deleteAdTitle": "متأكد بدك تحذف الإعلان؟",
+  "deleteAdBody": "رح ينحذف الإعلان وكل المحادثات والإحصائيات تبعه، وما بتقدر ترجعه.",
+  "deleteAdAction": "حذف الإعلان",
+  "markSoldTitle": "علّم الإعلان كمباع؟",
+  "markRentedTitle": "علّم الإعلان كمؤجّر؟",
+  "markClosedBody": "الإعلان رح يختفي من البحث، وبتقدر ترجع تنشره بأي وقت.",
+  "yourAdBanner": "هاد إعلانك · {type}",
+  "@yourAdBanner": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "adStatsLine": "👁 {views} مشاهدة · 💬 {chats} محادثات · رقم {number}",
+  "@adStatsLine": {
+    "placeholders": {
+      "views": {
+        "type": "String"
+      },
+      "chats": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "toggleSoldTitle": "علّم الإعلان كمباع",
+  "toggleSoldBody": "لما تفعّله بيتحوّل الإعلان لـ«مباع» وبيختفي من البحث",
+  "toggleRentedTitle": "علّم الإعلان كمؤجّر",
+  "toggleRentedBody": "لما تفعّله بيتحوّل الإعلان لـ«تم التأجير» وبيختفي من البحث",
+  "editAd": "تعديل",
+  "republishAd": "أعد النشر",
+  "pausedBannerTitle": "إعلانك موقف مؤقت ⏸",
+  "pausedBannerBody": "الإعلان مخفي عن المشترين ومحدش بيقدر يشوفه أو يراسلك عليه، لحد ما ترجع تفعّله.",
+  "visibleToggleTitle": "الإعلان ظاهر للمشترين",
+  "visibleToggleBody": "فعّله عشان يرجع يطلع بالبحث",
+  "reviewBannerTitle": "إعلانك قيد المراجعة",
+  "reviewBannerBody": "الإدارة بتراجع إعلانك وبينزل للمشترين خلال 24 ساعة. رح يوصلك إشعار أول ما ينقبل.",
+  "stepSubmitted": "تم الإرسال",
+  "stepReview": "قيد المراجعة",
+  "stepPublished": "نشر الإعلان",
+  "soldBannerTitle": "تم بيع إعلانك 🎉",
+  "rentedBannerTitle": "تم تأجير إعلانك 🎉",
+  "soldBannerBody": "انباع يوم {date}، والإعلان مخفي هلأ عن نتائج البحث.",
+  "@soldBannerBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rentedBannerBody": "تأجّر يوم {date}، والإعلان مخفي هلأ عن نتائج البحث.",
+  "@rentedBannerBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "myAuctionBanner": "هاد إعلانك · السوم شغّال",
+  "myAuctionStats": "👁 {views} مشاهدة · 🔨 {bids} سومة · رقم {number}",
+  "@myAuctionStats": {
+    "placeholders": {
+      "views": {
+        "type": "String"
+      },
+      "bids": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "statFavorites": "المفضلة",
+  "statMyAdsShort": "إعلاناتي",
+  "statMyBidsShort": "سوماتي",
+  "editProfile": "تعديل البيانات",
+  "becomeSellerTitle": "عندك مشروع للبيع؟",
+  "becomeSellerBody": "نزّل إعلانك وخلّي آلاف المشترين يشوفوه",
+  "addListingShort": "أضف إعلان",
+  "groupAccount": "حسابي",
+  "groupActivity": "نشاطي",
+  "groupPreferences": "التفضيلات",
+  "groupSupport": "الدعم",
+  "personalInfo": "البيانات الشخصية",
+  "securitySettings": "كلمة المرور والأمان",
+  "accountVerification": "توثيق الحساب",
+  "notVerified": "غير موثّق",
+  "verificationPending": "قيد المراجعة",
+  "followingRow": "المتابَعين",
+  "settingsLanguage": "اللغة",
+  "countryAndCurrency": "الدولة والعملة",
+  "appearanceSetting": "المظهر",
+  "helpCenter": "مركز المساعدة",
+  "contactUs": "تواصل معنا",
+  "myReports": "بلاغاتي",
+  "logoutAction": "تسجيل الخروج",
+  "deleteAccountAction": "حذف الحساب",
+  "appVersion": "إتمام · الإصدار {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shareAppMessage": "جرّب إتمام: فرص البيع والتقبيل بالخليج {link}",
+  "@shareAppMessage": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "bioLabel": "نبذة عنك",
+  "saveChanges": "حفظ التغييرات",
+  "changesSaved": "تم حفظ التغييرات",
+  "changesSavedBody": "بياناتك الشخصية صارت محدّثة",
+  "noChanges": "ما غيّرت ولا اشي",
+  "cityHint": "اختار مدينتك",
+  "currentNumber": "رقمك الحالي",
+  "verifiedShort": "موثّق",
+  "newNumber": "الرقم الجديد",
+  "newNumberHelper": "رح نرسلك رمز تحقق على الرقم الجديد",
+  "sendVerificationCode": "إرسال رمز التحقق",
+  "codeSentTitle": "أرسلنا رمز التحقق",
+  "codeSentBody": "دخّل الرمز اللي وصلك على الرقم الجديد",
+  "confirmNewNumber": "تأكيد الرقم الجديد",
+  "otpSentTo": "أرسلنا الرمز للرقم المنتهي بـ {digits}",
+  "@otpSentTo": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneChanged": "تم تغيير رقم الجوال",
+  "phoneChangedBody": "صار رقمك الجديد {phone}",
+  "@phoneChangedBody": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "currentPasswordLabel": "كلمة المرور الحالية",
+  "passwordRulesHelper": "8 أحرف على الأقل، وفيها حرف كبير ورقم",
+  "passwordWeak": "لازم تكون 8 أحرف على الأقل وفيها حرف كبير ورقم",
+  "passwordMismatch": "الكلمتين مش متطابقتين",
+  "updatePassword": "تحديث كلمة المرور",
+  "passwordUpdated": "تم تحديث كلمة المرور",
+  "passwordUpdatedBody": "استخدمها بالمرة الجاية لما تسجّل دخول",
+  "protectionTitle": "الحماية",
+  "twoFactorTitle": "التحقق بخطوتين",
+  "twoFactorBody": "رمز على جوالك مع كل تسجيل دخول",
+  "biometricTitle": "الدخول بالبصمة / الوجه",
+  "biometricBody": "افتح التطبيق بدون كلمة مرور",
+  "devicesTitle": "الأجهزة المسجّل منها",
+  "thisDeviceActive": "هذا الجهاز · نشط الآن",
+  "lastActive": "آخر نشاط {time}",
+  "@lastActive": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutDevice": "تسجيل خروج",
+  "deviceSignedOut": "طلع {name} من حسابك",
+  "@deviceSignedOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyHeroTitle": "وثّق حسابك وخلّي البائعين يثقوا فيك",
+  "verifyHeroBody": "الحسابات الموثّقة بتاخذ ردود أسرع وأولوية بالسوم",
+  "verifyProgress": "{done} من {total}",
+  "@verifyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepPhoneTitle": "رقم الجوال",
+  "stepDone": "تم التوثيق",
+  "stepIdentityTitle": "الهوية الوطنية / الإقامة",
+  "stepIdentityBody": "ارفع صورة الهوية من الأمام والخلف",
+  "stepSelfieTitle": "صورة شخصية (سيلفي)",
+  "stepSelfieBody": "للتأكد إنك صاحب الهوية",
+  "startAction": "ابدأ",
+  "nationalId": "هوية وطنية",
+  "residency": "إقامة",
+  "idNumber": "رقم الهوية",
+  "residencyNumber": "رقم الإقامة",
+  "idNumberHint": "10 أرقام",
+  "idNumberInvalid": "الرقم لازم يكون 10 أرقام",
+  "idFront": "الوجه الأمامي",
+  "idBack": "الوجه الخلفي",
+  "uploaded": "تم الرفع ✓",
+  "retake": "إعادة التصوير",
+  "deleteAction2": "حذف",
+  "captureSide": "صوّر {side} أو ارفع صورة",
+  "@captureSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "imageRules": "JPG أو PNG · أقل من 5MB",
+  "openCamera": "افتح الكاميرا",
+  "fromGallery": "من المعرض",
+  "idTipCorners": "كل زوايا الهوية باينة وواضحة",
+  "idTipGlare": "بدون انعكاس ضوء أو فلاش",
+  "idTipValid": "الهوية سارية المفعول",
+  "continueToSelfie": "متابعة للسيلفي",
+  "dataEncrypted": "بياناتك مشفّرة ومش رح تنعرض لحدا",
+  "uploadBothSides": "ارفع الوجهين قبل ما تكمّل",
+  "selfieTitle": "حط وجهك جوّا الإطار",
+  "selfieBody": "بنقارن صورتك مع صورة الهوية للتأكد إنك صاحبها",
+  "faceDetected": "تم التعرّف على الوجه",
+  "selfieTipStraight": "وجهك مستقيم",
+  "selfieTipLight": "إضاءة منيحة",
+  "selfieTipGlasses": "بدون نظارات شمسية",
+  "takeSelfie": "التقط السيلفي",
+  "sendSelfie": "إرسال للمراجعة",
+  "verificationSentTitle": "طلبك وصل وقيد المراجعة",
+  "verificationSentBody": "رح نراجع مستنداتك خلال 24 ساعة، ورح يوصلك إشعار أول ما يتوثّق حسابك.",
+  "stepIdentityShort": "الهوية الوطنية",
+  "backToAccount": "تمام، رجوع لحسابي",
+  "muteNotificationsTitle": "كتم الإشعارات",
+  "muteAllTitle": "كتم كل الإشعارات",
+  "muteAllBody": "ما رح يوصلك ولا إشعار من التطبيق",
+  "muteProjectsTitle": "كتم إشعارات المشاريع",
+  "muteProjectsBody": "المشاريع الجديدة وتغيّر الأسعار بالأقسام اللي بتهمك",
+  "muteFollowedTitle": "كتم أشخاص بتتابعهم",
+  "mutedCount": "مكتوم: {muted} من {total}",
+  "@mutedCount": {
+    "placeholders": {
+      "muted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appNotificationsTitle": "إشعارات التطبيق",
+  "notifAuctionTitle": "السوم",
+  "notifAuctionBody": "حدا سام أعلى منك، باقي وقت قليل، فزت بالسوم",
+  "notifMessagesTitle": "الرسائل",
+  "notifMessagesBody": "رسالة جديدة من بائع",
+  "notifFollowingTitle": "المتابَعين",
+  "notifFollowingBody": "بائع بتتابعه نزّل مشروع جديد",
+  "notifMyAdsTitle": "إعلاناتي",
+  "notifMyAdsBody": "حد راسلك على إعلانك، انقبل إعلانك أو قرّب يخلص",
+  "notifPriceTitle": "تنبيهات الأسعار",
+  "notifPriceBody": "نزل سعر مشروع بالمفضلة",
+  "notifOffersTitle": "عروض وأخبار إتمام",
+  "channelsTitle": "قنوات التواصل",
+  "channelSms": "رسائل SMS",
+  "channelWhatsapp": "واتساب",
+  "dndTitle": "وضع عدم الإزعاج",
+  "dndBody": "كتم الإشعارات من 11:00 م لحد 7:00 ص",
+  "muteFollowedHint": "اختار مين بدك تكتم إشعاراته. رح تضل متابعه وبتشوف إعلاناته، بس ما بيوصلك تنبيه.",
+  "mutedSellerBody": "الإشعارات مكتومة",
+  "activeSellerBody": "بيوصلك إشعار لما ينزّل مشروع",
+  "noFollowedMatch": "ما لقينا حدا بهالاسم",
+  "arabicName": "العربية",
+  "englishName": "English",
+  "saveAction": "حفظ",
+  "countryLabel": "الدولة",
+  "currencyOf": "العملة: {name} ({symbol})",
+  "@currencyOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "countryNote": "الأسعار والمشاريع اللي بتشوفها بتتغير حسب الدولة المختارة",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSystem": "تلقائي",
+  "preferenceSaved": "تم الحفظ",
+  "helpSearchHint": "كيف بنقدر نساعدك؟",
+  "faqTitle": "الأسئلة الشائعة",
+  "faqAuction": "السوم",
+  "faqContact": "التواصل",
+  "faqSecurity": "الأمان",
+  "faqAccount": "الحساب",
+  "faqBuying": "الشراء والتقبيل",
+  "faqEmpty": "ما لقينا جواب، تواصل معنا وبنساعدك",
+  "supportHeroTitle": "فريق إتمام جاهز يساعدك",
+  "supportHours": "متواجدين يومياً من {from} الصبح لـ {to} بالليل",
+  "@supportHours": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "liveChat": "محادثة مباشرة",
+  "avgReply": "متوسط الرد: {minutes} دقائق",
+  "@avgReply": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "emailUs": "البريد الإلكتروني",
+  "lastUpdated": "آخر تحديث: {date}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotOpen": "ما قدرنا نفتح التطبيق",
+  "supportName": "دعم إتمام",
+  "quickVerification": "توثيق الحساب",
+  "quickAuctionQuestion": "سؤال عن السوم",
+  "quickMyListing": "مشكلة بإعلاني",
+  "quickPayment": "مشكلة بالدفع",
+  "quickReport": "بلاغ",
+  "logoutTitle": "بدك تسجّل خروج؟",
+  "logoutBody": "بتقدر ترجع تدخل بأي وقت برقم جوالك وكلمة المرور.",
+  "deleteAccountTitle": "حذف الحساب نهائياً؟",
+  "deleteAccountBody": "رح تنحذف كل بياناتك وسوماتك ورسائلك ومتابعاتك، وما في طريقة ترجعها.",
+  "deleteReasonLabel": "ليش بدك تحذف حسابك؟ (اختياري)",
+  "deleteReasonHint": "اختار السبب",
+  "deleteReasonNotUseful": "ما لقيت اللي بدور عليه",
+  "deleteReasonDone": "خلصت صفقتي",
+  "deleteReasonNotifications": "إشعارات كثير",
+  "deleteReasonPrivacy": "قلقان على خصوصيتي",
+  "deleteReasonOther": "سبب ثاني",
+  "deleteAccountConfirm": "حذف الحساب نهائياً",
+  "accountDeleted": "انحذف حسابك",
+  "reportsAll": "كل البلاغات",
+  "reportStatusReview": "قيد المراجعة",
+  "reportStatusResolved": "تم الحل",
+  "reportStatusRejected": "مرفوض",
+  "reportFilterAll": "الكل",
+  "reportAboutChat": "بلاغ عن محادثة · {name}",
+  "@reportAboutChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAboutListing": "بلاغ عن إعلان · {name}",
+  "@reportAboutListing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAboutSeller": "بلاغ عن بائع · {name}",
+  "@reportAboutSeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonLine": "السبب: {reason}",
+  "@reportReasonLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reportListingLine": "إعلان رقم {number} · السبب: {reason}",
+  "@reportListingLine": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDetailsAction": "التفاصيل",
+  "noReports": "ما عندك بلاغات",
+  "noReportsBody": "لما تبلّغ عن إعلان أو بائع أو محادثة، بتتابع البلاغ من هون",
+  "reportDetailsTitle": "تفاصيل البلاغ",
+  "listingLine": "إعلان رقم {number}",
+  "@listingLine": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reportType": "نوع البلاغ",
+  "reportTypeChat": "بلاغ عن محادثة",
+  "reportTypeListing": "بلاغ عن إعلان",
+  "reportTypeSeller": "بلاغ عن بائع",
+  "reasonLabel": "السبب",
+  "sentAtLabel": "تاريخ الإرسال",
+  "whatYouWrote": "اللي كتبته",
+  "attachmentsCount": "{count, plural, =1{صورة مرفقة} =2{صورتين مرفقات} few{{count} صور مرفقات} other{{count} صورة مرفقات}}",
+  "@attachmentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportStagesTitle": "مراحل البلاغ",
+  "adminReplyTitle": "ردّ إدارة إتمام",
+  "actionTaken": "الإجراء: {action}",
+  "@actionTaken": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "wasHelpful": "كان الرد مفيد؟",
+  "helpfulYes": "آه 👍",
+  "helpfulNo": "لا 👎",
+  "thanksFeedback": "شكراً على رأيك",
+  "askSupport": "عندك سؤال؟ تواصل مع الدعم",
+  "greetingWelcome": "أهلاً وسهلاً بك 👋",
+  "verifyStepOf": "خطوة {step} من {total}",
+  "@verifyStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportCodeLabel": "رقم البلاغ {code}",
+  "@reportCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

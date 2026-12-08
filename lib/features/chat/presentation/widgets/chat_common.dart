@@ -22,6 +22,7 @@ class ChatAvatar extends StatelessWidget {
     this.ring = false,
     this.online = false,
     this.dotSize = 14,
+    this.dotColor = AppColors.online,
   });
 
   final String? url;
@@ -31,6 +32,9 @@ class ChatAvatar extends StatelessWidget {
   final bool ring;
   final bool online;
   final double dotSize;
+
+  /// أخضر بالقائمة، وبنفسجي بالتوب بار (فيجما CHD01).
+  final Color dotColor;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +68,7 @@ class ChatAvatar extends StatelessWidget {
                 width: dotSize,
                 height: dotSize,
                 decoration: BoxDecoration(
-                  color: AppColors.online,
+                  color: dotColor,
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.white, width: 2.5),
                 ),
@@ -186,7 +190,7 @@ class ChatDotsBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: AppColors.scaffold,
+      color: AppColors.chatBackground,
       child: CustomPaint(painter: const _DotsPainter(), child: child),
     );
   }

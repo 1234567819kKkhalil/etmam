@@ -1,5 +1,6 @@
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/home/domain/entities/listing_kind.dart';
+import 'package:etmam/features/profile/domain/entities/followed_seller.dart';
 import 'package:etmam/features/profile/domain/entities/seller_listing.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
 
@@ -58,6 +59,21 @@ abstract final class SellerModels {
       isFollowing: json['is_following'] as bool? ?? false,
     );
   }
+
+  /// FO01 · كرت بائع بقائمة «المتابَعين».
+  static FollowedSeller followed(Map<String, dynamic> json) => FollowedSeller(
+    id: json['id'].toString(),
+    name: json['name'] as String? ?? '',
+    avatarUrl: json['avatar'] as String?,
+    verified: json['verified'] as bool? ?? false,
+    rating: (json['rating'] as num?)?.toDouble() ?? 0,
+    activeListings: json['active_listings'] as int? ?? 0,
+    city: json['city'] as String? ?? '',
+    newListings: json['new_listings'] as int? ?? 0,
+    online: json['online'] as bool? ?? false,
+    notificationsOn: json['notify'] as bool? ?? true,
+    followedAt: DateTime.tryParse(json['followed_at'] as String? ?? '')?.toLocal() ?? DateTime.now(),
+  );
 
   static SellerListing listing(Map<String, dynamic> json) => SellerListing(
     id: json['id'].toString(),

@@ -22,7 +22,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// SD01–SD31 · تفاصيل السوم: نفس كروت المشروع، وبعد العنوان كرت «تفاصيل السوم»،
 /// والسعر بيصير «السوم الحالي» بشيب «● سوم مباشر»، وتحت «قدّم سومك» بدل الشات.
 class AuctionDetailsPage extends StatelessWidget {
-  const AuctionDetailsPage({super.key});
+  const AuctionDetailsPage({super.key, this.owner});
+
+  /// صاحب المزاد فاتحه من «طلبات المساومة» (DL02E).
+  final OwnerView? owner;
 
   Future<void> _toggleFavorite(BuildContext context) async {
     if (!ProjectActions.requireLogin(context)) return;
@@ -85,6 +88,7 @@ class AuctionDetailsPage extends StatelessWidget {
           afterHeader: [
             if (details != null) AuctionInfoCard(auction: details.auction, country: details.project.country),
           ],
+          owner: owner,
           bottomBar: details == null
               ? null
               : ProjectContactBar.forSeller(

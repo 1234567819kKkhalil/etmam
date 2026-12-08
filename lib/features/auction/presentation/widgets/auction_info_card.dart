@@ -102,7 +102,7 @@ class AuctionInfoCard extends StatelessWidget {
         children: [
           Text(l10n.auctionEndsIn, style: DetailsText.muted),
           const SizedBox(height: 14),
-          _Countdown(endsAt: auction.endsAt),
+          AuctionCountdown(endsAt: auction.endsAt),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -203,8 +203,9 @@ class AuctionInfoCard extends StatelessWidget {
 }
 
 /// أربع مربعات (يوم، ساعة، دقيقة، ثانية) بتعدّ كل ثانية، والثواني برتقالية.
-class _Countdown extends StatelessWidget {
-  const _Countdown({required this.endsAt});
+/// العدّاد بأربع مربعات (يوم · ساعة · دقيقة · ثانية) — بيستخدمه كمان «صفقاتي».
+class AuctionCountdown extends StatelessWidget {
+  const AuctionCountdown({required this.endsAt, super.key});
 
   final DateTime endsAt;
 
@@ -225,7 +226,7 @@ class _Countdown extends StatelessWidget {
           children: [
             for (final (index, (value, unit, accent)) in parts.indexed) ...[
               if (index > 0) const SizedBox(width: 8),
-              Expanded(child: _CountdownBox(value: value, unit: unit, accent: accent)),
+              Expanded(child: AuctionCountdownBox(value: value, unit: unit, accent: accent)),
             ],
           ],
         );
@@ -234,8 +235,8 @@ class _Countdown extends StatelessWidget {
   }
 }
 
-class _CountdownBox extends StatelessWidget {
-  const _CountdownBox({required this.value, required this.unit, required this.accent});
+class AuctionCountdownBox extends StatelessWidget {
+  const AuctionCountdownBox({required this.value, required this.unit, required this.accent, super.key});
 
   final String value;
   final String unit;

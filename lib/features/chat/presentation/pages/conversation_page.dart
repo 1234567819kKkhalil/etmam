@@ -85,22 +85,25 @@ class _ConversationPageState extends State<ConversationPage> {
                         onOlder: () => cubit.moveSearch(older: true),
                         onNewer: () => cubit.moveSearch(older: false),
                       )
-                    else ...[
-                      if (state.status == LoadStatus.ready && state.isFresh && conversation != null)
-                        QuickRepliesRow(
-                          replies: conversation.listing != null
-                              ? QuickReplies.aboutListing(context.l10n)
-                              : QuickReplies.general(context.l10n),
-                          onTap: (reply) => unawaited(ChatActions.send(context, reply)),
-                        ),
+                    else
                       ChatComposer(
+                        // CH02 / CHD01: الردود السريعة جوا مربع الكتابة لحد ما يبعت أول رسالة
+                        header: state.status == LoadStatus.ready && state.isFresh && conversation != null
+                            ? QuickRepliesRow(
+                                replies: conversation.user.isSupport
+                                    ? QuickReplies.support(context.l10n)
+                                    : conversation.listing != null
+                                    ? QuickReplies.aboutListing(context.l10n)
+                                    : QuickReplies.general(context.l10n),
+                                onTap: (reply) => unawaited(ChatActions.send(context, reply)),
+                              )
+                            : null,
                         enabled: state.status == LoadStatus.ready,
                         onSend: (text) => context.read<ConversationCubit>().sendText(text),
                         onAttach: () => unawaited(ChatActions.sendPhoto(context)),
                         onCamera: () => unawaited(ChatActions.sendPhoto(context, fromCamera: true)),
                         onVoice: () => ChatActions.voice(context),
                       ),
-                    ],
                   ],
                 ),
               ),
@@ -166,7 +169,8 @@ class _ConversationPageState extends State<ConversationPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (index, child) in children.indexed) ...[
-              if (index > 0) const SizedBox(height: 10),
+              // فيجما: 12 بين الرسائل بالمحادثة عن إعلان (CHD01/02)، و10 بالعادية (CH03)
+              if (index > 0) SizedBox(height: startsWithListing ? 12 : 10),
               child,
             ],
           ],

@@ -6,10 +6,20 @@ import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/widgets/placeholder_page.dart';
+import 'package:etmam/features/ads/domain/entities/my_ad.dart';
+import 'package:etmam/features/ads/presentation/cubit/my_ads_cubit.dart';
+import 'package:etmam/features/ads/presentation/pages/my_ad_details_page.dart';
 import 'package:etmam/features/auction/domain/entities/auction.dart';
+import 'package:etmam/features/auction/domain/entities/deals.dart';
 import 'package:etmam/features/auction/presentation/cubit/auction_details_cubit.dart';
+import 'package:etmam/features/auction/presentation/cubit/deals_cubits.dart';
+import 'package:etmam/features/auction/presentation/pages/accepted_bid_page.dart';
+import 'package:etmam/features/auction/presentation/pages/auction_bids_page.dart';
 import 'package:etmam/features/auction/presentation/pages/auction_details_page.dart';
+import 'package:etmam/features/auction/presentation/pages/deals_page.dart';
+import 'package:etmam/features/auction/presentation/pages/my_bid_details_page.dart';
 import 'package:etmam/features/auction/presentation/widgets/auction_card_extras.dart';
+import 'package:etmam/features/auction/presentation/widgets/my_auction_owner.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
@@ -46,11 +56,35 @@ import 'package:etmam/features/notifications/presentation/cubit/notifications_cu
 import 'package:etmam/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:etmam/features/onboarding/presentation/pages/splash_page.dart';
 import 'package:etmam/features/onboarding/presentation/pages/welcome_page.dart';
+import 'package:etmam/features/profile/domain/entities/account.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
+import 'package:etmam/features/profile/domain/entities/support.dart';
+import 'package:etmam/features/profile/presentation/cubit/account_cubit.dart';
+import 'package:etmam/features/profile/presentation/cubit/account_forms_cubits.dart';
+import 'package:etmam/features/profile/presentation/cubit/following_cubit.dart';
+import 'package:etmam/features/profile/presentation/cubit/notification_settings_cubit.dart';
 import 'package:etmam/features/profile/presentation/cubit/seller_listings_cubit.dart';
 import 'package:etmam/features/profile/presentation/cubit/seller_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/cubit/support_cubits.dart';
+import 'package:etmam/features/profile/presentation/cubit/verification_cubits.dart';
+import 'package:etmam/features/profile/presentation/pages/account_page.dart';
+import 'package:etmam/features/profile/presentation/pages/change_phone_page.dart';
+import 'package:etmam/features/profile/presentation/pages/contact_legal_pages.dart';
+import 'package:etmam/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:etmam/features/profile/presentation/pages/following_page.dart';
+import 'package:etmam/features/profile/presentation/pages/help_center_page.dart';
+import 'package:etmam/features/profile/presentation/pages/identity_upload_page.dart';
+import 'package:etmam/features/profile/presentation/pages/muted_sellers_page.dart';
+import 'package:etmam/features/profile/presentation/pages/my_reports_page.dart';
+import 'package:etmam/features/profile/presentation/pages/notification_settings_page.dart';
+import 'package:etmam/features/profile/presentation/pages/preferences_pages.dart';
+import 'package:etmam/features/profile/presentation/pages/report_details_page.dart';
+import 'package:etmam/features/profile/presentation/pages/security_page.dart';
+import 'package:etmam/features/profile/presentation/pages/selfie_page.dart';
 import 'package:etmam/features/profile/presentation/pages/seller_listings_page.dart';
 import 'package:etmam/features/profile/presentation/pages/seller_profile_page.dart';
+import 'package:etmam/features/profile/presentation/pages/verification_page.dart';
+import 'package:etmam/features/profile/presentation/pages/verification_sent_page.dart';
 import 'package:etmam/features/projects/domain/entities/sale_project.dart';
 import 'package:etmam/features/projects/presentation/cubit/project_details_cubit.dart';
 import 'package:etmam/features/projects/presentation/cubit/projects_cubit.dart';
@@ -181,7 +215,48 @@ abstract final class AppRouter {
             ],
           ),
           StatefulShellBranch(
-            routes: [_placeholder(AppRoutes.deals, (l10n) => l10n.myDeals)],
+            routes: [
+              GoRoute(
+                path: AppRoutes.deals,
+                pageBuilder: (context, state) => _dissolve(
+                  state,
+                  MultiBlocProvider(
+                    providers: [
+                      BlocProvider(
+                        create: (_) {
+                          final cubit = getIt<DealsCubit>();
+                          unawaited(cubit.loadSummary());
+                          return cubit;
+                        },
+                      ),
+                      BlocProvider(
+                        create: (_) {
+                          final cubit = getIt<MyBidsCubit>();
+                          unawaited(cubit.load());
+                          return cubit;
+                        },
+                      ),
+                      BlocProvider(
+                        create: (_) {
+                          final cubit = getIt<MyAuctionsCubit>();
+                          unawaited(cubit.load());
+                          return cubit;
+                        },
+                      ),
+                      BlocProvider(
+                        create: (_) {
+                          final cubit = getIt<MyAdsCubit>();
+                          unawaited(cubit.load());
+                          return cubit;
+                        },
+                      ),
+                    ],
+                    child: const DealsPage(),
+                  ),
+                  milliseconds: 300,
+                ),
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [
@@ -203,7 +278,23 @@ abstract final class AppRouter {
             ],
           ),
           StatefulShellBranch(
-            routes: [_placeholder(AppRoutes.profile, (l10n) => l10n.profile)],
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                pageBuilder: (context, state) => _dissolve(
+                  state,
+                  BlocProvider(
+                    create: (_) {
+                      final cubit = getIt<AccountCubit>();
+                      unawaited(cubit.load());
+                      return cubit;
+                    },
+                    child: const AccountPage(),
+                  ),
+                  milliseconds: 300,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -538,6 +629,332 @@ abstract final class AppRouter {
             },
           ),
         ],
+      ),
+
+      // ---------- المتابَعين (FO01–FO04) ----------
+      GoRoute(
+        path: AppRoutes.following,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<FollowingCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const FollowingPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+
+      // ---------- صفقاتي (DL01-5، DL02C، DL02E، DL03-6 ← DL03-13) ----------
+      GoRoute(
+        path: '${AppRoutes.myBid}/:id',
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<MyBidDetailsCubit>(param1: state.pathParameters['id']);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const MyBidDetailsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.auctionBidsBase}/:id',
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<AuctionBidsCubit>(param1: state.pathParameters['id']);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const AuctionBidsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.acceptedBid,
+        redirect: (context, state) => state.extra is AcceptedBid ? null : AppRoutes.deals,
+        pageBuilder: (context, state) =>
+            _dissolve(state, AcceptedBidPage(accepted: state.extra! as AcceptedBid), milliseconds: 300),
+      ),
+      GoRoute(
+        path: '${AppRoutes.myAuctionBase}/:id',
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return _dissolve(
+            state,
+            BlocProvider(
+              create: (_) {
+                final cubit = getIt<AuctionDetailsCubit>(param1: id);
+                unawaited(cubit.load());
+                return cubit;
+              },
+              child: Builder(builder: (context) => AuctionDetailsPage(owner: myAuctionOwnerView(context, id))),
+            ),
+            milliseconds: 300,
+          );
+        },
+      ),
+      GoRoute(
+        path: '${AppRoutes.myAdBase}/:id',
+        redirect: (context, state) => state.extra is MyAd ? null : AppRoutes.deals,
+        pageBuilder: (context, state) {
+          final ad = state.extra! as MyAd;
+          return _dissolve(
+            state,
+            MultiBlocProvider(
+              providers: [
+                BlocProvider(create: (_) => getIt<MyAdCubit>(param1: ad)),
+                if (ad.isRent)
+                  BlocProvider(
+                    create: (_) {
+                      final cubit = getIt<RentalDetailsCubit>(param1: ad.id);
+                      unawaited(cubit.load());
+                      return cubit;
+                    },
+                  )
+                else
+                  BlocProvider(
+                    create: (_) {
+                      final cubit = getIt<ProjectDetailsCubit>(param1: ad.id);
+                      unawaited(cubit.load());
+                      return cubit;
+                    },
+                  ),
+              ],
+              child: const MyAdDetailsPage(),
+            ),
+            milliseconds: 300,
+          );
+        },
+      ),
+
+      // ---------- الإعدادات · حسابي (ST02–ST19) ----------
+      // ST02
+      GoRoute(
+        path: AppRoutes.personalInfo,
+        redirect: (context, state) => state.extra is MyAccount ? null : AppRoutes.profile,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) => getIt<EditProfileCubit>(param1: state.extra! as MyAccount),
+            child: const EditProfilePage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      // ST03 / ST17
+      GoRoute(
+        path: AppRoutes.changePhone,
+        redirect: (context, state) => state.extra is MyAccount ? null : AppRoutes.profile,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) => getIt<PhoneChangeCubit>(),
+            child: ChangePhonePage(account: state.extra! as MyAccount),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      // ST04 / ST16
+      GoRoute(
+        path: AppRoutes.security,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<SecurityCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const SecurityPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      // ST05 ← ST05-3
+      GoRoute(
+        path: AppRoutes.verification,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<LoadCubit<AccountVerification>>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: VerificationPage(
+              initial: state.extra is AccountVerification
+                  ? state.extra! as AccountVerification
+                  : const AccountVerification(),
+            ),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.identityUpload,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(create: (_) => getIt<IdentityUploadCubit>(), child: const IdentityUploadPage()),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.selfie,
+        pageBuilder: (context, state) => _slideUp(
+          state,
+          BlocProvider(create: (_) => getIt<SelfieCubit>(), child: const SelfiePage()),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.verificationSent,
+        redirect: (context, state) => state.extra is AccountVerification ? null : AppRoutes.verification,
+        pageBuilder: (context, state) => _dissolve(state, VerificationSentPage(verification: state.extra! as AccountVerification)),
+      ),
+      // ST06 / ST06B
+      GoRoute(
+        path: AppRoutes.notificationSettings,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<NotificationSettingsCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const NotificationSettingsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.mutedSellers,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<FollowingCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const MutedSellersPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      // ST07 ← ST09
+      GoRoute(
+        path: AppRoutes.languageSettings,
+        pageBuilder: (context, state) => _dissolve(state, const LanguagePage(), milliseconds: 300),
+      ),
+      GoRoute(
+        path: AppRoutes.countrySettings,
+        pageBuilder: (context, state) => _dissolve(state, const CountrySettingsPage(), milliseconds: 300),
+      ),
+      GoRoute(
+        path: AppRoutes.appearanceSettings,
+        pageBuilder: (context, state) => _dissolve(state, const AppearancePage(), milliseconds: 300),
+      ),
+      // ST10 ← ST12
+      GoRoute(
+        path: AppRoutes.helpCenter,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<HelpCenterCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const HelpCenterPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.contactUs,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<LoadCubit<SupportContact>>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const ContactUsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.legalTerms,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<LoadCubit<LegalDocument>>(param1: LegalDocumentType.terms);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const LegalPage(type: LegalDocumentType.terms),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.legalPrivacy,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<LoadCubit<LegalDocument>>(param1: LegalDocumentType.privacy);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const LegalPage(type: LegalDocumentType.privacy),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      // ST18 / ST19
+      GoRoute(
+        path: AppRoutes.myReports,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<ReportsCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const MyReportsPage(),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.myReports}/:id',
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<ReportDetailsCubit>(param1: state.pathParameters['id']);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const ReportDetailsPage(),
+          ),
+          milliseconds: 300,
+        ),
       ),
 
       // ---------- الإشعارات (NT01–NT02) ----------

@@ -14,6 +14,7 @@ void showEtmamToast(
   required String title,
   String? subtitle,
   String icon = AppIcons.check,
+  Color iconColor = AppColors.verifiedBadge,
   String? actionLabel,
   VoidCallback? onAction,
   Duration duration = const Duration(seconds: 4),
@@ -30,6 +31,7 @@ void showEtmamToast(
         title: title,
         subtitle: subtitle,
         icon: icon,
+        iconColor: iconColor,
         actionLabel: actionLabel,
         onAction: onAction == null
             ? null
@@ -136,11 +138,21 @@ class _ToastHostState extends State<_ToastHost> with SingleTickerProviderStateMi
 }
 
 class _Toast extends StatelessWidget {
-  const _Toast({required this.title, required this.icon, this.subtitle, this.actionLabel, this.onAction});
+  const _Toast({
+    required this.title,
+    required this.icon,
+    required this.iconColor,
+    this.subtitle,
+    this.actionLabel,
+    this.onAction,
+  });
 
   final String title;
   final String? subtitle;
   final String icon;
+
+  /// مربع الأيقونة: بنفسجي (تم)، أو برتقالي (ST17 «أرسلنا رمز التحقق»).
+  final Color iconColor;
   final String? actionLabel;
   final VoidCallback? onAction;
 
@@ -166,7 +178,7 @@ class _Toast extends StatelessWidget {
                 width: 40,
                 height: 40,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: AppColors.verifiedBadge, borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(color: iconColor, borderRadius: BorderRadius.circular(14)),
                 child: AppIcon(icon, size: 20, color: AppColors.white),
               ),
               const SizedBox(width: 12),

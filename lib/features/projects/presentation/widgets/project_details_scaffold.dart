@@ -113,6 +113,15 @@ class DetailsScaffold extends StatelessWidget {
   }
 }
 
+/// صفحة التفاصيل لصاحب الإعلان (DL03-6 ← DL03-13 و DL02E): كروت الإدارة ([panel]) بدل كرت البائع،
+/// بدون «الإبلاغ عن الإعلان»، و[bottomBar] بدل شريط التواصل.
+class OwnerView {
+  const OwnerView({required this.panel, required this.bottomBar});
+
+  final List<Widget> panel;
+  final Widget bottomBar;
+}
+
 /// D01–D31 و SD01–SD31: نفس [DetailsScaffold] بكروت المشروع.
 /// السوم بيضيف كرته بعد العنوان وبيغيّر الشريط والسعر.
 class ProjectDetailsScaffold extends StatelessWidget {
@@ -132,9 +141,13 @@ class ProjectDetailsScaffold extends StatelessWidget {
     this.afterHeader = const [],
     this.bottomBar,
     this.galleryOverlay,
+    this.owner,
   });
 
   final ProjectDetails? project;
+
+  /// صاحب الإعلان فاتح إعلانه.
+  final OwnerView? owner;
 
   /// فوق المعرض (ختم «تم البيع» بالمشاريع المباعة).
   final Widget? galleryOverlay;
@@ -174,7 +187,8 @@ class ProjectDetailsScaffold extends StatelessWidget {
       cards: project == null ? null : _projectCards(context, project),
       bottomBar: project == null
           ? null
-          : bottomBar ??
+          : owner?.bottomBar ??
+                bottomBar ??
                 ProjectContactBar.forSeller(
                   project.seller,
                   title: project.title,
@@ -193,12 +207,16 @@ class ProjectDetailsScaffold extends StatelessWidget {
   List<Widget> _projectCards(BuildContext context, ProjectDetails project) {
     final rent = project.rent;
     final reason = project.saleReason;
+    final owner = this.owner;
     return [
-      SellerCard(
-        seller: project.seller,
-        onChat: () => ProjectActions.chat(context, project.seller, listing: _chatListing(context, project)),
-        onProfile: () => ProjectActions.openSellerProfile(context, project.seller),
-      ),
+      if (owner != null)
+        ...owner.panel
+      else
+        SellerCard(
+          seller: project.seller,
+          onChat: () => ProjectActions.chat(context, project.seller, listing: _chatListing(context, project)),
+          onProfile: () => ProjectActions.openSellerProfile(context, project.seller),
+        ),
       header ?? ProjectHeaderCard(project: project),
       ...afterHeader,
       if (project.stats.isNotEmpty) StatsCard(title: project.statsTitle, stats: project.stats),
@@ -222,7 +240,7 @@ class ProjectDetailsScaffold extends StatelessWidget {
           longitude: project.longitude,
         ),
       ),
-      ReportAdButton(onTap: () => ProjectActions.report(context, onReport)),
+      if (owner == null) ReportAdButton(onTap: () => ProjectActions.report(context, onReport)),
     ];
   }
 }

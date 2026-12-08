@@ -15,10 +15,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// نفس الصفحة لكل الأقسام، والكروت بتطلع حسب الداتا
 /// (مثلاً الرخص التجارية ما إلها كرت إيجار، والمنصات بتعرض الاستضافة بداله).
 class ProjectDetailsPage extends StatelessWidget {
-  const ProjectDetailsPage({super.key, this.sold = false});
+  const ProjectDetailsPage({super.key, this.sold = false, this.owner});
 
   /// المشاريع المباعة: ختم «تم البيع» على المعرض.
   final bool sold;
+
+  /// صاحب الإعلان فاتحه من «إعلاناتي» (DL03-6 ← DL03-10).
+  final OwnerView? owner;
 
   Future<void> _toggleFavorite(BuildContext context) async {
     if (!ProjectActions.requireLogin(context)) return;
@@ -54,6 +57,7 @@ class ProjectDetailsPage extends StatelessWidget {
           ),
           onReport: cubit.report,
           galleryOverlay: sold ? const SoldGalleryOverlay() : null,
+          owner: owner,
         );
       },
     );

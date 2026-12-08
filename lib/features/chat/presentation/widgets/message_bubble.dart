@@ -78,14 +78,6 @@ class MessageBubble extends StatelessWidget {
                 ),
               ),
             ),
-          if (message.autoWelcome)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                context.l10n.autoWelcomeAt(ArabicDate.time(message.sentAt)),
-                style: ChatText.meta,
-              ),
-            ),
         ],
       ),
     );
@@ -99,17 +91,16 @@ class MessageBubble extends StatelessWidget {
     bottomEnd: Radius.circular(mine ? 20 : 6),
   );
 
+  /// فيجما: الصادرة تدرّج أفقي (#7833C7 ← #4B0F8C)، والواردة بيضا بظل خفيف (0 3 10، 6%).
+  static const LinearGradient _mineGradient = LinearGradient(
+    colors: [AppColors.primaryGradientStart, AppColors.primary],
+  );
+
   static BoxDecoration decoration({required bool mine}) => BoxDecoration(
-    gradient: mine ? AppColors.bubbleGradient : null,
+    gradient: mine ? _mineGradient : null,
     color: mine ? null : AppColors.white,
     borderRadius: _radius(mine),
-    boxShadow: [
-      BoxShadow(
-        color: mine ? AppColors.primary.withValues(alpha: 0.18) : AppColors.cardShadow,
-        blurRadius: 12,
-        offset: const Offset(0, 4),
-      ),
-    ],
+    boxShadow: mine ? null : const [BoxShadow(color: AppColors.softShadow, blurRadius: 10, offset: Offset(0, 3))],
   );
 }
 
@@ -157,7 +148,8 @@ class _TextBubble extends StatelessWidget {
     final style = ChatText.body.copyWith(color: mine ? AppColors.white : AppColors.ink);
     return Container(
       constraints: const BoxConstraints(maxWidth: MessageBubble.maxWidth + 28),
-      padding: EdgeInsets.fromLTRB(14, listing == null ? 10 : 8, 14, 8),
+      // ترحيب الإعلان (CHD01) حشوته 12، والعادي 10
+      padding: EdgeInsets.fromLTRB(14, listing != null ? 8 : (message.autoWelcome ? 12 : 10), 14, message.autoWelcome ? 12 : 8),
       decoration: MessageBubble.decoration(mine: mine),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -169,7 +161,10 @@ class _TextBubble extends StatelessWidget {
           ],
           if (message.text.isNotEmpty) Text.rich(_highlighted(message.text, highlight, style, mine), style: style),
           const SizedBox(height: 4),
-          Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
+          if (message.autoWelcome)
+            Text(context.l10n.autoWelcomeAt(ArabicDate.time(message.sentAt)), style: ChatText.meta)
+          else
+            Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
         ],
       ),
     );
@@ -259,7 +254,8 @@ class _SharedListing extends StatelessWidget {
   }
 }
 
-/// CHD01 · أول رسالة عن إعلان: كرت بنفسجي 260، صورة 244×130، القسم والرقم، العنوان، الموقع، السعر و«عرض الإعلان».
+/// CHD01 · أول رسالة عن إعلان: كرت بنفسجي 260 (حشوة 8 ومسافة 8)، صورة 244×130 عليها «مطاعم · #5732»،
+/// العنوان 14، المكان 11.5، السعر 18 ExtraBold وجنبه اسم العملة، «عرض الإعلان»، والرسالة 13.5.
 class _ListingCardBubble extends StatelessWidget {
   const _ListingCardBubble({required this.message, required this.onOpen});
 
@@ -269,9 +265,8 @@ class _ListingCardBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final listing = message.listing!;
-    final l10n = context.l10n;
     final price = listing.price;
-    final onBrand = AppTextStyles.bodySm.copyWith(color: AppColors.white);
+    final muted = AppTextStyles.tinyMedium.copyWith(fontSize: 11.5, color: AppColors.onBrandMuted, height: 1.2);
     return Container(
       width: 260,
       padding: const EdgeInsets.all(8),
@@ -292,14 +287,16 @@ class _ListingCardBubble extends StatelessWidget {
                     top: 8,
                     start: 8,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.shade.withValues(alpha: 0.55),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(999)),
                       child: Text(
                         [if (listing.categoryLabel.isNotEmpty) listing.categoryLabel, '#${listing.number}'].join(' · '),
-                        style: AppTextStyles.tinyMedium.copyWith(color: AppColors.white, height: 1.2),
+                        style: AppTextStyles.tiny.copyWith(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                   ),
@@ -307,8 +304,9 @@ class _ListingCardBubble extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
           Padding(
-            padding: const EdgeInsets.fromLTRB(6, 10, 6, 0),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -316,70 +314,65 @@ class _ListingCardBubble extends StatelessWidget {
                   listing.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.title.copyWith(fontSize: 14, color: AppColors.white),
+                  style: AppTextStyles.title.copyWith(fontSize: 14, color: AppColors.white, height: 1.2),
                 ),
                 if (listing.location.isNotEmpty) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
+                  Text(listing.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+                ],
+                if (price != null) ...[
+                  const SizedBox(height: 3),
                   Row(
                     children: [
-                      const AppIcon(AppIcons.mapPin, size: 13, color: AppColors.onBrandMuted),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          listing.location,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.tiny.copyWith(fontSize: 11.5, color: AppColors.onBrandMuted),
-                        ),
+                      Text(
+                        CurrencyFormatter.digits(price, listing.country),
+                        style: AppTextStyles.h3.copyWith(fontWeight: FontWeight.w800, color: AppColors.white, height: 1.2),
                       ),
+                      const SizedBox(width: 6),
+                      Text(listing.country.currencyNameAr, style: muted),
                     ],
                   ),
                 ],
-                if (price != null) ...[
-                  const SizedBox(height: 8),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: CurrencyFormatter.digits(price, listing.country),
-                          style: AppTextStyles.h3.copyWith(fontWeight: FontWeight.w800, color: AppColors.white),
-                        ),
-                        TextSpan(
-                          text: ' ${listing.country.currencySymbol}',
-                          style: AppTextStyles.captionMedium.copyWith(color: AppColors.onBrandMuted),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 10),
-                Material(
-                  color: AppColors.white.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(12),
-                  child: InkWell(
-                    onTap: onOpen,
-                    borderRadius: BorderRadius.circular(12),
-                    child: SizedBox(
-                      height: 38,
-                      width: double.infinity,
-                      child: Center(
-                        child: Text(
-                          l10n.viewListingAction,
-                          style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.white),
-                        ),
-                      ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Material(
+            color: AppColors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              onTap: onOpen,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                child: Center(
+                  child: Text(
+                    context.l10n.viewListingAction,
+                    style: AppTextStyles.labelMd.copyWith(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.white,
+                      height: 1.2,
                     ),
                   ),
                 ),
-                if (message.text.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(message.text, style: onBrand.copyWith(fontSize: 13.5, height: 20 / 13.5)),
-                ],
-                const SizedBox(height: 6),
-                Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
-                const SizedBox(height: 2),
-              ],
+              ),
             ),
+          ),
+          if (message.text.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Text(
+                message.text,
+                style: AppTextStyles.bodySm.copyWith(fontSize: 13.5, color: AppColors.white, height: 1.2),
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 6),
+            child: Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
           ),
         ],
       ),

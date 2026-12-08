@@ -62,6 +62,26 @@ abstract final class AppIcons {
   static const String settings = '$_path/settings.svg';
   static const String trophy = '$_path/trophy.svg';
 
+  // المتابَعين (FO01–FO04)
+  static const String users = '$_path/users.svg';
+
+  // صفقاتي (DL01–DL04)
+  static const String arrowUp = '$_path/arrow_up.svg';
+  static const String chevronLeft = '$_path/chevron_left.svg';
+  static const String chevronRight = '$_path/chevron_right.svg';
+
+  // الإعدادات · حسابي (ST01–ST19)
+  static const String edit = '$_path/edit.svg';
+  static const String globe = '$_path/globe.svg';
+  static const String moon = '$_path/moon.svg';
+  static const String sun = '$_path/sun.svg';
+  static const String contrast = '$_path/contrast.svg';
+  static const String helpCircle = '$_path/help_circle.svg';
+  static const String logOut = '$_path/log_out.svg';
+  static const String idCard = '$_path/id_card.svg';
+  static const String laptop = '$_path/laptop.svg';
+  static const String thumbsUp = '$_path/thumbs_up.svg';
+
   // الرئيسية والبوتم نفيجيشن والستوري
   static const String bell = '$_path/bell.svg';
   static const String mapPin = '$_path/map_pin.svg';

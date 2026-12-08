@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
+import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
@@ -80,7 +81,13 @@ class ConversationTopBar extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   child: Row(
                     children: [
-                      ChatAvatar(url: user?.avatarUrl, size: 44, online: user?.online ?? false, dotSize: 12),
+                      ChatAvatar(
+                        url: user?.avatarUrl,
+                        size: 44,
+                        online: user?.online ?? false,
+                        dotSize: 11.5,
+                        dotColor: AppColors.verifiedBadge,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -135,7 +142,8 @@ class ConversationTopBar extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: AppTextStyles.caption.copyWith(
-                                        color: (user?.online ?? false) ? AppColors.online : AppColors.textMuted,
+                                        fontWeight: FontWeight.w500,
+                                        color: (user?.online ?? false) ? AppColors.verifiedBadge : AppColors.textMuted,
                                       ),
                                     ),
                             ),
@@ -148,7 +156,7 @@ class ConversationTopBar extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            ChatCircleButton(icon: AppIcons.phone, tooltip: l10n.callUser, onTap: onCall),
+            ChatCircleButton(icon: AppIcons.phone, tooltip: l10n.callUser, onTap: onCall, iconSize: 18),
             const SizedBox(width: 8),
             ChatCircleButton(icon: AppIcons.more, tooltip: l10n.more, onTap: onMore),
           ],
@@ -281,6 +289,7 @@ class ChatComposer extends StatefulWidget {
     required this.onVoice,
     super.key,
     this.enabled = true,
+    this.header,
   });
 
   /// بيرجع true إذا انبعتت (عشان نفضّي الحقل).
@@ -289,6 +298,9 @@ class ChatComposer extends StatefulWidget {
   final VoidCallback onCamera;
   final VoidCallback onVoice;
   final bool enabled;
+
+  /// فوق سطر الإدخال جوا نفس المربع (الردود السريعة، CHD01)، والمسافة بينهم 10.
+  final Widget? header;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -327,66 +339,77 @@ class _ChatComposerState extends State<ChatComposer> {
       decoration: BoxDecoration(
         color: AppColors.white.withValues(alpha: 0.96),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: const [BoxShadow(color: AppColors.cardShadow, blurRadius: 18, offset: Offset(0, -4))],
+        boxShadow: const [BoxShadow(color: AppColors.composerShadow, blurRadius: 20, offset: Offset(0, -6))],
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ChatCircleButton(
-            icon: AppIcons.plus,
-            tooltip: l10n.attachPhoto,
-            size: 48,
-            iconSize: 22,
-            onTap: widget.enabled ? widget.onAttach : null,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(24)),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      enabled: widget.enabled,
-                      minLines: 1,
-                      maxLines: 5,
-                      textInputAction: TextInputAction.newline,
-                      keyboardType: TextInputType.multiline,
-                      cursorColor: AppColors.primary,
-                      style: AppTextStyles.bodyMd.copyWith(color: AppColors.ink, height: 20 / 14),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        border: InputBorder.none,
-                        hintText: l10n.messageHint,
-                        hintStyle: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w500, color: AppColors.textMuted),
-                        contentPadding: const EdgeInsetsDirectional.fromSTEB(18, 14, 8, 14),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: widget.enabled ? widget.onCamera : null,
-                    tooltip: l10n.photoMessage,
-                    icon: const AppIcon(AppIcons.camera, size: 20, color: AppColors.textMuted),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          _SendButton(
-            sending: _hasText,
-            tooltip: _hasText ? l10n.sendMessage : l10n.voiceMessage,
-            onTap: !widget.enabled
-                ? null
-                : _hasText
-                ? () => unawaited(_send())
-                : widget.onVoice,
-          ),
+          if (widget.header case final header?) ...[header, const SizedBox(height: 10)],
+          _inputRow(l10n),
         ],
       ),
+    );
+  }
+
+  Widget _inputRow(AppLocalizations l10n) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        ChatCircleButton(
+          icon: AppIcons.plus,
+          tooltip: l10n.attachPhoto,
+          size: 48,
+          iconSize: 22,
+          onTap: widget.enabled ? widget.onAttach : null,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(24)),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    enabled: widget.enabled,
+                    minLines: 1,
+                    maxLines: 5,
+                    textInputAction: TextInputAction.newline,
+                    keyboardType: TextInputType.multiline,
+                    cursorColor: AppColors.primary,
+                    style: AppTextStyles.bodyMd.copyWith(color: AppColors.ink, height: 20 / 14),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      border: InputBorder.none,
+                      hintText: l10n.messageHint,
+                      hintStyle: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w500, color: AppColors.textMuted),
+                      contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 14, 8, 14),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: widget.enabled ? widget.onCamera : null,
+                  tooltip: l10n.photoMessage,
+                  icon: const AppIcon(AppIcons.camera, size: 20, color: AppColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        _SendButton(
+          sending: _hasText,
+          tooltip: _hasText ? l10n.sendMessage : l10n.voiceMessage,
+          onTap: !widget.enabled
+              ? null
+              : _hasText
+              ? () => unawaited(_send())
+              : widget.onVoice,
+        ),
+      ],
     );
   }
 }
@@ -421,7 +444,7 @@ class _SendButton extends StatelessWidget {
             child: AppIcon(
               sending ? AppIcons.send : AppIcons.mic,
               key: ValueKey(sending),
-              size: 20,
+              size: 22,
               color: AppColors.white,
             ),
           ),

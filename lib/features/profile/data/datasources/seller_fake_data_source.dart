@@ -3,6 +3,7 @@ import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/network/paginated.dart';
 import 'package:etmam/features/home/domain/entities/listing_kind.dart';
 import 'package:etmam/features/profile/data/datasources/seller_remote_data_source.dart';
+import 'package:etmam/features/profile/domain/entities/followed_seller.dart';
 import 'package:etmam/features/profile/domain/entities/seller_feedback.dart';
 import 'package:etmam/features/profile/domain/entities/seller_listing.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
@@ -17,8 +18,11 @@ class SellerFakeDataSource implements SellerRemoteDataSource {
   final DateTime Function() _clock;
   final Duration _latency;
 
-  /// المتابعة بتنحفظ هون عشان ترجع صح لما يفتح البروفايل مرة تانية.
-  final Set<String> _following = {};
+  /// المتابَعين (FO01) بتنحفظ هون عشان ترجع صح لما يفتح البروفايل أو القائمة مرة تانية.
+  late final Map<String, FollowedSeller> _following = {for (final seller in _seedFollowing()) seller.id: seller};
+
+  /// اللي ألغى متابعتهم، عشان «تراجع» يرجّعهم بنفس بياناتهم.
+  final Map<String, FollowedSeller> _unfollowed = {};
   final List<SellerReview> _addedReviews = [];
   int _reportCounter = 20841;
 
@@ -29,6 +33,10 @@ class SellerFakeDataSource implements SellerRemoteDataSource {
     abuFaisalId: (name: 'أبو فيصل', slug: 'abufaisal', avatar: DemoImages.avatarSaeed),
     'u-503': (name: 'سارة القحطاني', slug: 'sara.q', avatar: DemoImages.financierSara),
     'u-506': (name: 'سعود الحربي', slug: 'saud.h', avatar: DemoImages.financierAbdulaziz),
+    'u-507': (name: 'فهد العتيبي', slug: 'fahad.o', avatar: DemoImages.avatarFahad),
+    'u-510': (name: 'عقارات الملقا', slug: 'malqa.re', avatar: DemoImages.avatarAbdullah),
+    'u-511': (name: 'ماجد الشهري', slug: 'majed.sh', avatar: DemoImages.avatarKhaled),
+    'u-512': (name: 'أم ريم', slug: 'umreem', avatar: DemoImages.avatarSara),
   };
 
   @override
@@ -61,7 +69,7 @@ class SellerFakeDataSource implements SellerRemoteDataSource {
       ),
       reviews: [...added, ..._reviews()].take(2).toList(),
       rateableDeal: const RateableDeal(id: 'p-5732', title: 'مطعم مشويات جاهز للبيع', number: 5732),
-      isFollowing: _following.contains(id),
+      isFollowing: _following.containsKey(id),
     );
   }
 
@@ -106,10 +114,127 @@ class SellerFakeDataSource implements SellerRemoteDataSource {
   Future<void> setFollowing(String sellerId, {required bool following}) async {
     await Future<void>.delayed(_latency ~/ 2);
     if (following) {
-      _following.add(sellerId);
-    } else {
-      _following.remove(sellerId);
+      _following[sellerId] = _unfollowed.remove(sellerId) ?? _newFollow(sellerId);
+    } else if (_following.remove(sellerId) case final removed?) {
+      _unfollowed[sellerId] = removed;
     }
+  }
+
+  @override
+  Future<List<FollowedSeller>> getFollowing({FollowingSort sort = FollowingSort.newest, String query = ''}) async {
+    await Future<void>.delayed(_latency);
+    final term = query.trim();
+    final items = [
+      for (final seller in _following.values)
+        if (term.isEmpty || seller.name.contains(term) || seller.city.contains(term)) seller,
+    ];
+    switch (sort) {
+      case FollowingSort.newest:
+        items.sort((a, b) => b.followedAt.compareTo(a.followedAt));
+      case FollowingSort.hasNew:
+        items.sort((a, b) => b.newListings.compareTo(a.newListings));
+      case FollowingSort.topRated:
+        items.sort((a, b) => b.rating.compareTo(a.rating));
+    }
+    return items;
+  }
+
+  @override
+  Future<void> setFollowNotifications(String sellerId, {required bool enabled}) async {
+    await Future<void>.delayed(_latency ~/ 3);
+    final seller = _following[sellerId];
+    if (seller != null) _following[sellerId] = seller.copyWith(notificationsOn: enabled);
+  }
+
+  /// متابعة جديدة من البروفايل: بياخد الاسم والصورة من [_sellers].
+  FollowedSeller _newFollow(String id) {
+    final seller = _sellers[id] ?? _sellers[abuFaisalId]!;
+    return FollowedSeller(
+      id: id,
+      name: seller.name,
+      avatarUrl: seller.avatar,
+      verified: true,
+      rating: 4.8,
+      activeListings: 14,
+      city: 'الرياض',
+      followedAt: _clock(),
+    );
+  }
+
+  /// FO01 · نفس الترتيب والأرقام اللي بفيجما (الأحدث متابعة أول).
+  List<FollowedSeller> _seedFollowing() {
+    final now = _clock();
+    DateTime daysAgo(int days) => now.subtract(Duration(days: days));
+    return [
+      FollowedSeller(
+        id: abuFaisalId,
+        name: 'أبو فيصل',
+        avatarUrl: DemoImages.avatarSaeed,
+        verified: true,
+        rating: 4.8,
+        activeListings: 12,
+        city: 'الرياض',
+        newListings: 2,
+        online: true,
+        followedAt: daysAgo(2),
+      ),
+      FollowedSeller(
+        id: 'u-503',
+        name: 'سارة القحطاني',
+        avatarUrl: DemoImages.financierSara,
+        verified: true,
+        rating: 4.9,
+        activeListings: 6,
+        city: 'الرياض',
+        newListings: 1,
+        online: true,
+        followedAt: daysAgo(5),
+      ),
+      FollowedSeller(
+        id: 'u-511',
+        name: 'ماجد الشهري',
+        avatarUrl: DemoImages.avatarKhaled,
+        verified: true,
+        rating: 4.6,
+        activeListings: 9,
+        city: 'الرياض',
+        // ST06B: مكتوم
+        notificationsOn: false,
+        followedAt: daysAgo(9),
+      ),
+      FollowedSeller(
+        id: 'u-510',
+        name: 'عقارات الملقا',
+        avatarUrl: DemoImages.avatarAbdullah,
+        verified: true,
+        rating: 4.7,
+        activeListings: 24,
+        city: 'الرياض',
+        // ST06B: مكتوم
+        notificationsOn: false,
+        followedAt: daysAgo(14),
+      ),
+      FollowedSeller(
+        id: 'u-507',
+        name: 'فهد العتيبي',
+        avatarUrl: DemoImages.avatarFahad,
+        verified: true,
+        rating: 4.5,
+        activeListings: 4,
+        city: 'الكويت',
+        followedAt: daysAgo(21),
+      ),
+      FollowedSeller(
+        id: 'u-512',
+        name: 'أم ريم',
+        avatarUrl: DemoImages.avatarSara,
+        verified: true,
+        rating: 4.4,
+        activeListings: 3,
+        city: 'جدة',
+        followedAt: daysAgo(30),
+      ),
+    ];
   }
 
   @override

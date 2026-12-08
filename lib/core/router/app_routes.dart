@@ -47,8 +47,54 @@ abstract final class AppRoutes {
   /// بروفايل البائع (SP01): /seller/:id، وكل إعلاناته (SP02): /seller/:id/listings?kind=sold
   static const String seller = '/seller';
 
+  /// المتابَعين (FO01–FO04).
+  static const String following = '/following';
+
   /// محادثة مع مستخدم (CH03): /chat/:userId (والإعلان اللي فتحها كـ extra)، وصورها وروابطها: /chat/:userId/media
   static const String chat = '/chat';
+
+  // ---------- صفقاتي (DL01–DL04) ----------
+  /// تفاصيل سومي (DL01-5): /my-bid/:auctionId
+  static const String myBid = '/my-bid';
+
+  /// السومات اللي وصلت على مزادي (DL02C): /auction-bids/:auctionId
+  static const String auctionBidsBase = '/auction-bids';
+
+  /// «مبروك! قبلت السوم» (DL02C-2) — AcceptedBid كـ extra.
+  static const String acceptedBid = '/accepted-bid';
+
+  /// صفحة إعلاني (DL03-6 ← DL03-13): /my-ad/:id — MyAd كـ extra.
+  static const String myAdBase = '/my-ad';
+
+  /// مشروعي بالسوم (DL02E): /my-auction/:id
+  static const String myAuctionBase = '/my-auction';
+  // ---------- الإعدادات · حسابي (ST02–ST19) ----------
+  static const String settings = '/settings';
+
+  /// ST02 (MyAccount كـ extra).
+  static const String personalInfo = '/settings/personal';
+
+  /// ST03 (MyAccount كـ extra).
+  static const String changePhone = '/settings/phone';
+  static const String security = '/settings/security';
+
+  /// ST05 (AccountVerification كـ extra) وخطواته.
+  static const String verification = '/settings/verification';
+  static const String identityUpload = '/settings/verification/identity';
+  static const String selfie = '/settings/verification/selfie';
+  static const String verificationSent = '/settings/verification/sent';
+  static const String notificationSettings = '/settings/notifications';
+  static const String mutedSellers = '/settings/notifications/muted';
+  static const String languageSettings = '/settings/language';
+  static const String countrySettings = '/settings/country';
+  static const String appearanceSettings = '/settings/appearance';
+  static const String helpCenter = '/help';
+  static const String contactUs = '/contact';
+  static const String legalTerms = '/legal/terms';
+  static const String legalPrivacy = '/legal/privacy';
+
+  /// بلاغاتي (ST18) وتفاصيله: /my-reports/:id
+  static const String myReports = '/my-reports';
   static const String addListing = '/add-listing';
 
   /// عارض القصص (القصص ورقم أول وحدة بتنبعت كـ extra).
@@ -76,6 +122,16 @@ abstract final class AppRoutes {
   static String soldProjectDetails(String id) => '$soldProject/$id';
 
   static String chatWith(String userId) => '$chat/$userId';
+
+  static String reportDetails(String id) => '$myReports/$id';
+
+  static String myBidDetails(String auctionId) => '$myBid/$auctionId';
+
+  static String auctionBids(String auctionId) => '$auctionBidsBase/$auctionId';
+
+  static String myAd(String id) => '$myAdBase/$id';
+
+  static String myAuction(String id) => '$myAuctionBase/$id';
 
   static String chatMedia(String userId) => '$chat/$userId/media';
 
@@ -112,7 +168,23 @@ abstract final class AppRoutes {
 
   /// الشاشات اللي الزائر ما بيقدر يفوتها بدون تسجيل دخول (وكل اللي تحتها، مثل /profile/edit).
   /// زيد هون أي شاشة جديدة بتحتاج حساب.
-  static const Set<String> protected = {profile, deals, messages, notifications, addListing, addStory, chat};
+  static const Set<String> protected = {
+    profile,
+    deals,
+    messages,
+    notifications,
+    addListing,
+    addStory,
+    chat,
+    following,
+    myBid,
+    auctionBidsBase,
+    acceptedBid,
+    myAdBase,
+    myAuctionBase,
+    settings,
+    myReports,
+  };
 
   static bool isProtected(String location) =>
       protected.any((path) => location == path || location.startsWith('$path/'));

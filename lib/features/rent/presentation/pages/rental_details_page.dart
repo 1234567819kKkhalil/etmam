@@ -19,7 +19,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// RD01–RD06 · تفاصيل الإيجار: المعرض، المعلن، العنوان والسعر، مدة الإيجار (بتغيّر السعر)،
 /// تفاصيل القسم، المرافق، الوصف، الشروط، والخريطة.
 class RentalDetailsPage extends StatelessWidget {
-  const RentalDetailsPage({super.key});
+  const RentalDetailsPage({super.key, this.owner});
+
+  /// صاحب الإعلان فاتحه من «إعلاناتي» (DL03-7، DL03-11 ← DL03-13).
+  final OwnerView? owner;
 
   Future<void> _toggleFavorite(BuildContext context) async {
     if (!ProjectActions.requireLogin(context)) return;
@@ -54,12 +57,13 @@ class RentalDetailsPage extends StatelessWidget {
           cards: rental == null ? null : _cards(context, rental, state),
           bottomBar: rental == null
               ? null
-              : ProjectContactBar.forSeller(
-                  rental.seller,
-                  title: rental.title,
-                  number: rental.number,
-                  listing: _chatListing(context, rental),
-                ),
+              : owner?.bottomBar ??
+                    ProjectContactBar.forSeller(
+                      rental.seller,
+                      title: rental.title,
+                      number: rental.number,
+                      listing: _chatListing(context, rental),
+                    ),
         );
       },
     );
@@ -77,12 +81,16 @@ class RentalDetailsPage extends StatelessWidget {
     final option = state.selectedOption;
     final tag = rental.tag;
 
+    final owner = this.owner;
     return [
-      SellerCard(
-        seller: rental.seller,
-        onChat: () => ProjectActions.chat(context, rental.seller, listing: _chatListing(context, rental)),
-        onProfile: () => ProjectActions.openSellerProfile(context, rental.seller),
-      ),
+      if (owner != null)
+        ...owner.panel
+      else
+        SellerCard(
+          seller: rental.seller,
+          onChat: () => ProjectActions.chat(context, rental.seller, listing: _chatListing(context, rental)),
+          onProfile: () => ProjectActions.openSellerProfile(context, rental.seller),
+        ),
       ListingHeaderCard(
         categoryLabel: rental.category.label(l10n),
         country: rental.country,
@@ -120,7 +128,7 @@ class RentalDetailsPage extends StatelessWidget {
           longitude: rental.longitude,
         ),
       ),
-      ReportAdButton(onTap: () => ProjectActions.report(context, cubit.report)),
+      if (owner == null) ReportAdButton(onTap: () => ProjectActions.report(context, cubit.report)),
     ];
   }
 }

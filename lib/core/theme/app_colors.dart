@@ -166,6 +166,12 @@ abstract final class AppColors {
   /// أعمدة الموجة بالرسالة الصوتية الواردة (#BFADE5).
   static const Color voiceWave = Color(0xFFBFADE5);
 
+  /// خلفية المحادثة (#F4F2F9) تحت النقاط.
+  static const Color chatBackground = Color(0xFFF4F2F9);
+
+  /// ظل مربع الكتابة لفوق (#3B1C7A بشفافية 8%).
+  static const Color composerShadow = Color(0x143B1C7A);
+
   /// نقاط خلفية المحادثة (البنفسجي بشفافية 6%).
   static const Color chatDots = Color(0x0F4B0F8C);
 
@@ -188,6 +194,19 @@ abstract final class AppColors {
 
   /// شارة «نزّل مشروع جديد» على صورة المعلن (#933EEF).
   static const Color newListingBadge = Color(0xFF933EEF);
+
+  // ---------- صفقاتي (DL01–DL04) ----------
+  /// نص الملاحظة البرتقالية («لما تقبل سوم بينتهي السوم فوراً...»).
+  static const Color noteInk = Color(0xFF99401A);
+
+  /// الإعلان الموقف مؤقتاً (البانر والشيب).
+  static const Color paused = Color(0xFFD44211);
+
+  /// نص ملاحظة الإيقاف المؤقت.
+  static const Color pausedInk = Color(0xFF862A0B);
+
+  /// سطر الإحصائيات على البانر البنفسجي.
+  static const Color onBrandSoft = Color(0xFFEBE0FF);
 
   // ألوان ما بتتغيّر مع الهوية
   static const Color white = Color(0xFFFFFFFF);

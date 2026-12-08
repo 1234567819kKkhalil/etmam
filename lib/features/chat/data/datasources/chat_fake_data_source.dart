@@ -88,6 +88,8 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
         autoWelcome: true,
         text: listing != null
             ? 'أهلاً وسهلاً فيك 👋 شكراً لاهتمامك بالإعلان، تفضّل اسأل عن أي تفصيلة.'
+            : user.isSupport
+            ? 'أهلاً خالد 👋 أنا سارة من فريق دعم إتمام. كيف بقدر أساعدك اليوم؟'
             : 'أهلاً وسهلاً فيك 👋 نوّرت! أنا ${user.name}، تفضّل اسأل عن أي مشروع وبرد عليك بأسرع وقت.',
       ),
     ];
@@ -225,6 +227,13 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
   );
 
   late final Map<String, ChatUser> _users = {
+    // ST11-1
+    ChatUser.supportId: const ChatUser(
+      id: ChatUser.supportId,
+      name: 'دعم إتمام',
+      verified: true,
+      online: true,
+    ),
     'u-501': ChatUser(
       id: 'u-501',
       phone: '+966551234567',

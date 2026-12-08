@@ -92,6 +92,15 @@ abstract final class QuickReplies {
     l10n.quickLocation,
   ];
 
+  /// محادثة الدعم (ST11-1).
+  static List<String> support(AppLocalizations l10n) => [
+    l10n.quickVerification,
+    l10n.quickAuctionQuestion,
+    l10n.quickMyListing,
+    l10n.quickReport,
+    l10n.quickPayment,
+  ];
+
   /// محادثة جديدة من البروفايل بدون إعلان (CH02).
   static List<String> general(AppLocalizations l10n) => [
     l10n.quickYourListings,

@@ -69,7 +69,8 @@ class ChatIntro extends StatelessWidget {
   }
 }
 
-/// الردود السريعة: شيبس لافندر (12×7) ونص 12 بولد بنفسجي، بتنسحب لليمين واليسار.
+/// الردود السريعة (CH02 / CHD01): شيبس لافندر (12×7) ونص 12 بولد بنفسجي، بتلتف على سطرين بمسافة 8.
+/// بتنحط جوا مربع الكتابة فوق سطر الإدخال.
 class QuickRepliesRow extends StatelessWidget {
   const QuickRepliesRow({required this.replies, required this.onTap, super.key});
 
@@ -78,32 +79,31 @@ class QuickRepliesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-        itemCount: replies.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (context, index) => Material(
-          color: AppColors.lavender,
-          borderRadius: BorderRadius.circular(999),
-          child: InkWell(
-            onTap: () => onTap(replies[index]),
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final reply in replies)
+          Material(
+            color: AppColors.lavender,
             borderRadius: BorderRadius.circular(999),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              child: Center(
-                widthFactor: 1,
+            child: InkWell(
+              onTap: () => onTap(reply),
+              borderRadius: BorderRadius.circular(999),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 child: Text(
-                  replies[index],
-                  style: AppTextStyles.captionMedium.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
+                  reply,
+                  style: AppTextStyles.captionMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+      ],
     );
   }
 }

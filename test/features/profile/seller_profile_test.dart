@@ -37,12 +37,15 @@ void main() {
   });
 
   test('follow toggles and stays when the profile is reopened', () async {
-    final cubit = SellerProfileCubit(repository, sellerId: sellerId);
+    // سعود الحربي مش بقائمة المتابَعين (أبو فيصل متابَع من أول، FO01)
+    const notFollowed = 'u-506';
+    final cubit = SellerProfileCubit(repository, sellerId: notFollowed);
     await cubit.load();
+    expect(cubit.state.isFollowing, isFalse);
     expect(await cubit.toggleFollow(), isTrue);
     expect(cubit.state.isFollowing, isTrue);
 
-    final reopened = SellerProfileCubit(repository, sellerId: sellerId);
+    final reopened = SellerProfileCubit(repository, sellerId: notFollowed);
     await reopened.load();
     expect(reopened.state.isFollowing, isTrue);
     await cubit.close();

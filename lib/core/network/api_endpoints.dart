@@ -53,9 +53,13 @@ abstract final class ApiEndpoints {
   /// GET = قائمة التقييمات، POST = تقييم جديد.
   static String sellerReviews(String id) => '/sellers/$id/reviews';
 
-  /// POST = متابعة، DELETE = إلغاء المتابعة.
+  /// POST = متابعة، DELETE = إلغاء المتابعة، PATCH {notify} = تشغيل/إيقاف إشعاراته.
   static String sellerFollow(String id) => '/sellers/$id/follow';
+
   static String sellerReport(String id) => '/sellers/$id/report';
+
+  /// FO01 · المتابَعين: GET ?sort=newest|has_new|top_rated&q=
+  static const String myFollowing = '/me/following';
 
   // Chat (الرسائل)
   /// GET = قائمة المحادثات، POST = فتح محادثة مع مستخدم (عن إعلان اختياري).
@@ -78,4 +82,64 @@ abstract final class ApiEndpoints {
   static const String notifications = '/notifications';
   static String notificationRead(String id) => '/notifications/$id/read';
   static const String notificationsReadAll = '/notifications/read-all';
+
+  // ---------- صفقاتي (DL01–DL04) ----------
+  static const String dealsSummary = '/me/deals/summary';
+
+  /// مساوماتي: GET ?phase=live|ended
+  static const String myBids = '/me/bids';
+  static String myBid(String auctionId) => '/me/bids/$auctionId';
+
+  /// طلبات المساومة (مزاداتي): GET ?phase=live|ended
+  static const String myAuctions = '/me/auctions';
+  static String myAuctionBids(String id) => '/me/auctions/$id/bids';
+
+  /// POST {bid_id}
+  static String acceptBid(String id) => '/me/auctions/$id/accept';
+
+  /// POST {ends_at}
+  static String extendAuction(String id) => '/me/auctions/$id/extend';
+  static String endAuction(String id) => '/me/auctions/$id/end';
+
+  /// إعلاناتي: GET ?status=active|paused|review|closed، PATCH {paused | closed}، DELETE.
+  static const String myAds = '/me/ads';
+  static String myAd(String id) => '/me/ads/$id';
+  static String republishAd(String id) => '/me/ads/$id/republish';
+
+  // ---------- الإعدادات · حسابي (ST01–ST19) ----------
+  /// GET = حسابي مع الأرقام، POST (multipart) = تعديل البيانات (ST02).
+  static const String me = '/me';
+
+  /// POST {phone} → challenge، وبعدها POST {challenge_id, code}.
+  static const String mePhone = '/me/phone';
+  static const String mePhoneConfirm = '/me/phone/confirm';
+
+  /// POST {current_password, password}
+  static const String mePassword = '/me/password';
+
+  /// GET = الحماية والأجهزة، PATCH {two_factor | biometric}.
+  static const String meSecurity = '/me/security';
+  static String meDevice(String id) => '/me/devices/$id';
+
+  /// POST multipart: الهوية بالوجهين، أو السيلفي.
+  static const String meVerificationIdentity = '/me/verification/identity';
+  static const String meVerificationSelfie = '/me/verification/selfie';
+
+  /// GET / PATCH {key: bool}
+  static const String meNotificationSettings = '/me/notification-settings';
+
+  /// DELETE {reason}
+  static const String meDelete = '/me';
+  static const String logout = '/auth/logout';
+
+  static const String faq = '/support/faq';
+  static const String supportContact = '/support/contact';
+
+  /// /legal/terms أو /legal/privacy
+  static String legal(String type) => '/legal/$type';
+
+  /// بلاغاتي (ST18 / ST19)، و POST {helpful} للتقييم.
+  static const String myReports = '/me/reports';
+  static String myReport(String id) => '/me/reports/$id';
+  static String rateReportReply(String id) => '/me/reports/$id/rate';
 }

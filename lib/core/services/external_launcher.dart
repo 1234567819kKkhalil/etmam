@@ -8,6 +8,9 @@ class ExternalLauncher {
     return _open(uri);
   }
 
+  /// تطبيق الإيميل لعنوان واحد («تواصل معنا»).
+  Future<bool> email(String address) => _open(Uri(scheme: 'mailto', path: address));
+
   Future<bool> call(String phone) => _open(Uri(scheme: 'tel', path: phone));
 
   /// تطبيق الخرائط على الإحداثيات، أو على العنوان إذا ما في إحداثيات.
