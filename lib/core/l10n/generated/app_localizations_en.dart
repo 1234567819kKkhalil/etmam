@@ -2733,4 +2733,1341 @@ class AppLocalizationsEn extends AppLocalizations {
   String hoursShort(int count) {
     return '${count}h';
   }
+
+  @override
+  String get followingTitle => 'Following';
+
+  @override
+  String followingSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Following $count sellers · get notified of new listings',
+      one: 'Following 1 seller · get notified of new listings',
+      zero: 'You are not following anyone yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchSellersHint => 'Search sellers…';
+
+  @override
+  String get sortHasNew => 'Has new';
+
+  @override
+  String get sortTopRated => 'Top rated';
+
+  @override
+  String get followedButton => 'Following';
+
+  @override
+  String sellerListingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listings',
+      one: '1 listing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newListingsBadge(int count) {
+    return '$count new';
+  }
+
+  @override
+  String unfollowTitle(String name) {
+    return 'Unfollow $name?';
+  }
+
+  @override
+  String get unfollowBody =>
+      'You will stop getting his new listings. You can follow again from his profile anytime.';
+
+  @override
+  String get muteInsteadOfUnfollow => 'Instead: just mute notifications';
+
+  @override
+  String get keepFollowing => 'Keep following';
+
+  @override
+  String get unfollowedToastBody => 'You will not get his listing alerts';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String followNotificationsOff(String name) {
+    return 'Muted $name';
+  }
+
+  @override
+  String followNotificationsOn(String name) {
+    return '$name unmuted';
+  }
+
+  @override
+  String get noFollowingTitle => 'Not following anyone yet';
+
+  @override
+  String get noFollowingBody =>
+      'Follow sellers you like from their profile and get notified of new projects.';
+
+  @override
+  String get browseProjects => 'Browse projects';
+
+  @override
+  String get noFollowingResults => 'No sellers match your search';
+
+  @override
+  String get dealsSubtitle => 'All your bids and listings in one place';
+
+  @override
+  String get dealsSubtitleEmpty => 'You have not added any listing yet';
+
+  @override
+  String get statMyAds => 'My listings';
+
+  @override
+  String get statReceived => 'Bids received';
+
+  @override
+  String get statMyBids => 'My bids';
+
+  @override
+  String get tabReceived => 'Bid requests';
+
+  @override
+  String phaseLive(int count) {
+    return 'Live ($count)';
+  }
+
+  @override
+  String phaseEnded(int count) {
+    return 'Ended ($count)';
+  }
+
+  @override
+  String get bidOutbid => 'Outbid';
+
+  @override
+  String get bidLeading => 'You lead';
+
+  @override
+  String get bidWon => 'You won 🎉';
+
+  @override
+  String get bidLost => 'Won by another bidder';
+
+  @override
+  String timeLeftClock(String time) {
+    return '$time left';
+  }
+
+  @override
+  String timeLeftDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeLeftHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours left',
+      one: '1 hour left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String auctionEndedAt(String date) {
+    return 'Ended · $date';
+  }
+
+  @override
+  String endedOn(String date) {
+    return 'Ended $date';
+  }
+
+  @override
+  String get finalPrice => 'Final price';
+
+  @override
+  String get contactSellerToComplete => 'Contact the seller to close the deal';
+
+  @override
+  String get noLiveBids => 'No live bids';
+
+  @override
+  String get noEndedBids => 'No ended bids';
+
+  @override
+  String get noBidsBody =>
+      'Bid on any project in Live Auctions and it shows here';
+
+  @override
+  String get newBidChip => 'New bid';
+
+  @override
+  String receivedBidsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bids',
+      one: '1 bid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openingPriceLabel => 'Opening price';
+
+  @override
+  String viewBids(int count) {
+    return 'View bids ($count)';
+  }
+
+  @override
+  String get acceptedBidLabel => 'Accepted bid';
+
+  @override
+  String get buyerLabel => 'Buyer';
+
+  @override
+  String get bidsLabel => 'Bids';
+
+  @override
+  String get contactTopBidder => 'Contact the top bidder';
+
+  @override
+  String get endedNoSale => 'Ended without sale';
+
+  @override
+  String get noLiveAuctions => 'No live auctions on your listings';
+
+  @override
+  String get noEndedAuctions => 'No ended auctions';
+
+  @override
+  String get noAuctionsBody =>
+      'When you list a project in auction, received bids show here';
+
+  @override
+  String get yourAdChip => 'Your listing';
+
+  @override
+  String get auctionLiveChip => 'Live';
+
+  @override
+  String receivedBidsTitle(int count) {
+    return 'Bids received ($count)';
+  }
+
+  @override
+  String get topBadge => 'Top';
+
+  @override
+  String get acceptNote =>
+      'Accepting a bid ends the auction now and notifies the winner.';
+
+  @override
+  String acceptTopBid(String amount) {
+    return 'Accept top bid · $amount';
+  }
+
+  @override
+  String get endAuctionAction => 'End auction';
+
+  @override
+  String get extendAuctionAction => 'Extend auction';
+
+  @override
+  String acceptBidTitle(String name) {
+    return 'Accept $name\'s bid?';
+  }
+
+  @override
+  String acceptBidCaption(int count) {
+    return 'Top bid out of $count';
+  }
+
+  @override
+  String acceptBidBody(String name) {
+    return 'The auction ends right away and $name gets notified.';
+  }
+
+  @override
+  String get confirmAccept => 'Confirm';
+
+  @override
+  String get acceptedTitle => 'Congrats! Bid accepted 🎉';
+
+  @override
+  String acceptedBody(String name) {
+    return 'We notified $name. Agree on the details and close the deal.';
+  }
+
+  @override
+  String get buyerVerified => 'Buyer · Verified';
+
+  @override
+  String get projectLabel => 'Project';
+
+  @override
+  String get adNumberLabel => 'Listing number';
+
+  @override
+  String chatWithName(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String get backToRequests => 'Back to bid requests';
+
+  @override
+  String get extendTitle => 'Pick the new end time';
+
+  @override
+  String get currentEndLabel => 'Current:';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String get amShort => 'AM';
+
+  @override
+  String get pmShort => 'PM';
+
+  @override
+  String extendSummary(String duration) {
+    return 'The auction gets $duration longer';
+  }
+
+  @override
+  String newEndAt(String date) {
+    return 'New end: $date';
+  }
+
+  @override
+  String get confirmNewEnd => 'Confirm new time';
+
+  @override
+  String get extendMustBeLater => 'Pick a time after the current end';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auctionExtended => 'Auction extended';
+
+  @override
+  String auctionExtendedBody(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get endAuctionTitle => 'End the auction?';
+
+  @override
+  String endAuctionBody(int count) {
+    return 'It closes without a sale and all $count bids are cancelled.';
+  }
+
+  @override
+  String get auctionEndedToast => 'Auction ended';
+
+  @override
+  String auctionEndedToastBody(String title) {
+    return 'All bidders on $title were notified';
+  }
+
+  @override
+  String get myBidHistory => 'My bid history';
+
+  @override
+  String youAt(String time) {
+    return 'You · $time';
+  }
+
+  @override
+  String nameAt(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String get viewFullProject => 'View full project details';
+
+  @override
+  String raiseBidMin(String amount) {
+    return 'Raise your bid · min $amount';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'Yesterday · $time';
+  }
+
+  @override
+  String adsFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String adsFilterActive(int count) {
+    return 'Active ($count)';
+  }
+
+  @override
+  String adsFilterPaused(int count) {
+    return 'Paused ($count)';
+  }
+
+  @override
+  String adsFilterReview(int count) {
+    return 'In review ($count)';
+  }
+
+  @override
+  String adsFilterClosed(int count) {
+    return 'Sold / Rented ($count)';
+  }
+
+  @override
+  String get adStatusActive => 'Active';
+
+  @override
+  String get adStatusPaused => 'Paused';
+
+  @override
+  String get adStatusReview => 'In review';
+
+  @override
+  String get adStatusSold => 'Sold ✓';
+
+  @override
+  String get adStatusRented => 'Rented ✓';
+
+  @override
+  String get adTypeSale => 'Sale';
+
+  @override
+  String get adTypeRent => 'Rent';
+
+  @override
+  String adMeta(String category, String number) {
+    return '$category · #$number';
+  }
+
+  @override
+  String get priceLabel => 'Price';
+
+  @override
+  String get rentLabel => 'Rent';
+
+  @override
+  String get salePriceLabel => 'Sale price';
+
+  @override
+  String pricePerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get markSold => 'Mark as sold';
+
+  @override
+  String get markRented => 'Mark as rented';
+
+  @override
+  String get detailsAction => 'Details';
+
+  @override
+  String get pauseAd => 'Pause';
+
+  @override
+  String get reactivateAd => 'Reactivate listing';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get viewSaleDetails => 'View sale details';
+
+  @override
+  String get viewRentDetails => 'View rental details';
+
+  @override
+  String get pausedNote => 'Hidden from buyers until you reactivate it';
+
+  @override
+  String get reviewNote => 'Our team reviews it within 24 hours';
+
+  @override
+  String get noAdsTitle => 'No listings yet';
+
+  @override
+  String get noAdsBody =>
+      'Have a project to sell, rent or auction? Add your first listing.';
+
+  @override
+  String get addFirstAd => 'Add your first listing';
+
+  @override
+  String get noAdsInFilter => 'No listings in this status';
+
+  @override
+  String get adMarkedSold => 'Marked as sold 🎉';
+
+  @override
+  String get adMarkedRented => 'Marked as rented 🎉';
+
+  @override
+  String get adClosedBody => 'Hidden from search, find it under Sold / Rented';
+
+  @override
+  String get adPausedToast => 'Listing paused';
+
+  @override
+  String get adReactivated => 'Your listing is visible again';
+
+  @override
+  String get adDeleted => 'Listing deleted';
+
+  @override
+  String get adRepublished => 'Sent for review';
+
+  @override
+  String get deleteAdTitle => 'Delete this listing?';
+
+  @override
+  String get deleteAdBody =>
+      'The listing and its stats will be removed for good.';
+
+  @override
+  String get deleteAdAction => 'Delete listing';
+
+  @override
+  String get markSoldTitle => 'Mark as sold?';
+
+  @override
+  String get markRentedTitle => 'Mark as rented?';
+
+  @override
+  String get markClosedBody =>
+      'It disappears from search; you can republish anytime.';
+
+  @override
+  String yourAdBanner(String type) {
+    return 'Your listing · $type';
+  }
+
+  @override
+  String adStatsLine(String views, String chats, String number) {
+    return '👁 $views views · 💬 $chats chats · #$number';
+  }
+
+  @override
+  String get toggleSoldTitle => 'Mark as sold';
+
+  @override
+  String get toggleSoldBody => 'It becomes «Sold» and leaves search';
+
+  @override
+  String get toggleRentedTitle => 'Mark as rented';
+
+  @override
+  String get toggleRentedBody => 'It becomes «Rented» and leaves search';
+
+  @override
+  String get editAd => 'Edit';
+
+  @override
+  String get republishAd => 'Republish';
+
+  @override
+  String get pausedBannerTitle => 'Your listing is paused ⏸';
+
+  @override
+  String get pausedBannerBody =>
+      'Buyers cannot see or message you about it until you reactivate it.';
+
+  @override
+  String get visibleToggleTitle => 'Visible to buyers';
+
+  @override
+  String get visibleToggleBody => 'Turn on to show it in search again';
+
+  @override
+  String get reviewBannerTitle => 'Your listing is in review';
+
+  @override
+  String get reviewBannerBody =>
+      'We review it within 24 hours and notify you once approved.';
+
+  @override
+  String get stepSubmitted => 'Submitted';
+
+  @override
+  String get stepReview => 'In review';
+
+  @override
+  String get stepPublished => 'Published';
+
+  @override
+  String get soldBannerTitle => 'Your listing was sold 🎉';
+
+  @override
+  String get rentedBannerTitle => 'Your listing was rented 🎉';
+
+  @override
+  String soldBannerBody(String date) {
+    return 'Sold on $date; now hidden from search.';
+  }
+
+  @override
+  String rentedBannerBody(String date) {
+    return 'Rented on $date; now hidden from search.';
+  }
+
+  @override
+  String get myAuctionBanner => 'Your listing · Live auction';
+
+  @override
+  String myAuctionStats(String views, String bids, String number) {
+    return '👁 $views views · 🔨 $bids bids · #$number';
+  }
+
+  @override
+  String get statFavorites => 'Favorites';
+
+  @override
+  String get statMyAdsShort => 'My listings';
+
+  @override
+  String get statMyBidsShort => 'My bids';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get becomeSellerTitle => 'Have a project to sell?';
+
+  @override
+  String get becomeSellerBody => 'List it and let thousands of buyers see it';
+
+  @override
+  String get addListingShort => 'Add listing';
+
+  @override
+  String get groupAccount => 'My account';
+
+  @override
+  String get groupActivity => 'My activity';
+
+  @override
+  String get groupPreferences => 'Preferences';
+
+  @override
+  String get groupSupport => 'Support';
+
+  @override
+  String get personalInfo => 'Personal info';
+
+  @override
+  String get securitySettings => 'Password & security';
+
+  @override
+  String get accountVerification => 'Account verification';
+
+  @override
+  String get notVerified => 'Not verified';
+
+  @override
+  String get verificationPending => 'In review';
+
+  @override
+  String get followingRow => 'Following';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get countryAndCurrency => 'Country & currency';
+
+  @override
+  String get appearanceSetting => 'Appearance';
+
+  @override
+  String get helpCenter => 'Help center';
+
+  @override
+  String get contactUs => 'Contact us';
+
+  @override
+  String get myReports => 'My reports';
+
+  @override
+  String get logoutAction => 'Log out';
+
+  @override
+  String get deleteAccountAction => 'Delete account';
+
+  @override
+  String appVersion(String version) {
+    return 'Etmam · v$version';
+  }
+
+  @override
+  String shareAppMessage(String link) {
+    return 'Try Etmam: $link';
+  }
+
+  @override
+  String get bioLabel => 'About you';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get changesSaved => 'Changes saved';
+
+  @override
+  String get changesSavedBody => 'Your personal info is up to date';
+
+  @override
+  String get noChanges => 'Nothing changed';
+
+  @override
+  String get cityHint => 'Your city';
+
+  @override
+  String get currentNumber => 'Current number';
+
+  @override
+  String get verifiedShort => 'Verified';
+
+  @override
+  String get newNumber => 'New number';
+
+  @override
+  String get newNumberHelper => 'We will send a code to the new number';
+
+  @override
+  String get sendVerificationCode => 'Send verification code';
+
+  @override
+  String get codeSentTitle => 'Code sent';
+
+  @override
+  String get codeSentBody => 'Enter the code we sent to the new number';
+
+  @override
+  String get confirmNewNumber => 'Confirm new number';
+
+  @override
+  String otpSentTo(String digits) {
+    return 'Code sent to the number ending in $digits';
+  }
+
+  @override
+  String get phoneChanged => 'Phone number updated';
+
+  @override
+  String phoneChangedBody(String phone) {
+    return 'Your new number is $phone';
+  }
+
+  @override
+  String get changePasswordTitle => 'Change password';
+
+  @override
+  String get currentPasswordLabel => 'Current password';
+
+  @override
+  String get passwordRulesHelper =>
+      'At least 8 characters with a capital letter and a number';
+
+  @override
+  String get passwordWeak =>
+      'Use 8+ characters with a capital letter and a number';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get updatePassword => 'Update password';
+
+  @override
+  String get passwordUpdated => 'Password updated';
+
+  @override
+  String get passwordUpdatedBody => 'Use it next time you log in';
+
+  @override
+  String get protectionTitle => 'Protection';
+
+  @override
+  String get twoFactorTitle => 'Two-step verification';
+
+  @override
+  String get twoFactorBody => 'A code on every login';
+
+  @override
+  String get biometricTitle => 'Fingerprint / Face login';
+
+  @override
+  String get biometricBody => 'Open the app without a password';
+
+  @override
+  String get devicesTitle => 'Logged-in devices';
+
+  @override
+  String get thisDeviceActive => 'This device · Active now';
+
+  @override
+  String lastActive(String time) {
+    return 'Last active $time';
+  }
+
+  @override
+  String get signOutDevice => 'Sign out';
+
+  @override
+  String deviceSignedOut(String name) {
+    return '$name was signed out';
+  }
+
+  @override
+  String get verifyHeroTitle => 'Verify your account and earn trust';
+
+  @override
+  String get verifyHeroBody =>
+      'Verified accounts get faster replies and auction priority';
+
+  @override
+  String verifyProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get stepPhoneTitle => 'Phone number';
+
+  @override
+  String get stepDone => 'Verified';
+
+  @override
+  String get stepIdentityTitle => 'National ID / Residency';
+
+  @override
+  String get stepIdentityBody => 'Upload both sides of your ID';
+
+  @override
+  String get stepSelfieTitle => 'Selfie';
+
+  @override
+  String get stepSelfieBody => 'To confirm you own the ID';
+
+  @override
+  String get startAction => 'Start';
+
+  @override
+  String get nationalId => 'National ID';
+
+  @override
+  String get residency => 'Residency';
+
+  @override
+  String get idNumber => 'ID number';
+
+  @override
+  String get residencyNumber => 'Residency number';
+
+  @override
+  String get idNumberHint => '10 digits';
+
+  @override
+  String get idNumberInvalid => 'Must be 10 digits';
+
+  @override
+  String get idFront => 'Front side';
+
+  @override
+  String get idBack => 'Back side';
+
+  @override
+  String get uploaded => 'Uploaded ✓';
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String get deleteAction2 => 'Delete';
+
+  @override
+  String captureSide(String side) {
+    return 'Shoot the $side or upload';
+  }
+
+  @override
+  String get imageRules => 'JPG or PNG · under 5MB';
+
+  @override
+  String get openCamera => 'Open camera';
+
+  @override
+  String get fromGallery => 'From gallery';
+
+  @override
+  String get idTipCorners => 'All corners are visible';
+
+  @override
+  String get idTipGlare => 'No glare or flash';
+
+  @override
+  String get idTipValid => 'The ID is valid';
+
+  @override
+  String get continueToSelfie => 'Continue to selfie';
+
+  @override
+  String get dataEncrypted => 'Your data is encrypted and never shown';
+
+  @override
+  String get uploadBothSides => 'Upload both sides first';
+
+  @override
+  String get selfieTitle => 'Fit your face in the frame';
+
+  @override
+  String get selfieBody => 'We compare it with your ID photo';
+
+  @override
+  String get faceDetected => 'Face detected';
+
+  @override
+  String get selfieTipStraight => 'Face straight';
+
+  @override
+  String get selfieTipLight => 'Good lighting';
+
+  @override
+  String get selfieTipGlasses => 'No sunglasses';
+
+  @override
+  String get takeSelfie => 'Take selfie';
+
+  @override
+  String get sendSelfie => 'Send for review';
+
+  @override
+  String get verificationSentTitle => 'Request received, in review';
+
+  @override
+  String get verificationSentBody =>
+      'We review within 24 hours and notify you once verified.';
+
+  @override
+  String get stepIdentityShort => 'National ID';
+
+  @override
+  String get backToAccount => 'Done, back to my account';
+
+  @override
+  String get muteNotificationsTitle => 'Mute notifications';
+
+  @override
+  String get muteAllTitle => 'Mute all';
+
+  @override
+  String get muteAllBody => 'You will not get any notification';
+
+  @override
+  String get muteProjectsTitle => 'Mute project alerts';
+
+  @override
+  String get muteProjectsBody =>
+      'New projects and price changes in your categories';
+
+  @override
+  String get muteFollowedTitle => 'Mute people you follow';
+
+  @override
+  String mutedCount(int muted, int total) {
+    return 'Muted: $muted of $total';
+  }
+
+  @override
+  String get appNotificationsTitle => 'App notifications';
+
+  @override
+  String get notifAuctionTitle => 'Auctions';
+
+  @override
+  String get notifAuctionBody => 'Outbid, ending soon, you won';
+
+  @override
+  String get notifMessagesTitle => 'Messages';
+
+  @override
+  String get notifMessagesBody => 'New message from a seller';
+
+  @override
+  String get notifFollowingTitle => 'Following';
+
+  @override
+  String get notifFollowingBody => 'A seller you follow listed a project';
+
+  @override
+  String get notifMyAdsTitle => 'My listings';
+
+  @override
+  String get notifMyAdsBody => 'Messages, approvals and expiry';
+
+  @override
+  String get notifPriceTitle => 'Price alerts';
+
+  @override
+  String get notifPriceBody => 'A favorite dropped in price';
+
+  @override
+  String get notifOffersTitle => 'Etmam news & offers';
+
+  @override
+  String get channelsTitle => 'Channels';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsapp => 'WhatsApp';
+
+  @override
+  String get dndTitle => 'Do not disturb';
+
+  @override
+  String get dndBody => 'Silence 11 PM – 7 AM';
+
+  @override
+  String get muteFollowedHint =>
+      'Pick whose alerts to mute. You still follow them.';
+
+  @override
+  String get mutedSellerBody => 'Notifications muted';
+
+  @override
+  String get activeSellerBody => 'Notified when they list';
+
+  @override
+  String get noFollowedMatch => 'No one matches';
+
+  @override
+  String get arabicName => 'Arabic';
+
+  @override
+  String get englishName => 'English';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get countryLabel => 'Country';
+
+  @override
+  String currencyOf(String name, String symbol) {
+    return 'Currency: $name ($symbol)';
+  }
+
+  @override
+  String get countryNote => 'Prices and projects follow your country';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get preferenceSaved => 'Saved';
+
+  @override
+  String get helpSearchHint => 'How can we help?';
+
+  @override
+  String get faqTitle => 'FAQ';
+
+  @override
+  String get faqAuction => 'Auctions';
+
+  @override
+  String get faqContact => 'Contact';
+
+  @override
+  String get faqSecurity => 'Security';
+
+  @override
+  String get faqAccount => 'Account';
+
+  @override
+  String get faqBuying => 'Buying';
+
+  @override
+  String get faqEmpty => 'No answer found, contact us';
+
+  @override
+  String get supportHeroTitle => 'Etmam team is here to help';
+
+  @override
+  String supportHours(int from, int to) {
+    return 'Daily from $from AM to $to PM';
+  }
+
+  @override
+  String get liveChat => 'Live chat';
+
+  @override
+  String avgReply(int minutes) {
+    return 'Avg. reply: $minutes min';
+  }
+
+  @override
+  String get emailUs => 'Email';
+
+  @override
+  String lastUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get couldNotOpen => 'Could not open the app';
+
+  @override
+  String get supportName => 'Etmam Support';
+
+  @override
+  String get quickVerification => 'Account verification';
+
+  @override
+  String get quickAuctionQuestion => 'Auction question';
+
+  @override
+  String get quickMyListing => 'Issue with my listing';
+
+  @override
+  String get quickPayment => 'Payment issue';
+
+  @override
+  String get quickReport => 'Report';
+
+  @override
+  String get logoutTitle => 'Log out?';
+
+  @override
+  String get logoutBody => 'You can log back in anytime.';
+
+  @override
+  String get deleteAccountTitle => 'Delete account permanently?';
+
+  @override
+  String get deleteAccountBody => 'All your data will be removed for good.';
+
+  @override
+  String get deleteReasonLabel => 'Why are you leaving? (optional)';
+
+  @override
+  String get deleteReasonHint => 'Pick a reason';
+
+  @override
+  String get deleteReasonNotUseful => 'Did not find what I need';
+
+  @override
+  String get deleteReasonDone => 'My deal is done';
+
+  @override
+  String get deleteReasonNotifications => 'Too many notifications';
+
+  @override
+  String get deleteReasonPrivacy => 'Privacy concerns';
+
+  @override
+  String get deleteReasonOther => 'Other';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get accountDeleted => 'Your account was deleted';
+
+  @override
+  String get reportsAll => 'All reports';
+
+  @override
+  String get reportStatusReview => 'In review';
+
+  @override
+  String get reportStatusResolved => 'Resolved';
+
+  @override
+  String get reportStatusRejected => 'Rejected';
+
+  @override
+  String get reportFilterAll => 'All';
+
+  @override
+  String reportAboutChat(String name) {
+    return 'Chat report · $name';
+  }
+
+  @override
+  String reportAboutListing(String name) {
+    return 'Listing report · $name';
+  }
+
+  @override
+  String reportAboutSeller(String name) {
+    return 'Seller report · $name';
+  }
+
+  @override
+  String reportReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String reportListingLine(String number, String reason) {
+    return 'Listing $number · Reason: $reason';
+  }
+
+  @override
+  String get reportDetailsAction => 'Details';
+
+  @override
+  String get noReports => 'No reports';
+
+  @override
+  String get noReportsBody => 'Reports you send show up here';
+
+  @override
+  String get reportDetailsTitle => 'Report details';
+
+  @override
+  String listingLine(String number) {
+    return 'Listing $number';
+  }
+
+  @override
+  String get reportType => 'Report type';
+
+  @override
+  String get reportTypeChat => 'Chat report';
+
+  @override
+  String get reportTypeListing => 'Listing report';
+
+  @override
+  String get reportTypeSeller => 'Seller report';
+
+  @override
+  String get reasonLabel => 'Reason';
+
+  @override
+  String get sentAtLabel => 'Sent on';
+
+  @override
+  String get whatYouWrote => 'What you wrote';
+
+  @override
+  String attachmentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportStagesTitle => 'Report progress';
+
+  @override
+  String get adminReplyTitle => 'Etmam team reply';
+
+  @override
+  String actionTaken(String action) {
+    return 'Action: $action';
+  }
+
+  @override
+  String get wasHelpful => 'Was this helpful?';
+
+  @override
+  String get helpfulYes => 'Yes 👍';
+
+  @override
+  String get helpfulNo => 'No 👎';
+
+  @override
+  String get thanksFeedback => 'Thanks for your feedback';
+
+  @override
+  String get askSupport => 'Questions? Contact support';
+
+  @override
+  String get greetingWelcome => 'Welcome 👋';
+
+  @override
+  String verifyStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String reportCodeLabel(String code) {
+    return 'Report $code';
+  }
 }

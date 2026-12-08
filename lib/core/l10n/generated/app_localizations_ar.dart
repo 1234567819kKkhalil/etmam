@@ -2753,4 +2753,1359 @@ class AppLocalizationsAr extends AppLocalizations {
   String hoursShort(int count) {
     return '$count س';
   }
+
+  @override
+  String get followingTitle => 'المتابَعين';
+
+  @override
+  String followingSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بتتابع $count بائع · بيوصلك إشعار لما ينزلوا إعلان جديد',
+      few: 'بتتابع $count بائعين · بيوصلك إشعار لما ينزلوا إعلان جديد',
+      two: 'بتتابع بائعين · بيوصلك إشعار لما ينزلوا إعلان جديد',
+      one: 'بتتابع بائع واحد · بيوصلك إشعار لما ينزّل إعلان جديد',
+      zero: 'لسا ما تابعت أي بائع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchSellersHint => 'ابحث عن بائع…';
+
+  @override
+  String get sortHasNew => 'فيه جديد';
+
+  @override
+  String get sortTopRated => 'الأعلى تقييماً';
+
+  @override
+  String get followedButton => 'متابَع';
+
+  @override
+  String sellerListingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعلان',
+      few: '$count إعلانات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newListingsBadge(int count) {
+    return '$count إعلان جديد';
+  }
+
+  @override
+  String unfollowTitle(String name) {
+    return 'إلغاء متابعة $name؟';
+  }
+
+  @override
+  String get unfollowBody =>
+      'ما رح توصلك إشعارات إعلاناته الجديدة، وبتقدر ترجع تتابعه من بروفايله بأي وقت.';
+
+  @override
+  String get muteInsteadOfUnfollow => 'بدل الإلغاء: وقّف الإشعارات بس';
+
+  @override
+  String get keepFollowing => 'خليني متابع';
+
+  @override
+  String get unfollowedToastBody => 'ما رح يوصلك إشعار من إعلاناته';
+
+  @override
+  String get undoAction => 'تراجع';
+
+  @override
+  String followNotificationsOff(String name) {
+    return 'وقّفنا إشعارات $name';
+  }
+
+  @override
+  String followNotificationsOn(String name) {
+    return 'رجعت إشعارات $name';
+  }
+
+  @override
+  String get noFollowingTitle => 'لسا ما تابعت حدا';
+
+  @override
+  String get noFollowingBody =>
+      'تابع البائعين اللي عاجبينك من بروفايلهم، وبيوصلك إشعار أول ما ينزلوا مشروع جديد.';
+
+  @override
+  String get browseProjects => 'تصفّح المشاريع';
+
+  @override
+  String get noFollowingResults => 'ما لقينا بائع بهالاسم';
+
+  @override
+  String get dealsSubtitle => 'كل سوماتك وإعلاناتك بمكان واحد';
+
+  @override
+  String get dealsSubtitleEmpty => 'لسا ما ضفت ولا إعلان';
+
+  @override
+  String get statMyAds => 'إعلاناتي';
+
+  @override
+  String get statReceived => 'طلبات وصلتني';
+
+  @override
+  String get statMyBids => 'مساوماتي';
+
+  @override
+  String get tabReceived => 'طلبات المساومة';
+
+  @override
+  String phaseLive(int count) {
+    return 'شغّالة ($count)';
+  }
+
+  @override
+  String phaseEnded(int count) {
+    return 'منتهية ($count)';
+  }
+
+  @override
+  String get bidOutbid => 'تم تجاوز سومك';
+
+  @override
+  String get bidLeading => 'أنت الأعلى';
+
+  @override
+  String get bidWon => 'فزت بالسوم 🎉';
+
+  @override
+  String get bidLost => 'رسى على مزايد ثاني';
+
+  @override
+  String timeLeftClock(String time) {
+    return 'باقي $time';
+  }
+
+  @override
+  String timeLeftDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باقي $count يوم',
+      few: 'باقي $count أيام',
+      two: 'باقي يومين',
+      one: 'باقي يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeLeftHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باقي $count ساعة',
+      few: 'باقي $count ساعات',
+      two: 'باقي ساعتين',
+      one: 'باقي ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String auctionEndedAt(String date) {
+    return 'انتهى السوم · $date';
+  }
+
+  @override
+  String endedOn(String date) {
+    return 'انتهى $date';
+  }
+
+  @override
+  String get finalPrice => 'السعر النهائي';
+
+  @override
+  String get contactSellerToComplete => 'تواصل مع البائع لإتمام الصفقة';
+
+  @override
+  String get noLiveBids => 'ما عندك سوم شغّال';
+
+  @override
+  String get noEndedBids => 'ما عندك سوم منتهي';
+
+  @override
+  String get noBidsBody => 'سوم على أي مشروع من «السوم المباشر» وبيطلع هون';
+
+  @override
+  String get newBidChip => 'سوم جديد';
+
+  @override
+  String receivedBidsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سومة',
+      few: '$count سومات',
+      two: 'سومتين',
+      one: 'سوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openingPriceLabel => 'سعر الافتتاح';
+
+  @override
+  String viewBids(int count) {
+    return 'شوف السومات ($count)';
+  }
+
+  @override
+  String get acceptedBidLabel => 'السوم المقبول';
+
+  @override
+  String get buyerLabel => 'المشتري';
+
+  @override
+  String get bidsLabel => 'السومات';
+
+  @override
+  String get contactTopBidder => 'تواصل مع أعلى مزايد';
+
+  @override
+  String get endedNoSale => 'انتهى بدون بيع';
+
+  @override
+  String get noLiveAuctions => 'ما في سوم شغّال على إعلاناتك';
+
+  @override
+  String get noEndedAuctions => 'ما في سوم منتهي';
+
+  @override
+  String get noAuctionsBody =>
+      'لما تعرض مشروعك بالسوم، السومات اللي بتوصلك بتطلع هون';
+
+  @override
+  String get yourAdChip => 'إعلانك';
+
+  @override
+  String get auctionLiveChip => 'السوم شغّال';
+
+  @override
+  String receivedBidsTitle(int count) {
+    return 'السومات اللي وصلتك ($count)';
+  }
+
+  @override
+  String get topBadge => 'الأعلى';
+
+  @override
+  String get acceptNote =>
+      'لما تقبل سوم بينتهي السوم فوراً، وبيوصل إشعار للمزايد الفائز وبتكملوا الصفقة بالشات.';
+
+  @override
+  String acceptTopBid(String amount) {
+    return 'قبول أعلى سوم · $amount';
+  }
+
+  @override
+  String get endAuctionAction => 'إنهاء السوم';
+
+  @override
+  String get extendAuctionAction => 'تمديد السوم';
+
+  @override
+  String acceptBidTitle(String name) {
+    return 'تقبل سوم $name؟';
+  }
+
+  @override
+  String acceptBidCaption(int count) {
+    return 'أعلى سوم من بين $count سومة';
+  }
+
+  @override
+  String acceptBidBody(String name) {
+    return 'بعد القبول السوم بينتهي فوراً وما بتقدر تتراجع. وبيوصل إشعار لـ$name عشان تكمّلوا الصفقة.';
+  }
+
+  @override
+  String get confirmAccept => 'تأكيد القبول';
+
+  @override
+  String get acceptedTitle => 'مبروك! قبلت السوم 🎉';
+
+  @override
+  String acceptedBody(String name) {
+    return 'بعتنا إشعار لـ$name، وهلأ بتقدروا تتفقوا على التفاصيل وتكمّلوا الصفقة.';
+  }
+
+  @override
+  String get buyerVerified => 'المشتري · موثّق';
+
+  @override
+  String get projectLabel => 'المشروع';
+
+  @override
+  String get adNumberLabel => 'رقم الإعلان';
+
+  @override
+  String chatWithName(String name) {
+    return 'تواصل مع $name بالشات';
+  }
+
+  @override
+  String get backToRequests => 'رجوع لطلبات المساومة';
+
+  @override
+  String get extendTitle => 'حدّد موعد انتهاء السوم الجديد';
+
+  @override
+  String get currentEndLabel => 'الموعد الحالي:';
+
+  @override
+  String get dateLabel => 'التاريخ';
+
+  @override
+  String get timeLabel => 'الساعة';
+
+  @override
+  String get amShort => 'ص';
+
+  @override
+  String get pmShort => 'م';
+
+  @override
+  String extendSummary(String duration) {
+    return 'رح تزوّد مدة السوم $duration';
+  }
+
+  @override
+  String newEndAt(String date) {
+    return 'بينتهي السوم الجديد: $date';
+  }
+
+  @override
+  String get confirmNewEnd => 'تأكيد الموعد الجديد';
+
+  @override
+  String get extendMustBeLater => 'اختار موعد بعد الموعد الحالي';
+
+  @override
+  String durationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      few: '$count أيام',
+      two: 'يومين',
+      one: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ساعة',
+      few: '$count ساعات',
+      two: 'ساعتين',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتين',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auctionExtended => 'تم تمديد السوم';
+
+  @override
+  String auctionExtendedBody(String date) {
+    return 'بينتهي $date';
+  }
+
+  @override
+  String get endAuctionTitle => 'متأكد بدك تنهي السوم؟';
+
+  @override
+  String endAuctionBody(int count) {
+    return 'السوم رح يتسكّر بدون بيع، والـ$count سومة اللي وصلتك رح تتلغى، وبيوصل إشعار لكل المزايدين.';
+  }
+
+  @override
+  String get auctionEndedToast => 'تم إنهاء السوم';
+
+  @override
+  String auctionEndedToastBody(String title) {
+    return 'وصل إشعار لكل المزايدين على $title';
+  }
+
+  @override
+  String get myBidHistory => 'سجل سوماتي على المشروع';
+
+  @override
+  String youAt(String time) {
+    return 'أنت · $time';
+  }
+
+  @override
+  String nameAt(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String get viewFullProject => 'عرض تفاصيل المشروع كاملة';
+
+  @override
+  String raiseBidMin(String amount) {
+    return 'زد سومك · أقل مبلغ $amount';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'أمس · $time';
+  }
+
+  @override
+  String adsFilterAll(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String adsFilterActive(int count) {
+    return 'نشط ($count)';
+  }
+
+  @override
+  String adsFilterPaused(int count) {
+    return 'موقف مؤقت ($count)';
+  }
+
+  @override
+  String adsFilterReview(int count) {
+    return 'قيد المراجعة ($count)';
+  }
+
+  @override
+  String adsFilterClosed(int count) {
+    return 'مباع / تم التأجير ($count)';
+  }
+
+  @override
+  String get adStatusActive => 'نشط';
+
+  @override
+  String get adStatusPaused => 'موقف مؤقت';
+
+  @override
+  String get adStatusReview => 'قيد المراجعة';
+
+  @override
+  String get adStatusSold => 'مباع ✓';
+
+  @override
+  String get adStatusRented => 'تم التأجير ✓';
+
+  @override
+  String get adTypeSale => 'بيع وتقبيل';
+
+  @override
+  String get adTypeRent => 'إيجار';
+
+  @override
+  String adMeta(String category, String number) {
+    return '$category · رقم $number';
+  }
+
+  @override
+  String get priceLabel => 'السعر';
+
+  @override
+  String get rentLabel => 'الإيجار';
+
+  @override
+  String get salePriceLabel => 'سعر البيع';
+
+  @override
+  String pricePerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
+
+  @override
+  String get markSold => 'علّم كمباع';
+
+  @override
+  String get markRented => 'علّم كمؤجّر';
+
+  @override
+  String get detailsAction => 'تفاصيل';
+
+  @override
+  String get pauseAd => 'إيقاف مؤقت';
+
+  @override
+  String get reactivateAd => 'إعادة تفعيل الإعلان';
+
+  @override
+  String get deleteAction => 'حذف';
+
+  @override
+  String get viewSaleDetails => 'عرض تفاصيل البيع';
+
+  @override
+  String get viewRentDetails => 'عرض تفاصيل التأجير';
+
+  @override
+  String get pausedNote => 'الإعلان مخفي عن المشترين لحد ما ترجع تفعّله';
+
+  @override
+  String get reviewNote => 'الإدارة بتراجع إعلانك وبينزل خلال 24 ساعة';
+
+  @override
+  String get noAdsTitle => 'لسا ما ضفت ولا إعلان';
+
+  @override
+  String get noAdsBody =>
+      'عندك مشروع بدك تبيعه أو تأجره أو تعرضه بالسوم؟ ضيف إعلانك الأول وخلّي المشترين يشوفوه.';
+
+  @override
+  String get addFirstAd => 'أضف إعلانك الأول';
+
+  @override
+  String get noAdsInFilter => 'ما في إعلانات بهالحالة';
+
+  @override
+  String get adMarkedSold => 'علّمنا الإعلان كمباع 🎉';
+
+  @override
+  String get adMarkedRented => 'علّمنا الإعلان كمؤجّر 🎉';
+
+  @override
+  String get adClosedBody => 'اختفى من البحث، وبتلاقيه بـ«مباع / تم التأجير»';
+
+  @override
+  String get adPausedToast => 'وقّفنا الإعلان مؤقتاً';
+
+  @override
+  String get adReactivated => 'رجع إعلانك ظاهر للمشترين';
+
+  @override
+  String get adDeleted => 'انحذف الإعلان';
+
+  @override
+  String get adRepublished => 'انبعت إعلانك للمراجعة';
+
+  @override
+  String get deleteAdTitle => 'متأكد بدك تحذف الإعلان؟';
+
+  @override
+  String get deleteAdBody =>
+      'رح ينحذف الإعلان وكل المحادثات والإحصائيات تبعه، وما بتقدر ترجعه.';
+
+  @override
+  String get deleteAdAction => 'حذف الإعلان';
+
+  @override
+  String get markSoldTitle => 'علّم الإعلان كمباع؟';
+
+  @override
+  String get markRentedTitle => 'علّم الإعلان كمؤجّر؟';
+
+  @override
+  String get markClosedBody =>
+      'الإعلان رح يختفي من البحث، وبتقدر ترجع تنشره بأي وقت.';
+
+  @override
+  String yourAdBanner(String type) {
+    return 'هاد إعلانك · $type';
+  }
+
+  @override
+  String adStatsLine(String views, String chats, String number) {
+    return '👁 $views مشاهدة · 💬 $chats محادثات · رقم $number';
+  }
+
+  @override
+  String get toggleSoldTitle => 'علّم الإعلان كمباع';
+
+  @override
+  String get toggleSoldBody =>
+      'لما تفعّله بيتحوّل الإعلان لـ«مباع» وبيختفي من البحث';
+
+  @override
+  String get toggleRentedTitle => 'علّم الإعلان كمؤجّر';
+
+  @override
+  String get toggleRentedBody =>
+      'لما تفعّله بيتحوّل الإعلان لـ«تم التأجير» وبيختفي من البحث';
+
+  @override
+  String get editAd => 'تعديل';
+
+  @override
+  String get republishAd => 'أعد النشر';
+
+  @override
+  String get pausedBannerTitle => 'إعلانك موقف مؤقت ⏸';
+
+  @override
+  String get pausedBannerBody =>
+      'الإعلان مخفي عن المشترين ومحدش بيقدر يشوفه أو يراسلك عليه، لحد ما ترجع تفعّله.';
+
+  @override
+  String get visibleToggleTitle => 'الإعلان ظاهر للمشترين';
+
+  @override
+  String get visibleToggleBody => 'فعّله عشان يرجع يطلع بالبحث';
+
+  @override
+  String get reviewBannerTitle => 'إعلانك قيد المراجعة';
+
+  @override
+  String get reviewBannerBody =>
+      'الإدارة بتراجع إعلانك وبينزل للمشترين خلال 24 ساعة. رح يوصلك إشعار أول ما ينقبل.';
+
+  @override
+  String get stepSubmitted => 'تم الإرسال';
+
+  @override
+  String get stepReview => 'قيد المراجعة';
+
+  @override
+  String get stepPublished => 'نشر الإعلان';
+
+  @override
+  String get soldBannerTitle => 'تم بيع إعلانك 🎉';
+
+  @override
+  String get rentedBannerTitle => 'تم تأجير إعلانك 🎉';
+
+  @override
+  String soldBannerBody(String date) {
+    return 'انباع يوم $date، والإعلان مخفي هلأ عن نتائج البحث.';
+  }
+
+  @override
+  String rentedBannerBody(String date) {
+    return 'تأجّر يوم $date، والإعلان مخفي هلأ عن نتائج البحث.';
+  }
+
+  @override
+  String get myAuctionBanner => 'هاد إعلانك · السوم شغّال';
+
+  @override
+  String myAuctionStats(String views, String bids, String number) {
+    return '👁 $views مشاهدة · 🔨 $bids سومة · رقم $number';
+  }
+
+  @override
+  String get statFavorites => 'المفضلة';
+
+  @override
+  String get statMyAdsShort => 'إعلاناتي';
+
+  @override
+  String get statMyBidsShort => 'سوماتي';
+
+  @override
+  String get editProfile => 'تعديل البيانات';
+
+  @override
+  String get becomeSellerTitle => 'عندك مشروع للبيع؟';
+
+  @override
+  String get becomeSellerBody => 'نزّل إعلانك وخلّي آلاف المشترين يشوفوه';
+
+  @override
+  String get addListingShort => 'أضف إعلان';
+
+  @override
+  String get groupAccount => 'حسابي';
+
+  @override
+  String get groupActivity => 'نشاطي';
+
+  @override
+  String get groupPreferences => 'التفضيلات';
+
+  @override
+  String get groupSupport => 'الدعم';
+
+  @override
+  String get personalInfo => 'البيانات الشخصية';
+
+  @override
+  String get securitySettings => 'كلمة المرور والأمان';
+
+  @override
+  String get accountVerification => 'توثيق الحساب';
+
+  @override
+  String get notVerified => 'غير موثّق';
+
+  @override
+  String get verificationPending => 'قيد المراجعة';
+
+  @override
+  String get followingRow => 'المتابَعين';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get countryAndCurrency => 'الدولة والعملة';
+
+  @override
+  String get appearanceSetting => 'المظهر';
+
+  @override
+  String get helpCenter => 'مركز المساعدة';
+
+  @override
+  String get contactUs => 'تواصل معنا';
+
+  @override
+  String get myReports => 'بلاغاتي';
+
+  @override
+  String get logoutAction => 'تسجيل الخروج';
+
+  @override
+  String get deleteAccountAction => 'حذف الحساب';
+
+  @override
+  String appVersion(String version) {
+    return 'إتمام · الإصدار $version';
+  }
+
+  @override
+  String shareAppMessage(String link) {
+    return 'جرّب إتمام: فرص البيع والتقبيل بالخليج $link';
+  }
+
+  @override
+  String get bioLabel => 'نبذة عنك';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get changesSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get changesSavedBody => 'بياناتك الشخصية صارت محدّثة';
+
+  @override
+  String get noChanges => 'ما غيّرت ولا اشي';
+
+  @override
+  String get cityHint => 'اختار مدينتك';
+
+  @override
+  String get currentNumber => 'رقمك الحالي';
+
+  @override
+  String get verifiedShort => 'موثّق';
+
+  @override
+  String get newNumber => 'الرقم الجديد';
+
+  @override
+  String get newNumberHelper => 'رح نرسلك رمز تحقق على الرقم الجديد';
+
+  @override
+  String get sendVerificationCode => 'إرسال رمز التحقق';
+
+  @override
+  String get codeSentTitle => 'أرسلنا رمز التحقق';
+
+  @override
+  String get codeSentBody => 'دخّل الرمز اللي وصلك على الرقم الجديد';
+
+  @override
+  String get confirmNewNumber => 'تأكيد الرقم الجديد';
+
+  @override
+  String otpSentTo(String digits) {
+    return 'أرسلنا الرمز للرقم المنتهي بـ $digits';
+  }
+
+  @override
+  String get phoneChanged => 'تم تغيير رقم الجوال';
+
+  @override
+  String phoneChangedBody(String phone) {
+    return 'صار رقمك الجديد $phone';
+  }
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get currentPasswordLabel => 'كلمة المرور الحالية';
+
+  @override
+  String get passwordRulesHelper => '8 أحرف على الأقل، وفيها حرف كبير ورقم';
+
+  @override
+  String get passwordWeak => 'لازم تكون 8 أحرف على الأقل وفيها حرف كبير ورقم';
+
+  @override
+  String get passwordMismatch => 'الكلمتين مش متطابقتين';
+
+  @override
+  String get updatePassword => 'تحديث كلمة المرور';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور';
+
+  @override
+  String get passwordUpdatedBody => 'استخدمها بالمرة الجاية لما تسجّل دخول';
+
+  @override
+  String get protectionTitle => 'الحماية';
+
+  @override
+  String get twoFactorTitle => 'التحقق بخطوتين';
+
+  @override
+  String get twoFactorBody => 'رمز على جوالك مع كل تسجيل دخول';
+
+  @override
+  String get biometricTitle => 'الدخول بالبصمة / الوجه';
+
+  @override
+  String get biometricBody => 'افتح التطبيق بدون كلمة مرور';
+
+  @override
+  String get devicesTitle => 'الأجهزة المسجّل منها';
+
+  @override
+  String get thisDeviceActive => 'هذا الجهاز · نشط الآن';
+
+  @override
+  String lastActive(String time) {
+    return 'آخر نشاط $time';
+  }
+
+  @override
+  String get signOutDevice => 'تسجيل خروج';
+
+  @override
+  String deviceSignedOut(String name) {
+    return 'طلع $name من حسابك';
+  }
+
+  @override
+  String get verifyHeroTitle => 'وثّق حسابك وخلّي البائعين يثقوا فيك';
+
+  @override
+  String get verifyHeroBody =>
+      'الحسابات الموثّقة بتاخذ ردود أسرع وأولوية بالسوم';
+
+  @override
+  String verifyProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get stepPhoneTitle => 'رقم الجوال';
+
+  @override
+  String get stepDone => 'تم التوثيق';
+
+  @override
+  String get stepIdentityTitle => 'الهوية الوطنية / الإقامة';
+
+  @override
+  String get stepIdentityBody => 'ارفع صورة الهوية من الأمام والخلف';
+
+  @override
+  String get stepSelfieTitle => 'صورة شخصية (سيلفي)';
+
+  @override
+  String get stepSelfieBody => 'للتأكد إنك صاحب الهوية';
+
+  @override
+  String get startAction => 'ابدأ';
+
+  @override
+  String get nationalId => 'هوية وطنية';
+
+  @override
+  String get residency => 'إقامة';
+
+  @override
+  String get idNumber => 'رقم الهوية';
+
+  @override
+  String get residencyNumber => 'رقم الإقامة';
+
+  @override
+  String get idNumberHint => '10 أرقام';
+
+  @override
+  String get idNumberInvalid => 'الرقم لازم يكون 10 أرقام';
+
+  @override
+  String get idFront => 'الوجه الأمامي';
+
+  @override
+  String get idBack => 'الوجه الخلفي';
+
+  @override
+  String get uploaded => 'تم الرفع ✓';
+
+  @override
+  String get retake => 'إعادة التصوير';
+
+  @override
+  String get deleteAction2 => 'حذف';
+
+  @override
+  String captureSide(String side) {
+    return 'صوّر $side أو ارفع صورة';
+  }
+
+  @override
+  String get imageRules => 'JPG أو PNG · أقل من 5MB';
+
+  @override
+  String get openCamera => 'افتح الكاميرا';
+
+  @override
+  String get fromGallery => 'من المعرض';
+
+  @override
+  String get idTipCorners => 'كل زوايا الهوية باينة وواضحة';
+
+  @override
+  String get idTipGlare => 'بدون انعكاس ضوء أو فلاش';
+
+  @override
+  String get idTipValid => 'الهوية سارية المفعول';
+
+  @override
+  String get continueToSelfie => 'متابعة للسيلفي';
+
+  @override
+  String get dataEncrypted => 'بياناتك مشفّرة ومش رح تنعرض لحدا';
+
+  @override
+  String get uploadBothSides => 'ارفع الوجهين قبل ما تكمّل';
+
+  @override
+  String get selfieTitle => 'حط وجهك جوّا الإطار';
+
+  @override
+  String get selfieBody => 'بنقارن صورتك مع صورة الهوية للتأكد إنك صاحبها';
+
+  @override
+  String get faceDetected => 'تم التعرّف على الوجه';
+
+  @override
+  String get selfieTipStraight => 'وجهك مستقيم';
+
+  @override
+  String get selfieTipLight => 'إضاءة منيحة';
+
+  @override
+  String get selfieTipGlasses => 'بدون نظارات شمسية';
+
+  @override
+  String get takeSelfie => 'التقط السيلفي';
+
+  @override
+  String get sendSelfie => 'إرسال للمراجعة';
+
+  @override
+  String get verificationSentTitle => 'طلبك وصل وقيد المراجعة';
+
+  @override
+  String get verificationSentBody =>
+      'رح نراجع مستنداتك خلال 24 ساعة، ورح يوصلك إشعار أول ما يتوثّق حسابك.';
+
+  @override
+  String get stepIdentityShort => 'الهوية الوطنية';
+
+  @override
+  String get backToAccount => 'تمام، رجوع لحسابي';
+
+  @override
+  String get muteNotificationsTitle => 'كتم الإشعارات';
+
+  @override
+  String get muteAllTitle => 'كتم كل الإشعارات';
+
+  @override
+  String get muteAllBody => 'ما رح يوصلك ولا إشعار من التطبيق';
+
+  @override
+  String get muteProjectsTitle => 'كتم إشعارات المشاريع';
+
+  @override
+  String get muteProjectsBody =>
+      'المشاريع الجديدة وتغيّر الأسعار بالأقسام اللي بتهمك';
+
+  @override
+  String get muteFollowedTitle => 'كتم أشخاص بتتابعهم';
+
+  @override
+  String mutedCount(int muted, int total) {
+    return 'مكتوم: $muted من $total';
+  }
+
+  @override
+  String get appNotificationsTitle => 'إشعارات التطبيق';
+
+  @override
+  String get notifAuctionTitle => 'السوم';
+
+  @override
+  String get notifAuctionBody => 'حدا سام أعلى منك، باقي وقت قليل، فزت بالسوم';
+
+  @override
+  String get notifMessagesTitle => 'الرسائل';
+
+  @override
+  String get notifMessagesBody => 'رسالة جديدة من بائع';
+
+  @override
+  String get notifFollowingTitle => 'المتابَعين';
+
+  @override
+  String get notifFollowingBody => 'بائع بتتابعه نزّل مشروع جديد';
+
+  @override
+  String get notifMyAdsTitle => 'إعلاناتي';
+
+  @override
+  String get notifMyAdsBody => 'حد راسلك على إعلانك، انقبل إعلانك أو قرّب يخلص';
+
+  @override
+  String get notifPriceTitle => 'تنبيهات الأسعار';
+
+  @override
+  String get notifPriceBody => 'نزل سعر مشروع بالمفضلة';
+
+  @override
+  String get notifOffersTitle => 'عروض وأخبار إتمام';
+
+  @override
+  String get channelsTitle => 'قنوات التواصل';
+
+  @override
+  String get channelSms => 'رسائل SMS';
+
+  @override
+  String get channelWhatsapp => 'واتساب';
+
+  @override
+  String get dndTitle => 'وضع عدم الإزعاج';
+
+  @override
+  String get dndBody => 'كتم الإشعارات من 11:00 م لحد 7:00 ص';
+
+  @override
+  String get muteFollowedHint =>
+      'اختار مين بدك تكتم إشعاراته. رح تضل متابعه وبتشوف إعلاناته، بس ما بيوصلك تنبيه.';
+
+  @override
+  String get mutedSellerBody => 'الإشعارات مكتومة';
+
+  @override
+  String get activeSellerBody => 'بيوصلك إشعار لما ينزّل مشروع';
+
+  @override
+  String get noFollowedMatch => 'ما لقينا حدا بهالاسم';
+
+  @override
+  String get arabicName => 'العربية';
+
+  @override
+  String get englishName => 'English';
+
+  @override
+  String get saveAction => 'حفظ';
+
+  @override
+  String get countryLabel => 'الدولة';
+
+  @override
+  String currencyOf(String name, String symbol) {
+    return 'العملة: $name ($symbol)';
+  }
+
+  @override
+  String get countryNote =>
+      'الأسعار والمشاريع اللي بتشوفها بتتغير حسب الدولة المختارة';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'تلقائي';
+
+  @override
+  String get preferenceSaved => 'تم الحفظ';
+
+  @override
+  String get helpSearchHint => 'كيف بنقدر نساعدك؟';
+
+  @override
+  String get faqTitle => 'الأسئلة الشائعة';
+
+  @override
+  String get faqAuction => 'السوم';
+
+  @override
+  String get faqContact => 'التواصل';
+
+  @override
+  String get faqSecurity => 'الأمان';
+
+  @override
+  String get faqAccount => 'الحساب';
+
+  @override
+  String get faqBuying => 'الشراء والتقبيل';
+
+  @override
+  String get faqEmpty => 'ما لقينا جواب، تواصل معنا وبنساعدك';
+
+  @override
+  String get supportHeroTitle => 'فريق إتمام جاهز يساعدك';
+
+  @override
+  String supportHours(int from, int to) {
+    return 'متواجدين يومياً من $from الصبح لـ $to بالليل';
+  }
+
+  @override
+  String get liveChat => 'محادثة مباشرة';
+
+  @override
+  String avgReply(int minutes) {
+    return 'متوسط الرد: $minutes دقائق';
+  }
+
+  @override
+  String get emailUs => 'البريد الإلكتروني';
+
+  @override
+  String lastUpdated(String date) {
+    return 'آخر تحديث: $date';
+  }
+
+  @override
+  String get couldNotOpen => 'ما قدرنا نفتح التطبيق';
+
+  @override
+  String get supportName => 'دعم إتمام';
+
+  @override
+  String get quickVerification => 'توثيق الحساب';
+
+  @override
+  String get quickAuctionQuestion => 'سؤال عن السوم';
+
+  @override
+  String get quickMyListing => 'مشكلة بإعلاني';
+
+  @override
+  String get quickPayment => 'مشكلة بالدفع';
+
+  @override
+  String get quickReport => 'بلاغ';
+
+  @override
+  String get logoutTitle => 'بدك تسجّل خروج؟';
+
+  @override
+  String get logoutBody => 'بتقدر ترجع تدخل بأي وقت برقم جوالك وكلمة المرور.';
+
+  @override
+  String get deleteAccountTitle => 'حذف الحساب نهائياً؟';
+
+  @override
+  String get deleteAccountBody =>
+      'رح تنحذف كل بياناتك وسوماتك ورسائلك ومتابعاتك، وما في طريقة ترجعها.';
+
+  @override
+  String get deleteReasonLabel => 'ليش بدك تحذف حسابك؟ (اختياري)';
+
+  @override
+  String get deleteReasonHint => 'اختار السبب';
+
+  @override
+  String get deleteReasonNotUseful => 'ما لقيت اللي بدور عليه';
+
+  @override
+  String get deleteReasonDone => 'خلصت صفقتي';
+
+  @override
+  String get deleteReasonNotifications => 'إشعارات كثير';
+
+  @override
+  String get deleteReasonPrivacy => 'قلقان على خصوصيتي';
+
+  @override
+  String get deleteReasonOther => 'سبب ثاني';
+
+  @override
+  String get deleteAccountConfirm => 'حذف الحساب نهائياً';
+
+  @override
+  String get accountDeleted => 'انحذف حسابك';
+
+  @override
+  String get reportsAll => 'كل البلاغات';
+
+  @override
+  String get reportStatusReview => 'قيد المراجعة';
+
+  @override
+  String get reportStatusResolved => 'تم الحل';
+
+  @override
+  String get reportStatusRejected => 'مرفوض';
+
+  @override
+  String get reportFilterAll => 'الكل';
+
+  @override
+  String reportAboutChat(String name) {
+    return 'بلاغ عن محادثة · $name';
+  }
+
+  @override
+  String reportAboutListing(String name) {
+    return 'بلاغ عن إعلان · $name';
+  }
+
+  @override
+  String reportAboutSeller(String name) {
+    return 'بلاغ عن بائع · $name';
+  }
+
+  @override
+  String reportReasonLine(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String reportListingLine(String number, String reason) {
+    return 'إعلان رقم $number · السبب: $reason';
+  }
+
+  @override
+  String get reportDetailsAction => 'التفاصيل';
+
+  @override
+  String get noReports => 'ما عندك بلاغات';
+
+  @override
+  String get noReportsBody =>
+      'لما تبلّغ عن إعلان أو بائع أو محادثة، بتتابع البلاغ من هون';
+
+  @override
+  String get reportDetailsTitle => 'تفاصيل البلاغ';
+
+  @override
+  String listingLine(String number) {
+    return 'إعلان رقم $number';
+  }
+
+  @override
+  String get reportType => 'نوع البلاغ';
+
+  @override
+  String get reportTypeChat => 'بلاغ عن محادثة';
+
+  @override
+  String get reportTypeListing => 'بلاغ عن إعلان';
+
+  @override
+  String get reportTypeSeller => 'بلاغ عن بائع';
+
+  @override
+  String get reasonLabel => 'السبب';
+
+  @override
+  String get sentAtLabel => 'تاريخ الإرسال';
+
+  @override
+  String get whatYouWrote => 'اللي كتبته';
+
+  @override
+  String attachmentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة مرفقات',
+      few: '$count صور مرفقات',
+      two: 'صورتين مرفقات',
+      one: 'صورة مرفقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportStagesTitle => 'مراحل البلاغ';
+
+  @override
+  String get adminReplyTitle => 'ردّ إدارة إتمام';
+
+  @override
+  String actionTaken(String action) {
+    return 'الإجراء: $action';
+  }
+
+  @override
+  String get wasHelpful => 'كان الرد مفيد؟';
+
+  @override
+  String get helpfulYes => 'آه 👍';
+
+  @override
+  String get helpfulNo => 'لا 👎';
+
+  @override
+  String get thanksFeedback => 'شكراً على رأيك';
+
+  @override
+  String get askSupport => 'عندك سؤال؟ تواصل مع الدعم';
+
+  @override
+  String get greetingWelcome => 'أهلاً وسهلاً بك 👋';
+
+  @override
+  String verifyStepOf(int step, int total) {
+    return 'خطوة $step من $total';
+  }
+
+  @override
+  String reportCodeLabel(String code) {
+    return 'رقم البلاغ $code';
+  }
 }
