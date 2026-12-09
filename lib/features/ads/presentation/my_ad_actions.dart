@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// أفعال الإعلان (من كرت «إعلاناتي» أو صفحة تفاصيله): التأكيد، التنفيذ، والتوست.
-/// [run] بيرجع false إذا فشل، و[error] رسالة الفشل.
+/// `run` بيرجع false إذا فشل، و`error` رسالة الفشل.
 abstract final class MyAdActions {
   /// «علّم كمباع / كمؤجّر» (بتأكيد).
   static Future<bool> markClosed(
@@ -27,7 +27,7 @@ abstract final class MyAdActions {
       tone: EtmamConfirmTone.primary,
     );
     if (!confirmed || !context.mounted) return false;
-    return _run(
+    return await _run(
       context,
       run: run,
       error: error,
@@ -70,7 +70,7 @@ abstract final class MyAdActions {
       cancelLabel: l10n.cancel,
     );
     if (!confirmed || !context.mounted) return false;
-    return _run(context, run: run, error: error, title: l10n.adDeleted, icon: AppIcons.trash);
+    return await _run(context, run: run, error: error, title: l10n.adDeleted, icon: AppIcons.trash);
   }
 
   static Future<bool> _run(

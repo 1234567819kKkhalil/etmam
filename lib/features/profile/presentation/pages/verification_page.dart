@@ -62,7 +62,8 @@ class VerificationPage extends StatelessWidget {
                   body: l10n.stepSelfieBody,
                   state: verification.selfie,
                   // السيلفي بيتقارن مع صورة الهوية، فبنبلّش فيها أول
-                  onStart: () => unawaited(_open(context, identityStarted ? AppRoutes.selfie : AppRoutes.identityUpload)),
+                  onStart: () =>
+                      unawaited(_open(context, identityStarted ? AppRoutes.selfie : AppRoutes.identityUpload)),
                 ),
               ],
             ),
@@ -179,7 +180,10 @@ class _StepTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text(
+                  title,
+                  style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   pending ? l10n.verificationPending : body,
@@ -210,7 +214,10 @@ class _StepTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
                 child: Ink(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-                  decoration: BoxDecoration(gradient: AppColors.bubbleGradient, borderRadius: BorderRadius.circular(999)),
+                  decoration: BoxDecoration(
+                    gradient: AppColors.bubbleGradient,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
                   child: Text(
                     l10n.startAction,
                     style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.white),

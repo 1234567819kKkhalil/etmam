@@ -22,12 +22,7 @@ import 'package:go_router/go_router.dart';
 
 /// اللي بتحتاجه شاشة رمز التحقق من خطوات التسجيل.
 class OtpArgs {
-  const OtpArgs({
-    required this.challenge,
-    required this.config,
-    required this.personName,
-    required this.companyName,
-  });
+  const OtpArgs({required this.challenge, required this.config, required this.personName, required this.companyName});
 
   final OtpChallenge challenge;
   final BusinessFlowConfig config;

@@ -18,12 +18,11 @@ final class ProjectsFilterState extends Equatable {
   final int? count;
   final bool counting;
 
-  ProjectsFilterState copyWith({ProjectsFilter? filter, int? Function()? count, bool? counting}) =>
-      ProjectsFilterState(
-        filter: filter ?? this.filter,
-        count: count != null ? count() : this.count,
-        counting: counting ?? this.counting,
-      );
+  ProjectsFilterState copyWith({ProjectsFilter? filter, int? Function()? count, bool? counting}) => ProjectsFilterState(
+    filter: filter ?? this.filter,
+    count: count != null ? count() : this.count,
+    counting: counting ?? this.counting,
+  );
 
   @override
   List<Object?> get props => [filter, count, counting];

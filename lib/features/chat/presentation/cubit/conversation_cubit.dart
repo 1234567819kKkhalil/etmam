@@ -87,9 +87,8 @@ class ConversationCubit extends Cubit<ConversationState> {
     final messages = await _repository.getMessages(conversation.id);
     if (isClosed) return;
     messages.fold(
-      (failure) => emit(
-        state.copyWith(status: LoadStatus.failure, conversation: conversation, errorMessage: failure.message),
-      ),
+      (failure) =>
+          emit(state.copyWith(status: LoadStatus.failure, conversation: conversation, errorMessage: failure.message)),
       (items) => emit(state.copyWith(status: LoadStatus.ready, conversation: conversation, messages: items)),
     );
     if (conversation.unread > 0) await _repository.markRead(conversation.id);
@@ -166,7 +165,11 @@ class ConversationCubit extends Cubit<ConversationState> {
             for (final message in state.messages.reversed)
               if (message.text.contains(term) || (message.listing?.title.contains(term) ?? false)) message.id,
           ];
-    emit(state.copyWith(search: () => ChatSearch(query: query, matches: matches)));
+    emit(
+      state.copyWith(
+        search: () => ChatSearch(query: query, matches: matches),
+      ),
+    );
   }
 
   /// [older]: للنتيجة الأقدم (السهم لفوق)، وإلا للأحدث.
@@ -174,23 +177,23 @@ class ConversationCubit extends Cubit<ConversationState> {
     final search = state.search;
     if (search == null || search.matches.isEmpty) return;
     final next = (search.index + (older ? 1 : -1)).clamp(0, search.matches.length - 1);
-    emit(state.copyWith(search: () => ChatSearch(query: search.query, matches: search.matches, index: next)));
+    emit(
+      state.copyWith(
+        search: () => ChatSearch(query: search.query, matches: search.matches, index: next),
+      ),
+    );
   }
 
   // ---------------------------------------------------------------------------
   // CH04 · خيارات المحادثة
   // ---------------------------------------------------------------------------
 
-  Future<bool> togglePin() => _change(
-    (c) => c.copyWith(pinned: !c.pinned),
-    (id, c) => _repository.setPinned(id, pinned: !c.pinned),
-  );
+  Future<bool> togglePin() =>
+      _change((c) => c.copyWith(pinned: !c.pinned), (id, c) => _repository.setPinned(id, pinned: !c.pinned));
 
   /// [archived] = false للتراجع من التوست.
-  Future<bool> archive({bool archived = true}) => _change(
-    (c) => c.copyWith(archived: archived),
-    (id, _) => _repository.setArchived(id, archived: archived),
-  );
+  Future<bool> archive({bool archived = true}) =>
+      _change((c) => c.copyWith(archived: archived), (id, _) => _repository.setArchived(id, archived: archived));
 
   /// null = إلغاء الكتم.
   Future<bool> mute(MuteDuration? duration) => _change(

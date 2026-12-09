@@ -26,11 +26,13 @@ class SellerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final since = seller.memberSince?.toString();
-    final status = seller.tagline ?? switch ((seller.verified, since)) {
-      (true, final String year) => l10n.verifiedMemberSince(year),
-      (false, final String year) => l10n.memberSince(year),
-      _ => null,
-    };
+    final status =
+        seller.tagline ??
+        switch ((seller.verified, since)) {
+          (true, final String year) => l10n.verifiedMemberSince(year),
+          (false, final String year) => l10n.memberSince(year),
+          _ => null,
+        };
 
     return DetailsCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -49,7 +51,11 @@ class SellerCard extends StatelessWidget {
                         seller.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+                        style: AppTextStyles.bodyMd.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                     if (seller.verified) ...[
@@ -76,7 +82,11 @@ class SellerCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 child: Text(
                   l10n.sellerProfile,
-                  style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
+                  style: AppTextStyles.tiny.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ),
@@ -120,10 +130,7 @@ class _Avatar extends StatelessWidget {
             ? ColoredBox(
                 color: AppColors.lavender,
                 child: Center(
-                  child: Text(
-                    initial,
-                    style: AppTextStyles.title.copyWith(color: AppColors.primary, height: 1.2),
-                  ),
+                  child: Text(initial, style: AppTextStyles.title.copyWith(color: AppColors.primary, height: 1.2)),
                 ),
               )
             : EtmamImage(avatar, placeholderIcon: AppIcons.user),
@@ -184,7 +191,11 @@ class StatusPill extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.primaryVivid, height: 1.2),
+            style: AppTextStyles.caption.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppColors.primaryVivid,
+              height: 1.2,
+            ),
           ),
         ],
       ),
@@ -467,7 +478,9 @@ class StatusCard extends StatelessWidget {
               children: [
                 for (final (index, option) in ProjectStage.values.indexed) ...[
                   if (index > 0) const SizedBox(width: 4),
-                  Expanded(child: _StageOption(label: option.label(l10n), selected: option == stage)),
+                  Expanded(
+                    child: _StageOption(label: option.label(l10n), selected: option == stage),
+                  ),
                 ],
               ],
             ),
@@ -480,7 +493,11 @@ class StatusCard extends StatelessWidget {
               Expanded(child: Text(l10n.offeredShare, style: DetailsText.mutedMd)),
               Text(
                 sharePercent >= 100 ? l10n.shareFull(sharePercent) : l10n.sharePartial(sharePercent),
-                style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
+                style: AppTextStyles.bodySm.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                  height: 1.2,
+                ),
               ),
             ],
           ),
@@ -561,7 +578,10 @@ class RentCard extends StatelessWidget {
         children: [
           StatGrid(
             tiles: [
-              (hosting ? l10n.hostingAnnual : l10n.annualRent, CurrencyFormatter.format(rent.annualAmount, project.country)),
+              (
+                hosting ? l10n.hostingAnnual : l10n.annualRent,
+                CurrencyFormatter.format(rent.annualAmount, project.country),
+              ),
               (hosting ? l10n.prepaidSubscriptions : l10n.contractRemaining, rent.term),
             ],
           ),
@@ -600,7 +620,10 @@ class RentCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(l10n.paidMonths(rent.paidMonths, ProjectRent.monthsPerYear), style: DetailsText.tinyMuted),
+                      child: Text(
+                        l10n.paidMonths(rent.paidMonths, ProjectRent.monthsPerYear),
+                        style: DetailsText.tinyMuted,
+                      ),
                     ),
                     Text(l10n.endsOn(ArabicDate.long(rent.endsAt)), style: DetailsText.tinyMuted),
                   ],
@@ -628,7 +651,10 @@ class DescriptionCard extends StatelessWidget {
     return DetailsCard(
       title: title ?? context.l10n.fullDescription,
       gap: 12,
-      child: SelectableText(text, style: AppTextStyles.bodySm.copyWith(color: AppColors.ink, height: 22 / 13)),
+      child: SelectableText(
+        text,
+        style: AppTextStyles.bodySm.copyWith(color: AppColors.ink, height: 22 / 13),
+      ),
     );
   }
 }
@@ -695,7 +721,11 @@ class SaleReasonCard extends StatelessWidget {
             Expanded(
               child: Text(
                 reason,
-                style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.4),
+                style: AppTextStyles.bodySm.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                  height: 1.4,
+                ),
               ),
             ),
           ],
@@ -922,7 +952,10 @@ class LocationCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(address, style: AppTextStyles.labelMd.copyWith(color: AppColors.ink, height: 20 / 13)),
+                child: Text(
+                  address,
+                  style: AppTextStyles.labelMd.copyWith(color: AppColors.ink, height: 20 / 13),
+                ),
               ),
             ],
           ),
@@ -941,10 +974,8 @@ class _MapPin extends StatefulWidget {
 }
 
 class _MapPinState extends State<_MapPin> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1600),
-  )..repeat();
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600))
+    ..repeat();
 
   @override
   void dispose() {

@@ -121,7 +121,12 @@ abstract final class SellerActions {
       reportUser(context, userId: profile.id, name: profile.name);
 
   /// نفس البلاغ لأي مستخدم (من بروفايل البائع، أو من قائمة الشات CH12 بعنوان «الإبلاغ عن المستخدم»).
-  static Future<void> reportUser(BuildContext context, {required String userId, required String name, String? title}) async {
+  static Future<void> reportUser(
+    BuildContext context, {
+    required String userId,
+    required String name,
+    String? title,
+  }) async {
     if (!ProjectActions.requireLogin(context)) return;
     final reference = await showEtmamActionSheet<String>(
       context,
@@ -148,18 +153,17 @@ abstract final class SellerActions {
   }
 
   /// «عرض الكل» · كل التقييمات.
-  static Future<void> allReviews(BuildContext context, SellerProfile profile) =>
-      showEtmamActionSheet<void>(
-        context,
-        builder: (_) => BlocProvider(
-          create: (_) {
-            final cubit = getIt<SellerReviewsCubit>(param1: profile.id);
-            unawaited(cubit.load());
-            return cubit;
-          },
-          child: const SellerReviewsSheet(),
-        ),
-      );
+  static Future<void> allReviews(BuildContext context, SellerProfile profile) => showEtmamActionSheet<void>(
+    context,
+    builder: (_) => BlocProvider(
+      create: (_) {
+        final cubit = getIt<SellerReviewsCubit>(param1: profile.id);
+        unawaited(cubit.load());
+        return cubit;
+      },
+      child: const SellerReviewsSheet(),
+    ),
+  );
 }
 
 /// «#R-20841 · رقم البلاغ» بالديالوج.

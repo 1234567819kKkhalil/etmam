@@ -9,6 +9,8 @@ class UserModel extends User {
     required super.countryCode,
     super.city,
     super.accountType,
+    super.businessKind,
+    super.businessName,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -18,6 +20,8 @@ class UserModel extends User {
     countryCode: json['country_code'] as String? ?? 'KW',
     city: json['city'] as String?,
     accountType: AccountType.fromApi(json['account_type'] as String?),
+    businessKind: json['business_kind'] == null ? null : BusinessKind.fromApi(json['business_kind'] as String?),
+    businessName: json['business_name'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -27,5 +31,7 @@ class UserModel extends User {
     'country_code': countryCode,
     'city': city,
     'account_type': accountType.apiValue,
+    'business_kind': businessKind?.apiValue,
+    'business_name': businessName,
   };
 }

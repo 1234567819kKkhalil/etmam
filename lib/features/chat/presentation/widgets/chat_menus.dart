@@ -26,7 +26,11 @@ Future<ChatMenuAction?> showChatOptionsMenu(BuildContext context, {required Conv
       final curve = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
       return FadeTransition(
         opacity: curve,
-        child: ScaleTransition(scale: Tween<double>(begin: 0.92, end: 1).animate(curve), alignment: Alignment.topLeft, child: child),
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.92, end: 1).animate(curve),
+          alignment: Alignment.topLeft,
+          child: child,
+        ),
       );
     },
   );
@@ -60,7 +64,11 @@ class _OptionsMenu extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
-                BoxShadow(color: AppColors.primaryDark.withValues(alpha: 0.16), blurRadius: 32, offset: const Offset(0, 12)),
+                BoxShadow(
+                  color: AppColors.primaryDark.withValues(alpha: 0.16),
+                  blurRadius: 32,
+                  offset: const Offset(0, 12),
+                ),
               ],
             ),
             child: Column(
@@ -100,9 +108,19 @@ class _OptionsMenu extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   child: Divider(height: 1, thickness: 1, color: AppColors.divider),
                 ),
-                _Item(icon: AppIcons.trash, label: l10n.menuDelete, danger: true, onTap: () => pick(ChatMenuAction.delete)),
+                _Item(
+                  icon: AppIcons.trash,
+                  label: l10n.menuDelete,
+                  danger: true,
+                  onTap: () => pick(ChatMenuAction.delete),
+                ),
                 _Item(icon: AppIcons.ban, label: l10n.menuBlock, danger: true, onTap: () => pick(ChatMenuAction.block)),
-                _Item(icon: AppIcons.flag, label: l10n.menuReport, danger: true, onTap: () => pick(ChatMenuAction.report)),
+                _Item(
+                  icon: AppIcons.flag,
+                  label: l10n.menuReport,
+                  danger: true,
+                  onTap: () => pick(ChatMenuAction.report),
+                ),
               ],
             ),
           ),
@@ -243,7 +261,10 @@ class _MuteOption extends StatelessWidget {
                 height: 20,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: selected ? AppColors.primary : AppColors.borderStrong, width: selected ? 6 : 1.5),
+                  border: Border.all(
+                    color: selected ? AppColors.primary : AppColors.borderStrong,
+                    width: selected ? 6 : 1.5,
+                  ),
                 ),
               ),
             ],

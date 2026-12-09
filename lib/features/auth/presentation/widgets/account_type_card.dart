@@ -112,10 +112,7 @@ class AccountTypeCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        description,
-                        style: AppTextStyles.captionMedium.copyWith(color: AppColors.textMuted),
-                      ),
+                      Text(description, style: AppTextStyles.captionMedium.copyWith(color: AppColors.textMuted)),
                     ],
                   ),
                 ),

@@ -126,7 +126,7 @@ class SelfieCubit extends Cubit<SelfieState> {
     emit(state.copyWith(submitting: true));
     final result = await _repository.submitSelfie(path);
     if (isClosed) return result.toNullable();
-    return result.fold(
+    return result.fold<AccountVerification?>(
       (failure) {
         emit(state.copyWith(submitting: false, errorMessage: failure.message));
         return null;

@@ -39,7 +39,10 @@ class EtmamDropdownField<T> extends StatelessWidget {
           initialValue: value,
           items: [
             for (final item in items)
-              DropdownMenuItem<T>(value: item, child: Text(itemLabel(item), overflow: TextOverflow.ellipsis)),
+              DropdownMenuItem<T>(
+                value: item,
+                child: Text(itemLabel(item), overflow: TextOverflow.ellipsis),
+              ),
           ],
           onChanged: onChanged,
           validator: validator,

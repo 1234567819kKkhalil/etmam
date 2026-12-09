@@ -17,7 +17,8 @@ class ChatRepositoryImpl implements ChatRepository {
       safeCall(() => _remote.openConversation(userId, listing: listing));
 
   @override
-  ResultFuture<List<ChatMessage>> getMessages(String conversationId) => safeCall(() => _remote.getMessages(conversationId));
+  ResultFuture<List<ChatMessage>> getMessages(String conversationId) =>
+      safeCall(() => _remote.getMessages(conversationId));
 
   @override
   ResultFuture<ChatMessage> sendText(String conversationId, String text) =>

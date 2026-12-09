@@ -10,6 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 /// هيدر الرئيسية البنفسجي (فيجما 68:219 · Header):
 /// الشعار، الإشعارات، مفتاح الدولة، الترحيب، وشريط البحث.
+/// الحسابات التجارية: بدل «شو بتدوّر عليه اليوم؟» شارة «حساب وكالة · مؤسسة رواسي للتجارة» (فيجما 915:103162).
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
     required this.country,
@@ -19,6 +20,7 @@ class HomeHeader extends StatelessWidget {
     super.key,
     this.userName,
     this.hasUnreadNotifications = false,
+    this.businessBadge,
   });
 
   final String? userName;
@@ -27,6 +29,9 @@ class HomeHeader extends StatelessWidget {
   final VoidCallback onCountryTap;
   final VoidCallback onNotificationsTap;
   final VoidCallback onSearchTap;
+
+  /// شارة الحساب التجاري: النص وأيقونته. null = مشتري وبائع (أو زائر).
+  final ({String label, String icon})? businessBadge;
 
   @override
   Widget build(BuildContext context) {
@@ -101,13 +106,54 @@ class HomeHeader extends StatelessWidget {
             userName == null ? l10n.homeGreetingGuest : l10n.homeGreeting(userName!),
             style: AppTextStyles.h2.copyWith(color: AppColors.white, height: 1.2),
           ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.homeSubtitle,
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.white.withValues(alpha: 0.75), height: 1.2),
-          ),
-          const SizedBox(height: 22),
+          if (businessBadge case final badge?) ...[
+            const SizedBox(height: 9),
+            _BusinessBadge(label: badge.label, icon: badge.icon),
+            const SizedBox(height: 15),
+          ] else ...[
+            const SizedBox(height: 12),
+            Text(
+              l10n.homeSubtitle,
+              style: AppTextStyles.bodySm.copyWith(color: AppColors.white.withValues(alpha: 0.75), height: 1.2),
+            ),
+            const SizedBox(height: 22),
+          ],
           HomeSearchBar(onTap: onSearchTap),
+        ],
+      ),
+    );
+  }
+}
+
+/// «حساب وكالة · مؤسسة رواسي للتجارة»: أبيض 16% بحدود 30%، زوايا 12، أيقونة برتقالية 14.
+class _BusinessBadge extends StatelessWidget {
+  const _BusinessBadge({required this.label, required this.icon});
+
+  final String label;
+  final String icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppIcon(icon, size: 14, color: AppColors.secondaryLight),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
+            ),
+          ),
         ],
       ),
     );

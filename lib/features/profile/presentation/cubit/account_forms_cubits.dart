@@ -69,7 +69,7 @@ class EditProfileCubit extends Cubit<EditProfileState> {
       ),
     );
     if (isClosed) return result.toNullable();
-    return result.fold(
+    return result.fold<MyAccount?>(
       (failure) {
         emit(state.copyWith(saving: false, errorMessage: failure.message));
         return null;
@@ -111,7 +111,7 @@ class PhoneChangeCubit extends Cubit<PhoneChangeState> {
     emit(state.copyWith(step: PhoneChangeStep.sending));
     final result = await _repository.requestPhoneChange(phone);
     if (isClosed) return result.isRight();
-    return result.fold(
+    return result.fold<bool>(
       (failure) {
         emit(state.copyWith(step: PhoneChangeStep.enterNumber, errorMessage: failure.message));
         return false;
@@ -130,7 +130,7 @@ class PhoneChangeCubit extends Cubit<PhoneChangeState> {
     emit(state.copyWith(step: PhoneChangeStep.verifying));
     final result = await _repository.confirmPhoneChange(challengeId: challenge.id, code: code);
     if (isClosed) return result.toNullable();
-    return result.fold(
+    return result.fold<MyAccount?>(
       (failure) {
         emit(state.copyWith(step: PhoneChangeStep.codeSent, errorMessage: failure.message));
         return null;
@@ -156,12 +156,7 @@ final class SecurityState extends Equatable {
   final bool savingPassword;
   final String? errorMessage;
 
-  SecurityState copyWith({
-    LoadStatus? status,
-    SecuritySettings? settings,
-    bool? savingPassword,
-    String? errorMessage,
-  }) {
+  SecurityState copyWith({LoadStatus? status, SecuritySettings? settings, bool? savingPassword, String? errorMessage}) {
     return SecurityState(
       status: status ?? this.status,
       settings: settings ?? this.settings,
@@ -215,7 +210,7 @@ class SecurityCubit extends Cubit<SecurityState> {
     emit(state.copyWith(settings: optimistic));
     final result = await request();
     if (isClosed) return result.isRight();
-    return result.fold(
+    return result.fold<bool>(
       (failure) {
         emit(state.copyWith(settings: before, errorMessage: failure.message));
         return false;

@@ -54,7 +54,7 @@ class _IdentityUploadPageState extends State<IdentityUploadPage> {
       return;
     }
     unawaited(HapticFeedback.lightImpact());
-    unawaited(context.pushReplacement(AppRoutes.selfie));
+    context.pushReplacement(AppRoutes.selfie);
   }
 
   @override
@@ -116,7 +116,9 @@ class _IdentityUploadPageState extends State<IdentityUploadPage> {
                       children: [
                         const AppIcon(AppIcons.check, size: 15, color: AppColors.primary),
                         const SizedBox(width: 8),
-                        Expanded(child: Text(tip, style: AppTextStyles.caption.copyWith(color: AppColors.ink))),
+                        Expanded(
+                          child: Text(tip, style: AppTextStyles.caption.copyWith(color: AppColors.ink)),
+                        ),
                       ],
                     ),
                   ],
@@ -141,7 +143,10 @@ class _StepBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(color: AppColors.lilac, borderRadius: BorderRadius.circular(999)),
-      child: Text(label, style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w800, color: AppColors.primary)),
+      child: Text(
+        label,
+        style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w800, color: AppColors.primary),
+      ),
     );
   }
 }
@@ -216,7 +221,10 @@ class _SideCard extends StatelessWidget {
     final header = Row(
       children: [
         Expanded(
-          child: Text(title, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+          child: Text(
+            title,
+            style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+          ),
         ),
         if (path != null)
           Container(
@@ -277,7 +285,10 @@ class _SideCard extends StatelessWidget {
       radius: 20,
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: AppColors.lavender.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppColors.lavender.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(20),
+        ),
         child: Column(
           children: [
             header,

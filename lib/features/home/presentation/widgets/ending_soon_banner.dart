@@ -33,7 +33,11 @@ class EndingSoonBanner extends StatelessWidget {
               gradient: const LinearGradient(colors: [AppColors.secondary, Color(0xFFFF9466)]),
               borderRadius: BorderRadius.circular(22),
               boxShadow: [
-                BoxShadow(color: AppColors.secondary.withValues(alpha: 0.30), blurRadius: 20, offset: const Offset(0, 8)),
+                BoxShadow(
+                  color: AppColors.secondary.withValues(alpha: 0.30),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
               ],
             ),
             child: Stack(
@@ -63,7 +67,10 @@ class EndingSoonBanner extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 9),
-                            EtmamCountdown(endsAt: endsAt, builder: (context, left) => _Clock(left: left)),
+                            EtmamCountdown(
+                              endsAt: endsAt,
+                              builder: (context, left) => _Clock(left: left),
+                            ),
                           ],
                         ),
                       ),
@@ -100,7 +107,10 @@ class EndingSoonBanner extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(color: AppColors.white.withValues(alpha: alpha), shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: AppColors.white.withValues(alpha: alpha),
+            shape: BoxShape.circle,
+          ),
         ),
       );
 }
@@ -162,7 +172,10 @@ class _Colon extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 2),
-    child: Text(':', style: AppTextStyles.bodyMd.copyWith(color: AppColors.white, fontWeight: FontWeight.w700)),
+    child: Text(
+      ':',
+      style: AppTextStyles.bodyMd.copyWith(color: AppColors.white, fontWeight: FontWeight.w700),
+    ),
   );
 }
 

@@ -25,6 +25,18 @@ abstract final class ApiEndpoints {
   static const String financiers = '/financiers';
   static String financier(String id) => '/financiers/$id';
 
+  // الوكالات والتوزيع (VD01–VD03)
+  static const String agencies = '/agencies';
+  static String agency(String id) => '/agencies/$id';
+  static const String distributors = '/distributors';
+  static String distributor(String id) => '/distributors/$id';
+  static const String wholesaleProducts = '/wholesale-products';
+  static String wholesaleProduct(String id) => '/wholesale-products/$id';
+
+  // الصناعات والمنتجات السعودية (SI01–SI02)
+  static const String saudiFactories = '/saudi-factories';
+  static String saudiFactory(String id) => '/saudi-factories/$id';
+
   // Projects
   static const String projects = '/projects';
   static String projectDetails(String id) => '/projects/$id';
@@ -105,6 +117,18 @@ abstract final class ApiEndpoints {
   static const String myAds = '/me/ads';
   static String myAd(String id) => '/me/ads/$id';
   static String republishAd(String id) => '/me/ads/$id/republish';
+
+  /// إضافة إعلان: POST [myAds] (multipart)، والمسودات POST [adDrafts].
+  /// خانات القسم وأمثلته (AD-BS / AS / AP) ونوع العقار (AR).
+  static String adCategorySpec(String category) => '/ads/form/categories/$category';
+  static String adRentSpec(String type) => '/ads/form/rent/$type';
+  static const String adDrafts = '/me/ads/drafts';
+
+  /// إعلانات الحساب التجاري (DL00): GET ?status=active|paused، POST (multipart) = إضافة،
+  /// PATCH {paused}، DELETE. المسودات POST [businessAdDrafts].
+  static const String myBusinessAds = '/me/business-ads';
+  static String myBusinessAd(String id) => '/me/business-ads/$id';
+  static const String businessAdDrafts = '/me/business-ads/drafts';
 
   // ---------- الإعدادات · حسابي (ST01–ST19) ----------
   /// GET = حسابي مع الأرقام، POST (multipart) = تعديل البيانات (ST02).

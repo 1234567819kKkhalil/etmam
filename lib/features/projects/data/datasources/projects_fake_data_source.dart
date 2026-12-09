@@ -21,11 +21,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
   late final List<ProjectDetails> _details = _buildDetails();
 
   /// ترتيب القائمة مثل SP01: كروت فيجما أول، وبعدها باقي الأقسام.
-  late final List<ProjectDetails> _all = [
-    _details.first,
-    ..._figmaCards(),
-    ..._details.skip(1),
-  ];
+  late final List<ProjectDetails> _all = [_details.first, ..._figmaCards(), ..._details.skip(1)];
 
   /// كل المشاريع التجريبية بترتيب SP01 (السوم والمشاريع المباعة بيبنوا عليها).
   List<ProjectDetails> get catalog => List.unmodifiable(_all);
@@ -430,13 +426,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       city: 'مدينة الكويت',
       address: 'الكويت · العاصمة · الشامية · شارع عبدالله الأحمد',
       postedAt: DateTime(2026, 11, 24, 9, 5),
-      images: const [
-        DemoImages.barber,
-        DemoImages.perfumeShop,
-        DemoImages.store,
-        DemoImages.office,
-        DemoImages.coffee,
-      ],
+      images: const [DemoImages.barber, DemoImages.perfumeShop, DemoImages.store, DemoImages.office, DemoImages.coffee],
       price: 12500,
       views: 740,
       seller: _seller('u-504', 'عبدالله الدوسري', 2023, avatar: DemoImages.avatarAbdullah),
@@ -1490,13 +1480,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       city: 'جدة',
       address: 'السعودية · جدة · حي الصفا · شارع فلسطين',
       postedAt: DateTime(2026, 11, 25, 13, 5),
-      images: const [
-        DemoImages.sweets,
-        DemoImages.store,
-        DemoImages.office,
-        DemoImages.coffee,
-        DemoImages.perfumeShop,
-      ],
+      images: const [DemoImages.sweets, DemoImages.store, DemoImages.office, DemoImages.coffee, DemoImages.perfumeShop],
       price: 310000,
       views: 1090,
       seller: _seller('u-524', 'أم فيصل', 2022),
@@ -1539,7 +1523,13 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       city: 'الرياض',
       address: 'السعودية · الرياض · حي السلي · طريق الخرج',
       postedAt: DateTime(2026, 11, 25, 13, 30),
-      images: const [DemoImages.factory, DemoImages.store, DemoImages.office, DemoImages.coffee, DemoImages.perfumeShop],
+      images: const [
+        DemoImages.factory,
+        DemoImages.store,
+        DemoImages.office,
+        DemoImages.coffee,
+        DemoImages.perfumeShop,
+      ],
       price: 3200000,
       views: 1530,
       seller: _seller('u-525', 'م. عبدالرحمن', 2023, avatar: DemoImages.financierMohammed),
@@ -1586,7 +1576,13 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       city: 'الرياض',
       address: 'السعودية · الرياض · حي المصانع · طريق الخرج',
       postedAt: DateTime(2026, 11, 25, 13, 55),
-      images: const [DemoImages.factory, DemoImages.store, DemoImages.office, DemoImages.coffee, DemoImages.perfumeShop],
+      images: const [
+        DemoImages.factory,
+        DemoImages.store,
+        DemoImages.office,
+        DemoImages.coffee,
+        DemoImages.perfumeShop,
+      ],
       price: 750000,
       views: 830,
       seller: _seller('u-526', 'سعيد الزهراني', 2023, avatar: DemoImages.avatarSaeed),
@@ -1665,10 +1661,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
         'المدربين قابلين للنقل',
       ],
       reason: 'التفرغ لإدارة مستشفى خاص',
-      licenses: _standardLicenses(
-        second: 'ترخيص المؤسسة العامة للتدريب',
-        expired: 'اعتماد هيئة التخصصات الصحية',
-      ),
+      licenses: _standardLicenses(second: 'ترخيص المؤسسة العامة للتدريب', expired: 'اعتماد هيئة التخصصات الصحية'),
       documents: _documents('البرامج المعتمدة.pdf', 2048),
       location: const (24.7470, 46.6150),
     ),
@@ -1778,10 +1771,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       views: 560,
       seller: _seller('u-530', 'مشعل العنزي', 2023, avatar: DemoImages.avatarAbdullah),
       statsTitle: 'معلومات المشروع',
-      stats: const [
-        ('الدخل الشهري', '58,000 ر.س'),
-        ('نوع النشاط', 'نشاط تجاري وخدمات'),
-      ],
+      stats: const [('الدخل الشهري', '58,000 ر.س'), ('نوع النشاط', 'نشاط تجاري وخدمات')],
       description:
           'مشروع تجاري قائم ويشتغل بشكل طبيعي، بدخل شهري ثابت وزبائن دائمين، وموقعه على شارع حيوي بحركة جيدة.\n\n'
           'يشمل البيع المعدات والأجهزة والأثاث والبضاعة الموجودة والاسم التجاري وحسابات التواصل وقاعدة العملاء. العمالة قابلة للنقل، والتسليم فوري بعد الاتفاق.',

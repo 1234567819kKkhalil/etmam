@@ -42,7 +42,8 @@ abstract final class DealsLabels {
   }
 
   /// «الثلاثاء 1 ديسمبر 2026 · 8:00 م».
-  static String fullDate(DateTime time) => '${ArabicDate.weekday(time)} ${ArabicDate.long(time)} · ${ArabicDate.time(time)}';
+  static String fullDate(DateTime time) =>
+      '${ArabicDate.weekday(time)} ${ArabicDate.long(time)} · ${ArabicDate.time(time)}';
 
   /// «3 أيام و2 ساعة و18 دقيقة».
   static String duration(AppLocalizations l10n, Duration value) {
@@ -66,12 +67,7 @@ extension MyBidStatusUi on MyBidStatus {
 
 /// لون الأحرف بدل الصور (DL02C): كل مزايد لونه ثابت حسب اسمه.
 abstract final class BidderTint {
-  static const List<Color> _inks = [
-    AppColors.primary,
-    AppColors.secondary,
-    AppColors.verifiedBadge,
-    AppColors.violet,
-  ];
+  static const List<Color> _inks = [AppColors.primary, AppColors.secondary, AppColors.verifiedBadge, AppColors.violet];
 
   static Color ink(String name) => _inks[name.runes.fold(0, (sum, rune) => sum + rune) % _inks.length];
 

@@ -170,7 +170,12 @@ class _AddStoryPageState extends State<AddStoryPage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                _GalleryStrip(state: state, onSelect: _cubit.select, onAdd: _cubit.addImage, onRemove: _cubit.removeImage),
+                _GalleryStrip(
+                  state: state,
+                  onSelect: _cubit.select,
+                  onAdd: _cubit.addImage,
+                  onRemove: _cubit.removeImage,
+                ),
                 const SizedBox(height: 14),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -411,7 +416,10 @@ class _GlassCircle extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
-          child: SizedBox.square(dimension: size, child: Center(child: child)),
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(child: child),
+          ),
         ),
       ),
     );
@@ -481,7 +489,10 @@ class _LinkedListing extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           CurrencyFormatter.format(price, listing.country),
-                          style: AppTextStyles.tiny.copyWith(color: AppColors.white.withValues(alpha: 0.85), height: 1.2),
+                          style: AppTextStyles.tiny.copyWith(
+                            color: AppColors.white.withValues(alpha: 0.85),
+                            height: 1.2,
+                          ),
                         ),
                       ],
                     ],
@@ -547,10 +558,7 @@ class _GalleryStrip extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: selected ? AppColors.secondary : Colors.transparent, width: 2.5),
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(9.5),
-                child: EtmamImage(state.imagePaths[index]),
-              ),
+              child: ClipRRect(borderRadius: BorderRadius.circular(9.5), child: EtmamImage(state.imagePaths[index])),
             ),
           );
         },

@@ -203,10 +203,7 @@ class _ThemeCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.white.withValues(alpha: 0),
-              width: 1.6,
-            ),
+            border: Border.all(color: selected ? AppColors.primary : AppColors.white.withValues(alpha: 0), width: 1.6),
             boxShadow: const [BoxShadow(color: AppColors.softShadow, blurRadius: 12, offset: Offset(0, 4))],
           ),
           child: Column(

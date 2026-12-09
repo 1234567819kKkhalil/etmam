@@ -134,10 +134,7 @@ class _Tag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.center,
       decoration: BoxDecoration(color: AppColors.secondarySoft, borderRadius: BorderRadius.circular(999)),
-      child: Text(
-        label,
-        style: AppTextStyles.tinyMedium.copyWith(color: AppColors.secondaryDeep, height: 1.2),
-      ),
+      child: Text(label, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.secondaryDeep, height: 1.2)),
     );
   }
 }

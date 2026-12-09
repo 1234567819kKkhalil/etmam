@@ -44,6 +44,18 @@ abstract final class AppRoutes {
   /// ملف ممول (فرد أو شركة): /financier/:id
   static const String financier = '/financier';
 
+  /// الوكالات والتوزيع (VD01): تبويبات الوكالات والموزعين والمنتجات.
+  static const String agencies = '/agencies';
+
+  /// تفاصيل وكالة / موزّع / منتج جملة: /agency/:id، /distributor/:id، /wholesale-product/:id
+  static const String agency = '/agency';
+  static const String distributor = '/distributor';
+  static const String wholesaleProduct = '/wholesale-product';
+
+  /// الصناعات والمنتجات السعودية (SI01) وتفاصيل مصنع: /saudi-factory/:id
+  static const String saudiIndustries = '/saudi-industries';
+  static const String saudiFactory = '/saudi-factory';
+
   /// بروفايل البائع (SP01): /seller/:id، وكل إعلاناته (SP02): /seller/:id/listings?kind=sold
   static const String seller = '/seller';
 
@@ -97,6 +109,21 @@ abstract final class AppRoutes {
   static const String myReports = '/my-reports';
   static const String addListing = '/add-listing';
 
+  /// اختيار القسم (AD03 / AS01 / AP01): نوع الإعلان كـ extra.
+  static const String addListingCategory = '/add-listing/category';
+
+  /// نوع العقار بالإيجار (AR01).
+  static const String addListingRentType = '/add-listing/rent-type';
+
+  /// إعلان الحساب التجاري (AD-AG / AD-DS / AD-PR / AD-FC): `BusinessKind` كـ extra.
+  static const String addBusinessListing = '/add-listing/business';
+
+  /// إعلان الحساب التجاري بـ «صفقاتي» (DL00-1): /my-business-ad/:id، والإعلان كـ extra.
+  static const String myBusinessAdBase = '/my-business-ad';
+
+  /// بيانات الإعلان (AD-BS / AS / AP / AR): `AdTarget` كـ extra.
+  static const String addListingForm = '/add-listing/form';
+
   /// عارض القصص (القصص ورقم أول وحدة بتنبعت كـ extra).
   static const String stories = '/stories';
 
@@ -112,6 +139,14 @@ abstract final class AppRoutes {
   static String auctionDetails(String id) => '$auctions/$id';
 
   static String financierProfile(String id) => '$financier/$id';
+
+  static String agencyDetails(String id) => '$agency/$id';
+
+  static String distributorDetails(String id) => '$distributor/$id';
+
+  static String wholesaleProductDetails(String id) => '$wholesaleProduct/$id';
+
+  static String saudiFactoryDetails(String id) => '$saudiFactory/$id';
 
   static String projectDetails(String id) => '$project/$id';
 
@@ -130,6 +165,8 @@ abstract final class AppRoutes {
   static String auctionBids(String auctionId) => '$auctionBidsBase/$auctionId';
 
   static String myAd(String id) => '$myAdBase/$id';
+
+  static String myBusinessAd(String id) => '$myBusinessAdBase/$id';
 
   static String myAuction(String id) => '$myAuctionBase/$id';
 
@@ -181,6 +218,7 @@ abstract final class AppRoutes {
     auctionBidsBase,
     acceptedBid,
     myAdBase,
+    myBusinessAdBase,
     myAuctionBase,
     settings,
     myReports,

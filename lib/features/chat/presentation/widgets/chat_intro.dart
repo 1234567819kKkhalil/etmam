@@ -47,7 +47,11 @@ class ChatIntro extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 10),
-          Text(l10n.chatEmptyBody, textAlign: TextAlign.center, style: ChatText.muted.copyWith(height: 20 / 13)),
+          Text(
+            l10n.chatEmptyBody,
+            textAlign: TextAlign.center,
+            style: ChatText.muted.copyWith(height: 20 / 13),
+          ),
           const SizedBox(height: 14),
           Container(
             width: double.infinity,

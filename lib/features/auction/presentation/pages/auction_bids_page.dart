@@ -66,7 +66,7 @@ class _AuctionBidsPageState extends State<AuctionBidsPage> {
     setState(() => _busy = false);
     if (accepted == null) return _failed(cubit.state.errorMessage);
     unawaited(HapticFeedback.mediumImpact());
-    unawaited(context.pushReplacement(AppRoutes.acceptedBid, extra: accepted));
+    context.pushReplacement(AppRoutes.acceptedBid, extra: accepted);
   }
 
   Future<void> _extend(AuctionBids data) async {
@@ -109,7 +109,8 @@ class _AuctionBidsPageState extends State<AuctionBidsPage> {
     context.pop();
   }
 
-  void _failed(String? message) => showEtmamToast(context, title: message ?? context.l10n.genericError, icon: AppIcons.info);
+  void _failed(String? message) =>
+      showEtmamToast(context, title: message ?? context.l10n.genericError, icon: AppIcons.info);
 
   @override
   Widget build(BuildContext context) {

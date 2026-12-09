@@ -384,7 +384,11 @@ class SettingsSwitchRow extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
+                      style: AppTextStyles.bodyMd.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
+                        height: 1.3,
+                      ),
                     ),
                     if (body != null) ...[
                       const SizedBox(height: 3),
@@ -436,10 +440,7 @@ class SettingsOption extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? AppColors.lavender : AppColors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.white.withValues(alpha: 0),
-              width: 1.4,
-            ),
+            border: Border.all(color: selected ? AppColors.primary : AppColors.white.withValues(alpha: 0), width: 1.4),
           ),
           child: Row(
             children: [

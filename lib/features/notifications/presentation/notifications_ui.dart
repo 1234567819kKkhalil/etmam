@@ -16,25 +16,82 @@ typedef NotificationAction = ({String label, Color background, Color ink});
 
 extension NotificationTypeUi on NotificationType {
   NotificationLook get look => switch (this) {
-    NotificationType.outbid => (icon: AppIcons.gavel, tint: AppColors.secondarySoft, ink: AppColors.secondary, avatar: false),
-    NotificationType.auctionEnding => (icon: AppIcons.clock, tint: AppColors.expiredSoft, ink: AppColors.expired, avatar: false),
+    NotificationType.outbid => (
+      icon: AppIcons.gavel,
+      tint: AppColors.secondarySoft,
+      ink: AppColors.secondary,
+      avatar: false,
+    ),
+    NotificationType.auctionEnding => (
+      icon: AppIcons.clock,
+      tint: AppColors.expiredSoft,
+      ink: AppColors.expired,
+      avatar: false,
+    ),
     NotificationType.newBid => (icon: AppIcons.gavel, tint: AppColors.lavender, ink: AppColors.primary, avatar: false),
-    NotificationType.leadingBid => (icon: AppIcons.starFilled, tint: AppColors.ratingSoft, ink: AppColors.star, avatar: false),
-    NotificationType.auctionWon => (icon: AppIcons.trophy, tint: AppColors.lilac, ink: AppColors.verifiedBadge, avatar: false),
-    NotificationType.auctionEnded => (icon: AppIcons.clock, tint: AppColors.divider, ink: AppColors.textMuted, avatar: false),
-    NotificationType.auctionStarted => (icon: AppIcons.eye, tint: AppColors.violetSoft, ink: AppColors.violet, avatar: false),
+    NotificationType.leadingBid => (
+      icon: AppIcons.starFilled,
+      tint: AppColors.ratingSoft,
+      ink: AppColors.star,
+      avatar: false,
+    ),
+    NotificationType.auctionWon => (
+      icon: AppIcons.trophy,
+      tint: AppColors.lilac,
+      ink: AppColors.verifiedBadge,
+      avatar: false,
+    ),
+    NotificationType.auctionEnded => (
+      icon: AppIcons.clock,
+      tint: AppColors.divider,
+      ink: AppColors.textMuted,
+      avatar: false,
+    ),
+    NotificationType.auctionStarted => (
+      icon: AppIcons.eye,
+      tint: AppColors.violetSoft,
+      ink: AppColors.violet,
+      avatar: false,
+    ),
     NotificationType.message => (icon: AppIcons.chat, tint: AppColors.primary, ink: AppColors.white, avatar: true),
-    NotificationType.newListing => (icon: AppIcons.store, tint: AppColors.newListingBadge, ink: AppColors.white, avatar: true),
+    NotificationType.newListing => (
+      icon: AppIcons.store,
+      tint: AppColors.newListingBadge,
+      ink: AppColors.white,
+      avatar: true,
+    ),
     NotificationType.newFollower => (icon: AppIcons.user, tint: AppColors.primary, ink: AppColors.white, avatar: true),
-    NotificationType.blocked => (icon: AppIcons.ban, tint: AppColors.expiredSoft, ink: AppColors.expired, avatar: false),
-    NotificationType.account => (icon: AppIcons.shield, tint: AppColors.lavender, ink: AppColors.primary, avatar: false),
+    NotificationType.blocked => (
+      icon: AppIcons.ban,
+      tint: AppColors.expiredSoft,
+      ink: AppColors.expired,
+      avatar: false,
+    ),
+    NotificationType.account => (
+      icon: AppIcons.shield,
+      tint: AppColors.lavender,
+      ink: AppColors.primary,
+      avatar: false,
+    ),
   };
 
   /// الزر بيطلع بس مع الإشعار الجديد (المقروء بيكتفي بالضغط على الكرت).
   NotificationAction? action(AppLocalizations l10n) => switch (this) {
-    NotificationType.outbid => (label: l10n.notifRaiseBid, background: AppColors.secondarySoft, ink: AppColors.secondary),
-    NotificationType.auctionEnding => (label: l10n.notifViewAuction, background: AppColors.expiredSoft, ink: AppColors.expired),
-    NotificationType.auctionWon => (label: l10n.notifContactSeller, background: AppColors.lilac, ink: AppColors.verifiedBadge),
+    NotificationType.outbid => (
+      label: l10n.notifRaiseBid,
+      background: AppColors.secondarySoft,
+      ink: AppColors.secondary,
+    ),
+    NotificationType.auctionEnding => (
+      label: l10n.notifViewAuction,
+      background: AppColors.expiredSoft,
+      ink: AppColors.expired,
+    ),
+    NotificationType.auctionWon => (
+      label: l10n.notifContactSeller,
+      background: AppColors.lilac,
+      ink: AppColors.verifiedBadge,
+    ),
     _ => null,
   };
 }

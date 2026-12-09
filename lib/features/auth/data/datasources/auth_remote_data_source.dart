@@ -58,34 +58,31 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<OtpChallengeModel> registerBusiness(BusinessRegisterParams params) async {
-    final form = FormData.fromMap(
-      {
-        'business_kind': params.kind.apiValue,
-        'full_name': params.fullName,
-        'role': params.roleId,
-        'phone': params.fullPhone,
-        'password': params.password,
-        'company_name': params.companyName,
-        'hq_country_code': params.hqCountry.code,
-        'hq_city': params.hqCity,
-        'sector_ids': params.sectorIds,
-        'skip_verification': params.skipVerification,
-        if (params.brandName != null && params.brandName!.isNotEmpty) 'brand_name': params.brandName,
-        if (params.establishedYear != null) 'established_year': params.establishedYear,
-        if (params.coverageIds.isNotEmpty) 'coverage_ids': params.coverageIds,
-        if (params.supplierTypeId != null) 'supplier_type': params.supplierTypeId,
-        if (params.shippingIds.isNotEmpty) 'shipping_scopes': params.shippingIds,
-        if (params.fleetSize != null) 'fleet_size': params.fleetSize,
-        if (params.pointsOfSale != null) 'points_of_sale': params.pointsOfSale,
-        if (params.channelIds.isNotEmpty) 'channels': params.channelIds,
-        if (!params.skipVerification && params.crNumber != null) 'cr_number': params.crNumber,
-        if (params.avatarPath != null) 'avatar': await MultipartFile.fromFile(params.avatarPath!),
-        if (params.logoPath != null) 'logo': await MultipartFile.fromFile(params.logoPath!),
-        if (!params.skipVerification && params.crFilePath != null)
-          'cr_file': await MultipartFile.fromFile(params.crFilePath!),
-      },
-      ListFormat.multiCompatible,
-    );
+    final form = FormData.fromMap({
+      'business_kind': params.kind.apiValue,
+      'full_name': params.fullName,
+      'role': params.roleId,
+      'phone': params.fullPhone,
+      'password': params.password,
+      'company_name': params.companyName,
+      'hq_country_code': params.hqCountry.code,
+      'hq_city': params.hqCity,
+      'sector_ids': params.sectorIds,
+      'skip_verification': params.skipVerification,
+      if (params.brandName != null && params.brandName!.isNotEmpty) 'brand_name': params.brandName,
+      if (params.establishedYear != null) 'established_year': params.establishedYear,
+      if (params.coverageIds.isNotEmpty) 'coverage_ids': params.coverageIds,
+      if (params.supplierTypeId != null) 'supplier_type': params.supplierTypeId,
+      if (params.shippingIds.isNotEmpty) 'shipping_scopes': params.shippingIds,
+      if (params.fleetSize != null) 'fleet_size': params.fleetSize,
+      if (params.pointsOfSale != null) 'points_of_sale': params.pointsOfSale,
+      if (params.channelIds.isNotEmpty) 'channels': params.channelIds,
+      if (!params.skipVerification && params.crNumber != null) 'cr_number': params.crNumber,
+      if (params.avatarPath != null) 'avatar': await MultipartFile.fromFile(params.avatarPath!),
+      if (params.logoPath != null) 'logo': await MultipartFile.fromFile(params.logoPath!),
+      if (!params.skipVerification && params.crFilePath != null)
+        'cr_file': await MultipartFile.fromFile(params.crFilePath!),
+    }, ListFormat.multiCompatible);
     final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.registerBusiness, data: form);
     return OtpChallengeModel.fromJson(response.data ?? const {});
   }
@@ -101,10 +98,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<OtpChallengeModel> resendOtp(String challengeId) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      ApiEndpoints.resendOtp,
-      data: {'challenge_id': challengeId},
-    );
+    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.resendOtp, data: {'challenge_id': challengeId});
     return OtpChallengeModel.fromJson(response.data ?? const {});
   }
 
@@ -133,9 +127,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   LoginResponse _parseSession(Map<String, dynamic>? data) {
     final body = data ?? const <String, dynamic>{};
-    return (
-      token: body['token'] as String,
-      user: UserModel.fromJson(body['user'] as Map<String, dynamic>),
-    );
+    return (token: body['token'] as String, user: UserModel.fromJson(body['user'] as Map<String, dynamic>));
   }
 }

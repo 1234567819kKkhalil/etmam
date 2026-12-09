@@ -121,6 +121,9 @@ abstract final class BusinessCatalog {
     CatalogItem('northern_borders', 'الحدود الشمالية'),
   ];
 
+  /// «مدة التوريد للكويت» بإعلان المصنع (AD-FC).
+  static const List<String> leadTimes = ['من 2 إلى 3 أيام', 'من 4 إلى 6 أيام', 'من 5 إلى 7 أيام', 'من 7 إلى 10 أيام'];
+
   /// كم منطقة بتظهر قبل «+ المزيد».
   static const int collapsedRegionsCount = 10;
 

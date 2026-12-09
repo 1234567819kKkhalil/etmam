@@ -39,10 +39,7 @@ class EtmamSectionHeader extends StatelessWidget {
         ),
         if (subtitle != null) ...[
           const SizedBox(height: 4),
-          Text(
-            subtitle!,
-            style: AppTextStyles.captionMedium.copyWith(fontSize: 11.5, color: AppColors.textTertiary),
-          ),
+          Text(subtitle!, style: AppTextStyles.captionMedium.copyWith(fontSize: 11.5, color: AppColors.textTertiary)),
         ],
       ],
     );

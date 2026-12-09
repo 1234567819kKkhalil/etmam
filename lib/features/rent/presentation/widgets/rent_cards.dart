@@ -40,7 +40,11 @@ class RentOptionsCard extends StatelessWidget {
                 decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(999)),
                 child: Text(
                   l10n.rentOptionsCount(options.length),
-                  style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
+                  style: AppTextStyles.tiny.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                    height: 1.2,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -121,7 +125,9 @@ class _OptionTile extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: selected ? AppColors.primary : AppColors.borderSubtle, width: 1.5),
                     ),
-                    child: selected ? const Center(child: AppIcon(AppIcons.check, size: 10, color: AppColors.white)) : null,
+                    child: selected
+                        ? const Center(child: AppIcon(AppIcons.check, size: 10, color: AppColors.white))
+                        : null,
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -137,7 +143,12 @@ class _OptionTile extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 CurrencyFormatter.digits(option.amount, country),
-                style: AppTextStyles.bodyLg.copyWith(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+                style: AppTextStyles.bodyLg.copyWith(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                  height: 1.2,
+                ),
               ),
               const SizedBox(height: 4),
               Text(option.duration.per(l10n, country), style: DetailsText.tinyMuted),
@@ -175,7 +186,11 @@ class AmenitiesCard extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     item,
-                    style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+                    style: AppTextStyles.bodySm.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                      height: 1.2,
+                    ),
                   ),
                 ],
               ),

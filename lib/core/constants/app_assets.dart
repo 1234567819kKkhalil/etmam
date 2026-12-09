@@ -116,6 +116,10 @@ abstract final class AppIcons {
   static const String shirt = '$_path/shirt.svg';
   static const String smartphone = '$_path/smartphone.svg';
   static const String sparkle = '$_path/sparkle.svg';
+
+  // ---------- أقسام «أضف إعلانك» (AD03): cat_<apiValue>.svg ----------
+  /// أيقونة القسم من `ProjectCategory.apiValue` (restaurant ← cat_restaurant.svg).
+  static String category(String apiValue) => '$_path/cat_$apiValue.svg';
 }
 
 /// صور تجريبية من فيجما للـ Fake data (الرئيسية والستوري).

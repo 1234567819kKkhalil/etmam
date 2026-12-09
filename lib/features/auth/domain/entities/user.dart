@@ -9,6 +9,8 @@ class User extends Equatable {
     required this.countryCode,
     this.city,
     this.accountType = AccountType.sellerBuyer,
+    this.businessKind,
+    this.businessName,
   });
 
   final String id;
@@ -18,6 +20,12 @@ class User extends Equatable {
   final String? city;
   final AccountType accountType;
 
+  /// للحسابات التجارية بس: وكالة، موزّع، منتجات، أو مصنع.
+  final BusinessKind? businessKind;
+
+  /// اسم الشركة / المؤسسة («مؤسسة رواسي للتجارة»).
+  final String? businessName;
+
   @override
-  List<Object?> get props => [id, name, phone, countryCode, city, accountType];
+  List<Object?> get props => [id, name, phone, countryCode, city, accountType, businessKind, businessName];
 }

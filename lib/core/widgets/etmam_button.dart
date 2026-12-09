@@ -47,17 +47,11 @@ class EtmamButton extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMd)),
         ),
         child: isLoading
-            ? SizedBox.square(
-                dimension: 22,
-                child: CircularProgressIndicator(strokeWidth: 2.4, color: fg),
-              )
+            ? SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: fg))
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: AppSizes.iconMd),
-                    const SizedBox(width: AppSizes.xs),
-                  ],
+                  if (icon != null) ...[Icon(icon, size: AppSizes.iconMd), const SizedBox(width: AppSizes.xs)],
                   Flexible(
                     child: Text(
                       label,

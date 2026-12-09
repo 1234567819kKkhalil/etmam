@@ -74,7 +74,9 @@ class ProjectsHeader extends StatelessWidget {
           const SizedBox(height: 26),
           Row(
             children: [
-              Expanded(child: _SearchField(controller: searchController, onChanged: onSearchChanged)),
+              Expanded(
+                child: _SearchField(controller: searchController, onChanged: onSearchChanged),
+              ),
               const SizedBox(width: 8),
               _FilterButton(onTap: onFilterTap, active: activeFilters),
             ],

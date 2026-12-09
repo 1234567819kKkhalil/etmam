@@ -137,10 +137,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   hint: l10n.cityHint,
                   validator: Validators.required,
                   textInputAction: TextInputAction.next,
-                  suffix: const Padding(
-                    padding: EdgeInsetsDirectional.only(end: 10),
-                    child: _PinBadge(),
-                  ),
+                  suffix: const Padding(padding: EdgeInsetsDirectional.only(end: 10), child: _PinBadge()),
                 ),
                 const SizedBox(height: 14),
                 EtmamTextField(

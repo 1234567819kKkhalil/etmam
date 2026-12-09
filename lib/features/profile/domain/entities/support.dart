@@ -8,7 +8,7 @@ enum FaqTopic {
   account('account'),
   buying('buying');
 
-  const FaqTopic(this.apiValue);
+  FaqTopic(this.apiValue);
 
   final String apiValue;
 
@@ -57,7 +57,7 @@ enum LegalDocumentType {
   terms('terms'),
   privacy('privacy');
 
-  const LegalDocumentType(this.apiValue);
+  LegalDocumentType(this.apiValue);
 
   final String apiValue;
 }
@@ -89,7 +89,7 @@ enum ReportStatus {
   resolved('resolved'),
   rejected('rejected');
 
-  const ReportStatus(this.apiValue);
+  ReportStatus(this.apiValue);
 
   final String apiValue;
 
@@ -103,7 +103,7 @@ enum ReportSubject {
   listing('listing'),
   seller('seller');
 
-  const ReportSubject(this.apiValue);
+  ReportSubject(this.apiValue);
 
   final String apiValue;
 

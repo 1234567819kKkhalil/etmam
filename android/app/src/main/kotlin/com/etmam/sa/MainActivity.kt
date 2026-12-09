@@ -1,4 +1,4 @@
-package com.etmam.etmam
+package com.etmam.sa
 
 import io.flutter.embedding.android.FlutterActivity
 

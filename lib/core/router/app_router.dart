@@ -6,9 +6,29 @@ import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/widgets/placeholder_page.dart';
+import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
+import 'package:etmam/features/ads/domain/entities/business_ad.dart';
 import 'package:etmam/features/ads/domain/entities/my_ad.dart';
+import 'package:etmam/features/ads/presentation/cubit/add_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/business_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/business_ads_cubits.dart';
 import 'package:etmam/features/ads/presentation/cubit/my_ads_cubit.dart';
+import 'package:etmam/features/ads/presentation/pages/add_ad_category_page.dart';
+import 'package:etmam/features/ads/presentation/pages/add_ad_form_page.dart';
+import 'package:etmam/features/ads/presentation/pages/add_ad_rent_type_page.dart';
+import 'package:etmam/features/ads/presentation/pages/add_ad_type_page.dart';
+import 'package:etmam/features/ads/presentation/pages/business_ad_form_page.dart';
 import 'package:etmam/features/ads/presentation/pages/my_ad_details_page.dart';
+import 'package:etmam/features/ads/presentation/pages/my_business_ad_page.dart';
+import 'package:etmam/features/agencies/domain/entities/agency.dart';
+import 'package:etmam/features/agencies/domain/entities/distributor.dart';
+import 'package:etmam/features/agencies/domain/entities/wholesale_product.dart';
+import 'package:etmam/features/agencies/presentation/cubit/agencies_cubit.dart';
+import 'package:etmam/features/agencies/presentation/cubit/trade_details_cubit.dart';
+import 'package:etmam/features/agencies/presentation/pages/agencies_page.dart';
+import 'package:etmam/features/agencies/presentation/pages/agency_details_page.dart';
+import 'package:etmam/features/agencies/presentation/pages/distributor_details_page.dart';
+import 'package:etmam/features/agencies/presentation/pages/product_details_page.dart';
 import 'package:etmam/features/auction/domain/entities/auction.dart';
 import 'package:etmam/features/auction/domain/entities/deals.dart';
 import 'package:etmam/features/auction/presentation/cubit/auction_details_cubit.dart';
@@ -21,6 +41,7 @@ import 'package:etmam/features/auction/presentation/pages/my_bid_details_page.da
 import 'package:etmam/features/auction/presentation/widgets/auction_card_extras.dart';
 import 'package:etmam/features/auction/presentation/widgets/my_auction_owner.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
+import 'package:etmam/features/auth/presentation/account_type_ui.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
 import 'package:etmam/features/auth/presentation/business/pages/business_register_page.dart';
@@ -52,6 +73,10 @@ import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
 import 'package:etmam/features/home/presentation/pages/add_story_page.dart';
 import 'package:etmam/features/home/presentation/pages/home_page.dart';
 import 'package:etmam/features/home/presentation/pages/story_viewer_page.dart';
+import 'package:etmam/features/industries/domain/entities/saudi_factory.dart';
+import 'package:etmam/features/industries/presentation/cubit/factories_cubit.dart';
+import 'package:etmam/features/industries/presentation/pages/factory_details_page.dart';
+import 'package:etmam/features/industries/presentation/pages/industries_page.dart';
 import 'package:etmam/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:etmam/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:etmam/features/onboarding/presentation/pages/splash_page.dart';
@@ -124,10 +149,7 @@ abstract final class AppRouter {
       return null;
     },
     routes: [
-      GoRoute(
-        path: AppRoutes.splash,
-        builder: (context, state) => const SplashPage(),
-      ),
+      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashPage()),
       GoRoute(
         path: AppRoutes.welcome,
         pageBuilder: (context, state) => _dissolve(state, const WelcomePage(), milliseconds: 400),
@@ -146,17 +168,17 @@ abstract final class AppRouter {
           BlocProvider(create: (_) => getIt<ForgotPasswordCubit>(), child: const ForgotPasswordPage()),
         ),
       ),
-      GoRoute(
-        path: AppRoutes.accountType,
-        builder: (context, state) => const AccountTypePage(),
-      ),
+      GoRoute(path: AppRoutes.accountType, builder: (context, state) => const AccountTypePage()),
       GoRoute(
         path: AppRoutes.register,
         pageBuilder: (context, state) {
           final type = AccountType.fromApi(state.uri.queryParameters['type']);
           return _dissolve(
             state,
-            BlocProvider(create: (_) => getIt<RegisterCubit>(param1: type), child: const RegisterPage()),
+            BlocProvider(
+              create: (_) => getIt<RegisterCubit>(param1: type),
+              child: const RegisterPage(),
+            ),
           );
         },
       ),
@@ -250,6 +272,15 @@ abstract final class AppRouter {
                           return cubit;
                         },
                       ),
+                      // الحسابات التجارية بس (تاب DL00)
+                      if (getIt<SessionManager>().businessAccount != null)
+                        BlocProvider(
+                          create: (_) {
+                            final cubit = getIt<MyBusinessAdsCubit>();
+                            unawaited(cubit.load());
+                            return cubit;
+                          },
+                        ),
                     ],
                     child: const DealsPage(),
                   ),
@@ -317,6 +348,44 @@ abstract final class AppRouter {
         ),
       ),
 
+      // ---------- أضف إعلانك (AD01 ← AD03 / AR01 ← البيانات) ----------
+      GoRoute(path: AppRoutes.addListing, pageBuilder: (context, state) => _dissolve(state, const AddAdTypePage())),
+      GoRoute(
+        path: AppRoutes.addListingCategory,
+        redirect: (context, state) => state.extra is AdType ? null : AppRoutes.addListing,
+        pageBuilder: (context, state) => _dissolve(state, AddAdCategoryPage(type: state.extra! as AdType)),
+      ),
+      GoRoute(
+        path: AppRoutes.addListingRentType,
+        pageBuilder: (context, state) => _dissolve(state, const AddAdRentTypePage()),
+      ),
+      GoRoute(
+        path: AppRoutes.addBusinessListing,
+        redirect: (context, state) => state.extra is BusinessKind ? null : AppRoutes.addListing,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) => getIt<BusinessAdFormCubit>(param1: state.extra! as BusinessKind),
+            child: const BusinessAdFormPage(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.addListingForm,
+        redirect: (context, state) => state.extra is AdTarget ? null : AppRoutes.addListing,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<AddAdFormCubit>(param1: state.extra! as AdTarget);
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const AddAdFormPage(),
+          ),
+        ),
+      ),
+
       // ---------- التمويل والحلول المالية ----------
       GoRoute(
         path: AppRoutes.financing,
@@ -347,6 +416,57 @@ abstract final class AppRouter {
             child: const FinancierProfilePage(),
           ),
         ),
+      ),
+
+      // ---------- الوكالات والتوزيع ----------
+      GoRoute(
+        path: AppRoutes.agencies,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<AgenciesCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const AgenciesPage(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.agency}/:id',
+        pageBuilder: (context, state) => _dissolve(state, _tradeDetails<Agency>(state, const AgencyDetailsPage())),
+      ),
+      GoRoute(
+        path: '${AppRoutes.distributor}/:id',
+        pageBuilder: (context, state) =>
+            _dissolve(state, _tradeDetails<Distributor>(state, const DistributorDetailsPage())),
+      ),
+      GoRoute(
+        path: '${AppRoutes.wholesaleProduct}/:id',
+        pageBuilder: (context, state) =>
+            _dissolve(state, _tradeDetails<WholesaleProduct>(state, const ProductDetailsPage())),
+      ),
+
+      // ---------- الصناعات والمنتجات السعودية ----------
+      GoRoute(
+        path: AppRoutes.saudiIndustries,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<FactoriesCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+            child: const IndustriesPage(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.saudiFactory}/:id',
+        pageBuilder: (context, state) =>
+            _dissolve(state, _tradeDetails<SaudiFactory>(state, const FactoryDetailsPage())),
       ),
 
       // ---------- مشاريع البيع والتقبيل والسوم المباشر (نفس الشاشات) ----------
@@ -704,6 +824,18 @@ abstract final class AppRouter {
         },
       ),
       GoRoute(
+        path: '${AppRoutes.myBusinessAdBase}/:id',
+        redirect: (context, state) => state.extra is BusinessAd ? null : AppRoutes.deals,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) => getIt<BusinessAdCubit>(param1: state.extra! as BusinessAd),
+            child: MyBusinessAdPage(kind: getIt<SessionManager>().businessAccount ?? BusinessKind.agency),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
         path: '${AppRoutes.myAdBase}/:id',
         redirect: (context, state) => state.extra is MyAd ? null : AppRoutes.deals,
         pageBuilder: (context, state) {
@@ -810,15 +942,14 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.selfie,
-        pageBuilder: (context, state) => _slideUp(
-          state,
-          BlocProvider(create: (_) => getIt<SelfieCubit>(), child: const SelfiePage()),
-        ),
+        pageBuilder: (context, state) =>
+            _slideUp(state, BlocProvider(create: (_) => getIt<SelfieCubit>(), child: const SelfiePage())),
       ),
       GoRoute(
         path: AppRoutes.verificationSent,
         redirect: (context, state) => state.extra is AccountVerification ? null : AppRoutes.verification,
-        pageBuilder: (context, state) => _dissolve(state, VerificationSentPage(verification: state.extra! as AccountVerification)),
+        pageBuilder: (context, state) =>
+            _dissolve(state, VerificationSentPage(verification: state.extra! as AccountVerification)),
       ),
       // ST06 / ST06B
       GoRoute(
@@ -976,7 +1107,6 @@ abstract final class AppRouter {
 
       // ---------- شاشات لسا ما انبنت (بتنبني بالتاسكات الجاية) ----------
       _placeholder(AppRoutes.search, (l10n) => l10n.search),
-      _placeholder(AppRoutes.addListing, (l10n) => l10n.addYourListing),
       _placeholder(
         AppRoutes.listings,
         (l10n) => l10n.allProjects,
@@ -1029,6 +1159,19 @@ abstract final class AppRouter {
           child: child,
         );
       },
+    );
+  }
+
+  /// تفاصيل وكالة / موزّع / منتج / مصنع: الكرت بيبعت الإعلان كـ extra عشان يفتح فوراً، وبعدين بيتحدّث من السيرفر.
+  static Widget _tradeDetails<T>(GoRouterState state, Widget page) {
+    return BlocProvider(
+      create: (_) {
+        final initial = state.extra is T ? state.extra as T? : null;
+        final cubit = getIt<TradeDetailsCubit<T>>(param1: state.pathParameters['id'], param2: initial);
+        unawaited(cubit.load());
+        return cubit;
+      },
+      child: page,
     );
   }
 

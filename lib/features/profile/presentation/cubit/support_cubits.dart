@@ -102,9 +102,7 @@ class HelpCenterCubit extends Cubit<HelpCenterState> {
     result.fold(
       (failure) => emit(state.copyWith(status: LoadStatus.failure, errorMessage: failure.message)),
       // أول سؤال مفتوح مثل فيجما
-      (items) => emit(
-        state.copyWith(status: LoadStatus.ready, items: items, expandedId: () => items.firstOrNull?.id),
-      ),
+      (items) => emit(state.copyWith(status: LoadStatus.ready, items: items, expandedId: () => items.firstOrNull?.id)),
     );
   }
 
@@ -136,12 +134,7 @@ final class ReportsState extends Equatable {
 
   int count(ReportsFilter filter) => reports.where((report) => filter.matches(report.status)).length;
 
-  ReportsState copyWith({
-    LoadStatus? status,
-    List<MyReport>? reports,
-    ReportsFilter? filter,
-    String? errorMessage,
-  }) {
+  ReportsState copyWith({LoadStatus? status, List<MyReport>? reports, ReportsFilter? filter, String? errorMessage}) {
     return ReportsState(
       status: status ?? this.status,
       reports: reports ?? this.reports,
@@ -202,12 +195,9 @@ class ReportDetailsCubit extends Cubit<LoadState<MyReportDetails>> {
     emit(state.copyWith(data: before.withHelpful(helpful: helpful)));
     final result = await _repository.rateReply(reportId, helpful: helpful);
     if (isClosed) return result.isRight();
-    return result.fold(
-      (failure) {
-        emit(LoadState(status: state.status, data: before, errorMessage: failure.message));
-        return false;
-      },
-      (_) => true,
-    );
+    return result.fold<bool>((failure) {
+      emit(LoadState(status: state.status, data: before, errorMessage: failure.message));
+      return false;
+    }, (_) => true);
   }
 }

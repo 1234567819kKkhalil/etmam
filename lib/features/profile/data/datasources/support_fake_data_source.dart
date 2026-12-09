@@ -85,10 +85,7 @@ class SupportFakeDataSource implements SupportRemoteDataSource {
             body: 'أي سوم بتقدمه ملزم، وإذا رسى السوم عليك لازم تتواصل مع البائع خلال 48 ساعة.',
           ),
           LegalSection(title: 'الأمان', body: 'لا تحوّل أي مبلغ قبل معاينة المشروع والتأكد من الأوراق الرسمية.'),
-          LegalSection(
-            title: 'الحساب',
-            body: 'إنت مسؤول عن صحة بياناتك، وبنقدر نوقف أي حساب بيخالف الشروط.',
-          ),
+          LegalSection(title: 'الحساب', body: 'إنت مسؤول عن صحة بياناتك، وبنقدر نوقف أي حساب بيخالف الشروط.'),
         ],
       ),
       LegalDocumentType.privacy => LegalDocument(
@@ -107,10 +104,7 @@ class SupportFakeDataSource implements SupportRemoteDataSource {
             title: 'وثائق التوثيق',
             body: 'صور الهوية والسيلفي مشفّرة، وبنستخدمها بس للتحقق من هويتك وما بتنعرض لحدا.',
           ),
-          LegalSection(
-            title: 'حذف بياناتك',
-            body: 'بتقدر تحذف حسابك وكل بياناتك بأي وقت من «حسابي ← حذف الحساب».',
-          ),
+          LegalSection(title: 'حذف بياناتك', body: 'بتقدر تحذف حسابك وكل بياناتك بأي وقت من «حسابي ← حذف الحساب».'),
         ],
       ),
     };
@@ -157,7 +151,8 @@ class SupportFakeDataSource implements SupportRemoteDataSource {
         ReportStage(title: 'تم الحل وردّت الإدارة', at: DateTime(2026, 11, 20, 14, 15)),
       ],
       reply: ReportReply(
-        text: 'أهلاً خالد، شكراً على بلاغك 🙏\n'
+        text:
+            'أهلاً خالد، شكراً على بلاغك 🙏\n'
             'راجعنا الإعلان وتواصلنا مع المعلن، وتم تعديل المساحة وقيمة الإيجار حسب العقد. '
             'وفي حال تكرر الأمر رح يتم إيقاف الإعلان نهائياً.',
         at: DateTime(2026, 11, 20, 14, 15),

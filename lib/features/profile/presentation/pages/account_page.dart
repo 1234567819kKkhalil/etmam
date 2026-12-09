@@ -78,7 +78,9 @@ class AccountPage extends StatelessWidget {
                                 icon: AppIcons.user,
                                 title: l10n.personalInfo,
                                 onTap: () {
-                                  if (account != null) unawaited(_open(context, AppRoutes.personalInfo, extra: account));
+                                  if (account != null) {
+                                    unawaited(_open(context, AppRoutes.personalInfo, extra: account));
+                                  }
                                 },
                               ),
                               SettingsRow(

@@ -5,10 +5,7 @@ import 'package:equatable/equatable.dart';
 class Paginated<T> extends Equatable {
   const Paginated({required this.items, required this.page, required this.hasMore, this.total});
 
-  factory Paginated.fromJson(
-    Map<String, dynamic> json,
-    T Function(Map<String, dynamic> item) fromItem,
-  ) {
+  factory Paginated.fromJson(Map<String, dynamic> json, T Function(Map<String, dynamic> item) fromItem) {
     final data = (json['data'] as List<dynamic>? ?? const []).cast<Map<String, dynamic>>();
     final meta = json['meta'] as Map<String, dynamic>? ?? const <String, dynamic>{};
     final page = meta['current_page'] as int? ?? 1;

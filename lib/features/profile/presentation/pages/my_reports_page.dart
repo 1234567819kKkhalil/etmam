@@ -107,11 +107,7 @@ class _StatsCard extends StatelessWidget {
                       style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: color),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted),
-                    ),
+                    Text(label, maxLines: 1, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted)),
                   ],
                 ),
               ),
@@ -291,7 +287,10 @@ class ReportStatusChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[AppIcon(icon, size: 12, color: chip.ink), const SizedBox(width: 4)],
-          Text(chip.label, style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: chip.ink)),
+          Text(
+            chip.label,
+            style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: chip.ink),
+          ),
         ],
       ),
     );

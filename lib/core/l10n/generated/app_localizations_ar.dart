@@ -4108,4 +4108,1434 @@ class AppLocalizationsAr extends AppLocalizations {
   String reportCodeLabel(String code) {
     return 'رقم البلاغ $code';
   }
+
+  @override
+  String get addAdTitle => 'أضف إعلانك';
+
+  @override
+  String get addAdTypeQuestion => 'شو نوع الإعلان اللي بدك تنشره؟';
+
+  @override
+  String addAdStep(int step, int total) {
+    return 'خطوة $step من $total';
+  }
+
+  @override
+  String get addAdBack => 'رجوع';
+
+  @override
+  String get addAdTypeSale => 'بيع وتقبيل';
+
+  @override
+  String get addAdTypeSaleTag => 'مشروع عام';
+
+  @override
+  String get addAdTypeSaleBody =>
+      'بيع مشروعك كامل أو تقبيله بسعر ثابت أو قابل للتفاوض';
+
+  @override
+  String get addAdTypePrivate => 'مشروع خاص';
+
+  @override
+  String get addAdTypePrivateTag => 'سرّي';
+
+  @override
+  String get addAdTypePrivateBody =>
+      'اعرض مشروعك للمستثمرين الجادين بس، بدون ما تكشف كل التفاصيل';
+
+  @override
+  String get addAdTypeAuction => 'سوم';
+
+  @override
+  String get addAdTypeAuctionTag => 'مزاد';
+
+  @override
+  String get addAdTypeAuctionBody =>
+      'خلّي المشترين يتنافسوا على مشروعك لحد ما يوصل لأعلى سعر';
+
+  @override
+  String get addAdTypeRent => 'إيجار';
+
+  @override
+  String get addAdTypeRentTag => 'يومي · شهري · سنوي';
+
+  @override
+  String get addAdTypeRentBody =>
+      'أجّر محل، شقة، شاليه أو أرض، وانت بتحدد مدد الإيجار والأسعار';
+
+  @override
+  String get addAdChipRestaurants => 'مطاعم';
+
+  @override
+  String get addAdChipShops => 'محلات';
+
+  @override
+  String get addAdChipCompanies => 'شركات';
+
+  @override
+  String get addAdChipChat => 'تواصل بالشات';
+
+  @override
+  String get addAdChipWhatsapp => 'واتساب';
+
+  @override
+  String get addAdChipOpeningPrice => 'سعر افتتاح';
+
+  @override
+  String get addAdChipDuration => 'مدة السوم';
+
+  @override
+  String get addAdChipApartments => 'شقق';
+
+  @override
+  String get addAdChipChalets => 'شاليهات';
+
+  @override
+  String get addAdReviewNote =>
+      'كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة';
+
+  @override
+  String get addAdContinue => 'متابعة';
+
+  @override
+  String addAdContinueWith(String name) {
+    return 'متابعة · $name';
+  }
+
+  @override
+  String get addAdChooseCategory => 'اختر القسم';
+
+  @override
+  String get addAdCategorySubtitleSale =>
+      'بيع وتقبيل · كل قسم إله بيانات خاصة فيه';
+
+  @override
+  String get addAdCategorySubtitleAuction => 'سوم · كل قسم إله بيانات خاصة فيه';
+
+  @override
+  String get addAdCategorySubtitlePrivate => 'مشروع خاص · بيانات مختصرة وسرّية';
+
+  @override
+  String get addAdSearchCategory => 'ابحث عن قسم…';
+
+  @override
+  String get addAdNoCategory => 'ما في قسم بهالاسم';
+
+  @override
+  String addAdCategoryName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'restaurant': 'مطعم',
+      'cafe': 'مقهى',
+      'women_salon': 'صالون كوافير نساء',
+      'men_salon': 'صالون كوافير رجال',
+      'company': 'شركة',
+      'factory': 'مصنع',
+      'shop': 'محل',
+      'jewelry': 'مجوهرات',
+      'chalet': 'شاليه',
+      'project': 'مشروع',
+      'bakery': 'مخبز',
+      'kitchen': 'مطبخ',
+      'central_kitchen': 'مطبخ مركزي',
+      'platform': 'منصة إلكترونية',
+      'gym': 'نادي رياضي',
+      'flowers': 'ورد',
+      'perfumes': 'عطور وبخور',
+      'office': 'مكتب',
+      'clinic': 'عيادة طبية',
+      'license': 'رخصة تجارية',
+      'juice': 'عصائر',
+      'vacant_shop': 'خلو',
+      'clothes': 'ملابس',
+      'grocery': 'بقالة',
+      'sweets': 'حلويات',
+      'car_wash': 'غسيل سيارات',
+      'contracting': 'مقاولات',
+      'carpentry': 'منجرة',
+      'health_institute': 'معهد صحي',
+      'produce': 'خضار وفواكه',
+      'refreshments': 'مرطبات',
+      'cars': 'سيارات',
+      'other': 'أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdRentType(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'apartment': 'شقة',
+      'villa': 'فيلا',
+      'land': 'أرض',
+      'chalet': 'شاليه',
+      'room': 'غرفة',
+      'other': 'محل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdRentTypeTitle => 'نوع العقار';
+
+  @override
+  String get addAdRentNote =>
+      'إنت بتحدد مدد الإيجار (يومي · شهري · سنوي) وسعر كل مدة';
+
+  @override
+  String addAdSaleHeader(String name) {
+    return 'بيانات الإعلان · $name';
+  }
+
+  @override
+  String addAdAuctionHeader(String name) {
+    return 'بيانات السوم · $name';
+  }
+
+  @override
+  String addAdPrivateHeader(String name) {
+    return 'مشروع خاص · $name';
+  }
+
+  @override
+  String addAdRentHeader(String name) {
+    return 'بيانات الإيجار · $name';
+  }
+
+  @override
+  String get addAdProjectPhotos => 'صور المشروع';
+
+  @override
+  String get addAdPropertyPhotos => 'صور العقار';
+
+  @override
+  String addAdPhotosLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حتى $count صورة',
+      few: 'حتى $count صور',
+      two: 'حتى صورتين',
+      one: 'حتى صورة وحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdAddPhotos => 'أضف صور';
+
+  @override
+  String get addAdPhotosFooter =>
+      'أول صورة بتكون صورة الغلاف · اسحب الصور لترتيبها';
+
+  @override
+  String get addAdCover => 'الغلاف';
+
+  @override
+  String get addAdRemove => 'حذف';
+
+  @override
+  String get addAdChange => 'تغيير';
+
+  @override
+  String get addAdBasicInfo => 'المعلومات الأساسية';
+
+  @override
+  String get addAdAdTitle => 'عنوان الإعلان';
+
+  @override
+  String get addAdShortDescription => 'وصف مختصر';
+
+  @override
+  String addAdExample(String text) {
+    return 'مثال: $text';
+  }
+
+  @override
+  String get addAdCountry => 'الدولة';
+
+  @override
+  String get addAdCity => 'المدينة';
+
+  @override
+  String get addAdChoose => 'اختار';
+
+  @override
+  String get addAdAddress => 'الحي والشارع';
+
+  @override
+  String get addAdDistrict => 'الحي';
+
+  @override
+  String get addAdRequired => 'هاي الخانة مطلوبة';
+
+  @override
+  String addAdCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get addAdPrice => 'السعر';
+
+  @override
+  String get addAdAskingPrice => 'السعر المطلوب';
+
+  @override
+  String get addAdNegotiable => 'السعر قابل للتفاوض';
+
+  @override
+  String get addAdShareTitle => 'نسبة الحصة المعروضة';
+
+  @override
+  String get addAdShareFull => '100% · بيع كامل';
+
+  @override
+  String get addAdSharePartial => 'حصة جزئية';
+
+  @override
+  String get addAdShareQuestion => 'قديش النسبة اللي بدك تبيعها؟';
+
+  @override
+  String addAdShareNote(int percent, int remaining) {
+    return 'المشتري رح يشتري $percent% من المشروع، وإنت بتضل شريك بـ $remaining%';
+  }
+
+  @override
+  String get addAdCategoryData => 'بيانات خاصة بالقسم';
+
+  @override
+  String get addAdTypeData => 'بيانات خاصة بالنوع';
+
+  @override
+  String get addAdProjectStatus => 'حالة المشروع';
+
+  @override
+  String get addAdProjectStage => 'مرحلة المشروع';
+
+  @override
+  String get addAdOwnership => 'الملكية والإيجار';
+
+  @override
+  String get addAdOwnershipQuestion => 'المكان ملك ولا إيجار؟';
+
+  @override
+  String get addAdOwned => 'ملك';
+
+  @override
+  String get addAdLeased => 'إيجار';
+
+  @override
+  String get addAdLeaseExpired => 'إيجار منتهي';
+
+  @override
+  String get addAdDeedAvailable => 'صك الملكية متوفر وباسم البائع';
+
+  @override
+  String get addAdOwnedNote =>
+      'المكان ملك · ما في إيجار سنوي على المشتري، والملكية بتنتقل مع الصفقة';
+
+  @override
+  String get addAdAnnualRent => 'الإيجار السنوي';
+
+  @override
+  String get addAdLeaseRemaining => 'مدة العقد المتبقية';
+
+  @override
+  String get addAdLeaseRemainingHint => '6 سنوات';
+
+  @override
+  String get addAdLeaseEnd => 'تاريخ انتهاء الإيجار السنوي';
+
+  @override
+  String get addAdLastAnnualRent => 'قيمة الإيجار السنوي (آخر عقد)';
+
+  @override
+  String get addAdContractEnd => 'تاريخ انتهاء العقد';
+
+  @override
+  String get addAdExpiredNote =>
+      'العقد منتهي · المشتري بيجدد العقد مع المالك بنفس قيمة الإيجار أو حسب الاتفاق';
+
+  @override
+  String get addAdPickDate => 'اختر التاريخ';
+
+  @override
+  String get addAdFullDescriptionTitle => 'الوصف الكامل';
+
+  @override
+  String get addAdFullDescriptionProject => 'اكتب وصف كامل للمشروع';
+
+  @override
+  String get addAdFullDescription => 'اكتب وصف كامل';
+
+  @override
+  String get addAdDescriptionHintSale =>
+      'احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المشتري…';
+
+  @override
+  String get addAdDescriptionHintAuction =>
+      'احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المزايدين…';
+
+  @override
+  String get addAdDescriptionHintRent =>
+      'احكي عن العقار، الحي، التشطيب، والخدمات القريبة…';
+
+  @override
+  String get addAdIncludes => 'يشمل البيع';
+
+  @override
+  String get addAdIncludesHint => 'اختار كل اللي داخل بالصفقة';
+
+  @override
+  String get addAdAddItem => 'أضف عنصر';
+
+  @override
+  String get addAdAmenities => 'المرافق والمزايا';
+
+  @override
+  String get addAdAmenitiesHint => 'اختار كل اللي متوفر';
+
+  @override
+  String get addAdAddFeature => 'أضف ميزة';
+
+  @override
+  String get addAdOptionHint => 'اكتب اسم العنصر';
+
+  @override
+  String get addAdAddAction => 'إضافة';
+
+  @override
+  String get addAdSaleReason => 'سبب البيع';
+
+  @override
+  String get addAdSaleReasonQuestion => 'ليش بدك تبيع؟';
+
+  @override
+  String get addAdLicenses => 'التراخيص';
+
+  @override
+  String get addAdLicensesHint => 'فعّل الساري وحدد تاريخ انتهائه';
+
+  @override
+  String addAdLicense(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'commercial_register': 'السجل التجاري',
+      'municipality': 'رخصة البلدية',
+      'civil_defense': 'ترخيص الدفاع المدني',
+      'other': 'الشهادة الصحية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdPickExpiry => 'اختار تاريخ الانتهاء ▾';
+
+  @override
+  String addAdExpiresOn(String date) {
+    return 'ساري لحد $date ▾';
+  }
+
+  @override
+  String get addAdNotValid => 'غير ساري';
+
+  @override
+  String get addAdLicenseExpiry => 'تاريخ انتهاء الترخيص';
+
+  @override
+  String addAdQuickPick(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'sixMonths': 'بعد 6 أشهر',
+      'year': 'بعد سنة',
+      'twoYears': 'بعد سنتين',
+      'other': 'بعد 3 سنين',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdValidForMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الترخيص ساري لمدة $count شهر من اليوم',
+      few: 'الترخيص ساري لمدة $count أشهر من اليوم',
+      two: 'الترخيص ساري لمدة شهرين من اليوم',
+      one: 'الترخيص ساري لمدة شهر من اليوم',
+      zero: 'الترخيص بينتهي هالشهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addAdValidForYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الترخيص ساري لمدة $count سنة من اليوم',
+      few: 'الترخيص ساري لمدة $count سنين من اليوم',
+      two: 'الترخيص ساري لمدة سنتين من اليوم',
+      one: 'الترخيص ساري لمدة سنة من اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdConfirmDate => 'تأكيد التاريخ';
+
+  @override
+  String get addAdDocuments => 'المستندات';
+
+  @override
+  String get addAdDocumentsHintSale => 'اختياري · بتزيد ثقة المشتري';
+
+  @override
+  String get addAdDocumentsHintAuction => 'اختياري · بتزيد ثقة المزايدين';
+
+  @override
+  String get addAdDocumentsTitle => 'ارفع السجل، الرخص، عقد الإيجار';
+
+  @override
+  String get addAdDocumentsSubtitle => 'PDF أو صور · حتى 10MB للملف';
+
+  @override
+  String get addAdFileTooLarge => 'الملف أكبر من 10MB';
+
+  @override
+  String get addAdMapTitle => 'الموقع على الخريطة';
+
+  @override
+  String get addAdMapCaptionProject => 'حرّك الخريطة وحدد موقع المشروع بالزبط';
+
+  @override
+  String get addAdMapCaptionProperty => 'حرّك الخريطة وحدد موقع العقار بالزبط';
+
+  @override
+  String get addAdAuctionSettings => 'إعدادات السوم';
+
+  @override
+  String get addAdAuctionSettingsHint => 'بتتحدد مرة وحدة';
+
+  @override
+  String get addAdOpeningPrice => 'سعر الافتتاح';
+
+  @override
+  String get addAdOpeningPriceHelper => 'أول سوم بيبدأ من هالسعر';
+
+  @override
+  String get addAdMinIncrement => 'أقل زيادة';
+
+  @override
+  String get addAdReservePrice => 'أقل سعر للبيع';
+
+  @override
+  String get addAdReservePriceHint => 'اختياري · مخفي';
+
+  @override
+  String get addAdAuctionDuration => 'مدة السوم';
+
+  @override
+  String get addAdDuration24h => '24 ساعة';
+
+  @override
+  String addAdDurationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      few: '$count أيام',
+      two: 'يومين',
+      one: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdStartsAt => 'بيبدأ';
+
+  @override
+  String get addAdEndsAt => 'بينتهي';
+
+  @override
+  String get addAdToday => 'اليوم';
+
+  @override
+  String get addAdAntiSnipe =>
+      'أي سوم بآخر 5 دقايق بيمدّد السوم 5 دقايق تلقائياً، عشان الكل ياخد فرصته';
+
+  @override
+  String get addAdAuctionEndTitle => 'متى بينتهي السوم؟';
+
+  @override
+  String get addAdAuctionStartTitle => 'متى بيبدأ السوم؟';
+
+  @override
+  String get addAdHour => 'ساعة';
+
+  @override
+  String get addAdMinute => 'دقيقة';
+
+  @override
+  String addAdAuctionLength(String duration) {
+    return 'مدة السوم: $duration';
+  }
+
+  @override
+  String addAdAuctionWindow(String start, String end) {
+    return 'بيبدأ $start · بينتهي $end';
+  }
+
+  @override
+  String get addAdAuctionStartPast => 'البداية لازم تكون من هلأ ولقدّام';
+
+  @override
+  String get addAdAuctionEndBeforeStart => 'النهاية لازم تكون بعد البداية';
+
+  @override
+  String get addAdConfirmTime => 'تأكيد الموعد';
+
+  @override
+  String get addAdPrivateBannerTitle => 'إعلان سرّي';
+
+  @override
+  String get addAdPrivateBannerBody =>
+      'بنعرض بس الاسم والقسم والسعر والمدينة، وباقي التفاصيل بتشاركها إنت بالشات مع المهتمين';
+
+  @override
+  String get addAdProjectData => 'بيانات المشروع';
+
+  @override
+  String get addAdProjectName => 'اسم المشروع';
+
+  @override
+  String get addAdCategory => 'القسم';
+
+  @override
+  String get addAdLocation => 'الموقع';
+
+  @override
+  String get addAdLocationCityOnly => 'بالمدينة بس · بدون عنوان دقيق';
+
+  @override
+  String get addAdContact => 'طريقة التواصل';
+
+  @override
+  String get addAdContactHint => 'اختار وحدة على الأقل';
+
+  @override
+  String get addAdContactChat => 'شات داخل التطبيق';
+
+  @override
+  String get addAdContactChatHint => 'بيوصلك إشعار مع كل رسالة';
+
+  @override
+  String get addAdContactWhatsapp => 'واتساب';
+
+  @override
+  String get addAdWhatsappNumber => 'رقم الواتساب';
+
+  @override
+  String get addAdInvalidPhone => 'الرقم ناقص';
+
+  @override
+  String get addAdContactRequired => 'اختار طريقة تواصل وحدة على الأقل';
+
+  @override
+  String get addAdCoverTitle => 'صورة الغلاف';
+
+  @override
+  String get addAdCoverHint => 'اختياري · بتظهر مموّهة';
+
+  @override
+  String get addAdCoverUpload => 'ارفع صورة وحدة للمشروع';
+
+  @override
+  String get addAdCoverUploadHint =>
+      'ما بتبيّن واضحة إلا للي بتوافق إنه يشوفها';
+
+  @override
+  String get addAdAvailability => 'متى متاح؟';
+
+  @override
+  String addAdAvailableNow(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'apartment': 'متاحة فوراً',
+      'other': 'متاح فوراً',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdAvailableFrom => 'من تاريخ محدد';
+
+  @override
+  String get addAdAvailableDate => 'متاح من';
+
+  @override
+  String get addAdRentPeriods => 'مدد الإيجار والأسعار';
+
+  @override
+  String get addAdRentPeriodsHint => 'فعّل المدد اللي بتناسبك';
+
+  @override
+  String addAdRentPeriod(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'daily': 'إيجار يومي',
+      'weekly': 'إيجار أسبوعي',
+      'monthly': 'إيجار شهري',
+      'other': 'إيجار سنوي',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdPeriodUnit(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'daily': 'ليلة',
+      'weekly': 'أسبوع',
+      'monthly': 'شهر',
+      'other': 'سنة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdPeriodPrice(String unit) {
+    return 'السعر لكل $unit';
+  }
+
+  @override
+  String get addAdPeriodRequired => 'فعّل مدة إيجار وحدة على الأقل';
+
+  @override
+  String get addAdRentTerms => 'شروط الإيجار';
+
+  @override
+  String get addAdContinueToReview => 'متابعة للمراجعة';
+
+  @override
+  String get addAdSaveDraft => 'حفظ كمسودة';
+
+  @override
+  String get addAdMissingFields => 'في خانات مطلوبة لسا فاضية';
+
+  @override
+  String get addAdSubmitFailed => 'ما زبط، جرّب كمان مرة';
+
+  @override
+  String get addAdSubmittedTitle => 'وصل إعلانك للمراجعة';
+
+  @override
+  String addAdSubmittedBody(int number) {
+    return 'إعلان رقم #$number · كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة';
+  }
+
+  @override
+  String get addAdGoToMyAds => 'إعلاناتي';
+
+  @override
+  String get addAdDraftSaved => 'انحفظ الإعلان كمسودة';
+
+  @override
+  String get addAdDraftSavedHint => 'بتلاقيه بإعلاناتي وبتقدر تكمّله بأي وقت';
+
+  @override
+  String get addAdLoadFailed => 'ما قدرنا نجيب بيانات القسم';
+
+  @override
+  String get tradeTitle => 'الوكالات والتوزيع';
+
+  @override
+  String get tradeSubtitle => 'وكالات حصرية، موزعين، ومنتجات بالجملة';
+
+  @override
+  String get tradeTabAgencies => 'الوكالات';
+
+  @override
+  String get tradeTabDistributors => 'الموزعين';
+
+  @override
+  String get tradeTabProducts => 'المنتجات';
+
+  @override
+  String get tradeSearchAgencies => 'ابحث باسم الوكالة أو الماركة…';
+
+  @override
+  String get tradeSearchDistributors => 'ابحث باسم الموزّع أو المنطقة…';
+
+  @override
+  String get tradeSearchProducts => 'ابحث عن منتج للجملة…';
+
+  @override
+  String tradeAgenciesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وكالة متاحة',
+      few: 'وكالات متاحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tradeDistributorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'موزّع متاح',
+      few: 'موزّعين متاحين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tradeProductsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منتج متاح',
+      few: 'منتجات متاحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tradeEmptyTitle => 'ما لقينا نتائج';
+
+  @override
+  String get tradeEmptyBody => 'جرّب كلمة تانية أو امسح الفلتر';
+
+  @override
+  String get tradeDetails => 'التفاصيل';
+
+  @override
+  String get tradeContactAgent => 'تواصل مع الوكيل';
+
+  @override
+  String get tradeContactDistributor => 'تواصل مع الموزّع';
+
+  @override
+  String get tradeRequestQuote => 'اطلب عرض سعر';
+
+  @override
+  String get tradeChatContact => 'تواصل شات';
+
+  @override
+  String get tradeVerified => 'موثّق';
+
+  @override
+  String get tradeNew => 'جديد';
+
+  @override
+  String get tradeWholesale => 'جملة';
+
+  @override
+  String get agencyExclusive => 'حصرية';
+
+  @override
+  String get agencyNonExclusive => 'غير حصرية';
+
+  @override
+  String get tradeCoverageArea => 'منطقة التغطية';
+
+  @override
+  String get tradeAgencyType => 'نوع الوكالة';
+
+  @override
+  String get tradeCoverage => 'التغطية';
+
+  @override
+  String get tradeFleet => 'الأسطول';
+
+  @override
+  String get tradeSalesPoints => 'نقاط البيع';
+
+  @override
+  String tradeFleetShort(int count) {
+    return '$count سيارة';
+  }
+
+  @override
+  String tradeMinOrderShort(String amount) {
+    return 'أقل طلب: $amount';
+  }
+
+  @override
+  String get tradeMinOrder => 'أقل طلب';
+
+  @override
+  String get tradeWholesalePrice => 'سعر الجملة';
+
+  @override
+  String get tradeShortDescription => 'وصف مختصر';
+
+  @override
+  String get tradeFromAdvertiser => 'من المعلن';
+
+  @override
+  String get tradeAgencyInfo => 'بيانات الوكالة';
+
+  @override
+  String get tradeAgencyName => 'اسم الوكالة';
+
+  @override
+  String get tradeCompanyOwner => 'اسم الشركة / المالك';
+
+  @override
+  String get tradeAgencyCategory => 'قسم الوكالة';
+
+  @override
+  String get tradeAgencyCategoryHint => 'اختر قسم الوكالة اللي بتدوّر عليها';
+
+  @override
+  String get tradeLocation => 'الموقع الجغرافي';
+
+  @override
+  String get tradeRequiredCoverage => 'منطقة التغطية المطلوبة';
+
+  @override
+  String get tradeRequiredCapital => 'رأس المال المطلوب';
+
+  @override
+  String tradeFrom(String amount) {
+    return 'من $amount';
+  }
+
+  @override
+  String get tradeDistributorInfo => 'بيانات الموزّع';
+
+  @override
+  String get tradeDistributorName => 'اسم الموزّع';
+
+  @override
+  String get tradeDistributionType => 'نوع التوزيع';
+
+  @override
+  String get tradeDistributionCategory => 'قسم التوزيع';
+
+  @override
+  String get tradeDistributionCategoryHint =>
+      'اختر قسم التوزيع اللي بتدوّر عليه';
+
+  @override
+  String get tradeCoverageAreas => 'مناطق التغطية';
+
+  @override
+  String get tradeFleetLong => 'أسطول التوزيع';
+
+  @override
+  String tradeFleetValue(int count) {
+    return '$count سيارة توزيع';
+  }
+
+  @override
+  String tradeSalesPointsValue(int count) {
+    return '+$count نقطة بيع';
+  }
+
+  @override
+  String get tradeFoundedYear => 'سنة التأسيس';
+
+  @override
+  String tradeDistributorSince(String kind, String year) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'approved': 'موزّع معتمد · منذ $year',
+      'other': 'موزّع · منذ $year',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tradeProductInfo => 'بيانات المنتج';
+
+  @override
+  String get tradeProductName => 'اسم المنتج';
+
+  @override
+  String get tradeSupplier => 'المورّد / المصنع';
+
+  @override
+  String get tradeProductsCategory => 'قسم المنتجات';
+
+  @override
+  String get tradeProductsCategoryHint => 'اختر قسم المنتجات اللي بتدوّر عليها';
+
+  @override
+  String get tradePackContent => 'محتوى الكرتون';
+
+  @override
+  String get tradeMinOrderQuantity => 'أقل كمية للطلب';
+
+  @override
+  String get tradeDelivery => 'التوصيل';
+
+  @override
+  String get tradePreparation => 'مدة التجهيز';
+
+  @override
+  String get tradeFilterAgencies => 'فلترة الوكالات';
+
+  @override
+  String get tradeFilterAgenciesHint =>
+      'اختر الدولة والمدينة وقسم الوكالة اللي بتدوّر عليها';
+
+  @override
+  String get tradeFilterDistributors => 'فلترة الموزعين';
+
+  @override
+  String get tradeFilterDistributorsHint =>
+      'اختر الدولة والمدينة وقسم التوزيع اللي بتدوّر عليه';
+
+  @override
+  String get tradeFilterProducts => 'فلترة المنتجات';
+
+  @override
+  String get tradeFilterProductsHint =>
+      'اختر الدولة والمدينة وقسم المنتجات اللي بتدوّر عليها';
+
+  @override
+  String get tradeShowAgencies => 'عرض الوكالات';
+
+  @override
+  String get tradeShowDistributors => 'عرض الموزعين';
+
+  @override
+  String get tradeShowProducts => 'عرض المنتجات';
+
+  @override
+  String get tradeAllCountries => 'كل الدول';
+
+  @override
+  String get tradeAll => 'الكل';
+
+  @override
+  String get tradeConfirmCategory => 'تأكيد القسم';
+
+  @override
+  String tradeWhatsAppMessage(String title) {
+    return 'مرحبا، شفت إعلانك «$title» على إتمام وحابب أستفسر عنه';
+  }
+
+  @override
+  String tradeCategory(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'restaurants_cafes': 'المطاعم والكافيهات',
+      'food_beverages': 'الأغذية والمشروبات',
+      'cosmetics_care': 'مستحضرات التجميل والعناية',
+      'cleaning_paper': 'المنظفات والورقيات',
+      'baby_products': 'منتجات الأطفال',
+      'medical_pharma': 'المستلزمات الطبية والصيدلانية',
+      'building_decor': 'مواد البناء والديكور',
+      'clothing_fashion': 'الملابس والأزياء',
+      'electronics': 'الإلكترونيات والأجهزة',
+      'plastic_packaging': 'البلاستيك والتغليف',
+      'furniture': 'الأثاث والمفروشات',
+      'cars_parts': 'السيارات وقطع الغيار',
+      'sweets_biscuits': 'الحلويات والبسكويت',
+      'chips_snacks': 'الشيبس والسناكات',
+      'dairy_chilled': 'الألبان والمبردات',
+      'beverages_water': 'المشروبات والمياه',
+      'staple_foods': 'المواد الغذائية الأساسية (التموينات)',
+      'frozen_meat': 'المجمدات واللحوم',
+      'bakery_ready': 'المخبوزات والمعجنات الجاهزة',
+      'perfumes_cosmetics': 'العطور ومستحضرات التجميل',
+      'diapers_care': 'الحفاضات ومنتجات العناية',
+      'shop_packaging': 'مواد التغليف للمحلات',
+      'coffee_tea_dates': 'القهوة والشاي والتمور',
+      'medical_supplies': 'المستلزمات الطبية',
+      'grocery_supplies': 'مستلزمات البقالات والسوبرماركت',
+      'car_parts_oils': 'قطع غيار وزيوت السيارات',
+      'phone_accessories': 'إكسسوارات الجوالات',
+      'light_building_tools': 'مواد البناء والأدوات الخفيفة',
+      'other': 'أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String distributionType(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'exclusive': 'موزّع حصري',
+      'non_exclusive': 'موزّع غير حصري',
+      'wholesale': 'موزّع جملة',
+      'retail': 'موزّع تجزئة / تغطية مباشرة',
+      'other': 'موزّع',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get industryTitle => 'الصناعات والمنتجات السعودية';
+
+  @override
+  String get industrySubtitle => 'مصانع ومنتجات سعودية بتورّد للكويت';
+
+  @override
+  String get industrySearchHint => 'ابحث عن مصنع أو منتج سعودي…';
+
+  @override
+  String get industryChannelTitle => 'من المصنع السعودي للتاجر الكويتي';
+
+  @override
+  String get industryChannelBody => 'تواصل مع المصنع مباشرة';
+
+  @override
+  String industryFactoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مصنع سعودي',
+      few: 'مصانع سعودية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get industryEmptyTitle => 'ما لقينا مصانع';
+
+  @override
+  String get industryMadeInSaudi => 'صنع في السعودية';
+
+  @override
+  String get industrySuppliesKuwait => 'يورّد للكويت';
+
+  @override
+  String industryFactoryLocation(String city) {
+    return 'مصنع · $city';
+  }
+
+  @override
+  String industryVerifiedFactory(String location) {
+    return 'مصنع موثّق · $location';
+  }
+
+  @override
+  String get industryAbout => 'وصف المصنع';
+
+  @override
+  String get industryInfo => 'معلومات المصنع';
+
+  @override
+  String get industryFactoryName => 'اسم المصنع';
+
+  @override
+  String get industryTypeHint => 'اختر نوع الصناعة اللي بتدوّر عليها';
+
+  @override
+  String get industryAll => 'كل الصناعات';
+
+  @override
+  String get industryConfirm => 'تأكيد الصناعة';
+
+  @override
+  String get industryPlace => 'مكانه';
+
+  @override
+  String get industrySells => 'شو بيبيع';
+
+  @override
+  String get industryLeadTime => 'مدة التوريد للكويت';
+
+  @override
+  String get industryFilterTitle => 'فلترة المصانع';
+
+  @override
+  String get industryFilterHint =>
+      'اختر مدينة المصنع ونوع الصناعة اللي بتدوّر عليها';
+
+  @override
+  String get industryOrigin => 'بلد المنشأ';
+
+  @override
+  String get industryOriginValue => 'السعودية · صناعة سعودية';
+
+  @override
+  String get industryFactoryCity => 'مدينة المصنع';
+
+  @override
+  String get industryShowFactories => 'عرض المصانع';
+
+  @override
+  String industryName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'water_beverages': 'المياه والمشروبات',
+      'food': 'الصناعات الغذائية',
+      'dates': 'التمور ومنتجاتها',
+      'dairy': 'الألبان ومنتجاتها',
+      'plastic_packaging': 'البلاستيك والتغليف',
+      'paper_cleaning': 'الورقيات والمنظفات',
+      'chemicals': 'الصناعات الكيماوية',
+      'building_materials': 'مواد البناء',
+      'perfumes_cosmetics': 'العطور ومستحضرات التجميل',
+      'pharma': 'الأدوية والمستلزمات الطبية',
+      'metals': 'المعادن والحديد',
+      'furniture_wood': 'الأثاث والأخشاب',
+      'electronics': 'الأجهزة والإلكترونيات',
+      'textiles': 'الملابس والمنسوجات',
+      'agriculture': 'الصناعات الزراعية والأعلاف',
+      'car_parts': 'قطع غيار السيارات',
+      'other': 'أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String homeBusinessBadge(String kind, String name) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'حساب وكالة',
+      'distributor': 'حساب موزّع',
+      'products': 'حساب منتجات',
+      'factory': 'حساب مصنع',
+      'other': 'حساب تجاري',
+    });
+    return '$_temp0 · $name';
+  }
+
+  @override
+  String addAdBusinessTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'وكالة',
+      'distributor': 'موزّع',
+      'products': 'أضف المنتج',
+      'factory': 'أضف مصنعك',
+      'other': 'إعلان تجاري',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdBusinessTag(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'عرض وكالة',
+      'distributor': 'عرض موزّع',
+      'products': 'عرض منتج',
+      'factory': 'عرض مصنع',
+      'other': 'عرض تجاري',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdBusinessBody(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'اعرض وكالتك وخلّي التجار المهتمين يتواصلوا معك',
+      'distributor':
+          'اعرض خدمات التوزيع تبعتك وخلّي الوكالات والمصانع يتواصلوا معك',
+      'products': 'اعرض منتجاتك بالجملة وخلّي التجار والموزعين يتواصلوا معك',
+      'factory': 'اعرض مصنعك ومنتجاتك للتجار بالكويت',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'إضافة وكالة',
+      'distributor': 'إضافة موزّع',
+      'products': 'إضافة منتج',
+      'factory': 'إضافة مصنع',
+      'other': 'إضافة إعلان',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdSubtitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'اعرض وكالتك للتجار المهتمين',
+      'distributor': 'اعرض خدمات التوزيع للمصانع والوكالات',
+      'products': 'اعرض منتجاتك بالجملة للتجار والموزعين',
+      'factory': 'اعرض مصنعك للتجار بالكويت',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdAgencyPhoto => 'صورة الوكالة';
+
+  @override
+  String get businessAdAgencyPhotoHint => 'بتظهر ع كارد الوكالة';
+
+  @override
+  String get businessAdUploadAgency => 'ارفع صور الوكالة';
+
+  @override
+  String get businessAdUploadHint => 'لحد 6 صور · JPG أو PNG';
+
+  @override
+  String get businessAdAgencyInfo => 'معلومات الوكالة';
+
+  @override
+  String get businessAdAgencyNameHint => 'مثال: وكالة حفاضات ومناديل أطفال';
+
+  @override
+  String get businessAdCompanyName => 'اسم المؤسسة أو الشركة';
+
+  @override
+  String get businessAdFromAccount => 'من بيانات حسابك';
+
+  @override
+  String get businessAdAgencyDescriptionHint =>
+      'مثال: حفاضات ومناديل أطفال بكل المقاسات، والمطلوب وكيل عنده مستودع ونقاط بيع.';
+
+  @override
+  String get businessAdCoverageHint => 'مثال: منطقة الرياض';
+
+  @override
+  String get businessAdDistributorInfo => 'معلومات الموزّع';
+
+  @override
+  String get businessAdDistributorNameHint => 'مثال: شركة الساحل للتوزيع';
+
+  @override
+  String get businessAdDescription => 'وصف';
+
+  @override
+  String get businessAdDistributorDescriptionHint =>
+      'مثال: بنوزّع مواد غذائية ومنظفات ع البقالات والسوبرماركت بالرياض والقصيم.';
+
+  @override
+  String get businessAdPhoto => 'صورة';
+
+  @override
+  String get businessAdFleetPhotoHint => 'صورة الأسطول أو المستودع';
+
+  @override
+  String get businessAdUploadDistributor => 'ارفع صور الموزّع';
+
+  @override
+  String get businessAdDistributionData => 'بيانات التوزيع';
+
+  @override
+  String get businessAdSector => 'القطاع';
+
+  @override
+  String get businessAdLocationCoverage => 'الموقع والتغطية';
+
+  @override
+  String get businessAdRegionsHelper => 'بتقدر تختار أكثر من منطقة';
+
+  @override
+  String get businessAdFleetCount => 'عدد أسطول التوزيع';
+
+  @override
+  String get businessAdSalesPointsCount => 'عدد نقاط البيع';
+
+  @override
+  String get businessAdCarUnit => 'سيارة';
+
+  @override
+  String get businessAdPointUnit => 'نقطة';
+
+  @override
+  String get businessAdTypeRequired => 'اختر نوع التوزيع';
+
+  @override
+  String get businessAdFactoryNameHint => 'مثال: مصنع مياه نبع الجنوب';
+
+  @override
+  String get businessAdSellsHint =>
+      'مثال: مياه شرب معبأة، مياه قلوية، جالونات مياه';
+
+  @override
+  String get businessAdFactoryPhoto => 'صورة المصنع';
+
+  @override
+  String get businessAdFactoryPhotoHint => 'بتظهر ع كارد المصنع';
+
+  @override
+  String get businessAdUploadFactory => 'ارفع صور المصنع والمنتجات';
+
+  @override
+  String get businessAdSupplyKuwait => 'التوريد للكويت';
+
+  @override
+  String get businessAdFactoryDescriptionHint =>
+      'مثال: مصنع مياه معبأة بأبها، بننتج مياه شرب ومياه قلوية وجالونات بكل الأحجام.';
+
+  @override
+  String dealsBusinessTab(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'إعلانات الوكالة',
+      'distributor': 'إعلانات الموزّع',
+      'products': 'إعلانات الموزّع',
+      'factory': 'إعلانات المصنع',
+      'other': 'إعلاناتي التجارية',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdsFilter(String status, int count) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'active': 'نشطة',
+      'other': 'موقوفة',
+    });
+    return '$_temp0 ($count)';
+  }
+
+  @override
+  String businessAdDistributionShort(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'exclusive': 'موزّع حصري',
+      'non_exclusive': 'موزّع غير حصري',
+      'wholesale': 'موزّع جملة',
+      'retail': 'موزّع تجزئة',
+      'other': 'موزّع',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdStatViews => 'مشاهدة';
+
+  @override
+  String get businessAdStatChats => 'محادثة';
+
+  @override
+  String get businessAdStatSaves => 'حفظ';
+
+  @override
+  String get businessAdDetails => 'تفاصيل الإعلان';
+
+  @override
+  String get businessAdLiveTitle => 'الإعلان نشط';
+
+  @override
+  String get businessAdPausedTitle => 'الإعلان موقف مؤقت';
+
+  @override
+  String businessAdVisibleBody(String kind, String posted) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'ظاهر للتجار بقسم الوكالات',
+      'distributor': 'ظاهر للمصانع والوكالات بقسم الموزعين',
+      'products': 'ظاهر للمصانع والوكالات بقسم الموزعين',
+      'factory': 'ظاهر للتجار بالكويت بقسم الصناعات السعودية',
+      'other': 'ظاهر للتجار',
+    });
+    return '$_temp0 · $posted';
+  }
+
+  @override
+  String businessAdPostedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منشور من $count يوم',
+      few: 'منشور من $count أيام',
+      two: 'منشور من يومين',
+      one: 'منشور من يوم',
+      zero: 'منشور اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdEdit => 'تعديل الإعلان';
+
+  @override
+  String get businessAdPause => 'توقيف';
+
+  @override
+  String get businessAdActivate => 'تفعيل';
 }

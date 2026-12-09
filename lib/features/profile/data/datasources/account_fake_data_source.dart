@@ -98,7 +98,10 @@ class AccountFakeDataSource implements AccountRemoteDataSource {
     await _wait();
     if (phone == _account.phone) _reject(ApiEndpoints.mePhone, 'هاد نفس رقمك الحالي');
     _pendingPhone = phone;
-    return OtpChallenge(id: 'phone-${_clock().millisecondsSinceEpoch}', phoneLastDigits: phone.substring(phone.length - 4));
+    return OtpChallenge(
+      id: 'phone-${_clock().millisecondsSinceEpoch}',
+      phoneLastDigits: phone.substring(phone.length - 4),
+    );
   }
 
   @override

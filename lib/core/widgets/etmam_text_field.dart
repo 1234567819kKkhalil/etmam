@@ -95,9 +95,7 @@ class _EtmamTextFieldState extends State<EtmamTextField> {
         helperText: widget.helper,
         helperMaxLines: 2,
         helperStyle: AppTextStyles.tinyMedium.copyWith(color: widget.helperColor ?? AppColors.textTertiary),
-        contentPadding: _isTextArea
-            ? const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 30)
-            : null,
+        contentPadding: _isTextArea ? const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 30) : null,
         prefixIcon: widget.iconAsset == null ? null : _IconBadge(widget.iconAsset!),
         prefixIconConstraints: const BoxConstraints(),
         suffixIcon: widget.suffix ?? (widget.isPassword ? _passwordToggle() : null),

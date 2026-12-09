@@ -127,7 +127,11 @@ class NotificationsPage extends StatelessWidget {
       ];
     }
     if (state.items.isEmpty) {
-      return [SliverToBoxAdapter(child: _Message(title: l10n.noNotifications, body: l10n.noNotificationsBody))];
+      return [
+        SliverToBoxAdapter(
+          child: _Message(title: l10n.noNotifications, body: l10n.noNotificationsBody),
+        ),
+      ];
     }
 
     // «اليوم» / «أمس» / التاريخ فوق كل مجموعة
@@ -221,7 +225,10 @@ class _Header extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l10n.notifications, style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white)),
+                              Text(
+                                l10n.notifications,
+                                style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white),
+                              ),
                               const SizedBox(height: 4),
                               Text(
                                 l10n.newNotificationsCount(unread),
@@ -269,7 +276,10 @@ class _Header extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.white.withValues(alpha: alpha),
+          ),
         ),
       ),
     );
@@ -294,7 +304,10 @@ class _CircleButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: SizedBox.square(dimension: 40, child: Center(child: AppIcon(icon, size: 20, color: AppColors.white))),
+          child: SizedBox.square(
+            dimension: 40,
+            child: Center(child: AppIcon(icon, size: 20, color: AppColors.white)),
+          ),
         ),
       ),
     );
@@ -422,10 +435,18 @@ class _Message extends StatelessWidget {
             child: const AppIcon(AppIcons.bell, size: 30, color: AppColors.primary),
           ),
           const SizedBox(height: 16),
-          Text(title, textAlign: TextAlign.center, style: AppTextStyles.title.copyWith(color: AppColors.ink)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.title.copyWith(color: AppColors.ink),
+          ),
           if (body != null) ...[
             const SizedBox(height: 6),
-            Text(body!, textAlign: TextAlign.center, style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted)),
+            Text(
+              body!,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted),
+            ),
           ],
           if (action != null) TextButton(onPressed: onAction, child: Text(action!)),
         ],

@@ -160,7 +160,10 @@ class SellerContactActions extends StatelessWidget {
                   children: [
                     const AppIcon(AppIcons.chat, size: 20, color: AppColors.white),
                     const SizedBox(width: 8),
-                    Text(l10n.chatWithSellerAction, style: AppTextStyles.title.copyWith(fontSize: 15, color: AppColors.white)),
+                    Text(
+                      l10n.chatWithSellerAction,
+                      style: AppTextStyles.title.copyWith(fontSize: 15, color: AppColors.white),
+                    ),
                   ],
                 ),
               ),
@@ -224,7 +227,9 @@ class _RoundAction extends StatelessWidget {
             onTap: onTap,
             child: SizedBox.square(
               dimension: 52,
-              child: Center(child: AppIcon(icon, size: iconSize, color: iconColor)),
+              child: Center(
+                child: AppIcon(icon, size: iconSize, color: iconColor),
+              ),
             ),
           ),
         ),
@@ -316,7 +321,10 @@ class SellerBioCard extends StatelessWidget {
         children: [
           Text(context.l10n.aboutSeller, style: AppTextStyles.title.copyWith(fontSize: 15, color: AppColors.ink)),
           const SizedBox(height: 8),
-          Text(bio, style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted, height: 22 / 13)),
+          Text(
+            bio,
+            style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted, height: 22 / 13),
+          ),
         ],
       ),
     );
@@ -343,7 +351,9 @@ class SellerTabs extends StatelessWidget {
     };
 
     return DecoratedBox(
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.divider))),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.divider)),
+      ),
       child: Row(
         children: [
           for (final tab in SellerTab.values)
@@ -501,7 +511,10 @@ class SellerReviewCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(review.authorName, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    Text(
+                      review.authorName,
+                      style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                    ),
                     const SizedBox(height: 2),
                     Text(TimeAgo.format(review.createdAt), style: SellerText.mutedSmall),
                   ],
@@ -512,7 +525,10 @@ class SellerReviewCard extends StatelessWidget {
           ),
           if (review.comment.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text(review.comment, style: AppTextStyles.bodySm.copyWith(color: AppColors.ink, height: 21 / 13)),
+            Text(
+              review.comment,
+              style: AppTextStyles.bodySm.copyWith(color: AppColors.ink, height: 21 / 13),
+            ),
           ],
         ],
       ),
@@ -554,7 +570,10 @@ class ReportSellerTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.reportSeller, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.expired)),
+                    Text(
+                      l10n.reportSeller,
+                      style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.expired),
+                    ),
                     const SizedBox(height: 2),
                     Text(l10n.reportSellerHint, style: SellerText.mutedSmall),
                   ],

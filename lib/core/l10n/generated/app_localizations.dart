@@ -6859,6 +6859,2076 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رقم البلاغ {code}'**
   String reportCodeLabel(String code);
+
+  /// No description provided for @addAdTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إعلانك'**
+  String get addAdTitle;
+
+  /// No description provided for @addAdTypeQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو نوع الإعلان اللي بدك تنشره؟'**
+  String get addAdTypeQuestion;
+
+  /// No description provided for @addAdStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة {step} من {total}'**
+  String addAdStep(int step, int total);
+
+  /// No description provided for @addAdBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get addAdBack;
+
+  /// No description provided for @addAdTypeSale.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع وتقبيل'**
+  String get addAdTypeSale;
+
+  /// No description provided for @addAdTypeSaleTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع عام'**
+  String get addAdTypeSaleTag;
+
+  /// No description provided for @addAdTypeSaleBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع مشروعك كامل أو تقبيله بسعر ثابت أو قابل للتفاوض'**
+  String get addAdTypeSaleBody;
+
+  /// No description provided for @addAdTypePrivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع خاص'**
+  String get addAdTypePrivate;
+
+  /// No description provided for @addAdTypePrivateTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'سرّي'**
+  String get addAdTypePrivateTag;
+
+  /// No description provided for @addAdTypePrivateBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض مشروعك للمستثمرين الجادين بس، بدون ما تكشف كل التفاصيل'**
+  String get addAdTypePrivateBody;
+
+  /// No description provided for @addAdTypeAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'سوم'**
+  String get addAdTypeAuction;
+
+  /// No description provided for @addAdTypeAuctionTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزاد'**
+  String get addAdTypeAuctionTag;
+
+  /// No description provided for @addAdTypeAuctionBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّي المشترين يتنافسوا على مشروعك لحد ما يوصل لأعلى سعر'**
+  String get addAdTypeAuctionBody;
+
+  /// No description provided for @addAdTypeRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيجار'**
+  String get addAdTypeRent;
+
+  /// No description provided for @addAdTypeRentTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي · شهري · سنوي'**
+  String get addAdTypeRentTag;
+
+  /// No description provided for @addAdTypeRentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجّر محل، شقة، شاليه أو أرض، وانت بتحدد مدد الإيجار والأسعار'**
+  String get addAdTypeRentBody;
+
+  /// No description provided for @addAdChipRestaurants.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطاعم'**
+  String get addAdChipRestaurants;
+
+  /// No description provided for @addAdChipShops.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلات'**
+  String get addAdChipShops;
+
+  /// No description provided for @addAdChipCompanies.
+  ///
+  /// In ar, this message translates to:
+  /// **'شركات'**
+  String get addAdChipCompanies;
+
+  /// No description provided for @addAdChipChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل بالشات'**
+  String get addAdChipChat;
+
+  /// No description provided for @addAdChipWhatsapp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get addAdChipWhatsapp;
+
+  /// No description provided for @addAdChipOpeningPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر افتتاح'**
+  String get addAdChipOpeningPrice;
+
+  /// No description provided for @addAdChipDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة السوم'**
+  String get addAdChipDuration;
+
+  /// No description provided for @addAdChipApartments.
+  ///
+  /// In ar, this message translates to:
+  /// **'شقق'**
+  String get addAdChipApartments;
+
+  /// No description provided for @addAdChipChalets.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاليهات'**
+  String get addAdChipChalets;
+
+  /// No description provided for @addAdReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة'**
+  String get addAdReviewNote;
+
+  /// No description provided for @addAdContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get addAdContinue;
+
+  /// No description provided for @addAdContinueWith.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة · {name}'**
+  String addAdContinueWith(String name);
+
+  /// No description provided for @addAdChooseCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر القسم'**
+  String get addAdChooseCategory;
+
+  /// No description provided for @addAdCategorySubtitleSale.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع وتقبيل · كل قسم إله بيانات خاصة فيه'**
+  String get addAdCategorySubtitleSale;
+
+  /// No description provided for @addAdCategorySubtitleAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'سوم · كل قسم إله بيانات خاصة فيه'**
+  String get addAdCategorySubtitleAuction;
+
+  /// No description provided for @addAdCategorySubtitlePrivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع خاص · بيانات مختصرة وسرّية'**
+  String get addAdCategorySubtitlePrivate;
+
+  /// No description provided for @addAdSearchCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن قسم…'**
+  String get addAdSearchCategory;
+
+  /// No description provided for @addAdNoCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في قسم بهالاسم'**
+  String get addAdNoCategory;
+
+  /// No description provided for @addAdCategoryName.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} other{أخرى}}'**
+  String addAdCategoryName(String key);
+
+  /// No description provided for @addAdRentType.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, apartment{شقة} villa{فيلا} land{أرض} chalet{شاليه} room{غرفة} other{محل}}'**
+  String addAdRentType(String key);
+
+  /// No description provided for @addAdRentTypeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع العقار'**
+  String get addAdRentTypeTitle;
+
+  /// No description provided for @addAdRentNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت بتحدد مدد الإيجار (يومي · شهري · سنوي) وسعر كل مدة'**
+  String get addAdRentNote;
+
+  /// No description provided for @addAdSaleHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الإعلان · {name}'**
+  String addAdSaleHeader(String name);
+
+  /// No description provided for @addAdAuctionHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات السوم · {name}'**
+  String addAdAuctionHeader(String name);
+
+  /// No description provided for @addAdPrivateHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع خاص · {name}'**
+  String addAdPrivateHeader(String name);
+
+  /// No description provided for @addAdRentHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الإيجار · {name}'**
+  String addAdRentHeader(String name);
+
+  /// No description provided for @addAdProjectPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور المشروع'**
+  String get addAdProjectPhotos;
+
+  /// No description provided for @addAdPropertyPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور العقار'**
+  String get addAdPropertyPhotos;
+
+  /// No description provided for @addAdPhotosLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{حتى صورة وحدة} =2{حتى صورتين} few{حتى {count} صور} other{حتى {count} صورة}}'**
+  String addAdPhotosLimit(int count);
+
+  /// No description provided for @addAdAddPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف صور'**
+  String get addAdAddPhotos;
+
+  /// No description provided for @addAdPhotosFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول صورة بتكون صورة الغلاف · اسحب الصور لترتيبها'**
+  String get addAdPhotosFooter;
+
+  /// No description provided for @addAdCover.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغلاف'**
+  String get addAdCover;
+
+  /// No description provided for @addAdRemove.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get addAdRemove;
+
+  /// No description provided for @addAdChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير'**
+  String get addAdChange;
+
+  /// No description provided for @addAdBasicInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلومات الأساسية'**
+  String get addAdBasicInfo;
+
+  /// No description provided for @addAdAdTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الإعلان'**
+  String get addAdAdTitle;
+
+  /// No description provided for @addAdShortDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف مختصر'**
+  String get addAdShortDescription;
+
+  /// No description provided for @addAdExample.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: {text}'**
+  String addAdExample(String text);
+
+  /// No description provided for @addAdCountry.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدولة'**
+  String get addAdCountry;
+
+  /// No description provided for @addAdCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة'**
+  String get addAdCity;
+
+  /// No description provided for @addAdChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار'**
+  String get addAdChoose;
+
+  /// No description provided for @addAdAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحي والشارع'**
+  String get addAdAddress;
+
+  /// No description provided for @addAdDistrict.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحي'**
+  String get addAdDistrict;
+
+  /// No description provided for @addAdRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاي الخانة مطلوبة'**
+  String get addAdRequired;
+
+  /// No description provided for @addAdCounter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} / {max}'**
+  String addAdCounter(int count, int max);
+
+  /// No description provided for @addAdPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر'**
+  String get addAdPrice;
+
+  /// No description provided for @addAdAskingPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر المطلوب'**
+  String get addAdAskingPrice;
+
+  /// No description provided for @addAdNegotiable.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر قابل للتفاوض'**
+  String get addAdNegotiable;
+
+  /// No description provided for @addAdShareTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الحصة المعروضة'**
+  String get addAdShareTitle;
+
+  /// No description provided for @addAdShareFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'100% · بيع كامل'**
+  String get addAdShareFull;
+
+  /// No description provided for @addAdSharePartial.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة جزئية'**
+  String get addAdSharePartial;
+
+  /// No description provided for @addAdShareQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'قديش النسبة اللي بدك تبيعها؟'**
+  String get addAdShareQuestion;
+
+  /// No description provided for @addAdShareNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشتري رح يشتري {percent}% من المشروع، وإنت بتضل شريك بـ {remaining}%'**
+  String addAdShareNote(int percent, int remaining);
+
+  /// No description provided for @addAdCategoryData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات خاصة بالقسم'**
+  String get addAdCategoryData;
+
+  /// No description provided for @addAdTypeData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات خاصة بالنوع'**
+  String get addAdTypeData;
+
+  /// No description provided for @addAdProjectStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة المشروع'**
+  String get addAdProjectStatus;
+
+  /// No description provided for @addAdProjectStage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحلة المشروع'**
+  String get addAdProjectStage;
+
+  /// No description provided for @addAdOwnership.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملكية والإيجار'**
+  String get addAdOwnership;
+
+  /// No description provided for @addAdOwnershipQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان ملك ولا إيجار؟'**
+  String get addAdOwnershipQuestion;
+
+  /// No description provided for @addAdOwned.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملك'**
+  String get addAdOwned;
+
+  /// No description provided for @addAdLeased.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيجار'**
+  String get addAdLeased;
+
+  /// No description provided for @addAdLeaseExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيجار منتهي'**
+  String get addAdLeaseExpired;
+
+  /// No description provided for @addAdDeedAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'صك الملكية متوفر وباسم البائع'**
+  String get addAdDeedAvailable;
+
+  /// No description provided for @addAdOwnedNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان ملك · ما في إيجار سنوي على المشتري، والملكية بتنتقل مع الصفقة'**
+  String get addAdOwnedNote;
+
+  /// No description provided for @addAdAnnualRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيجار السنوي'**
+  String get addAdAnnualRent;
+
+  /// No description provided for @addAdLeaseRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة العقد المتبقية'**
+  String get addAdLeaseRemaining;
+
+  /// No description provided for @addAdLeaseRemainingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'6 سنوات'**
+  String get addAdLeaseRemainingHint;
+
+  /// No description provided for @addAdLeaseEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ انتهاء الإيجار السنوي'**
+  String get addAdLeaseEnd;
+
+  /// No description provided for @addAdLastAnnualRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة الإيجار السنوي (آخر عقد)'**
+  String get addAdLastAnnualRent;
+
+  /// No description provided for @addAdContractEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ انتهاء العقد'**
+  String get addAdContractEnd;
+
+  /// No description provided for @addAdExpiredNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'العقد منتهي · المشتري بيجدد العقد مع المالك بنفس قيمة الإيجار أو حسب الاتفاق'**
+  String get addAdExpiredNote;
+
+  /// No description provided for @addAdPickDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر التاريخ'**
+  String get addAdPickDate;
+
+  /// No description provided for @addAdFullDescriptionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصف الكامل'**
+  String get addAdFullDescriptionTitle;
+
+  /// No description provided for @addAdFullDescriptionProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب وصف كامل للمشروع'**
+  String get addAdFullDescriptionProject;
+
+  /// No description provided for @addAdFullDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب وصف كامل'**
+  String get addAdFullDescription;
+
+  /// No description provided for @addAdDescriptionHintSale.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المشتري…'**
+  String get addAdDescriptionHintSale;
+
+  /// No description provided for @addAdDescriptionHintAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المزايدين…'**
+  String get addAdDescriptionHintAuction;
+
+  /// No description provided for @addAdDescriptionHintRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي عن العقار، الحي، التشطيب، والخدمات القريبة…'**
+  String get addAdDescriptionHintRent;
+
+  /// No description provided for @addAdIncludes.
+  ///
+  /// In ar, this message translates to:
+  /// **'يشمل البيع'**
+  String get addAdIncludes;
+
+  /// No description provided for @addAdIncludesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار كل اللي داخل بالصفقة'**
+  String get addAdIncludesHint;
+
+  /// No description provided for @addAdAddItem.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف عنصر'**
+  String get addAdAddItem;
+
+  /// No description provided for @addAdAmenities.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرافق والمزايا'**
+  String get addAdAmenities;
+
+  /// No description provided for @addAdAmenitiesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار كل اللي متوفر'**
+  String get addAdAmenitiesHint;
+
+  /// No description provided for @addAdAddFeature.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ميزة'**
+  String get addAdAddFeature;
+
+  /// No description provided for @addAdOptionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم العنصر'**
+  String get addAdOptionHint;
+
+  /// No description provided for @addAdAddAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get addAdAddAction;
+
+  /// No description provided for @addAdSaleReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب البيع'**
+  String get addAdSaleReason;
+
+  /// No description provided for @addAdSaleReasonQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليش بدك تبيع؟'**
+  String get addAdSaleReasonQuestion;
+
+  /// No description provided for @addAdLicenses.
+  ///
+  /// In ar, this message translates to:
+  /// **'التراخيص'**
+  String get addAdLicenses;
+
+  /// No description provided for @addAdLicensesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الساري وحدد تاريخ انتهائه'**
+  String get addAdLicensesHint;
+
+  /// No description provided for @addAdLicense.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, commercial_register{السجل التجاري} municipality{رخصة البلدية} civil_defense{ترخيص الدفاع المدني} other{الشهادة الصحية}}'**
+  String addAdLicense(String key);
+
+  /// No description provided for @addAdPickExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار تاريخ الانتهاء ▾'**
+  String get addAdPickExpiry;
+
+  /// No description provided for @addAdExpiresOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساري لحد {date} ▾'**
+  String addAdExpiresOn(String date);
+
+  /// No description provided for @addAdNotValid.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير ساري'**
+  String get addAdNotValid;
+
+  /// No description provided for @addAdLicenseExpiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ انتهاء الترخيص'**
+  String get addAdLicenseExpiry;
+
+  /// No description provided for @addAdQuickPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, sixMonths{بعد 6 أشهر} year{بعد سنة} twoYears{بعد سنتين} other{بعد 3 سنين}}'**
+  String addAdQuickPick(String key);
+
+  /// No description provided for @addAdValidForMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{الترخيص بينتهي هالشهر} =1{الترخيص ساري لمدة شهر من اليوم} =2{الترخيص ساري لمدة شهرين من اليوم} few{الترخيص ساري لمدة {count} أشهر من اليوم} other{الترخيص ساري لمدة {count} شهر من اليوم}}'**
+  String addAdValidForMonths(int count);
+
+  /// No description provided for @addAdValidForYears.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{الترخيص ساري لمدة سنة من اليوم} =2{الترخيص ساري لمدة سنتين من اليوم} few{الترخيص ساري لمدة {count} سنين من اليوم} other{الترخيص ساري لمدة {count} سنة من اليوم}}'**
+  String addAdValidForYears(int count);
+
+  /// No description provided for @addAdConfirmDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد التاريخ'**
+  String get addAdConfirmDate;
+
+  /// No description provided for @addAdDocuments.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get addAdDocuments;
+
+  /// No description provided for @addAdDocumentsHintSale.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري · بتزيد ثقة المشتري'**
+  String get addAdDocumentsHintSale;
+
+  /// No description provided for @addAdDocumentsHintAuction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري · بتزيد ثقة المزايدين'**
+  String get addAdDocumentsHintAuction;
+
+  /// No description provided for @addAdDocumentsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع السجل، الرخص، عقد الإيجار'**
+  String get addAdDocumentsTitle;
+
+  /// No description provided for @addAdDocumentsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'PDF أو صور · حتى 10MB للملف'**
+  String get addAdDocumentsSubtitle;
+
+  /// No description provided for @addAdFileTooLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من 10MB'**
+  String get addAdFileTooLarge;
+
+  /// No description provided for @addAdMapTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع على الخريطة'**
+  String get addAdMapTitle;
+
+  /// No description provided for @addAdMapCaptionProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرّك الخريطة وحدد موقع المشروع بالزبط'**
+  String get addAdMapCaptionProject;
+
+  /// No description provided for @addAdMapCaptionProperty.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرّك الخريطة وحدد موقع العقار بالزبط'**
+  String get addAdMapCaptionProperty;
+
+  /// No description provided for @addAdAuctionSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات السوم'**
+  String get addAdAuctionSettings;
+
+  /// No description provided for @addAdAuctionSettingsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتتحدد مرة وحدة'**
+  String get addAdAuctionSettingsHint;
+
+  /// No description provided for @addAdOpeningPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الافتتاح'**
+  String get addAdOpeningPrice;
+
+  /// No description provided for @addAdOpeningPriceHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول سوم بيبدأ من هالسعر'**
+  String get addAdOpeningPriceHelper;
+
+  /// No description provided for @addAdMinIncrement.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل زيادة'**
+  String get addAdMinIncrement;
+
+  /// No description provided for @addAdReservePrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل سعر للبيع'**
+  String get addAdReservePrice;
+
+  /// No description provided for @addAdReservePriceHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري · مخفي'**
+  String get addAdReservePriceHint;
+
+  /// No description provided for @addAdAuctionDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة السوم'**
+  String get addAdAuctionDuration;
+
+  /// No description provided for @addAdDuration24h.
+  ///
+  /// In ar, this message translates to:
+  /// **'24 ساعة'**
+  String get addAdDuration24h;
+
+  /// No description provided for @addAdDurationDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{يوم} =2{يومين} few{{count} أيام} other{{count} يوم}}'**
+  String addAdDurationDays(int count);
+
+  /// No description provided for @addAdStartsAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيبدأ'**
+  String get addAdStartsAt;
+
+  /// No description provided for @addAdEndsAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'بينتهي'**
+  String get addAdEndsAt;
+
+  /// No description provided for @addAdToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get addAdToday;
+
+  /// No description provided for @addAdAntiSnipe.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي سوم بآخر 5 دقايق بيمدّد السوم 5 دقايق تلقائياً، عشان الكل ياخد فرصته'**
+  String get addAdAntiSnipe;
+
+  /// No description provided for @addAdAuctionEndTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى بينتهي السوم؟'**
+  String get addAdAuctionEndTitle;
+
+  /// No description provided for @addAdAuctionStartTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى بيبدأ السوم؟'**
+  String get addAdAuctionStartTitle;
+
+  /// No description provided for @addAdHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة'**
+  String get addAdHour;
+
+  /// No description provided for @addAdMinute.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة'**
+  String get addAdMinute;
+
+  /// No description provided for @addAdAuctionLength.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة السوم: {duration}'**
+  String addAdAuctionLength(String duration);
+
+  /// No description provided for @addAdAuctionWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيبدأ {start} · بينتهي {end}'**
+  String addAdAuctionWindow(String start, String end);
+
+  /// No description provided for @addAdAuctionStartPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'البداية لازم تكون من هلأ ولقدّام'**
+  String get addAdAuctionStartPast;
+
+  /// No description provided for @addAdAuctionEndBeforeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'النهاية لازم تكون بعد البداية'**
+  String get addAdAuctionEndBeforeStart;
+
+  /// No description provided for @addAdConfirmTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الموعد'**
+  String get addAdConfirmTime;
+
+  /// No description provided for @addAdPrivateBannerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان سرّي'**
+  String get addAdPrivateBannerTitle;
+
+  /// No description provided for @addAdPrivateBannerBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنعرض بس الاسم والقسم والسعر والمدينة، وباقي التفاصيل بتشاركها إنت بالشات مع المهتمين'**
+  String get addAdPrivateBannerBody;
+
+  /// No description provided for @addAdProjectData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المشروع'**
+  String get addAdProjectData;
+
+  /// No description provided for @addAdProjectName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع'**
+  String get addAdProjectName;
+
+  /// No description provided for @addAdCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'القسم'**
+  String get addAdCategory;
+
+  /// No description provided for @addAdLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get addAdLocation;
+
+  /// No description provided for @addAdLocationCityOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالمدينة بس · بدون عنوان دقيق'**
+  String get addAdLocationCityOnly;
+
+  /// No description provided for @addAdContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة التواصل'**
+  String get addAdContact;
+
+  /// No description provided for @addAdContactHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار وحدة على الأقل'**
+  String get addAdContactHint;
+
+  /// No description provided for @addAdContactChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'شات داخل التطبيق'**
+  String get addAdContactChat;
+
+  /// No description provided for @addAdContactChatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيوصلك إشعار مع كل رسالة'**
+  String get addAdContactChatHint;
+
+  /// No description provided for @addAdContactWhatsapp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get addAdContactWhatsapp;
+
+  /// No description provided for @addAdWhatsappNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الواتساب'**
+  String get addAdWhatsappNumber;
+
+  /// No description provided for @addAdInvalidPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم ناقص'**
+  String get addAdInvalidPhone;
+
+  /// No description provided for @addAdContactRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار طريقة تواصل وحدة على الأقل'**
+  String get addAdContactRequired;
+
+  /// No description provided for @addAdCoverTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الغلاف'**
+  String get addAdCoverTitle;
+
+  /// No description provided for @addAdCoverHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري · بتظهر مموّهة'**
+  String get addAdCoverHint;
+
+  /// No description provided for @addAdCoverUpload.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع صورة وحدة للمشروع'**
+  String get addAdCoverUpload;
+
+  /// No description provided for @addAdCoverUploadHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بتبيّن واضحة إلا للي بتوافق إنه يشوفها'**
+  String get addAdCoverUploadHint;
+
+  /// No description provided for @addAdAvailability.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى متاح؟'**
+  String get addAdAvailability;
+
+  /// No description provided for @addAdAvailableNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, apartment{متاحة فوراً} other{متاح فوراً}}'**
+  String addAdAvailableNow(String key);
+
+  /// No description provided for @addAdAvailableFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من تاريخ محدد'**
+  String get addAdAvailableFrom;
+
+  /// No description provided for @addAdAvailableDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متاح من'**
+  String get addAdAvailableDate;
+
+  /// No description provided for @addAdRentPeriods.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدد الإيجار والأسعار'**
+  String get addAdRentPeriods;
+
+  /// No description provided for @addAdRentPeriodsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل المدد اللي بتناسبك'**
+  String get addAdRentPeriodsHint;
+
+  /// No description provided for @addAdRentPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, daily{إيجار يومي} weekly{إيجار أسبوعي} monthly{إيجار شهري} other{إيجار سنوي}}'**
+  String addAdRentPeriod(String key);
+
+  /// No description provided for @addAdPeriodUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, daily{ليلة} weekly{أسبوع} monthly{شهر} other{سنة}}'**
+  String addAdPeriodUnit(String key);
+
+  /// No description provided for @addAdPeriodPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر لكل {unit}'**
+  String addAdPeriodPrice(String unit);
+
+  /// No description provided for @addAdPeriodRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل مدة إيجار وحدة على الأقل'**
+  String get addAdPeriodRequired;
+
+  /// No description provided for @addAdRentTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الإيجار'**
+  String get addAdRentTerms;
+
+  /// No description provided for @addAdContinueToReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة للمراجعة'**
+  String get addAdContinueToReview;
+
+  /// No description provided for @addAdSaveDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كمسودة'**
+  String get addAdSaveDraft;
+
+  /// No description provided for @addAdMissingFields.
+  ///
+  /// In ar, this message translates to:
+  /// **'في خانات مطلوبة لسا فاضية'**
+  String get addAdMissingFields;
+
+  /// No description provided for @addAdSubmitFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زبط، جرّب كمان مرة'**
+  String get addAdSubmitFailed;
+
+  /// No description provided for @addAdSubmittedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل إعلانك للمراجعة'**
+  String get addAdSubmittedTitle;
+
+  /// No description provided for @addAdSubmittedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان رقم #{number} · كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة'**
+  String addAdSubmittedBody(int number);
+
+  /// No description provided for @addAdGoToMyAds.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلاناتي'**
+  String get addAdGoToMyAds;
+
+  /// No description provided for @addAdDraftSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ الإعلان كمسودة'**
+  String get addAdDraftSaved;
+
+  /// No description provided for @addAdDraftSavedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتلاقيه بإعلاناتي وبتقدر تكمّله بأي وقت'**
+  String get addAdDraftSavedHint;
+
+  /// No description provided for @addAdLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قدرنا نجيب بيانات القسم'**
+  String get addAdLoadFailed;
+
+  /// No description provided for @tradeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوكالات والتوزيع'**
+  String get tradeTitle;
+
+  /// No description provided for @tradeSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكالات حصرية، موزعين، ومنتجات بالجملة'**
+  String get tradeSubtitle;
+
+  /// No description provided for @tradeTabAgencies.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوكالات'**
+  String get tradeTabAgencies;
+
+  /// No description provided for @tradeTabDistributors.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموزعين'**
+  String get tradeTabDistributors;
+
+  /// No description provided for @tradeTabProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنتجات'**
+  String get tradeTabProducts;
+
+  /// No description provided for @tradeSearchAgencies.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم الوكالة أو الماركة…'**
+  String get tradeSearchAgencies;
+
+  /// No description provided for @tradeSearchDistributors.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم الموزّع أو المنطقة…'**
+  String get tradeSearchDistributors;
+
+  /// No description provided for @tradeSearchProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن منتج للجملة…'**
+  String get tradeSearchProducts;
+
+  /// No description provided for @tradeAgenciesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{وكالات متاحة} other{وكالة متاحة}}'**
+  String tradeAgenciesCount(int count);
+
+  /// No description provided for @tradeDistributorsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{موزّعين متاحين} other{موزّع متاح}}'**
+  String tradeDistributorsCount(int count);
+
+  /// No description provided for @tradeProductsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{منتجات متاحة} other{منتج متاح}}'**
+  String tradeProductsCount(int count);
+
+  /// No description provided for @tradeEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لقينا نتائج'**
+  String get tradeEmptyTitle;
+
+  /// No description provided for @tradeEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمة تانية أو امسح الفلتر'**
+  String get tradeEmptyBody;
+
+  /// No description provided for @tradeDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاصيل'**
+  String get tradeDetails;
+
+  /// No description provided for @tradeContactAgent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع الوكيل'**
+  String get tradeContactAgent;
+
+  /// No description provided for @tradeContactDistributor.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع الموزّع'**
+  String get tradeContactDistributor;
+
+  /// No description provided for @tradeRequestQuote.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب عرض سعر'**
+  String get tradeRequestQuote;
+
+  /// No description provided for @tradeChatContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل شات'**
+  String get tradeChatContact;
+
+  /// No description provided for @tradeVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get tradeVerified;
+
+  /// No description provided for @tradeNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get tradeNew;
+
+  /// No description provided for @tradeWholesale.
+  ///
+  /// In ar, this message translates to:
+  /// **'جملة'**
+  String get tradeWholesale;
+
+  /// No description provided for @agencyExclusive.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصرية'**
+  String get agencyExclusive;
+
+  /// No description provided for @agencyNonExclusive.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير حصرية'**
+  String get agencyNonExclusive;
+
+  /// No description provided for @tradeCoverageArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'منطقة التغطية'**
+  String get tradeCoverageArea;
+
+  /// No description provided for @tradeAgencyType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الوكالة'**
+  String get tradeAgencyType;
+
+  /// No description provided for @tradeCoverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'التغطية'**
+  String get tradeCoverage;
+
+  /// No description provided for @tradeFleet.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسطول'**
+  String get tradeFleet;
+
+  /// No description provided for @tradeSalesPoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط البيع'**
+  String get tradeSalesPoints;
+
+  /// No description provided for @tradeFleetShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سيارة'**
+  String tradeFleetShort(int count);
+
+  /// No description provided for @tradeMinOrderShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل طلب: {amount}'**
+  String tradeMinOrderShort(String amount);
+
+  /// No description provided for @tradeMinOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل طلب'**
+  String get tradeMinOrder;
+
+  /// No description provided for @tradeWholesalePrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الجملة'**
+  String get tradeWholesalePrice;
+
+  /// No description provided for @tradeShortDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف مختصر'**
+  String get tradeShortDescription;
+
+  /// No description provided for @tradeFromAdvertiser.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المعلن'**
+  String get tradeFromAdvertiser;
+
+  /// No description provided for @tradeAgencyInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الوكالة'**
+  String get tradeAgencyInfo;
+
+  /// No description provided for @tradeAgencyName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الوكالة'**
+  String get tradeAgencyName;
+
+  /// No description provided for @tradeCompanyOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة / المالك'**
+  String get tradeCompanyOwner;
+
+  /// No description provided for @tradeAgencyCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم الوكالة'**
+  String get tradeAgencyCategory;
+
+  /// No description provided for @tradeAgencyCategoryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قسم الوكالة اللي بتدوّر عليها'**
+  String get tradeAgencyCategoryHint;
+
+  /// No description provided for @tradeLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع الجغرافي'**
+  String get tradeLocation;
+
+  /// No description provided for @tradeRequiredCoverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'منطقة التغطية المطلوبة'**
+  String get tradeRequiredCoverage;
+
+  /// No description provided for @tradeRequiredCapital.
+  ///
+  /// In ar, this message translates to:
+  /// **'رأس المال المطلوب'**
+  String get tradeRequiredCapital;
+
+  /// No description provided for @tradeFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {amount}'**
+  String tradeFrom(String amount);
+
+  /// No description provided for @tradeDistributorInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الموزّع'**
+  String get tradeDistributorInfo;
+
+  /// No description provided for @tradeDistributorName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الموزّع'**
+  String get tradeDistributorName;
+
+  /// No description provided for @tradeDistributionType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع التوزيع'**
+  String get tradeDistributionType;
+
+  /// No description provided for @tradeDistributionCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم التوزيع'**
+  String get tradeDistributionCategory;
+
+  /// No description provided for @tradeDistributionCategoryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قسم التوزيع اللي بتدوّر عليه'**
+  String get tradeDistributionCategoryHint;
+
+  /// No description provided for @tradeCoverageAreas.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق التغطية'**
+  String get tradeCoverageAreas;
+
+  /// No description provided for @tradeFleetLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسطول التوزيع'**
+  String get tradeFleetLong;
+
+  /// No description provided for @tradeFleetValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سيارة توزيع'**
+  String tradeFleetValue(int count);
+
+  /// No description provided for @tradeSalesPointsValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'+{count} نقطة بيع'**
+  String tradeSalesPointsValue(int count);
+
+  /// No description provided for @tradeFoundedYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة التأسيس'**
+  String get tradeFoundedYear;
+
+  /// No description provided for @tradeDistributorSince.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, approved{موزّع معتمد · منذ {year}} other{موزّع · منذ {year}}}'**
+  String tradeDistributorSince(String kind, String year);
+
+  /// No description provided for @tradeProductInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المنتج'**
+  String get tradeProductInfo;
+
+  /// No description provided for @tradeProductName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المنتج'**
+  String get tradeProductName;
+
+  /// No description provided for @tradeSupplier.
+  ///
+  /// In ar, this message translates to:
+  /// **'المورّد / المصنع'**
+  String get tradeSupplier;
+
+  /// No description provided for @tradeProductsCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسم المنتجات'**
+  String get tradeProductsCategory;
+
+  /// No description provided for @tradeProductsCategoryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قسم المنتجات اللي بتدوّر عليها'**
+  String get tradeProductsCategoryHint;
+
+  /// No description provided for @tradePackContent.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتوى الكرتون'**
+  String get tradePackContent;
+
+  /// No description provided for @tradeMinOrderQuantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل كمية للطلب'**
+  String get tradeMinOrderQuantity;
+
+  /// No description provided for @tradeDelivery.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوصيل'**
+  String get tradeDelivery;
+
+  /// No description provided for @tradePreparation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة التجهيز'**
+  String get tradePreparation;
+
+  /// No description provided for @tradeFilterAgencies.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة الوكالات'**
+  String get tradeFilterAgencies;
+
+  /// No description provided for @tradeFilterAgenciesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الدولة والمدينة وقسم الوكالة اللي بتدوّر عليها'**
+  String get tradeFilterAgenciesHint;
+
+  /// No description provided for @tradeFilterDistributors.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة الموزعين'**
+  String get tradeFilterDistributors;
+
+  /// No description provided for @tradeFilterDistributorsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الدولة والمدينة وقسم التوزيع اللي بتدوّر عليه'**
+  String get tradeFilterDistributorsHint;
+
+  /// No description provided for @tradeFilterProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة المنتجات'**
+  String get tradeFilterProducts;
+
+  /// No description provided for @tradeFilterProductsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الدولة والمدينة وقسم المنتجات اللي بتدوّر عليها'**
+  String get tradeFilterProductsHint;
+
+  /// No description provided for @tradeShowAgencies.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الوكالات'**
+  String get tradeShowAgencies;
+
+  /// No description provided for @tradeShowDistributors.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الموزعين'**
+  String get tradeShowDistributors;
+
+  /// No description provided for @tradeShowProducts.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المنتجات'**
+  String get tradeShowProducts;
+
+  /// No description provided for @tradeAllCountries.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الدول'**
+  String get tradeAllCountries;
+
+  /// No description provided for @tradeAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get tradeAll;
+
+  /// No description provided for @tradeConfirmCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد القسم'**
+  String get tradeConfirmCategory;
+
+  /// No description provided for @tradeWhatsAppMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبا، شفت إعلانك «{title}» على إتمام وحابب أستفسر عنه'**
+  String tradeWhatsAppMessage(String title);
+
+  /// No description provided for @tradeCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, restaurants_cafes{المطاعم والكافيهات} food_beverages{الأغذية والمشروبات} cosmetics_care{مستحضرات التجميل والعناية} cleaning_paper{المنظفات والورقيات} baby_products{منتجات الأطفال} medical_pharma{المستلزمات الطبية والصيدلانية} building_decor{مواد البناء والديكور} clothing_fashion{الملابس والأزياء} electronics{الإلكترونيات والأجهزة} plastic_packaging{البلاستيك والتغليف} furniture{الأثاث والمفروشات} cars_parts{السيارات وقطع الغيار} sweets_biscuits{الحلويات والبسكويت} chips_snacks{الشيبس والسناكات} dairy_chilled{الألبان والمبردات} beverages_water{المشروبات والمياه} staple_foods{المواد الغذائية الأساسية (التموينات)} frozen_meat{المجمدات واللحوم} bakery_ready{المخبوزات والمعجنات الجاهزة} perfumes_cosmetics{العطور ومستحضرات التجميل} diapers_care{الحفاضات ومنتجات العناية} shop_packaging{مواد التغليف للمحلات} coffee_tea_dates{القهوة والشاي والتمور} medical_supplies{المستلزمات الطبية} grocery_supplies{مستلزمات البقالات والسوبرماركت} car_parts_oils{قطع غيار وزيوت السيارات} phone_accessories{إكسسوارات الجوالات} light_building_tools{مواد البناء والأدوات الخفيفة} other{أخرى}}'**
+  String tradeCategory(String key);
+
+  /// No description provided for @distributionType.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, exclusive{موزّع حصري} non_exclusive{موزّع غير حصري} wholesale{موزّع جملة} retail{موزّع تجزئة / تغطية مباشرة} other{موزّع}}'**
+  String distributionType(String key);
+
+  /// No description provided for @industryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصناعات والمنتجات السعودية'**
+  String get industryTitle;
+
+  /// No description provided for @industrySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصانع ومنتجات سعودية بتورّد للكويت'**
+  String get industrySubtitle;
+
+  /// No description provided for @industrySearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مصنع أو منتج سعودي…'**
+  String get industrySearchHint;
+
+  /// No description provided for @industryChannelTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المصنع السعودي للتاجر الكويتي'**
+  String get industryChannelTitle;
+
+  /// No description provided for @industryChannelBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع المصنع مباشرة'**
+  String get industryChannelBody;
+
+  /// No description provided for @industryFactoriesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{مصانع سعودية} other{مصنع سعودي}}'**
+  String industryFactoriesCount(int count);
+
+  /// No description provided for @industryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لقينا مصانع'**
+  String get industryEmptyTitle;
+
+  /// No description provided for @industryMadeInSaudi.
+  ///
+  /// In ar, this message translates to:
+  /// **'صنع في السعودية'**
+  String get industryMadeInSaudi;
+
+  /// No description provided for @industrySuppliesKuwait.
+  ///
+  /// In ar, this message translates to:
+  /// **'يورّد للكويت'**
+  String get industrySuppliesKuwait;
+
+  /// No description provided for @industryFactoryLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصنع · {city}'**
+  String industryFactoryLocation(String city);
+
+  /// No description provided for @industryVerifiedFactory.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصنع موثّق · {location}'**
+  String industryVerifiedFactory(String location);
+
+  /// No description provided for @industryAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف المصنع'**
+  String get industryAbout;
+
+  /// No description provided for @industryInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات المصنع'**
+  String get industryInfo;
+
+  /// No description provided for @industryFactoryName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المصنع'**
+  String get industryFactoryName;
+
+  /// No description provided for @industryTypeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نوع الصناعة اللي بتدوّر عليها'**
+  String get industryTypeHint;
+
+  /// No description provided for @industryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الصناعات'**
+  String get industryAll;
+
+  /// No description provided for @industryConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الصناعة'**
+  String get industryConfirm;
+
+  /// No description provided for @industryPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكانه'**
+  String get industryPlace;
+
+  /// No description provided for @industrySells.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو بيبيع'**
+  String get industrySells;
+
+  /// No description provided for @industryLeadTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة التوريد للكويت'**
+  String get industryLeadTime;
+
+  /// No description provided for @industryFilterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة المصانع'**
+  String get industryFilterTitle;
+
+  /// No description provided for @industryFilterHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مدينة المصنع ونوع الصناعة اللي بتدوّر عليها'**
+  String get industryFilterHint;
+
+  /// No description provided for @industryOrigin.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلد المنشأ'**
+  String get industryOrigin;
+
+  /// No description provided for @industryOriginValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعودية · صناعة سعودية'**
+  String get industryOriginValue;
+
+  /// No description provided for @industryFactoryCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدينة المصنع'**
+  String get industryFactoryCity;
+
+  /// No description provided for @industryShowFactories.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المصانع'**
+  String get industryShowFactories;
+
+  /// No description provided for @industryName.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, water_beverages{المياه والمشروبات} food{الصناعات الغذائية} dates{التمور ومنتجاتها} dairy{الألبان ومنتجاتها} plastic_packaging{البلاستيك والتغليف} paper_cleaning{الورقيات والمنظفات} chemicals{الصناعات الكيماوية} building_materials{مواد البناء} perfumes_cosmetics{العطور ومستحضرات التجميل} pharma{الأدوية والمستلزمات الطبية} metals{المعادن والحديد} furniture_wood{الأثاث والأخشاب} electronics{الأجهزة والإلكترونيات} textiles{الملابس والمنسوجات} agriculture{الصناعات الزراعية والأعلاف} car_parts{قطع غيار السيارات} other{أخرى}}'**
+  String industryName(String key);
+
+  /// No description provided for @homeBusinessBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{حساب وكالة} distributor{حساب موزّع} products{حساب منتجات} factory{حساب مصنع} other{حساب تجاري}} · {name}'**
+  String homeBusinessBadge(String kind, String name);
+
+  /// No description provided for @addAdBusinessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{وكالة} distributor{موزّع} products{أضف المنتج} factory{أضف مصنعك} other{إعلان تجاري}}'**
+  String addAdBusinessTitle(String kind);
+
+  /// No description provided for @addAdBusinessTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{عرض وكالة} distributor{عرض موزّع} products{عرض منتج} factory{عرض مصنع} other{عرض تجاري}}'**
+  String addAdBusinessTag(String kind);
+
+  /// No description provided for @addAdBusinessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{اعرض وكالتك وخلّي التجار المهتمين يتواصلوا معك} distributor{اعرض خدمات التوزيع تبعتك وخلّي الوكالات والمصانع يتواصلوا معك} products{اعرض منتجاتك بالجملة وخلّي التجار والموزعين يتواصلوا معك} factory{اعرض مصنعك ومنتجاتك للتجار بالكويت} other{}}'**
+  String addAdBusinessBody(String kind);
+
+  /// No description provided for @businessAdTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{إضافة وكالة} distributor{إضافة موزّع} products{إضافة منتج} factory{إضافة مصنع} other{إضافة إعلان}}'**
+  String businessAdTitle(String kind);
+
+  /// No description provided for @businessAdSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{اعرض وكالتك للتجار المهتمين} distributor{اعرض خدمات التوزيع للمصانع والوكالات} products{اعرض منتجاتك بالجملة للتجار والموزعين} factory{اعرض مصنعك للتجار بالكويت} other{}}'**
+  String businessAdSubtitle(String kind);
+
+  /// No description provided for @businessAdAgencyPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الوكالة'**
+  String get businessAdAgencyPhoto;
+
+  /// No description provided for @businessAdAgencyPhotoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتظهر ع كارد الوكالة'**
+  String get businessAdAgencyPhotoHint;
+
+  /// No description provided for @businessAdUploadAgency.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع صور الوكالة'**
+  String get businessAdUploadAgency;
+
+  /// No description provided for @businessAdUploadHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحد 6 صور · JPG أو PNG'**
+  String get businessAdUploadHint;
+
+  /// No description provided for @businessAdAgencyInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات الوكالة'**
+  String get businessAdAgencyInfo;
+
+  /// No description provided for @businessAdAgencyNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: وكالة حفاضات ومناديل أطفال'**
+  String get businessAdAgencyNameHint;
+
+  /// No description provided for @businessAdCompanyName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المؤسسة أو الشركة'**
+  String get businessAdCompanyName;
+
+  /// No description provided for @businessAdFromAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'من بيانات حسابك'**
+  String get businessAdFromAccount;
+
+  /// No description provided for @businessAdAgencyDescriptionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: حفاضات ومناديل أطفال بكل المقاسات، والمطلوب وكيل عنده مستودع ونقاط بيع.'**
+  String get businessAdAgencyDescriptionHint;
+
+  /// No description provided for @businessAdCoverageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: منطقة الرياض'**
+  String get businessAdCoverageHint;
+
+  /// No description provided for @businessAdDistributorInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات الموزّع'**
+  String get businessAdDistributorInfo;
+
+  /// No description provided for @businessAdDistributorNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: شركة الساحل للتوزيع'**
+  String get businessAdDistributorNameHint;
+
+  /// No description provided for @businessAdDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف'**
+  String get businessAdDescription;
+
+  /// No description provided for @businessAdDistributorDescriptionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: بنوزّع مواد غذائية ومنظفات ع البقالات والسوبرماركت بالرياض والقصيم.'**
+  String get businessAdDistributorDescriptionHint;
+
+  /// No description provided for @businessAdPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get businessAdPhoto;
+
+  /// No description provided for @businessAdFleetPhotoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الأسطول أو المستودع'**
+  String get businessAdFleetPhotoHint;
+
+  /// No description provided for @businessAdUploadDistributor.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع صور الموزّع'**
+  String get businessAdUploadDistributor;
+
+  /// No description provided for @businessAdDistributionData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات التوزيع'**
+  String get businessAdDistributionData;
+
+  /// No description provided for @businessAdSector.
+  ///
+  /// In ar, this message translates to:
+  /// **'القطاع'**
+  String get businessAdSector;
+
+  /// No description provided for @businessAdLocationCoverage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع والتغطية'**
+  String get businessAdLocationCoverage;
+
+  /// No description provided for @businessAdRegionsHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتقدر تختار أكثر من منطقة'**
+  String get businessAdRegionsHelper;
+
+  /// No description provided for @businessAdFleetCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد أسطول التوزيع'**
+  String get businessAdFleetCount;
+
+  /// No description provided for @businessAdSalesPointsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد نقاط البيع'**
+  String get businessAdSalesPointsCount;
+
+  /// No description provided for @businessAdCarUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارة'**
+  String get businessAdCarUnit;
+
+  /// No description provided for @businessAdPointUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقطة'**
+  String get businessAdPointUnit;
+
+  /// No description provided for @businessAdTypeRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نوع التوزيع'**
+  String get businessAdTypeRequired;
+
+  /// No description provided for @businessAdFactoryNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: مصنع مياه نبع الجنوب'**
+  String get businessAdFactoryNameHint;
+
+  /// No description provided for @businessAdSellsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: مياه شرب معبأة، مياه قلوية، جالونات مياه'**
+  String get businessAdSellsHint;
+
+  /// No description provided for @businessAdFactoryPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة المصنع'**
+  String get businessAdFactoryPhoto;
+
+  /// No description provided for @businessAdFactoryPhotoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتظهر ع كارد المصنع'**
+  String get businessAdFactoryPhotoHint;
+
+  /// No description provided for @businessAdUploadFactory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفع صور المصنع والمنتجات'**
+  String get businessAdUploadFactory;
+
+  /// No description provided for @businessAdSupplyKuwait.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوريد للكويت'**
+  String get businessAdSupplyKuwait;
+
+  /// No description provided for @businessAdFactoryDescriptionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: مصنع مياه معبأة بأبها، بننتج مياه شرب ومياه قلوية وجالونات بكل الأحجام.'**
+  String get businessAdFactoryDescriptionHint;
+
+  /// No description provided for @dealsBusinessTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{إعلانات الوكالة} distributor{إعلانات الموزّع} products{إعلانات الموزّع} factory{إعلانات المصنع} other{إعلاناتي التجارية}}'**
+  String dealsBusinessTab(String kind);
+
+  /// No description provided for @businessAdsFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'{status, select, active{نشطة} other{موقوفة}} ({count})'**
+  String businessAdsFilter(String status, int count);
+
+  /// No description provided for @businessAdDistributionShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{key, select, exclusive{موزّع حصري} non_exclusive{موزّع غير حصري} wholesale{موزّع جملة} retail{موزّع تجزئة} other{موزّع}}'**
+  String businessAdDistributionShort(String key);
+
+  /// No description provided for @businessAdStatViews.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاهدة'**
+  String get businessAdStatViews;
+
+  /// No description provided for @businessAdStatChats.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة'**
+  String get businessAdStatChats;
+
+  /// No description provided for @businessAdStatSaves.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get businessAdStatSaves;
+
+  /// No description provided for @businessAdDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الإعلان'**
+  String get businessAdDetails;
+
+  /// No description provided for @businessAdLiveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلان نشط'**
+  String get businessAdLiveTitle;
+
+  /// No description provided for @businessAdPausedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلان موقف مؤقت'**
+  String get businessAdPausedTitle;
+
+  /// No description provided for @businessAdVisibleBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, agency{ظاهر للتجار بقسم الوكالات} distributor{ظاهر للمصانع والوكالات بقسم الموزعين} products{ظاهر للمصانع والوكالات بقسم الموزعين} factory{ظاهر للتجار بالكويت بقسم الصناعات السعودية} other{ظاهر للتجار}} · {posted}'**
+  String businessAdVisibleBody(String kind, String posted);
+
+  /// No description provided for @businessAdPostedDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{منشور اليوم} =1{منشور من يوم} =2{منشور من يومين} few{منشور من {count} أيام} other{منشور من {count} يوم}}'**
+  String businessAdPostedDays(int count);
+
+  /// No description provided for @businessAdEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الإعلان'**
+  String get businessAdEdit;
+
+  /// No description provided for @businessAdPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقيف'**
+  String get businessAdPause;
+
+  /// No description provided for @businessAdActivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل'**
+  String get businessAdActivate;
 }
 
 class _AppLocalizationsDelegate

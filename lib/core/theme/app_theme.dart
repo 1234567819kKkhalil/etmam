@@ -17,10 +17,8 @@ abstract final class AppTheme {
       ),
     );
 
-    OutlineInputBorder border(BorderSide side) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-      borderSide: side,
-    );
+    OutlineInputBorder border(BorderSide side) =>
+        OutlineInputBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMd), borderSide: side);
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
@@ -70,9 +68,7 @@ abstract final class AppTheme {
         errorBorder: border(const BorderSide(color: AppColors.error, width: 1.2)),
         focusedErrorBorder: border(const BorderSide(color: AppColors.error, width: 1.2)),
       ),
-      checkboxTheme: CheckboxThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
-      ),
+      checkboxTheme: CheckboxThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7))),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         contentTextStyle: AppTextStyles.bodyMd.copyWith(color: AppColors.white),

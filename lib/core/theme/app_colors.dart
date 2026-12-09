@@ -10,6 +10,9 @@ abstract final class AppColors {
   static const Color secondary = Color(0xFFFF6A39);
   static const Color secondarySoft = Color(0xFFFFF0EA);
 
+  /// البرتقالي الفاتح (أيقونة شارة الحساب التجاري بالرئيسية، وأول التدرّج البرتقالي).
+  static const Color secondaryLight = Color(0xFFFF9E52);
+
   /// التدرّج البنفسجي (أزرار الـ CTA وكرت النوع المختار).
   static const Color primaryGradientStart = Color(0xFF7833C7);
   static const LinearGradient primaryGradient = LinearGradient(
@@ -207,6 +210,25 @@ abstract final class AppColors {
 
   /// سطر الإحصائيات على البانر البنفسجي.
   static const Color onBrandSoft = Color(0xFFEBE0FF);
+
+  // ---------- الوكالات والتوزيع والصناعات السعودية (VD01–VD-PD01 و SI01–SI02) ----------
+  /// خلفية أيقونة الصفوف البرتقالية («رأس المال المطلوب»، «مدة التوريد») (#FFEDE5).
+  static const Color coinSoft = Color(0xFFFFEDE5);
+
+  /// صندوق السعر بتفاصيل منتج الجملة (#FFF5F0).
+  static const Color priceSurface = Color(0xFFFFF5F0);
+
+  /// وصف المصنع على الكرت (#665E7A).
+  static const Color textBody = Color(0xFF665E7A);
+
+  /// مقبض الشيتات (#E4E3E8).
+  static const Color grabber = Color(0xFFE4E3E8);
+
+  /// إطار الراديو الفاضي بشيت الأقسام (#CCC7DB).
+  static const Color radioBorder = Color(0xFFCCC7DB);
+
+  /// ظل زر الواتساب الأخضر (#25994D بشفافية 30%).
+  static const Color whatsappShadow = Color(0x4D25994D);
 
   // ألوان ما بتتغيّر مع الهوية
   static const Color white = Color(0xFFFFFFFF);

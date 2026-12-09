@@ -41,7 +41,11 @@ class AcceptedBidPage extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: AppColors.bubbleGradient,
                     boxShadow: [
-                      BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 30, offset: const Offset(0, 12)),
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.3),
+                        blurRadius: 30,
+                        offset: const Offset(0, 12),
+                      ),
                     ],
                   ),
                   child: const AppIcon(AppIcons.handshake, size: 48, color: AppColors.white),
@@ -105,7 +109,10 @@ class AcceptedBidPage extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(l10n.projectLabel, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted)),
+                            Text(
+                              l10n.projectLabel,
+                              style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted),
+                            ),
                             const SizedBox(height: 2),
                             Text(
                               listing.title,

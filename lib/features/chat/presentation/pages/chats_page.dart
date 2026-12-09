@@ -113,7 +113,11 @@ class ChatsPage extends StatelessWidget {
         ChatsFilter.unread => (l10n.noUnreadChats, null),
         ChatsFilter.archived => (l10n.noArchivedChats, null),
       };
-      return [SliverToBoxAdapter(child: _Message(icon: AppIcons.chat, title: title, body: body))];
+      return [
+        SliverToBoxAdapter(
+          child: _Message(icon: AppIcons.chat, title: title, body: body),
+        ),
+      ];
     }
     return [
       SliverPadding(
@@ -162,15 +166,16 @@ class _Message extends StatelessWidget {
             child: AppIcon(icon, size: 30, color: AppColors.primary),
           ),
           const SizedBox(height: 16),
-          Text(title, textAlign: TextAlign.center, style: AppTextStyles.title.copyWith(color: AppColors.ink)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.title.copyWith(color: AppColors.ink),
+          ),
           if (body != null) ...[
             const SizedBox(height: 6),
             Text(body!, textAlign: TextAlign.center, style: ChatText.muted),
           ],
-          if (action != null) ...[
-            const SizedBox(height: 8),
-            TextButton(onPressed: onAction, child: Text(action!)),
-          ],
+          if (action != null) ...[const SizedBox(height: 8), TextButton(onPressed: onAction, child: Text(action!))],
         ],
       ),
     );

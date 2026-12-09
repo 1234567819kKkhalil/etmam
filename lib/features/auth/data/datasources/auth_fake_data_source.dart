@@ -18,10 +18,7 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
   @override
   Future<LoginResponse> login({required String phone, required String password}) async {
     await Future<void>.delayed(_latency);
-    return (
-      token: _token,
-      user: UserModel(id: 'u1', name: 'سعيد القحطاني', phone: phone, countryCode: 'KW'),
-    );
+    return (token: _token, user: UserModel(id: 'u1', name: 'سعيد القحطاني', phone: phone, countryCode: 'KW'));
   }
 
   @override
@@ -51,6 +48,8 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
       countryCode: params.hqCountry.code,
       city: params.hqCity,
       accountType: params.kind == BusinessKind.factory ? AccountType.saudiFactory : AccountType.business,
+      businessKind: params.kind,
+      businessName: params.companyName,
     );
     return _challenge(challengeId, params.fullPhone);
   }
@@ -58,8 +57,17 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
   @override
   Future<LoginResponse> verifyOtp({required String challengeId, required String code}) async {
     await Future<void>.delayed(_latency);
-    final user = _pending.remove(challengeId) ??
-        const UserModel(id: 'b1', name: 'شركة إتمام', phone: '', countryCode: 'KW', accountType: AccountType.business);
+    final user =
+        _pending.remove(challengeId) ??
+        const UserModel(
+          id: 'b1',
+          name: 'شركة إتمام',
+          phone: '',
+          countryCode: 'KW',
+          accountType: AccountType.business,
+          businessKind: BusinessKind.agency,
+          businessName: 'شركة إتمام',
+        );
     return (token: _token, user: user);
   }
 
@@ -87,8 +95,6 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
 
   String _nextId(String prefix) => '$prefix-${++_sequence}';
 
-  OtpChallengeModel _challenge(String id, String phone) => OtpChallengeModel(
-    id: id,
-    phoneLastDigits: phone.length > 4 ? phone.substring(phone.length - 4) : phone,
-  );
+  OtpChallengeModel _challenge(String id, String phone) =>
+      OtpChallengeModel(id: id, phoneLastDigits: phone.length > 4 ? phone.substring(phone.length - 4) : phone);
 }

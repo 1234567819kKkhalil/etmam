@@ -4070,4 +4070,1428 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportCodeLabel(String code) {
     return 'Report $code';
   }
+
+  @override
+  String get addAdTitle => 'Add your listing';
+
+  @override
+  String get addAdTypeQuestion => 'What kind of listing do you want to post?';
+
+  @override
+  String addAdStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get addAdBack => 'Back';
+
+  @override
+  String get addAdTypeSale => 'Sale & takeover';
+
+  @override
+  String get addAdTypeSaleTag => 'Public project';
+
+  @override
+  String get addAdTypeSaleBody =>
+      'Sell or hand over your whole project at a fixed or negotiable price';
+
+  @override
+  String get addAdTypePrivate => 'Private project';
+
+  @override
+  String get addAdTypePrivateTag => 'Confidential';
+
+  @override
+  String get addAdTypePrivateBody =>
+      'Show your project to serious investors only, without revealing every detail';
+
+  @override
+  String get addAdTypeAuction => 'Auction';
+
+  @override
+  String get addAdTypeAuctionTag => 'Bidding';
+
+  @override
+  String get addAdTypeAuctionBody =>
+      'Let buyers compete on your project until it reaches the highest price';
+
+  @override
+  String get addAdTypeRent => 'Rent';
+
+  @override
+  String get addAdTypeRentTag => 'Daily · Monthly · Yearly';
+
+  @override
+  String get addAdTypeRentBody =>
+      'Rent out a shop, apartment, chalet or land with your own periods and prices';
+
+  @override
+  String get addAdChipRestaurants => 'Restaurants';
+
+  @override
+  String get addAdChipShops => 'Shops';
+
+  @override
+  String get addAdChipCompanies => 'Companies';
+
+  @override
+  String get addAdChipChat => 'Chat contact';
+
+  @override
+  String get addAdChipWhatsapp => 'WhatsApp';
+
+  @override
+  String get addAdChipOpeningPrice => 'Opening price';
+
+  @override
+  String get addAdChipDuration => 'Auction length';
+
+  @override
+  String get addAdChipApartments => 'Apartments';
+
+  @override
+  String get addAdChipChalets => 'Chalets';
+
+  @override
+  String get addAdReviewNote =>
+      'Every listing is reviewed by our team and goes live within 24 hours';
+
+  @override
+  String get addAdContinue => 'Continue';
+
+  @override
+  String addAdContinueWith(String name) {
+    return 'Continue · $name';
+  }
+
+  @override
+  String get addAdChooseCategory => 'Choose a category';
+
+  @override
+  String get addAdCategorySubtitleSale =>
+      'Sale & takeover · each category has its own details';
+
+  @override
+  String get addAdCategorySubtitleAuction =>
+      'Auction · each category has its own details';
+
+  @override
+  String get addAdCategorySubtitlePrivate =>
+      'Private project · short, confidential details';
+
+  @override
+  String get addAdSearchCategory => 'Search categories…';
+
+  @override
+  String get addAdNoCategory => 'No category matches';
+
+  @override
+  String addAdCategoryName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'restaurant': 'Restaurant',
+      'cafe': 'Café',
+      'women_salon': 'Women\'s salon',
+      'men_salon': 'Men\'s salon',
+      'company': 'Company',
+      'factory': 'Factory',
+      'shop': 'Shop',
+      'jewelry': 'Jewelry',
+      'chalet': 'Chalet',
+      'project': 'Project',
+      'bakery': 'Bakery',
+      'kitchen': 'Kitchen',
+      'central_kitchen': 'Central kitchen',
+      'platform': 'Online platform',
+      'gym': 'Gym',
+      'flowers': 'Flowers',
+      'perfumes': 'Perfumes & incense',
+      'office': 'Office',
+      'clinic': 'Medical clinic',
+      'license': 'Commercial license',
+      'juice': 'Juices',
+      'vacant_shop': 'Vacant shop',
+      'clothes': 'Clothes',
+      'grocery': 'Grocery',
+      'sweets': 'Sweets',
+      'car_wash': 'Car wash',
+      'contracting': 'Contracting',
+      'carpentry': 'Carpentry',
+      'health_institute': 'Health institute',
+      'produce': 'Fruits & vegetables',
+      'refreshments': 'Refreshments',
+      'cars': 'Cars',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdRentType(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'apartment': 'Apartment',
+      'villa': 'Villa',
+      'land': 'Land',
+      'chalet': 'Chalet',
+      'room': 'Room',
+      'other': 'Shop',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdRentTypeTitle => 'Property type';
+
+  @override
+  String get addAdRentNote =>
+      'You set the rental periods (daily · monthly · yearly) and the price of each';
+
+  @override
+  String addAdSaleHeader(String name) {
+    return 'Listing details · $name';
+  }
+
+  @override
+  String addAdAuctionHeader(String name) {
+    return 'Auction details · $name';
+  }
+
+  @override
+  String addAdPrivateHeader(String name) {
+    return 'Private project · $name';
+  }
+
+  @override
+  String addAdRentHeader(String name) {
+    return 'Rental details · $name';
+  }
+
+  @override
+  String get addAdProjectPhotos => 'Project photos';
+
+  @override
+  String get addAdPropertyPhotos => 'Property photos';
+
+  @override
+  String addAdPhotosLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count photos',
+      one: 'Up to 1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdAddPhotos => 'Add photos';
+
+  @override
+  String get addAdPhotosFooter =>
+      'The first photo is the cover · long-press and drag to reorder';
+
+  @override
+  String get addAdCover => 'Cover';
+
+  @override
+  String get addAdRemove => 'Remove';
+
+  @override
+  String get addAdChange => 'Change';
+
+  @override
+  String get addAdBasicInfo => 'Basic information';
+
+  @override
+  String get addAdAdTitle => 'Listing title';
+
+  @override
+  String get addAdShortDescription => 'Short description';
+
+  @override
+  String addAdExample(String text) {
+    return 'e.g. $text';
+  }
+
+  @override
+  String get addAdCountry => 'Country';
+
+  @override
+  String get addAdCity => 'City';
+
+  @override
+  String get addAdChoose => 'Choose';
+
+  @override
+  String get addAdAddress => 'District & street';
+
+  @override
+  String get addAdDistrict => 'District';
+
+  @override
+  String get addAdRequired => 'This field is required';
+
+  @override
+  String addAdCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get addAdPrice => 'Price';
+
+  @override
+  String get addAdAskingPrice => 'Asking price';
+
+  @override
+  String get addAdNegotiable => 'Price is negotiable';
+
+  @override
+  String get addAdShareTitle => 'Share offered';
+
+  @override
+  String get addAdShareFull => '100% · Full sale';
+
+  @override
+  String get addAdSharePartial => 'Partial share';
+
+  @override
+  String get addAdShareQuestion => 'What percentage do you want to sell?';
+
+  @override
+  String addAdShareNote(int percent, int remaining) {
+    return 'The buyer gets $percent% of the project and you stay a partner with $remaining%';
+  }
+
+  @override
+  String get addAdCategoryData => 'Category details';
+
+  @override
+  String get addAdTypeData => 'Type details';
+
+  @override
+  String get addAdProjectStatus => 'Project status';
+
+  @override
+  String get addAdProjectStage => 'Project stage';
+
+  @override
+  String get addAdOwnership => 'Ownership & lease';
+
+  @override
+  String get addAdOwnershipQuestion => 'Is the place owned or leased?';
+
+  @override
+  String get addAdOwned => 'Owned';
+
+  @override
+  String get addAdLeased => 'Leased';
+
+  @override
+  String get addAdLeaseExpired => 'Lease expired';
+
+  @override
+  String get addAdDeedAvailable => 'Title deed available in the seller\'s name';
+
+  @override
+  String get addAdOwnedNote =>
+      'Owned · no yearly rent for the buyer, and ownership transfers with the deal';
+
+  @override
+  String get addAdAnnualRent => 'Yearly rent';
+
+  @override
+  String get addAdLeaseRemaining => 'Remaining lease term';
+
+  @override
+  String get addAdLeaseRemainingHint => '6 years';
+
+  @override
+  String get addAdLeaseEnd => 'Yearly lease end date';
+
+  @override
+  String get addAdLastAnnualRent => 'Yearly rent (last contract)';
+
+  @override
+  String get addAdContractEnd => 'Contract end date';
+
+  @override
+  String get addAdExpiredNote =>
+      'Contract expired · the buyer renews with the owner at the same rent or as agreed';
+
+  @override
+  String get addAdPickDate => 'Pick a date';
+
+  @override
+  String get addAdFullDescriptionTitle => 'Full description';
+
+  @override
+  String get addAdFullDescriptionProject =>
+      'Write a full description of the project';
+
+  @override
+  String get addAdFullDescription => 'Write a full description';
+
+  @override
+  String get addAdDescriptionHintSale =>
+      'Tell buyers about the location, customers, finishing, staff and anything they care about…';
+
+  @override
+  String get addAdDescriptionHintAuction =>
+      'Tell bidders about the location, customers, finishing, staff and anything they care about…';
+
+  @override
+  String get addAdDescriptionHintRent =>
+      'Tell renters about the property, the district, the finishing and nearby services…';
+
+  @override
+  String get addAdIncludes => 'The sale includes';
+
+  @override
+  String get addAdIncludesHint => 'Pick everything included in the deal';
+
+  @override
+  String get addAdAddItem => 'Add item';
+
+  @override
+  String get addAdAmenities => 'Amenities & features';
+
+  @override
+  String get addAdAmenitiesHint => 'Pick everything available';
+
+  @override
+  String get addAdAddFeature => 'Add feature';
+
+  @override
+  String get addAdOptionHint => 'Type the item name';
+
+  @override
+  String get addAdAddAction => 'Add';
+
+  @override
+  String get addAdSaleReason => 'Reason for selling';
+
+  @override
+  String get addAdSaleReasonQuestion => 'Why are you selling?';
+
+  @override
+  String get addAdLicenses => 'Licenses';
+
+  @override
+  String get addAdLicensesHint => 'Turn on valid ones and set their expiry';
+
+  @override
+  String addAdLicense(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'commercial_register': 'Commercial register',
+      'municipality': 'Municipality license',
+      'civil_defense': 'Civil defense permit',
+      'other': 'Health certificate',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdPickExpiry => 'Pick expiry date ▾';
+
+  @override
+  String addAdExpiresOn(String date) {
+    return 'Valid until $date ▾';
+  }
+
+  @override
+  String get addAdNotValid => 'Not valid';
+
+  @override
+  String get addAdLicenseExpiry => 'License expiry date';
+
+  @override
+  String addAdQuickPick(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'sixMonths': 'In 6 months',
+      'year': 'In a year',
+      'twoYears': 'In 2 years',
+      'other': 'In 3 years',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdValidForMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Valid for $count months from today',
+      one: 'Valid for 1 month from today',
+      zero: 'The license expires this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addAdValidForYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Valid for $count years from today',
+      one: 'Valid for 1 year from today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdConfirmDate => 'Confirm date';
+
+  @override
+  String get addAdDocuments => 'Documents';
+
+  @override
+  String get addAdDocumentsHintSale => 'Optional · builds buyer trust';
+
+  @override
+  String get addAdDocumentsHintAuction => 'Optional · builds bidder trust';
+
+  @override
+  String get addAdDocumentsTitle =>
+      'Upload the register, licenses, lease contract';
+
+  @override
+  String get addAdDocumentsSubtitle => 'PDF or images · up to 10MB each';
+
+  @override
+  String get addAdFileTooLarge => 'The file is larger than 10MB';
+
+  @override
+  String get addAdMapTitle => 'Location on the map';
+
+  @override
+  String get addAdMapCaptionProject =>
+      'Move the map to pin the exact project location';
+
+  @override
+  String get addAdMapCaptionProperty =>
+      'Move the map to pin the exact property location';
+
+  @override
+  String get addAdAuctionSettings => 'Auction settings';
+
+  @override
+  String get addAdAuctionSettingsHint => 'Set once';
+
+  @override
+  String get addAdOpeningPrice => 'Opening price';
+
+  @override
+  String get addAdOpeningPriceHelper => 'The first bid starts at this price';
+
+  @override
+  String get addAdMinIncrement => 'Minimum increment';
+
+  @override
+  String get addAdReservePrice => 'Reserve price';
+
+  @override
+  String get addAdReservePriceHint => 'Optional · hidden';
+
+  @override
+  String get addAdAuctionDuration => 'Auction length';
+
+  @override
+  String get addAdDuration24h => '24 hours';
+
+  @override
+  String addAdDurationDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdStartsAt => 'Starts';
+
+  @override
+  String get addAdEndsAt => 'Ends';
+
+  @override
+  String get addAdToday => 'Today';
+
+  @override
+  String get addAdAntiSnipe =>
+      'Any bid in the last 5 minutes extends the auction by 5 minutes so everyone gets a chance';
+
+  @override
+  String get addAdAuctionEndTitle => 'When does the auction end?';
+
+  @override
+  String get addAdAuctionStartTitle => 'When does the auction start?';
+
+  @override
+  String get addAdHour => 'Hour';
+
+  @override
+  String get addAdMinute => 'Minute';
+
+  @override
+  String addAdAuctionLength(String duration) {
+    return 'Auction length: $duration';
+  }
+
+  @override
+  String addAdAuctionWindow(String start, String end) {
+    return 'Starts $start · ends $end';
+  }
+
+  @override
+  String get addAdAuctionStartPast => 'The start must be now or later';
+
+  @override
+  String get addAdAuctionEndBeforeStart => 'The end must be after the start';
+
+  @override
+  String get addAdConfirmTime => 'Confirm time';
+
+  @override
+  String get addAdPrivateBannerTitle => 'Confidential listing';
+
+  @override
+  String get addAdPrivateBannerBody =>
+      'We only show the name, category, price and city; you share the rest in chat with interested buyers';
+
+  @override
+  String get addAdProjectData => 'Project details';
+
+  @override
+  String get addAdProjectName => 'Project name';
+
+  @override
+  String get addAdCategory => 'Category';
+
+  @override
+  String get addAdLocation => 'Location';
+
+  @override
+  String get addAdLocationCityOnly => 'City only · no exact address';
+
+  @override
+  String get addAdContact => 'Contact method';
+
+  @override
+  String get addAdContactHint => 'Pick at least one';
+
+  @override
+  String get addAdContactChat => 'In-app chat';
+
+  @override
+  String get addAdContactChatHint => 'You get notified with every message';
+
+  @override
+  String get addAdContactWhatsapp => 'WhatsApp';
+
+  @override
+  String get addAdWhatsappNumber => 'WhatsApp number';
+
+  @override
+  String get addAdInvalidPhone => 'The number is incomplete';
+
+  @override
+  String get addAdContactRequired => 'Pick at least one contact method';
+
+  @override
+  String get addAdCoverTitle => 'Cover photo';
+
+  @override
+  String get addAdCoverHint => 'Optional · shown blurred';
+
+  @override
+  String get addAdCoverUpload => 'Upload one photo of the project';
+
+  @override
+  String get addAdCoverUploadHint => 'Only people you approve see it clearly';
+
+  @override
+  String get addAdAvailability => 'When is it available?';
+
+  @override
+  String addAdAvailableNow(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {'other': 'Available now'});
+    return '$_temp0';
+  }
+
+  @override
+  String get addAdAvailableFrom => 'From a set date';
+
+  @override
+  String get addAdAvailableDate => 'Available from';
+
+  @override
+  String get addAdRentPeriods => 'Rental periods & prices';
+
+  @override
+  String get addAdRentPeriodsHint => 'Turn on the periods that suit you';
+
+  @override
+  String addAdRentPeriod(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'daily': 'Daily rent',
+      'weekly': 'Weekly rent',
+      'monthly': 'Monthly rent',
+      'other': 'Yearly rent',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdPeriodUnit(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'daily': 'night',
+      'weekly': 'week',
+      'monthly': 'month',
+      'other': 'year',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdPeriodPrice(String unit) {
+    return 'Price per $unit';
+  }
+
+  @override
+  String get addAdPeriodRequired => 'Turn on at least one rental period';
+
+  @override
+  String get addAdRentTerms => 'Rental terms';
+
+  @override
+  String get addAdContinueToReview => 'Continue to review';
+
+  @override
+  String get addAdSaveDraft => 'Save as draft';
+
+  @override
+  String get addAdMissingFields => 'Some required fields are still empty';
+
+  @override
+  String get addAdSubmitFailed => 'Something went wrong, try again';
+
+  @override
+  String get addAdSubmittedTitle => 'Your listing is under review';
+
+  @override
+  String addAdSubmittedBody(int number) {
+    return 'Listing #$number · every listing is reviewed and goes live within 24 hours';
+  }
+
+  @override
+  String get addAdGoToMyAds => 'My listings';
+
+  @override
+  String get addAdDraftSaved => 'Saved as a draft';
+
+  @override
+  String get addAdDraftSavedHint =>
+      'Find it in My listings and finish it any time';
+
+  @override
+  String get addAdLoadFailed => 'Couldn\'t load the category details';
+
+  @override
+  String get tradeTitle => 'Agencies & distribution';
+
+  @override
+  String get tradeSubtitle =>
+      'Exclusive agencies, distributors and wholesale products';
+
+  @override
+  String get tradeTabAgencies => 'Agencies';
+
+  @override
+  String get tradeTabDistributors => 'Distributors';
+
+  @override
+  String get tradeTabProducts => 'Products';
+
+  @override
+  String get tradeSearchAgencies => 'Search by agency or brand…';
+
+  @override
+  String get tradeSearchDistributors => 'Search by distributor or area…';
+
+  @override
+  String get tradeSearchProducts => 'Search wholesale products…';
+
+  @override
+  String tradeAgenciesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'agencies available',
+      one: 'agency available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tradeDistributorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'distributors available',
+      one: 'distributor available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tradeProductsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'products available',
+      one: 'product available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tradeEmptyTitle => 'No results found';
+
+  @override
+  String get tradeEmptyBody => 'Try another word or clear the filter';
+
+  @override
+  String get tradeDetails => 'Details';
+
+  @override
+  String get tradeContactAgent => 'Contact the agent';
+
+  @override
+  String get tradeContactDistributor => 'Contact the distributor';
+
+  @override
+  String get tradeRequestQuote => 'Request a quote';
+
+  @override
+  String get tradeChatContact => 'Chat now';
+
+  @override
+  String get tradeVerified => 'Verified';
+
+  @override
+  String get tradeNew => 'New';
+
+  @override
+  String get tradeWholesale => 'Wholesale';
+
+  @override
+  String get agencyExclusive => 'Exclusive';
+
+  @override
+  String get agencyNonExclusive => 'Non-exclusive';
+
+  @override
+  String get tradeCoverageArea => 'Coverage area';
+
+  @override
+  String get tradeAgencyType => 'Agency type';
+
+  @override
+  String get tradeCoverage => 'Coverage';
+
+  @override
+  String get tradeFleet => 'Fleet';
+
+  @override
+  String get tradeSalesPoints => 'Points of sale';
+
+  @override
+  String tradeFleetShort(int count) {
+    return '$count vehicles';
+  }
+
+  @override
+  String tradeMinOrderShort(String amount) {
+    return 'Min. order: $amount';
+  }
+
+  @override
+  String get tradeMinOrder => 'Min. order';
+
+  @override
+  String get tradeWholesalePrice => 'Wholesale price';
+
+  @override
+  String get tradeShortDescription => 'Short description';
+
+  @override
+  String get tradeFromAdvertiser => 'From the advertiser';
+
+  @override
+  String get tradeAgencyInfo => 'Agency details';
+
+  @override
+  String get tradeAgencyName => 'Agency name';
+
+  @override
+  String get tradeCompanyOwner => 'Company / owner';
+
+  @override
+  String get tradeAgencyCategory => 'Agency category';
+
+  @override
+  String get tradeAgencyCategoryHint =>
+      'Choose the agency category you\'re looking for';
+
+  @override
+  String get tradeLocation => 'Location';
+
+  @override
+  String get tradeRequiredCoverage => 'Required coverage area';
+
+  @override
+  String get tradeRequiredCapital => 'Required capital';
+
+  @override
+  String tradeFrom(String amount) {
+    return 'From $amount';
+  }
+
+  @override
+  String get tradeDistributorInfo => 'Distributor details';
+
+  @override
+  String get tradeDistributorName => 'Distributor name';
+
+  @override
+  String get tradeDistributionType => 'Distribution type';
+
+  @override
+  String get tradeDistributionCategory => 'Distribution category';
+
+  @override
+  String get tradeDistributionCategoryHint =>
+      'Choose the distribution category you\'re looking for';
+
+  @override
+  String get tradeCoverageAreas => 'Coverage areas';
+
+  @override
+  String get tradeFleetLong => 'Distribution fleet';
+
+  @override
+  String tradeFleetValue(int count) {
+    return '$count delivery vehicles';
+  }
+
+  @override
+  String tradeSalesPointsValue(int count) {
+    return '$count+ points of sale';
+  }
+
+  @override
+  String get tradeFoundedYear => 'Founded';
+
+  @override
+  String tradeDistributorSince(String kind, String year) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'approved': 'Approved distributor · since $year',
+      'other': 'Distributor · since $year',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tradeProductInfo => 'Product details';
+
+  @override
+  String get tradeProductName => 'Product name';
+
+  @override
+  String get tradeSupplier => 'Supplier / factory';
+
+  @override
+  String get tradeProductsCategory => 'Products category';
+
+  @override
+  String get tradeProductsCategoryHint =>
+      'Choose the products category you\'re looking for';
+
+  @override
+  String get tradePackContent => 'Carton contents';
+
+  @override
+  String get tradeMinOrderQuantity => 'Minimum order quantity';
+
+  @override
+  String get tradeDelivery => 'Delivery';
+
+  @override
+  String get tradePreparation => 'Preparation time';
+
+  @override
+  String get tradeFilterAgencies => 'Filter agencies';
+
+  @override
+  String get tradeFilterAgenciesHint =>
+      'Choose the country, city and agency category';
+
+  @override
+  String get tradeFilterDistributors => 'Filter distributors';
+
+  @override
+  String get tradeFilterDistributorsHint =>
+      'Choose the country, city and distribution category';
+
+  @override
+  String get tradeFilterProducts => 'Filter products';
+
+  @override
+  String get tradeFilterProductsHint =>
+      'Choose the country, city and products category';
+
+  @override
+  String get tradeShowAgencies => 'Show agencies';
+
+  @override
+  String get tradeShowDistributors => 'Show distributors';
+
+  @override
+  String get tradeShowProducts => 'Show products';
+
+  @override
+  String get tradeAllCountries => 'All countries';
+
+  @override
+  String get tradeAll => 'All';
+
+  @override
+  String get tradeConfirmCategory => 'Confirm category';
+
+  @override
+  String tradeWhatsAppMessage(String title) {
+    return 'Hi, I saw your listing \"$title\" on Etmam and I\'d like to ask about it';
+  }
+
+  @override
+  String tradeCategory(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'restaurants_cafes': 'Restaurants & cafés',
+      'food_beverages': 'Food & beverages',
+      'cosmetics_care': 'Cosmetics & personal care',
+      'cleaning_paper': 'Cleaning & paper products',
+      'baby_products': 'Baby products',
+      'medical_pharma': 'Medical & pharmacy supplies',
+      'building_decor': 'Building & décor materials',
+      'clothing_fashion': 'Clothing & fashion',
+      'electronics': 'Electronics & devices',
+      'plastic_packaging': 'Plastics & packaging',
+      'furniture': 'Furniture & furnishings',
+      'cars_parts': 'Cars & spare parts',
+      'sweets_biscuits': 'Sweets & biscuits',
+      'chips_snacks': 'Chips & snacks',
+      'dairy_chilled': 'Dairy & chilled',
+      'beverages_water': 'Beverages & water',
+      'staple_foods': 'Staple foods (groceries)',
+      'frozen_meat': 'Frozen food & meat',
+      'bakery_ready': 'Ready bakery & pastries',
+      'perfumes_cosmetics': 'Perfumes & cosmetics',
+      'diapers_care': 'Diapers & care products',
+      'shop_packaging': 'Shop packaging supplies',
+      'coffee_tea_dates': 'Coffee, tea & dates',
+      'medical_supplies': 'Medical supplies',
+      'grocery_supplies': 'Grocery & supermarket supplies',
+      'car_parts_oils': 'Car parts & oils',
+      'phone_accessories': 'Phone accessories',
+      'light_building_tools': 'Building materials & light tools',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String distributionType(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'exclusive': 'Exclusive distributor',
+      'non_exclusive': 'Non-exclusive distributor',
+      'wholesale': 'Wholesale distributor',
+      'retail': 'Retail / direct coverage',
+      'other': 'Distributor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get industryTitle => 'Saudi industries & products';
+
+  @override
+  String get industrySubtitle => 'Saudi factories supplying Kuwait';
+
+  @override
+  String get industrySearchHint => 'Search Saudi factories or products…';
+
+  @override
+  String get industryChannelTitle => 'From Saudi factories to Kuwaiti traders';
+
+  @override
+  String get industryChannelBody => 'Contact the factory directly';
+
+  @override
+  String industryFactoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saudi factories',
+      one: 'Saudi factory',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get industryEmptyTitle => 'No factories found';
+
+  @override
+  String get industryMadeInSaudi => 'Made in Saudi';
+
+  @override
+  String get industrySuppliesKuwait => 'Supplies Kuwait';
+
+  @override
+  String industryFactoryLocation(String city) {
+    return 'Factory · $city';
+  }
+
+  @override
+  String industryVerifiedFactory(String location) {
+    return 'Verified factory · $location';
+  }
+
+  @override
+  String get industryAbout => 'About the factory';
+
+  @override
+  String get industryInfo => 'Factory details';
+
+  @override
+  String get industryFactoryName => 'Factory name';
+
+  @override
+  String get industryTypeHint => 'Choose the industry you\'re looking for';
+
+  @override
+  String get industryAll => 'All industries';
+
+  @override
+  String get industryConfirm => 'Confirm industry';
+
+  @override
+  String get industryPlace => 'Location';
+
+  @override
+  String get industrySells => 'Products';
+
+  @override
+  String get industryLeadTime => 'Delivery time to Kuwait';
+
+  @override
+  String get industryFilterTitle => 'Filter factories';
+
+  @override
+  String get industryFilterHint => 'Choose the factory city and industry';
+
+  @override
+  String get industryOrigin => 'Country of origin';
+
+  @override
+  String get industryOriginValue => 'Saudi Arabia · Saudi made';
+
+  @override
+  String get industryFactoryCity => 'Factory city';
+
+  @override
+  String get industryShowFactories => 'Show factories';
+
+  @override
+  String industryName(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'water_beverages': 'Water & beverages',
+      'food': 'Food industries',
+      'dates': 'Dates & date products',
+      'dairy': 'Dairy products',
+      'plastic_packaging': 'Plastics & packaging',
+      'paper_cleaning': 'Paper & cleaning products',
+      'chemicals': 'Chemical industries',
+      'building_materials': 'Building materials',
+      'perfumes_cosmetics': 'Perfumes & cosmetics',
+      'pharma': 'Pharmaceuticals & medical supplies',
+      'metals': 'Metals & steel',
+      'furniture_wood': 'Furniture & wood',
+      'electronics': 'Appliances & electronics',
+      'textiles': 'Clothing & textiles',
+      'agriculture': 'Agriculture & feed',
+      'car_parts': 'Car parts',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String homeBusinessBadge(String kind, String name) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Agency account',
+      'distributor': 'Distributor account',
+      'products': 'Products account',
+      'factory': 'Factory account',
+      'other': 'Business account',
+    });
+    return '$_temp0 · $name';
+  }
+
+  @override
+  String addAdBusinessTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Agency',
+      'distributor': 'Distributor',
+      'products': 'Add product',
+      'factory': 'Add your factory',
+      'other': 'Business ad',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdBusinessTag(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Agency offer',
+      'distributor': 'Distributor offer',
+      'products': 'Product offer',
+      'factory': 'Factory offer',
+      'other': 'Business offer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addAdBusinessBody(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Show your agency and let interested traders reach you',
+      'distributor': 'Show your distribution services and let agencies and factories reach you',
+      'products': 'Show your wholesale products and let traders and distributors reach you',
+      'factory': 'Show your factory and products to traders in Kuwait',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Add agency',
+      'distributor': 'Add distributor',
+      'products': 'Add product',
+      'factory': 'Add factory',
+      'other': 'Add ad',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdSubtitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Show your agency to interested traders',
+      'distributor': 'Offer distribution services to factories and agencies',
+      'products': 'Show your wholesale products to traders and distributors',
+      'factory': 'Show your factory to traders in Kuwait',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdAgencyPhoto => 'Agency photo';
+
+  @override
+  String get businessAdAgencyPhotoHint => 'Shown on the agency card';
+
+  @override
+  String get businessAdUploadAgency => 'Upload agency photos';
+
+  @override
+  String get businessAdUploadHint => 'Up to 6 photos · JPG or PNG';
+
+  @override
+  String get businessAdAgencyInfo => 'Agency information';
+
+  @override
+  String get businessAdAgencyNameHint => 'e.g. Baby diapers & wipes agency';
+
+  @override
+  String get businessAdCompanyName => 'Company or establishment name';
+
+  @override
+  String get businessAdFromAccount => 'From your account details';
+
+  @override
+  String get businessAdAgencyDescriptionHint =>
+      'e.g. Baby diapers and wipes in all sizes, looking for an agent with a warehouse and sales points.';
+
+  @override
+  String get businessAdCoverageHint => 'e.g. Riyadh region';
+
+  @override
+  String get businessAdDistributorInfo => 'Distributor information';
+
+  @override
+  String get businessAdDistributorNameHint => 'e.g. Al Sahel Distribution Co.';
+
+  @override
+  String get businessAdDescription => 'Description';
+
+  @override
+  String get businessAdDistributorDescriptionHint =>
+      'e.g. We distribute food and cleaning products to groceries and supermarkets in Riyadh and Qassim.';
+
+  @override
+  String get businessAdPhoto => 'Photo';
+
+  @override
+  String get businessAdFleetPhotoHint => 'Fleet or warehouse photo';
+
+  @override
+  String get businessAdUploadDistributor => 'Upload distributor photos';
+
+  @override
+  String get businessAdDistributionData => 'Distribution details';
+
+  @override
+  String get businessAdSector => 'Sector';
+
+  @override
+  String get businessAdLocationCoverage => 'Location & coverage';
+
+  @override
+  String get businessAdRegionsHelper => 'You can pick more than one region';
+
+  @override
+  String get businessAdFleetCount => 'Distribution fleet size';
+
+  @override
+  String get businessAdSalesPointsCount => 'Number of sales points';
+
+  @override
+  String get businessAdCarUnit => 'vehicles';
+
+  @override
+  String get businessAdPointUnit => 'points';
+
+  @override
+  String get businessAdTypeRequired => 'Choose the distribution type';
+
+  @override
+  String get businessAdFactoryNameHint => 'e.g. Nabaa Al Janoub water factory';
+
+  @override
+  String get businessAdSellsHint =>
+      'e.g. Bottled water, alkaline water, water gallons';
+
+  @override
+  String get businessAdFactoryPhoto => 'Factory photo';
+
+  @override
+  String get businessAdFactoryPhotoHint => 'Shown on the factory card';
+
+  @override
+  String get businessAdUploadFactory => 'Upload factory & product photos';
+
+  @override
+  String get businessAdSupplyKuwait => 'Supplying Kuwait';
+
+  @override
+  String get businessAdFactoryDescriptionHint =>
+      'e.g. A bottled water factory in Abha producing drinking water, alkaline water and gallons in all sizes.';
+
+  @override
+  String dealsBusinessTab(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Agency ads',
+      'distributor': 'Distributor ads',
+      'products': 'Distributor ads',
+      'factory': 'Factory ads',
+      'other': 'Business ads',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String businessAdsFilter(String status, int count) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'active': 'Active',
+      'other': 'Paused',
+    });
+    return '$_temp0 ($count)';
+  }
+
+  @override
+  String businessAdDistributionShort(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'exclusive': 'Exclusive distributor',
+      'non_exclusive': 'Non-exclusive distributor',
+      'wholesale': 'Wholesale distributor',
+      'retail': 'Retail distributor',
+      'other': 'Distributor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdStatViews => 'Views';
+
+  @override
+  String get businessAdStatChats => 'Chats';
+
+  @override
+  String get businessAdStatSaves => 'Saves';
+
+  @override
+  String get businessAdDetails => 'Ad details';
+
+  @override
+  String get businessAdLiveTitle => 'Ad is live';
+
+  @override
+  String get businessAdPausedTitle => 'Ad is paused';
+
+  @override
+  String businessAdVisibleBody(String kind, String posted) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'agency': 'Visible to traders in Agencies',
+      'distributor': 'Visible to factories and agencies in Distributors',
+      'products': 'Visible to factories and agencies in Distributors',
+      'factory': 'Visible to Kuwait traders in Saudi Industries',
+      'other': 'Visible to traders',
+    });
+    return '$_temp0 · $posted';
+  }
+
+  @override
+  String businessAdPostedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Posted $count days ago',
+      one: 'Posted 1 day ago',
+      zero: 'Posted today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessAdEdit => 'Edit ad';
+
+  @override
+  String get businessAdPause => 'Pause';
+
+  @override
+  String get businessAdActivate => 'Activate';
 }

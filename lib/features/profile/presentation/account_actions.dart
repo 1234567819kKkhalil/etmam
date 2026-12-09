@@ -75,6 +75,6 @@ abstract final class AccountActions {
       context.showSnack(cubit.state.errorMessage ?? l10n.genericError, isError: true);
       return;
     }
-    showEtmamToast(context, title: l10n.accountDeleted, icon: AppIcons.check);
+    showEtmamToast(context, title: l10n.accountDeleted);
   }
 }

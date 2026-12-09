@@ -12,11 +12,8 @@ final class AccountState extends Equatable {
   final MyAccount? account;
   final String? errorMessage;
 
-  AccountState copyWith({LoadStatus? status, MyAccount? account, String? errorMessage}) => AccountState(
-    status: status ?? this.status,
-    account: account ?? this.account,
-    errorMessage: errorMessage,
-  );
+  AccountState copyWith({LoadStatus? status, MyAccount? account, String? errorMessage}) =>
+      AccountState(status: status ?? this.status, account: account ?? this.account, errorMessage: errorMessage);
 
   @override
   List<Object?> get props => [status, account, errorMessage];

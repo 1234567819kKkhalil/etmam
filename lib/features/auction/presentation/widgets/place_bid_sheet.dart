@@ -113,10 +113,7 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
-                        l10n.placeBid,
-                        style: AppTextStyles.h2.copyWith(color: AppColors.ink, height: 1.2),
-                      ),
+                      child: Text(l10n.placeBid, style: AppTextStyles.h2.copyWith(color: AppColors.ink, height: 1.2)),
                     ),
                     Semantics(
                       button: true,
@@ -146,9 +143,17 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
                     children: [
                       _InfoRow(label: l10n.currentBidTop, value: money(auction.currentBid), color: AppColors.primary),
                       const SizedBox(height: 10),
-                      _InfoRow(label: l10n.minAllowedIncrement, value: money(auction.minIncrement), color: AppColors.ink),
+                      _InfoRow(
+                        label: l10n.minAllowedIncrement,
+                        value: money(auction.minIncrement),
+                        color: AppColors.ink,
+                      ),
                       const SizedBox(height: 10),
-                      _InfoRow(label: l10n.minAllowedBid, value: money(auction.minNextBid), color: AppColors.primaryVivid),
+                      _InfoRow(
+                        label: l10n.minAllowedBid,
+                        value: money(auction.minNextBid),
+                        color: AppColors.primaryVivid,
+                      ),
                     ],
                   ),
                 ),
@@ -192,8 +197,12 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
     );
   }
 
-  static TextStyle _muted(double size) =>
-      AppTextStyles.caption.copyWith(fontSize: size, fontWeight: FontWeight.w500, color: AppColors.textMuted, height: 1.2);
+  static TextStyle _muted(double size) => AppTextStyles.caption.copyWith(
+    fontSize: size,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textMuted,
+    height: 1.2,
+  );
 }
 
 class _InfoRow extends StatelessWidget {
@@ -210,7 +219,10 @@ class _InfoRow extends StatelessWidget {
         Expanded(
           child: Text(label, style: AppTextStyles.labelMd.copyWith(color: AppColors.textMuted, height: 1.2)),
         ),
-        Text(value, style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.w700, color: color, height: 1.2)),
+        Text(
+          value,
+          style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.w700, color: color, height: 1.2),
+        ),
       ],
     );
   }
@@ -312,7 +324,10 @@ class _ValidationMessage extends StatelessWidget {
         key: ValueKey(validity),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: AppIcon(icon, size: 16, color: color)),
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: AppIcon(icon, size: 16, color: color),
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -412,10 +427,7 @@ class _ConfirmButton extends StatelessWidget {
                     width: 42,
                     height: 42,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.white.withValues(alpha: 0.18),
-                      shape: BoxShape.circle,
-                    ),
+                    decoration: BoxDecoration(color: AppColors.white.withValues(alpha: 0.18), shape: BoxShape.circle),
                     child: loading
                         ? const SizedBox.square(
                             dimension: 18,

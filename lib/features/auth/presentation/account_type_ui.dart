@@ -1,5 +1,6 @@
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/l10n/generated/app_localizations.dart';
+import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 
 /// شكل كل نوع حساب بالواجهة (الأيقونة والنصوص). الـ domain ما بيعرف عنهم إشي.
@@ -51,5 +52,13 @@ extension BusinessKindUi on BusinessKind {
     BusinessKind.distributor => l10n.kindDistributorDesc,
     BusinessKind.products => l10n.kindProductsDesc,
     BusinessKind.factory => l10n.accountTypeSaudiFactoryDesc,
+  };
+}
+
+/// الحساب التجاري المسجّل (وكالة، موزّع، منتجات، مصنع) أو null للمشتري والبائع.
+extension BusinessSession on SessionManager {
+  BusinessKind? get businessAccount => switch (businessKind) {
+    final String kind => BusinessKind.fromApi(kind),
+    null => null,
   };
 }

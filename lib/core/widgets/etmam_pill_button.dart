@@ -58,10 +58,7 @@ class EtmamPillButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(height / 2),
             boxShadow: style.shadow,
           )
-        : BoxDecoration(
-            color: AppColors.surfaceSunken,
-            borderRadius: BorderRadius.circular(height / 2),
-          );
+        : BoxDecoration(color: AppColors.surfaceSunken, borderRadius: BorderRadius.circular(height / 2));
     final foreground = _enabled ? style.foreground : AppColors.textTertiary;
 
     return Semantics(
@@ -88,7 +85,9 @@ class EtmamPillButton extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         // فيجما: 15 Regular للكبير و13 Regular للعادي
-                        style: (labelStyle ?? (large ? AppTextStyles.button : AppTextStyles.bodySm)).copyWith(color: foreground),
+                        style: (labelStyle ?? (large ? AppTextStyles.button : AppTextStyles.bodySm)).copyWith(
+                          color: foreground,
+                        ),
                       ),
                     ),
                     Container(
@@ -104,11 +103,7 @@ class EtmamPillButton extends StatelessWidget {
                               dimension: 18,
                               child: CircularProgressIndicator(strokeWidth: 2, color: style.arrow),
                             )
-                          : AppIcon(
-                              iconAsset,
-                              size: 18,
-                              color: _enabled ? style.arrow : AppColors.textTertiary,
-                            ),
+                          : AppIcon(iconAsset, size: 18, color: _enabled ? style.arrow : AppColors.textTertiary),
                     ),
                   ],
                 ),

@@ -19,11 +19,7 @@ final class NotificationSettingsState extends Equatable {
   /// «كتم كل الإشعارات» بيطفّي باقي المفاتيح.
   bool get allMuted => settings.isOn(NotificationSetting.muteAll);
 
-  NotificationSettingsState copyWith({
-    LoadStatus? status,
-    NotificationSettings? settings,
-    String? errorMessage,
-  }) {
+  NotificationSettingsState copyWith({LoadStatus? status, NotificationSettings? settings, String? errorMessage}) {
     return NotificationSettingsState(
       status: status ?? this.status,
       settings: settings ?? this.settings,
@@ -47,9 +43,8 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     final (settings, following) = await (_repository.getNotificationSettings(), _sellers.getFollowing()).wait;
     if (isClosed) return;
     settings.fold(
-      (failure) => emit(
-        state.copyWith(status: silent ? state.status : LoadStatus.failure, errorMessage: failure.message),
-      ),
+      (failure) =>
+          emit(state.copyWith(status: silent ? state.status : LoadStatus.failure, errorMessage: failure.message)),
       (value) {
         final sellers = following.getOrElse((_) => const []);
         emit(
@@ -73,7 +68,7 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
     emit(state.copyWith(settings: before.toggled(setting, on: enabled)));
     final result = await _repository.setNotification(setting, enabled: enabled);
     if (isClosed) return result.isRight();
-    return result.fold(
+    return result.fold<bool>(
       (failure) {
         emit(state.copyWith(settings: before, errorMessage: failure.message));
         return false;

@@ -58,9 +58,7 @@ class _CompanyStepState extends State<CompanyStep> {
     final state = context.watch<BusinessRegisterCubit>().state;
     final controllers = widget.controllers;
 
-    final selectedSectors = [
-      for (final id in state.sectorIds) ?BusinessCatalog.byId(config.sectorOptions, id),
-    ];
+    final selectedSectors = [for (final id in state.sectorIds) ?BusinessCatalog.byId(config.sectorOptions, id)];
     final currentYear = DateTime.now().year;
 
     return Column(
@@ -159,9 +157,7 @@ class _CompanyStepState extends State<CompanyStep> {
             validate: () => state.shippingIds.isEmpty ? l10n.shippingRequired : null,
             child: EtmamChoiceChips<CatalogItem>(
               options: config.shippingOptions,
-              selected: {
-                for (final id in state.shippingIds) ?BusinessCatalog.byId(config.shippingOptions, id),
-              },
+              selected: {for (final id in state.shippingIds) ?BusinessCatalog.byId(config.shippingOptions, id)},
               labelOf: (scope) => scope.label,
               onToggle: (scope) => cubit.toggleShipping(scope.id),
             ),
@@ -245,7 +241,10 @@ class _CoverageField extends StatelessWidget {
       validate: () => state.coverageIds.isEmpty ? l10n.coverageRequired : null,
       child: EtmamChoiceChips<CatalogItem>(
         options: visible,
-        selected: {for (final item in options) if (state.coverageIds.contains(item.id)) item},
+        selected: {
+          for (final item in options)
+            if (state.coverageIds.contains(item.id)) item,
+        },
         labelOf: (item) => item.label,
         onToggle: (item) => cubit.toggleCoverage(item.id),
         trailing: collapsible

@@ -2450,5 +2450,738 @@
         "type": "String"
       }
     }
-  }
+  },
+  "addAdTitle": "أضف إعلانك",
+  "addAdTypeQuestion": "شو نوع الإعلان اللي بدك تنشره؟",
+  "addAdStep": "خطوة {step} من {total}",
+  "@addAdStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdBack": "رجوع",
+  "addAdTypeSale": "بيع وتقبيل",
+  "addAdTypeSaleTag": "مشروع عام",
+  "addAdTypeSaleBody": "بيع مشروعك كامل أو تقبيله بسعر ثابت أو قابل للتفاوض",
+  "addAdTypePrivate": "مشروع خاص",
+  "addAdTypePrivateTag": "سرّي",
+  "addAdTypePrivateBody": "اعرض مشروعك للمستثمرين الجادين بس، بدون ما تكشف كل التفاصيل",
+  "addAdTypeAuction": "سوم",
+  "addAdTypeAuctionTag": "مزاد",
+  "addAdTypeAuctionBody": "خلّي المشترين يتنافسوا على مشروعك لحد ما يوصل لأعلى سعر",
+  "addAdTypeRent": "إيجار",
+  "addAdTypeRentTag": "يومي · شهري · سنوي",
+  "addAdTypeRentBody": "أجّر محل، شقة، شاليه أو أرض، وانت بتحدد مدد الإيجار والأسعار",
+  "addAdChipRestaurants": "مطاعم",
+  "addAdChipShops": "محلات",
+  "addAdChipCompanies": "شركات",
+  "addAdChipChat": "تواصل بالشات",
+  "addAdChipWhatsapp": "واتساب",
+  "addAdChipOpeningPrice": "سعر افتتاح",
+  "addAdChipDuration": "مدة السوم",
+  "addAdChipApartments": "شقق",
+  "addAdChipChalets": "شاليهات",
+  "addAdReviewNote": "كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة",
+  "addAdContinue": "متابعة",
+  "addAdContinueWith": "متابعة · {name}",
+  "@addAdContinueWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdChooseCategory": "اختر القسم",
+  "addAdCategorySubtitleSale": "بيع وتقبيل · كل قسم إله بيانات خاصة فيه",
+  "addAdCategorySubtitleAuction": "سوم · كل قسم إله بيانات خاصة فيه",
+  "addAdCategorySubtitlePrivate": "مشروع خاص · بيانات مختصرة وسرّية",
+  "addAdSearchCategory": "ابحث عن قسم…",
+  "addAdNoCategory": "ما في قسم بهالاسم",
+  "addAdCategoryName": "{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} other{أخرى}}",
+  "@addAdCategoryName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentType": "{key, select, apartment{شقة} villa{فيلا} land{أرض} chalet{شاليه} room{غرفة} other{محل}}",
+  "@addAdRentType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentTypeTitle": "نوع العقار",
+  "addAdRentNote": "إنت بتحدد مدد الإيجار (يومي · شهري · سنوي) وسعر كل مدة",
+  "addAdSaleHeader": "بيانات الإعلان · {name}",
+  "@addAdSaleHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionHeader": "بيانات السوم · {name}",
+  "@addAdAuctionHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPrivateHeader": "مشروع خاص · {name}",
+  "@addAdPrivateHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentHeader": "بيانات الإيجار · {name}",
+  "@addAdRentHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdProjectPhotos": "صور المشروع",
+  "addAdPropertyPhotos": "صور العقار",
+  "addAdPhotosLimit": "{count, plural, =1{حتى صورة وحدة} =2{حتى صورتين} few{حتى {count} صور} other{حتى {count} صورة}}",
+  "@addAdPhotosLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdAddPhotos": "أضف صور",
+  "addAdPhotosFooter": "أول صورة بتكون صورة الغلاف · اسحب الصور لترتيبها",
+  "addAdCover": "الغلاف",
+  "addAdRemove": "حذف",
+  "addAdChange": "تغيير",
+  "addAdBasicInfo": "المعلومات الأساسية",
+  "addAdAdTitle": "عنوان الإعلان",
+  "addAdShortDescription": "وصف مختصر",
+  "addAdExample": "مثال: {text}",
+  "@addAdExample": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdCountry": "الدولة",
+  "addAdCity": "المدينة",
+  "addAdChoose": "اختار",
+  "addAdAddress": "الحي والشارع",
+  "addAdDistrict": "الحي",
+  "addAdRequired": "هاي الخانة مطلوبة",
+  "addAdCounter": "{count} / {max}",
+  "@addAdCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdPrice": "السعر",
+  "addAdAskingPrice": "السعر المطلوب",
+  "addAdNegotiable": "السعر قابل للتفاوض",
+  "addAdShareTitle": "نسبة الحصة المعروضة",
+  "addAdShareFull": "100% · بيع كامل",
+  "addAdSharePartial": "حصة جزئية",
+  "addAdShareQuestion": "قديش النسبة اللي بدك تبيعها؟",
+  "addAdShareNote": "المشتري رح يشتري {percent}% من المشروع، وإنت بتضل شريك بـ {remaining}%",
+  "@addAdShareNote": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdCategoryData": "بيانات خاصة بالقسم",
+  "addAdTypeData": "بيانات خاصة بالنوع",
+  "addAdProjectStatus": "حالة المشروع",
+  "addAdProjectStage": "مرحلة المشروع",
+  "addAdOwnership": "الملكية والإيجار",
+  "addAdOwnershipQuestion": "المكان ملك ولا إيجار؟",
+  "addAdOwned": "ملك",
+  "addAdLeased": "إيجار",
+  "addAdLeaseExpired": "إيجار منتهي",
+  "addAdDeedAvailable": "صك الملكية متوفر وباسم البائع",
+  "addAdOwnedNote": "المكان ملك · ما في إيجار سنوي على المشتري، والملكية بتنتقل مع الصفقة",
+  "addAdAnnualRent": "الإيجار السنوي",
+  "addAdLeaseRemaining": "مدة العقد المتبقية",
+  "addAdLeaseRemainingHint": "6 سنوات",
+  "addAdLeaseEnd": "تاريخ انتهاء الإيجار السنوي",
+  "addAdLastAnnualRent": "قيمة الإيجار السنوي (آخر عقد)",
+  "addAdContractEnd": "تاريخ انتهاء العقد",
+  "addAdExpiredNote": "العقد منتهي · المشتري بيجدد العقد مع المالك بنفس قيمة الإيجار أو حسب الاتفاق",
+  "addAdPickDate": "اختر التاريخ",
+  "addAdFullDescriptionTitle": "الوصف الكامل",
+  "addAdFullDescriptionProject": "اكتب وصف كامل للمشروع",
+  "addAdFullDescription": "اكتب وصف كامل",
+  "addAdDescriptionHintSale": "احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المشتري…",
+  "addAdDescriptionHintAuction": "احكي عن الموقع، الزبائن، التشطيب، العمالة، وأي إشي بيهم المزايدين…",
+  "addAdDescriptionHintRent": "احكي عن العقار، الحي، التشطيب، والخدمات القريبة…",
+  "addAdIncludes": "يشمل البيع",
+  "addAdIncludesHint": "اختار كل اللي داخل بالصفقة",
+  "addAdAddItem": "أضف عنصر",
+  "addAdAmenities": "المرافق والمزايا",
+  "addAdAmenitiesHint": "اختار كل اللي متوفر",
+  "addAdAddFeature": "أضف ميزة",
+  "addAdOptionHint": "اكتب اسم العنصر",
+  "addAdAddAction": "إضافة",
+  "addAdSaleReason": "سبب البيع",
+  "addAdSaleReasonQuestion": "ليش بدك تبيع؟",
+  "addAdLicenses": "التراخيص",
+  "addAdLicensesHint": "فعّل الساري وحدد تاريخ انتهائه",
+  "addAdLicense": "{key, select, commercial_register{السجل التجاري} municipality{رخصة البلدية} civil_defense{ترخيص الدفاع المدني} other{الشهادة الصحية}}",
+  "@addAdLicense": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPickExpiry": "اختار تاريخ الانتهاء ▾",
+  "addAdExpiresOn": "ساري لحد {date} ▾",
+  "@addAdExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdNotValid": "غير ساري",
+  "addAdLicenseExpiry": "تاريخ انتهاء الترخيص",
+  "addAdQuickPick": "{key, select, sixMonths{بعد 6 أشهر} year{بعد سنة} twoYears{بعد سنتين} other{بعد 3 سنين}}",
+  "@addAdQuickPick": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdValidForMonths": "{count, plural, =0{الترخيص بينتهي هالشهر} =1{الترخيص ساري لمدة شهر من اليوم} =2{الترخيص ساري لمدة شهرين من اليوم} few{الترخيص ساري لمدة {count} أشهر من اليوم} other{الترخيص ساري لمدة {count} شهر من اليوم}}",
+  "@addAdValidForMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdValidForYears": "{count, plural, =1{الترخيص ساري لمدة سنة من اليوم} =2{الترخيص ساري لمدة سنتين من اليوم} few{الترخيص ساري لمدة {count} سنين من اليوم} other{الترخيص ساري لمدة {count} سنة من اليوم}}",
+  "@addAdValidForYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdConfirmDate": "تأكيد التاريخ",
+  "addAdDocuments": "المستندات",
+  "addAdDocumentsHintSale": "اختياري · بتزيد ثقة المشتري",
+  "addAdDocumentsHintAuction": "اختياري · بتزيد ثقة المزايدين",
+  "addAdDocumentsTitle": "ارفع السجل، الرخص، عقد الإيجار",
+  "addAdDocumentsSubtitle": "PDF أو صور · حتى 10MB للملف",
+  "addAdFileTooLarge": "الملف أكبر من 10MB",
+  "addAdMapTitle": "الموقع على الخريطة",
+  "addAdMapCaptionProject": "حرّك الخريطة وحدد موقع المشروع بالزبط",
+  "addAdMapCaptionProperty": "حرّك الخريطة وحدد موقع العقار بالزبط",
+  "addAdAuctionSettings": "إعدادات السوم",
+  "addAdAuctionSettingsHint": "بتتحدد مرة وحدة",
+  "addAdOpeningPrice": "سعر الافتتاح",
+  "addAdOpeningPriceHelper": "أول سوم بيبدأ من هالسعر",
+  "addAdMinIncrement": "أقل زيادة",
+  "addAdReservePrice": "أقل سعر للبيع",
+  "addAdReservePriceHint": "اختياري · مخفي",
+  "addAdAuctionDuration": "مدة السوم",
+  "addAdDuration24h": "24 ساعة",
+  "addAdDurationDays": "{count, plural, =1{يوم} =2{يومين} few{{count} أيام} other{{count} يوم}}",
+  "@addAdDurationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdStartsAt": "بيبدأ",
+  "addAdEndsAt": "بينتهي",
+  "addAdToday": "اليوم",
+  "addAdAntiSnipe": "أي سوم بآخر 5 دقايق بيمدّد السوم 5 دقايق تلقائياً، عشان الكل ياخد فرصته",
+  "addAdAuctionEndTitle": "متى بينتهي السوم؟",
+  "addAdAuctionStartTitle": "متى بيبدأ السوم؟",
+  "addAdHour": "ساعة",
+  "addAdMinute": "دقيقة",
+  "addAdAuctionLength": "مدة السوم: {duration}",
+  "@addAdAuctionLength": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionWindow": "بيبدأ {start} · بينتهي {end}",
+  "@addAdAuctionWindow": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionStartPast": "البداية لازم تكون من هلأ ولقدّام",
+  "addAdAuctionEndBeforeStart": "النهاية لازم تكون بعد البداية",
+  "addAdConfirmTime": "تأكيد الموعد",
+  "addAdPrivateBannerTitle": "إعلان سرّي",
+  "addAdPrivateBannerBody": "بنعرض بس الاسم والقسم والسعر والمدينة، وباقي التفاصيل بتشاركها إنت بالشات مع المهتمين",
+  "addAdProjectData": "بيانات المشروع",
+  "addAdProjectName": "اسم المشروع",
+  "addAdCategory": "القسم",
+  "addAdLocation": "الموقع",
+  "addAdLocationCityOnly": "بالمدينة بس · بدون عنوان دقيق",
+  "addAdContact": "طريقة التواصل",
+  "addAdContactHint": "اختار وحدة على الأقل",
+  "addAdContactChat": "شات داخل التطبيق",
+  "addAdContactChatHint": "بيوصلك إشعار مع كل رسالة",
+  "addAdContactWhatsapp": "واتساب",
+  "addAdWhatsappNumber": "رقم الواتساب",
+  "addAdInvalidPhone": "الرقم ناقص",
+  "addAdContactRequired": "اختار طريقة تواصل وحدة على الأقل",
+  "addAdCoverTitle": "صورة الغلاف",
+  "addAdCoverHint": "اختياري · بتظهر مموّهة",
+  "addAdCoverUpload": "ارفع صورة وحدة للمشروع",
+  "addAdCoverUploadHint": "ما بتبيّن واضحة إلا للي بتوافق إنه يشوفها",
+  "addAdAvailability": "متى متاح؟",
+  "addAdAvailableNow": "{key, select, apartment{متاحة فوراً} other{متاح فوراً}}",
+  "@addAdAvailableNow": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAvailableFrom": "من تاريخ محدد",
+  "addAdAvailableDate": "متاح من",
+  "addAdRentPeriods": "مدد الإيجار والأسعار",
+  "addAdRentPeriodsHint": "فعّل المدد اللي بتناسبك",
+  "addAdRentPeriod": "{key, select, daily{إيجار يومي} weekly{إيجار أسبوعي} monthly{إيجار شهري} other{إيجار سنوي}}",
+  "@addAdRentPeriod": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodUnit": "{key, select, daily{ليلة} weekly{أسبوع} monthly{شهر} other{سنة}}",
+  "@addAdPeriodUnit": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodPrice": "السعر لكل {unit}",
+  "@addAdPeriodPrice": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodRequired": "فعّل مدة إيجار وحدة على الأقل",
+  "addAdRentTerms": "شروط الإيجار",
+  "addAdContinueToReview": "متابعة للمراجعة",
+  "addAdSaveDraft": "حفظ كمسودة",
+  "addAdMissingFields": "في خانات مطلوبة لسا فاضية",
+  "addAdSubmitFailed": "ما زبط، جرّب كمان مرة",
+  "addAdSubmittedTitle": "وصل إعلانك للمراجعة",
+  "addAdSubmittedBody": "إعلان رقم #{number} · كل إعلان بيتراجع من الإدارة وبينزل خلال 24 ساعة",
+  "@addAdSubmittedBody": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdGoToMyAds": "إعلاناتي",
+  "addAdDraftSaved": "انحفظ الإعلان كمسودة",
+  "addAdDraftSavedHint": "بتلاقيه بإعلاناتي وبتقدر تكمّله بأي وقت",
+  "addAdLoadFailed": "ما قدرنا نجيب بيانات القسم",
+  "tradeTitle": "الوكالات والتوزيع",
+  "tradeSubtitle": "وكالات حصرية، موزعين، ومنتجات بالجملة",
+  "tradeTabAgencies": "الوكالات",
+  "tradeTabDistributors": "الموزعين",
+  "tradeTabProducts": "المنتجات",
+  "tradeSearchAgencies": "ابحث باسم الوكالة أو الماركة…",
+  "tradeSearchDistributors": "ابحث باسم الموزّع أو المنطقة…",
+  "tradeSearchProducts": "ابحث عن منتج للجملة…",
+  "tradeAgenciesCount": "{count, plural, few{وكالات متاحة} other{وكالة متاحة}}",
+  "@tradeAgenciesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeDistributorsCount": "{count, plural, few{موزّعين متاحين} other{موزّع متاح}}",
+  "@tradeDistributorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeProductsCount": "{count, plural, few{منتجات متاحة} other{منتج متاح}}",
+  "@tradeProductsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeEmptyTitle": "ما لقينا نتائج",
+  "tradeEmptyBody": "جرّب كلمة تانية أو امسح الفلتر",
+  "tradeDetails": "التفاصيل",
+  "tradeContactAgent": "تواصل مع الوكيل",
+  "tradeContactDistributor": "تواصل مع الموزّع",
+  "tradeRequestQuote": "اطلب عرض سعر",
+  "tradeChatContact": "تواصل شات",
+  "tradeVerified": "موثّق",
+  "tradeNew": "جديد",
+  "tradeWholesale": "جملة",
+  "agencyExclusive": "حصرية",
+  "agencyNonExclusive": "غير حصرية",
+  "tradeCoverageArea": "منطقة التغطية",
+  "tradeAgencyType": "نوع الوكالة",
+  "tradeCoverage": "التغطية",
+  "tradeFleet": "الأسطول",
+  "tradeSalesPoints": "نقاط البيع",
+  "tradeFleetShort": "{count} سيارة",
+  "@tradeFleetShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeMinOrderShort": "أقل طلب: {amount}",
+  "@tradeMinOrderShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeMinOrder": "أقل طلب",
+  "tradeWholesalePrice": "سعر الجملة",
+  "tradeShortDescription": "وصف مختصر",
+  "tradeFromAdvertiser": "من المعلن",
+  "tradeAgencyInfo": "بيانات الوكالة",
+  "tradeAgencyName": "اسم الوكالة",
+  "tradeCompanyOwner": "اسم الشركة / المالك",
+  "tradeAgencyCategory": "قسم الوكالة",
+  "tradeAgencyCategoryHint": "اختر قسم الوكالة اللي بتدوّر عليها",
+  "tradeLocation": "الموقع الجغرافي",
+  "tradeRequiredCoverage": "منطقة التغطية المطلوبة",
+  "tradeRequiredCapital": "رأس المال المطلوب",
+  "tradeFrom": "من {amount}",
+  "@tradeFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeDistributorInfo": "بيانات الموزّع",
+  "tradeDistributorName": "اسم الموزّع",
+  "tradeDistributionType": "نوع التوزيع",
+  "tradeDistributionCategory": "قسم التوزيع",
+  "tradeDistributionCategoryHint": "اختر قسم التوزيع اللي بتدوّر عليه",
+  "tradeCoverageAreas": "مناطق التغطية",
+  "tradeFleetLong": "أسطول التوزيع",
+  "tradeFleetValue": "{count} سيارة توزيع",
+  "@tradeFleetValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeSalesPointsValue": "+{count} نقطة بيع",
+  "@tradeSalesPointsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tradeFoundedYear": "سنة التأسيس",
+  "tradeDistributorSince": "{kind, select, approved{موزّع معتمد · منذ {year}} other{موزّع · منذ {year}}}",
+  "@tradeDistributorSince": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeProductInfo": "بيانات المنتج",
+  "tradeProductName": "اسم المنتج",
+  "tradeSupplier": "المورّد / المصنع",
+  "tradeProductsCategory": "قسم المنتجات",
+  "tradeProductsCategoryHint": "اختر قسم المنتجات اللي بتدوّر عليها",
+  "tradePackContent": "محتوى الكرتون",
+  "tradeMinOrderQuantity": "أقل كمية للطلب",
+  "tradeDelivery": "التوصيل",
+  "tradePreparation": "مدة التجهيز",
+  "tradeFilterAgencies": "فلترة الوكالات",
+  "tradeFilterAgenciesHint": "اختر الدولة والمدينة وقسم الوكالة اللي بتدوّر عليها",
+  "tradeFilterDistributors": "فلترة الموزعين",
+  "tradeFilterDistributorsHint": "اختر الدولة والمدينة وقسم التوزيع اللي بتدوّر عليه",
+  "tradeFilterProducts": "فلترة المنتجات",
+  "tradeFilterProductsHint": "اختر الدولة والمدينة وقسم المنتجات اللي بتدوّر عليها",
+  "tradeShowAgencies": "عرض الوكالات",
+  "tradeShowDistributors": "عرض الموزعين",
+  "tradeShowProducts": "عرض المنتجات",
+  "tradeAllCountries": "كل الدول",
+  "tradeAll": "الكل",
+  "tradeConfirmCategory": "تأكيد القسم",
+  "tradeWhatsAppMessage": "مرحبا، شفت إعلانك «{title}» على إتمام وحابب أستفسر عنه",
+  "@tradeWhatsAppMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeCategory": "{key, select, restaurants_cafes{المطاعم والكافيهات} food_beverages{الأغذية والمشروبات} cosmetics_care{مستحضرات التجميل والعناية} cleaning_paper{المنظفات والورقيات} baby_products{منتجات الأطفال} medical_pharma{المستلزمات الطبية والصيدلانية} building_decor{مواد البناء والديكور} clothing_fashion{الملابس والأزياء} electronics{الإلكترونيات والأجهزة} plastic_packaging{البلاستيك والتغليف} furniture{الأثاث والمفروشات} cars_parts{السيارات وقطع الغيار} sweets_biscuits{الحلويات والبسكويت} chips_snacks{الشيبس والسناكات} dairy_chilled{الألبان والمبردات} beverages_water{المشروبات والمياه} staple_foods{المواد الغذائية الأساسية (التموينات)} frozen_meat{المجمدات واللحوم} bakery_ready{المخبوزات والمعجنات الجاهزة} perfumes_cosmetics{العطور ومستحضرات التجميل} diapers_care{الحفاضات ومنتجات العناية} shop_packaging{مواد التغليف للمحلات} coffee_tea_dates{القهوة والشاي والتمور} medical_supplies{المستلزمات الطبية} grocery_supplies{مستلزمات البقالات والسوبرماركت} car_parts_oils{قطع غيار وزيوت السيارات} phone_accessories{إكسسوارات الجوالات} light_building_tools{مواد البناء والأدوات الخفيفة} other{أخرى}}",
+  "@tradeCategory": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionType": "{key, select, exclusive{موزّع حصري} non_exclusive{موزّع غير حصري} wholesale{موزّع جملة} retail{موزّع تجزئة / تغطية مباشرة} other{موزّع}}",
+  "@distributionType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "industryTitle": "الصناعات والمنتجات السعودية",
+  "industrySubtitle": "مصانع ومنتجات سعودية بتورّد للكويت",
+  "industrySearchHint": "ابحث عن مصنع أو منتج سعودي…",
+  "industryChannelTitle": "من المصنع السعودي للتاجر الكويتي",
+  "industryChannelBody": "تواصل مع المصنع مباشرة",
+  "industryFactoriesCount": "{count, plural, few{مصانع سعودية} other{مصنع سعودي}}",
+  "@industryFactoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "industryEmptyTitle": "ما لقينا مصانع",
+  "industryMadeInSaudi": "صنع في السعودية",
+  "industrySuppliesKuwait": "يورّد للكويت",
+  "industryFactoryLocation": "مصنع · {city}",
+  "@industryFactoryLocation": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "industryVerifiedFactory": "مصنع موثّق · {location}",
+  "@industryVerifiedFactory": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "industryAbout": "وصف المصنع",
+  "industryInfo": "معلومات المصنع",
+  "industryFactoryName": "اسم المصنع",
+  "industryTypeHint": "اختر نوع الصناعة اللي بتدوّر عليها",
+  "industryAll": "كل الصناعات",
+  "industryConfirm": "تأكيد الصناعة",
+  "industryPlace": "مكانه",
+  "industrySells": "شو بيبيع",
+  "industryLeadTime": "مدة التوريد للكويت",
+  "industryFilterTitle": "فلترة المصانع",
+  "industryFilterHint": "اختر مدينة المصنع ونوع الصناعة اللي بتدوّر عليها",
+  "industryOrigin": "بلد المنشأ",
+  "industryOriginValue": "السعودية · صناعة سعودية",
+  "industryFactoryCity": "مدينة المصنع",
+  "industryShowFactories": "عرض المصانع",
+  "industryName": "{key, select, water_beverages{المياه والمشروبات} food{الصناعات الغذائية} dates{التمور ومنتجاتها} dairy{الألبان ومنتجاتها} plastic_packaging{البلاستيك والتغليف} paper_cleaning{الورقيات والمنظفات} chemicals{الصناعات الكيماوية} building_materials{مواد البناء} perfumes_cosmetics{العطور ومستحضرات التجميل} pharma{الأدوية والمستلزمات الطبية} metals{المعادن والحديد} furniture_wood{الأثاث والأخشاب} electronics{الأجهزة والإلكترونيات} textiles{الملابس والمنسوجات} agriculture{الصناعات الزراعية والأعلاف} car_parts{قطع غيار السيارات} other{أخرى}}",
+  "@industryName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBusinessBadge": "{kind, select, agency{حساب وكالة} distributor{حساب موزّع} products{حساب منتجات} factory{حساب مصنع} other{حساب تجاري}} · {name}",
+  "@homeBusinessBadge": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdBusinessTitle": "{kind, select, agency{وكالة} distributor{موزّع} products{أضف المنتج} factory{أضف مصنعك} other{إعلان تجاري}}",
+  "@addAdBusinessTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdBusinessTag": "{kind, select, agency{عرض وكالة} distributor{عرض موزّع} products{عرض منتج} factory{عرض مصنع} other{عرض تجاري}}",
+  "@addAdBusinessTag": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdBusinessBody": "{kind, select, agency{اعرض وكالتك وخلّي التجار المهتمين يتواصلوا معك} distributor{اعرض خدمات التوزيع تبعتك وخلّي الوكالات والمصانع يتواصلوا معك} products{اعرض منتجاتك بالجملة وخلّي التجار والموزعين يتواصلوا معك} factory{اعرض مصنعك ومنتجاتك للتجار بالكويت} other{}}",
+  "@addAdBusinessBody": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdTitle": "{kind, select, agency{إضافة وكالة} distributor{إضافة موزّع} products{إضافة منتج} factory{إضافة مصنع} other{إضافة إعلان}}",
+  "@businessAdTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdSubtitle": "{kind, select, agency{اعرض وكالتك للتجار المهتمين} distributor{اعرض خدمات التوزيع للمصانع والوكالات} products{اعرض منتجاتك بالجملة للتجار والموزعين} factory{اعرض مصنعك للتجار بالكويت} other{}}",
+  "@businessAdSubtitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdAgencyPhoto": "صورة الوكالة",
+  "businessAdAgencyPhotoHint": "بتظهر ع كارد الوكالة",
+  "businessAdUploadAgency": "ارفع صور الوكالة",
+  "businessAdUploadHint": "لحد 6 صور · JPG أو PNG",
+  "businessAdAgencyInfo": "معلومات الوكالة",
+  "businessAdAgencyNameHint": "مثال: وكالة حفاضات ومناديل أطفال",
+  "businessAdCompanyName": "اسم المؤسسة أو الشركة",
+  "businessAdFromAccount": "من بيانات حسابك",
+  "businessAdAgencyDescriptionHint": "مثال: حفاضات ومناديل أطفال بكل المقاسات، والمطلوب وكيل عنده مستودع ونقاط بيع.",
+  "businessAdCoverageHint": "مثال: منطقة الرياض",
+  "businessAdDistributorInfo": "معلومات الموزّع",
+  "businessAdDistributorNameHint": "مثال: شركة الساحل للتوزيع",
+  "businessAdDescription": "وصف",
+  "businessAdDistributorDescriptionHint": "مثال: بنوزّع مواد غذائية ومنظفات ع البقالات والسوبرماركت بالرياض والقصيم.",
+  "businessAdPhoto": "صورة",
+  "businessAdFleetPhotoHint": "صورة الأسطول أو المستودع",
+  "businessAdUploadDistributor": "ارفع صور الموزّع",
+  "businessAdDistributionData": "بيانات التوزيع",
+  "businessAdSector": "القطاع",
+  "businessAdLocationCoverage": "الموقع والتغطية",
+  "businessAdRegionsHelper": "بتقدر تختار أكثر من منطقة",
+  "businessAdFleetCount": "عدد أسطول التوزيع",
+  "businessAdSalesPointsCount": "عدد نقاط البيع",
+  "businessAdCarUnit": "سيارة",
+  "businessAdPointUnit": "نقطة",
+  "businessAdTypeRequired": "اختر نوع التوزيع",
+  "businessAdFactoryNameHint": "مثال: مصنع مياه نبع الجنوب",
+  "businessAdSellsHint": "مثال: مياه شرب معبأة، مياه قلوية، جالونات مياه",
+  "businessAdFactoryPhoto": "صورة المصنع",
+  "businessAdFactoryPhotoHint": "بتظهر ع كارد المصنع",
+  "businessAdUploadFactory": "ارفع صور المصنع والمنتجات",
+  "businessAdSupplyKuwait": "التوريد للكويت",
+  "businessAdFactoryDescriptionHint": "مثال: مصنع مياه معبأة بأبها، بننتج مياه شرب ومياه قلوية وجالونات بكل الأحجام.",
+  "dealsBusinessTab": "{kind, select, agency{إعلانات الوكالة} distributor{إعلانات الموزّع} products{إعلانات الموزّع} factory{إعلانات المصنع} other{إعلاناتي التجارية}}",
+  "@dealsBusinessTab": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdsFilter": "{status, select, active{نشطة} other{موقوفة}} ({count})",
+  "@businessAdsFilter": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessAdDistributionShort": "{key, select, exclusive{موزّع حصري} non_exclusive{موزّع غير حصري} wholesale{موزّع جملة} retail{موزّع تجزئة} other{موزّع}}",
+  "@businessAdDistributionShort": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdStatViews": "مشاهدة",
+  "businessAdStatChats": "محادثة",
+  "businessAdStatSaves": "حفظ",
+  "businessAdDetails": "تفاصيل الإعلان",
+  "businessAdLiveTitle": "الإعلان نشط",
+  "businessAdPausedTitle": "الإعلان موقف مؤقت",
+  "businessAdVisibleBody": "{kind, select, agency{ظاهر للتجار بقسم الوكالات} distributor{ظاهر للمصانع والوكالات بقسم الموزعين} products{ظاهر للمصانع والوكالات بقسم الموزعين} factory{ظاهر للتجار بالكويت بقسم الصناعات السعودية} other{ظاهر للتجار}} · {posted}",
+  "@businessAdVisibleBody": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "posted": {
+        "type": "String"
+      }
+    }
+  },
+  "businessAdPostedDays": "{count, plural, =0{منشور اليوم} =1{منشور من يوم} =2{منشور من يومين} few{منشور من {count} أيام} other{منشور من {count} يوم}}",
+  "@businessAdPostedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessAdEdit": "تعديل الإعلان",
+  "businessAdPause": "توقيف",
+  "businessAdActivate": "تفعيل"
 }

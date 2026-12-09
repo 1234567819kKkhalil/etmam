@@ -37,8 +37,7 @@ abstract final class SellerModels {
         average: (rating['average'] as num?)?.toDouble() ?? 0,
         count: rating['count'] as int? ?? 0,
         breakdown: {
-          for (final entry in _map(rating['breakdown']).entries)
-            ?int.tryParse(entry.key): entry.value as int? ?? 0,
+          for (final entry in _map(rating['breakdown']).entries) ?int.tryParse(entry.key): entry.value as int? ?? 0,
         },
       ),
       listingCounts: SellerListingCounts(

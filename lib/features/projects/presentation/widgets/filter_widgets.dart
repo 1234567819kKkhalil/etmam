@@ -30,10 +30,7 @@ class FilterGroup extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(title, style: FilterText.title),
-          if (hint != null) ...[
-            const SizedBox(height: 4),
-            Text(hint!, style: FilterText.hint),
-          ],
+          if (hint != null) ...[const SizedBox(height: 4), Text(hint!, style: FilterText.hint)],
           const SizedBox(height: 10),
           child,
         ],
@@ -303,7 +300,11 @@ class CityField extends StatelessWidget {
               ),
               Text(
                 '⌄',
-                style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted, height: 1),
+                style: AppTextStyles.bodyMd.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textMuted,
+                  height: 1,
+                ),
               ),
             ],
           ),

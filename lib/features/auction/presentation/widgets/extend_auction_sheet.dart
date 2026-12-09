@@ -179,8 +179,10 @@ class _Label extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(text, style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink));
+  Widget build(BuildContext context) => Text(
+    text,
+    style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+  );
 }
 
 /// تقويم شهري: الأيام قبل الموعد الحالي معطّلة، واليوم المختار دائرة متدرّجة.
@@ -314,9 +316,7 @@ class _MonthArrow extends StatelessWidget {
         customBorder: const CircleBorder(),
         child: SizedBox.square(
           dimension: 32,
-          child: Center(
-            child: AppIcon(icon, size: 16, color: enabled ? AppColors.primary : AppColors.textPlaceholder),
-          ),
+          child: Center(child: AppIcon(icon, size: 16, color: enabled ? AppColors.primary : AppColors.textPlaceholder)),
         ),
       ),
     );

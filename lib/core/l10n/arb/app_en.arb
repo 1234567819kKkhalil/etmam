@@ -1313,5 +1313,537 @@
   "askSupport": "Questions? Contact support",
   "greetingWelcome": "Welcome 👋",
   "verifyStepOf": "Step {step} of {total}",
-  "reportCodeLabel": "Report {code}"
+  "reportCodeLabel": "Report {code}",
+  "addAdTitle": "Add your listing",
+  "addAdTypeQuestion": "What kind of listing do you want to post?",
+  "addAdStep": "Step {step} of {total}",
+  "@addAdStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdBack": "Back",
+  "addAdTypeSale": "Sale & takeover",
+  "addAdTypeSaleTag": "Public project",
+  "addAdTypeSaleBody": "Sell or hand over your whole project at a fixed or negotiable price",
+  "addAdTypePrivate": "Private project",
+  "addAdTypePrivateTag": "Confidential",
+  "addAdTypePrivateBody": "Show your project to serious investors only, without revealing every detail",
+  "addAdTypeAuction": "Auction",
+  "addAdTypeAuctionTag": "Bidding",
+  "addAdTypeAuctionBody": "Let buyers compete on your project until it reaches the highest price",
+  "addAdTypeRent": "Rent",
+  "addAdTypeRentTag": "Daily · Monthly · Yearly",
+  "addAdTypeRentBody": "Rent out a shop, apartment, chalet or land with your own periods and prices",
+  "addAdChipRestaurants": "Restaurants",
+  "addAdChipShops": "Shops",
+  "addAdChipCompanies": "Companies",
+  "addAdChipChat": "Chat contact",
+  "addAdChipWhatsapp": "WhatsApp",
+  "addAdChipOpeningPrice": "Opening price",
+  "addAdChipDuration": "Auction length",
+  "addAdChipApartments": "Apartments",
+  "addAdChipChalets": "Chalets",
+  "addAdReviewNote": "Every listing is reviewed by our team and goes live within 24 hours",
+  "addAdContinue": "Continue",
+  "addAdContinueWith": "Continue · {name}",
+  "@addAdContinueWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdChooseCategory": "Choose a category",
+  "addAdCategorySubtitleSale": "Sale & takeover · each category has its own details",
+  "addAdCategorySubtitleAuction": "Auction · each category has its own details",
+  "addAdCategorySubtitlePrivate": "Private project · short, confidential details",
+  "addAdSearchCategory": "Search categories…",
+  "addAdNoCategory": "No category matches",
+  "addAdCategoryName": "{key, select, restaurant{Restaurant} cafe{Café} women_salon{Women's salon} men_salon{Men's salon} company{Company} factory{Factory} shop{Shop} jewelry{Jewelry} chalet{Chalet} project{Project} bakery{Bakery} kitchen{Kitchen} central_kitchen{Central kitchen} platform{Online platform} gym{Gym} flowers{Flowers} perfumes{Perfumes & incense} office{Office} clinic{Medical clinic} license{Commercial license} juice{Juices} vacant_shop{Vacant shop} clothes{Clothes} grocery{Grocery} sweets{Sweets} car_wash{Car wash} contracting{Contracting} carpentry{Carpentry} health_institute{Health institute} produce{Fruits & vegetables} refreshments{Refreshments} cars{Cars} other{Other}}",
+  "@addAdCategoryName": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentType": "{key, select, apartment{Apartment} villa{Villa} land{Land} chalet{Chalet} room{Room} other{Shop}}",
+  "@addAdRentType": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentTypeTitle": "Property type",
+  "addAdRentNote": "You set the rental periods (daily · monthly · yearly) and the price of each",
+  "addAdSaleHeader": "Listing details · {name}",
+  "@addAdSaleHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionHeader": "Auction details · {name}",
+  "@addAdAuctionHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPrivateHeader": "Private project · {name}",
+  "@addAdPrivateHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdRentHeader": "Rental details · {name}",
+  "@addAdRentHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdProjectPhotos": "Project photos",
+  "addAdPropertyPhotos": "Property photos",
+  "addAdPhotosLimit": "{count, plural, =1{Up to 1 photo} other{Up to {count} photos}}",
+  "@addAdPhotosLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdAddPhotos": "Add photos",
+  "addAdPhotosFooter": "The first photo is the cover · long-press and drag to reorder",
+  "addAdCover": "Cover",
+  "addAdRemove": "Remove",
+  "addAdChange": "Change",
+  "addAdBasicInfo": "Basic information",
+  "addAdAdTitle": "Listing title",
+  "addAdShortDescription": "Short description",
+  "addAdExample": "e.g. {text}",
+  "@addAdExample": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdCountry": "Country",
+  "addAdCity": "City",
+  "addAdChoose": "Choose",
+  "addAdAddress": "District & street",
+  "addAdDistrict": "District",
+  "addAdRequired": "This field is required",
+  "addAdCounter": "{count} / {max}",
+  "@addAdCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdPrice": "Price",
+  "addAdAskingPrice": "Asking price",
+  "addAdNegotiable": "Price is negotiable",
+  "addAdShareTitle": "Share offered",
+  "addAdShareFull": "100% · Full sale",
+  "addAdSharePartial": "Partial share",
+  "addAdShareQuestion": "What percentage do you want to sell?",
+  "addAdShareNote": "The buyer gets {percent}% of the project and you stay a partner with {remaining}%",
+  "@addAdShareNote": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdCategoryData": "Category details",
+  "addAdTypeData": "Type details",
+  "addAdProjectStatus": "Project status",
+  "addAdProjectStage": "Project stage",
+  "addAdOwnership": "Ownership & lease",
+  "addAdOwnershipQuestion": "Is the place owned or leased?",
+  "addAdOwned": "Owned",
+  "addAdLeased": "Leased",
+  "addAdLeaseExpired": "Lease expired",
+  "addAdDeedAvailable": "Title deed available in the seller's name",
+  "addAdOwnedNote": "Owned · no yearly rent for the buyer, and ownership transfers with the deal",
+  "addAdAnnualRent": "Yearly rent",
+  "addAdLeaseRemaining": "Remaining lease term",
+  "addAdLeaseRemainingHint": "6 years",
+  "addAdLeaseEnd": "Yearly lease end date",
+  "addAdLastAnnualRent": "Yearly rent (last contract)",
+  "addAdContractEnd": "Contract end date",
+  "addAdExpiredNote": "Contract expired · the buyer renews with the owner at the same rent or as agreed",
+  "addAdPickDate": "Pick a date",
+  "addAdFullDescriptionTitle": "Full description",
+  "addAdFullDescriptionProject": "Write a full description of the project",
+  "addAdFullDescription": "Write a full description",
+  "addAdDescriptionHintSale": "Tell buyers about the location, customers, finishing, staff and anything they care about…",
+  "addAdDescriptionHintAuction": "Tell bidders about the location, customers, finishing, staff and anything they care about…",
+  "addAdDescriptionHintRent": "Tell renters about the property, the district, the finishing and nearby services…",
+  "addAdIncludes": "The sale includes",
+  "addAdIncludesHint": "Pick everything included in the deal",
+  "addAdAddItem": "Add item",
+  "addAdAmenities": "Amenities & features",
+  "addAdAmenitiesHint": "Pick everything available",
+  "addAdAddFeature": "Add feature",
+  "addAdOptionHint": "Type the item name",
+  "addAdAddAction": "Add",
+  "addAdSaleReason": "Reason for selling",
+  "addAdSaleReasonQuestion": "Why are you selling?",
+  "addAdLicenses": "Licenses",
+  "addAdLicensesHint": "Turn on valid ones and set their expiry",
+  "addAdLicense": "{key, select, commercial_register{Commercial register} municipality{Municipality license} civil_defense{Civil defense permit} other{Health certificate}}",
+  "@addAdLicense": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPickExpiry": "Pick expiry date ▾",
+  "addAdExpiresOn": "Valid until {date} ▾",
+  "@addAdExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdNotValid": "Not valid",
+  "addAdLicenseExpiry": "License expiry date",
+  "addAdQuickPick": "{key, select, sixMonths{In 6 months} year{In a year} twoYears{In 2 years} other{In 3 years}}",
+  "@addAdQuickPick": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdValidForMonths": "{count, plural, =0{The license expires this month} =1{Valid for 1 month from today} other{Valid for {count} months from today}}",
+  "@addAdValidForMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdValidForYears": "{count, plural, =1{Valid for 1 year from today} other{Valid for {count} years from today}}",
+  "@addAdValidForYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdConfirmDate": "Confirm date",
+  "addAdDocuments": "Documents",
+  "addAdDocumentsHintSale": "Optional · builds buyer trust",
+  "addAdDocumentsHintAuction": "Optional · builds bidder trust",
+  "addAdDocumentsTitle": "Upload the register, licenses, lease contract",
+  "addAdDocumentsSubtitle": "PDF or images · up to 10MB each",
+  "addAdFileTooLarge": "The file is larger than 10MB",
+  "addAdMapTitle": "Location on the map",
+  "addAdMapCaptionProject": "Move the map to pin the exact project location",
+  "addAdMapCaptionProperty": "Move the map to pin the exact property location",
+  "addAdAuctionSettings": "Auction settings",
+  "addAdAuctionSettingsHint": "Set once",
+  "addAdOpeningPrice": "Opening price",
+  "addAdOpeningPriceHelper": "The first bid starts at this price",
+  "addAdMinIncrement": "Minimum increment",
+  "addAdReservePrice": "Reserve price",
+  "addAdReservePriceHint": "Optional · hidden",
+  "addAdAuctionDuration": "Auction length",
+  "addAdDuration24h": "24 hours",
+  "addAdDurationDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@addAdDurationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdStartsAt": "Starts",
+  "addAdEndsAt": "Ends",
+  "addAdToday": "Today",
+  "addAdAntiSnipe": "Any bid in the last 5 minutes extends the auction by 5 minutes so everyone gets a chance",
+  "addAdAuctionEndTitle": "When does the auction end?",
+  "addAdAuctionStartTitle": "When does the auction start?",
+  "addAdHour": "Hour",
+  "addAdMinute": "Minute",
+  "addAdAuctionLength": "Auction length: {duration}",
+  "@addAdAuctionLength": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionWindow": "Starts {start} · ends {end}",
+  "@addAdAuctionWindow": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAuctionStartPast": "The start must be now or later",
+  "addAdAuctionEndBeforeStart": "The end must be after the start",
+  "addAdConfirmTime": "Confirm time",
+  "addAdPrivateBannerTitle": "Confidential listing",
+  "addAdPrivateBannerBody": "We only show the name, category, price and city; you share the rest in chat with interested buyers",
+  "addAdProjectData": "Project details",
+  "addAdProjectName": "Project name",
+  "addAdCategory": "Category",
+  "addAdLocation": "Location",
+  "addAdLocationCityOnly": "City only · no exact address",
+  "addAdContact": "Contact method",
+  "addAdContactHint": "Pick at least one",
+  "addAdContactChat": "In-app chat",
+  "addAdContactChatHint": "You get notified with every message",
+  "addAdContactWhatsapp": "WhatsApp",
+  "addAdWhatsappNumber": "WhatsApp number",
+  "addAdInvalidPhone": "The number is incomplete",
+  "addAdContactRequired": "Pick at least one contact method",
+  "addAdCoverTitle": "Cover photo",
+  "addAdCoverHint": "Optional · shown blurred",
+  "addAdCoverUpload": "Upload one photo of the project",
+  "addAdCoverUploadHint": "Only people you approve see it clearly",
+  "addAdAvailability": "When is it available?",
+  "addAdAvailableNow": "{key, select, other{Available now}}",
+  "@addAdAvailableNow": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdAvailableFrom": "From a set date",
+  "addAdAvailableDate": "Available from",
+  "addAdRentPeriods": "Rental periods & prices",
+  "addAdRentPeriodsHint": "Turn on the periods that suit you",
+  "addAdRentPeriod": "{key, select, daily{Daily rent} weekly{Weekly rent} monthly{Monthly rent} other{Yearly rent}}",
+  "@addAdRentPeriod": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodUnit": "{key, select, daily{night} weekly{week} monthly{month} other{year}}",
+  "@addAdPeriodUnit": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodPrice": "Price per {unit}",
+  "@addAdPeriodPrice": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdPeriodRequired": "Turn on at least one rental period",
+  "addAdRentTerms": "Rental terms",
+  "addAdContinueToReview": "Continue to review",
+  "addAdSaveDraft": "Save as draft",
+  "addAdMissingFields": "Some required fields are still empty",
+  "addAdSubmitFailed": "Something went wrong, try again",
+  "addAdSubmittedTitle": "Your listing is under review",
+  "addAdSubmittedBody": "Listing #{number} · every listing is reviewed and goes live within 24 hours",
+  "@addAdSubmittedBody": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "addAdGoToMyAds": "My listings",
+  "addAdDraftSaved": "Saved as a draft",
+  "addAdDraftSavedHint": "Find it in My listings and finish it any time",
+  "addAdLoadFailed": "Couldn't load the category details",
+  "tradeTitle": "Agencies & distribution",
+  "tradeSubtitle": "Exclusive agencies, distributors and wholesale products",
+  "tradeTabAgencies": "Agencies",
+  "tradeTabDistributors": "Distributors",
+  "tradeTabProducts": "Products",
+  "tradeSearchAgencies": "Search by agency or brand…",
+  "tradeSearchDistributors": "Search by distributor or area…",
+  "tradeSearchProducts": "Search wholesale products…",
+  "tradeAgenciesCount": "{count, plural, =1{agency available} other{agencies available}}",
+  "tradeDistributorsCount": "{count, plural, =1{distributor available} other{distributors available}}",
+  "tradeProductsCount": "{count, plural, =1{product available} other{products available}}",
+  "tradeEmptyTitle": "No results found",
+  "tradeEmptyBody": "Try another word or clear the filter",
+  "tradeDetails": "Details",
+  "tradeContactAgent": "Contact the agent",
+  "tradeContactDistributor": "Contact the distributor",
+  "tradeRequestQuote": "Request a quote",
+  "tradeChatContact": "Chat now",
+  "tradeVerified": "Verified",
+  "tradeNew": "New",
+  "tradeWholesale": "Wholesale",
+  "agencyExclusive": "Exclusive",
+  "agencyNonExclusive": "Non-exclusive",
+  "tradeCoverageArea": "Coverage area",
+  "tradeAgencyType": "Agency type",
+  "tradeCoverage": "Coverage",
+  "tradeFleet": "Fleet",
+  "tradeSalesPoints": "Points of sale",
+  "tradeFleetShort": "{count} vehicles",
+  "tradeMinOrderShort": "Min. order: {amount}",
+  "tradeMinOrder": "Min. order",
+  "tradeWholesalePrice": "Wholesale price",
+  "tradeShortDescription": "Short description",
+  "tradeFromAdvertiser": "From the advertiser",
+  "tradeAgencyInfo": "Agency details",
+  "tradeAgencyName": "Agency name",
+  "tradeCompanyOwner": "Company / owner",
+  "tradeAgencyCategory": "Agency category",
+  "tradeAgencyCategoryHint": "Choose the agency category you're looking for",
+  "tradeLocation": "Location",
+  "tradeRequiredCoverage": "Required coverage area",
+  "tradeRequiredCapital": "Required capital",
+  "tradeFrom": "From {amount}",
+  "tradeDistributorInfo": "Distributor details",
+  "tradeDistributorName": "Distributor name",
+  "tradeDistributionType": "Distribution type",
+  "tradeDistributionCategory": "Distribution category",
+  "tradeDistributionCategoryHint": "Choose the distribution category you're looking for",
+  "tradeCoverageAreas": "Coverage areas",
+  "tradeFleetLong": "Distribution fleet",
+  "tradeFleetValue": "{count} delivery vehicles",
+  "tradeSalesPointsValue": "{count}+ points of sale",
+  "tradeFoundedYear": "Founded",
+  "tradeDistributorSince": "{kind, select, approved{Approved distributor · since {year}} other{Distributor · since {year}}}",
+  "tradeProductInfo": "Product details",
+  "tradeProductName": "Product name",
+  "tradeSupplier": "Supplier / factory",
+  "tradeProductsCategory": "Products category",
+  "tradeProductsCategoryHint": "Choose the products category you're looking for",
+  "tradePackContent": "Carton contents",
+  "tradeMinOrderQuantity": "Minimum order quantity",
+  "tradeDelivery": "Delivery",
+  "tradePreparation": "Preparation time",
+  "tradeFilterAgencies": "Filter agencies",
+  "tradeFilterAgenciesHint": "Choose the country, city and agency category",
+  "tradeFilterDistributors": "Filter distributors",
+  "tradeFilterDistributorsHint": "Choose the country, city and distribution category",
+  "tradeFilterProducts": "Filter products",
+  "tradeFilterProductsHint": "Choose the country, city and products category",
+  "tradeShowAgencies": "Show agencies",
+  "tradeShowDistributors": "Show distributors",
+  "tradeShowProducts": "Show products",
+  "tradeAllCountries": "All countries",
+  "tradeAll": "All",
+  "tradeConfirmCategory": "Confirm category",
+  "tradeWhatsAppMessage": "Hi, I saw your listing \"{title}\" on Etmam and I'd like to ask about it",
+  "tradeCategory": "{key, select, restaurants_cafes{Restaurants & cafés} food_beverages{Food & beverages} cosmetics_care{Cosmetics & personal care} cleaning_paper{Cleaning & paper products} baby_products{Baby products} medical_pharma{Medical & pharmacy supplies} building_decor{Building & décor materials} clothing_fashion{Clothing & fashion} electronics{Electronics & devices} plastic_packaging{Plastics & packaging} furniture{Furniture & furnishings} cars_parts{Cars & spare parts} sweets_biscuits{Sweets & biscuits} chips_snacks{Chips & snacks} dairy_chilled{Dairy & chilled} beverages_water{Beverages & water} staple_foods{Staple foods (groceries)} frozen_meat{Frozen food & meat} bakery_ready{Ready bakery & pastries} perfumes_cosmetics{Perfumes & cosmetics} diapers_care{Diapers & care products} shop_packaging{Shop packaging supplies} coffee_tea_dates{Coffee, tea & dates} medical_supplies{Medical supplies} grocery_supplies{Grocery & supermarket supplies} car_parts_oils{Car parts & oils} phone_accessories{Phone accessories} light_building_tools{Building materials & light tools} other{Other}}",
+  "distributionType": "{key, select, exclusive{Exclusive distributor} non_exclusive{Non-exclusive distributor} wholesale{Wholesale distributor} retail{Retail / direct coverage} other{Distributor}}",
+  "industryTitle": "Saudi industries & products",
+  "industrySubtitle": "Saudi factories supplying Kuwait",
+  "industrySearchHint": "Search Saudi factories or products…",
+  "industryChannelTitle": "From Saudi factories to Kuwaiti traders",
+  "industryChannelBody": "Contact the factory directly",
+  "industryFactoriesCount": "{count, plural, =1{Saudi factory} other{Saudi factories}}",
+  "industryEmptyTitle": "No factories found",
+  "industryMadeInSaudi": "Made in Saudi",
+  "industrySuppliesKuwait": "Supplies Kuwait",
+  "industryFactoryLocation": "Factory · {city}",
+  "industryVerifiedFactory": "Verified factory · {location}",
+  "industryAbout": "About the factory",
+  "industryInfo": "Factory details",
+  "industryFactoryName": "Factory name",
+  "industryTypeHint": "Choose the industry you're looking for",
+  "industryAll": "All industries",
+  "industryConfirm": "Confirm industry",
+  "industryPlace": "Location",
+  "industrySells": "Products",
+  "industryLeadTime": "Delivery time to Kuwait",
+  "industryFilterTitle": "Filter factories",
+  "industryFilterHint": "Choose the factory city and industry",
+  "industryOrigin": "Country of origin",
+  "industryOriginValue": "Saudi Arabia · Saudi made",
+  "industryFactoryCity": "Factory city",
+  "industryShowFactories": "Show factories",
+  "industryName": "{key, select, water_beverages{Water & beverages} food{Food industries} dates{Dates & date products} dairy{Dairy products} plastic_packaging{Plastics & packaging} paper_cleaning{Paper & cleaning products} chemicals{Chemical industries} building_materials{Building materials} perfumes_cosmetics{Perfumes & cosmetics} pharma{Pharmaceuticals & medical supplies} metals{Metals & steel} furniture_wood{Furniture & wood} electronics{Appliances & electronics} textiles{Clothing & textiles} agriculture{Agriculture & feed} car_parts{Car parts} other{Other}}",
+  "homeBusinessBadge": "{kind, select, agency{Agency account} distributor{Distributor account} products{Products account} factory{Factory account} other{Business account}} · {name}",
+  "addAdBusinessTitle": "{kind, select, agency{Agency} distributor{Distributor} products{Add product} factory{Add your factory} other{Business ad}}",
+  "addAdBusinessTag": "{kind, select, agency{Agency offer} distributor{Distributor offer} products{Product offer} factory{Factory offer} other{Business offer}}",
+  "addAdBusinessBody": "{kind, select, agency{Show your agency and let interested traders reach you} distributor{Show your distribution services and let agencies and factories reach you} products{Show your wholesale products and let traders and distributors reach you} factory{Show your factory and products to traders in Kuwait} other{}}",
+  "businessAdTitle": "{kind, select, agency{Add agency} distributor{Add distributor} products{Add product} factory{Add factory} other{Add ad}}",
+  "businessAdSubtitle": "{kind, select, agency{Show your agency to interested traders} distributor{Offer distribution services to factories and agencies} products{Show your wholesale products to traders and distributors} factory{Show your factory to traders in Kuwait} other{}}",
+  "businessAdAgencyPhoto": "Agency photo",
+  "businessAdAgencyPhotoHint": "Shown on the agency card",
+  "businessAdUploadAgency": "Upload agency photos",
+  "businessAdUploadHint": "Up to 6 photos · JPG or PNG",
+  "businessAdAgencyInfo": "Agency information",
+  "businessAdAgencyNameHint": "e.g. Baby diapers & wipes agency",
+  "businessAdCompanyName": "Company or establishment name",
+  "businessAdFromAccount": "From your account details",
+  "businessAdAgencyDescriptionHint": "e.g. Baby diapers and wipes in all sizes, looking for an agent with a warehouse and sales points.",
+  "businessAdCoverageHint": "e.g. Riyadh region",
+  "businessAdDistributorInfo": "Distributor information",
+  "businessAdDistributorNameHint": "e.g. Al Sahel Distribution Co.",
+  "businessAdDescription": "Description",
+  "businessAdDistributorDescriptionHint": "e.g. We distribute food and cleaning products to groceries and supermarkets in Riyadh and Qassim.",
+  "businessAdPhoto": "Photo",
+  "businessAdFleetPhotoHint": "Fleet or warehouse photo",
+  "businessAdUploadDistributor": "Upload distributor photos",
+  "businessAdDistributionData": "Distribution details",
+  "businessAdSector": "Sector",
+  "businessAdLocationCoverage": "Location & coverage",
+  "businessAdRegionsHelper": "You can pick more than one region",
+  "businessAdFleetCount": "Distribution fleet size",
+  "businessAdSalesPointsCount": "Number of sales points",
+  "businessAdCarUnit": "vehicles",
+  "businessAdPointUnit": "points",
+  "businessAdTypeRequired": "Choose the distribution type",
+  "businessAdFactoryNameHint": "e.g. Nabaa Al Janoub water factory",
+  "businessAdSellsHint": "e.g. Bottled water, alkaline water, water gallons",
+  "businessAdFactoryPhoto": "Factory photo",
+  "businessAdFactoryPhotoHint": "Shown on the factory card",
+  "businessAdUploadFactory": "Upload factory & product photos",
+  "businessAdSupplyKuwait": "Supplying Kuwait",
+  "businessAdFactoryDescriptionHint": "e.g. A bottled water factory in Abha producing drinking water, alkaline water and gallons in all sizes.",
+  "dealsBusinessTab": "{kind, select, agency{Agency ads} distributor{Distributor ads} products{Distributor ads} factory{Factory ads} other{Business ads}}",
+  "businessAdsFilter": "{status, select, active{Active} other{Paused}} ({count})",
+  "businessAdDistributionShort": "{key, select, exclusive{Exclusive distributor} non_exclusive{Non-exclusive distributor} wholesale{Wholesale distributor} retail{Retail distributor} other{Distributor}}",
+  "businessAdStatViews": "Views",
+  "businessAdStatChats": "Chats",
+  "businessAdStatSaves": "Saves",
+  "businessAdDetails": "Ad details",
+  "businessAdLiveTitle": "Ad is live",
+  "businessAdPausedTitle": "Ad is paused",
+  "businessAdVisibleBody": "{kind, select, agency{Visible to traders in Agencies} distributor{Visible to factories and agencies in Distributors} products{Visible to factories and agencies in Distributors} factory{Visible to Kuwait traders in Saudi Industries} other{Visible to traders}} · {posted}",
+  "businessAdPostedDays": "{count, plural, =0{Posted today} =1{Posted 1 day ago} other{Posted {count} days ago}}",
+  "businessAdEdit": "Edit ad",
+  "businessAdPause": "Pause",
+  "businessAdActivate": "Activate"
 }

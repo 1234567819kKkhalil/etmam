@@ -165,7 +165,10 @@ class _InfoCard extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(label, style: AppTextStyles.bodySm.copyWith(color: AppColors.textTertiary, height: 1.2)),
+                    child: Text(
+                      label,
+                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textTertiary, height: 1.2),
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Flexible(

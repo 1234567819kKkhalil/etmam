@@ -8,8 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// F01/F02 · التمويل والحلول المالية: تبويبين، بحث، فلترة بالدولة والمدينة، وصفحات.
 class FinancingCubit extends Cubit<FinancingState> {
-  FinancingCubit(this._repository, {required Country initialCountry})
-    : super(FinancingState(country: initialCountry));
+  FinancingCubit(this._repository, {required Country initialCountry}) : super(FinancingState(country: initialCountry));
 
   final FinancingRepository _repository;
 

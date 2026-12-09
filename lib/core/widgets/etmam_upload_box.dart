@@ -42,10 +42,7 @@ class EtmamUploadBox extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 75),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: BoxDecoration(color: accent.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(16)),
             child: Row(
               children: [
                 Container(
@@ -67,7 +64,10 @@ class EtmamUploadBox extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title, style: AppTextStyles.bodySm.copyWith(color: accent, fontWeight: FontWeight.w700)),
+                      Text(
+                        title,
+                        style: AppTextStyles.bodySm.copyWith(color: accent, fontWeight: FontWeight.w700),
+                      ),
                       const SizedBox(height: 3),
                       Text(subtitle, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textTertiary)),
                     ],

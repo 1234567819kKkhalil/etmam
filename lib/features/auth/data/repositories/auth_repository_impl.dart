@@ -19,6 +19,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return safeCall<User>(() async {
       final result = await _remote.login(phone: phone, password: password);
       await _session.onLoggedIn(result.token);
+      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
       return result.user;
     });
   }
@@ -28,6 +29,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return safeCall<User>(() async {
       final result = await _remote.register(params);
       await _session.onLoggedIn(result.token);
+      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
       return result.user;
     });
   }
@@ -42,6 +44,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return safeCall<User>(() async {
       final result = await _remote.verifyOtp(challengeId: challengeId, code: code);
       await _session.onLoggedIn(result.token);
+      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
       return result.user;
     });
   }

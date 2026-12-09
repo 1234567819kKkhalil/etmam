@@ -3,10 +3,7 @@
 abstract final class Env {
   static const String flavor = String.fromEnvironment('FLAVOR', defaultValue: 'dev');
 
-  static const String apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'https://api.etmam.app/v1',
-  );
+  static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://api.etmam.app/v1');
 
   /// رابط الموقع للمشاركة (روابط الإعلانات).
   static const String webBaseUrl = String.fromEnvironment('WEB_BASE_URL', defaultValue: 'https://etmam.app');

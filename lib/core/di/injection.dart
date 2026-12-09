@@ -6,12 +6,34 @@ import 'package:etmam/core/services/external_launcher.dart';
 import 'package:etmam/core/services/media_picker.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/storage/token_storage.dart';
+import 'package:etmam/features/ads/data/datasources/add_ad_fake_data_source.dart';
+import 'package:etmam/features/ads/data/datasources/add_ad_remote_data_source.dart';
+import 'package:etmam/features/ads/data/datasources/business_ads_fake_data_source.dart';
+import 'package:etmam/features/ads/data/datasources/business_ads_remote_data_source.dart';
 import 'package:etmam/features/ads/data/datasources/my_ads_fake_data_source.dart';
 import 'package:etmam/features/ads/data/datasources/my_ads_remote_data_source.dart';
+import 'package:etmam/features/ads/data/repositories/add_ad_repository_impl.dart';
+import 'package:etmam/features/ads/data/repositories/business_ads_repository_impl.dart';
 import 'package:etmam/features/ads/data/repositories/my_ads_repository_impl.dart';
+import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
+import 'package:etmam/features/ads/domain/entities/business_ad.dart';
 import 'package:etmam/features/ads/domain/entities/my_ad.dart';
+import 'package:etmam/features/ads/domain/repositories/add_ad_repository.dart';
+import 'package:etmam/features/ads/domain/repositories/business_ads_repository.dart';
 import 'package:etmam/features/ads/domain/repositories/my_ads_repository.dart';
+import 'package:etmam/features/ads/presentation/cubit/add_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/business_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/business_ads_cubits.dart';
 import 'package:etmam/features/ads/presentation/cubit/my_ads_cubit.dart';
+import 'package:etmam/features/agencies/data/datasources/agencies_fake_data_source.dart';
+import 'package:etmam/features/agencies/data/datasources/agencies_remote_data_source.dart';
+import 'package:etmam/features/agencies/data/repositories/agencies_repository_impl.dart';
+import 'package:etmam/features/agencies/domain/entities/agency.dart';
+import 'package:etmam/features/agencies/domain/entities/distributor.dart';
+import 'package:etmam/features/agencies/domain/entities/wholesale_product.dart';
+import 'package:etmam/features/agencies/domain/repositories/agencies_repository.dart';
+import 'package:etmam/features/agencies/presentation/cubit/agencies_cubit.dart';
+import 'package:etmam/features/agencies/presentation/cubit/trade_details_cubit.dart';
 import 'package:etmam/features/auction/data/datasources/auctions_fake_data_source.dart';
 import 'package:etmam/features/auction/data/datasources/auctions_remote_data_source.dart';
 import 'package:etmam/features/auction/data/datasources/deals_fake_data_source.dart';
@@ -30,6 +52,7 @@ import 'package:etmam/features/auth/data/repositories/auth_repository_impl.dart'
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/auth/domain/repositories/auth_repository.dart';
+import 'package:etmam/features/auth/presentation/account_type_ui.dart';
 import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
 import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
@@ -57,6 +80,12 @@ import 'package:etmam/features/home/data/repositories/home_repository_impl.dart'
 import 'package:etmam/features/home/domain/repositories/home_repository.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_cubit.dart';
 import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
+import 'package:etmam/features/industries/data/datasources/industries_fake_data_source.dart';
+import 'package:etmam/features/industries/data/datasources/industries_remote_data_source.dart';
+import 'package:etmam/features/industries/data/repositories/industries_repository_impl.dart';
+import 'package:etmam/features/industries/domain/entities/saudi_factory.dart';
+import 'package:etmam/features/industries/domain/repositories/industries_repository.dart';
+import 'package:etmam/features/industries/presentation/cubit/factories_cubit.dart';
 import 'package:etmam/features/notifications/data/datasources/notifications_fake_data_source.dart';
 import 'package:etmam/features/notifications/data/datasources/notifications_remote_data_source.dart';
 import 'package:etmam/features/notifications/data/repositories/notifications_repository_impl.dart';
@@ -115,10 +144,14 @@ Future<void> configureDependencies() async {
   _registerAuth();
   _registerHome();
   _registerFinancing();
+  _registerAgencies();
+  _registerIndustries();
   _registerProjects();
   _registerAuctions();
   _registerDeals();
   _registerMyAds();
+  _registerAddAd();
+  _registerBusinessAds();
   _registerRentals();
   _registerSellers();
   _registerChat();
@@ -127,9 +160,7 @@ Future<void> configureDependencies() async {
 }
 
 Future<void> _registerCore() async {
-  final prefs = await SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(),
-  );
+  final prefs = await SharedPreferencesWithCache.create(cacheOptions: const SharedPreferencesWithCacheOptions());
 
   getIt
     ..registerSingleton<SharedPreferencesWithCache>(prefs)
@@ -163,9 +194,7 @@ void _registerAuth() {
         initialCountry: getIt<SessionManager>().country,
       ),
     )
-    ..registerFactoryParam<OtpCubit, OtpChallenge, void>(
-      (challenge, _) => OtpCubit(getIt(), challenge: challenge),
-    )
+    ..registerFactoryParam<OtpCubit, OtpChallenge, void>((challenge, _) => OtpCubit(getIt(), challenge: challenge))
     ..registerFactory<ForgotPasswordCubit>(
       () => ForgotPasswordCubit(getIt(), initialCountry: getIt<SessionManager>().country),
     );
@@ -191,11 +220,43 @@ void _registerFinancing() {
       () => Env.useFakeData ? FinancingFakeDataSource() : FinancingRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<FinancingRepository>(() => FinancingRepositoryImpl(getIt()))
-    ..registerFactory<FinancingCubit>(
-      () => FinancingCubit(getIt(), initialCountry: getIt<SessionManager>().country),
-    )
+    ..registerFactory<FinancingCubit>(() => FinancingCubit(getIt(), initialCountry: getIt<SessionManager>().country))
     ..registerFactoryParam<FinancierProfileCubit, String, Financier?>(
       (id, initial) => FinancierProfileCubit(getIt(), id: id, initial: initial),
+    );
+}
+
+void _registerAgencies() {
+  getIt
+    ..registerLazySingleton<AgenciesRemoteDataSource>(
+      () => Env.useFakeData ? AgenciesFakeDataSource() : AgenciesRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<AgenciesRepository>(() => AgenciesRepositoryImpl(getIt()))
+    ..registerFactory<AgenciesCubit>(() => AgenciesCubit(getIt()))
+    // التفاصيل بتفتح فوراً بالكرت (initial) وبتتحدّث من السيرفر
+    ..registerFactoryParam<TradeDetailsCubit<Agency>, String, Agency?>(
+      (id, initial) => TradeDetailsCubit<Agency>(() => getIt<AgenciesRepository>().getAgency(id), initial: initial),
+    )
+    ..registerFactoryParam<TradeDetailsCubit<Distributor>, String, Distributor?>(
+      (id, initial) =>
+          TradeDetailsCubit<Distributor>(() => getIt<AgenciesRepository>().getDistributor(id), initial: initial),
+    )
+    ..registerFactoryParam<TradeDetailsCubit<WholesaleProduct>, String, WholesaleProduct?>(
+      (id, initial) =>
+          TradeDetailsCubit<WholesaleProduct>(() => getIt<AgenciesRepository>().getProduct(id), initial: initial),
+    );
+}
+
+void _registerIndustries() {
+  getIt
+    ..registerLazySingleton<IndustriesRemoteDataSource>(
+      () => Env.useFakeData ? IndustriesFakeDataSource() : IndustriesRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<IndustriesRepository>(() => IndustriesRepositoryImpl(getIt()))
+    ..registerFactory<FactoriesCubit>(() => FactoriesCubit(getIt()))
+    ..registerFactoryParam<TradeDetailsCubit<SaudiFactory>, String, SaudiFactory?>(
+      (id, initial) =>
+          TradeDetailsCubit<SaudiFactory>(() => getIt<IndustriesRepository>().getFactory(id), initial: initial),
     );
 }
 
@@ -215,9 +276,8 @@ void _registerProjects() {
         switch (args.market) {
           ProjectsMarket.sale => getIt<ProjectsRepository>().countProjects,
           ProjectsMarket.auction => getIt<AuctionsRepository>().countAuctions,
-          ProjectsMarket.privateDeal || ProjectsMarket.sold => getIt<ProjectsRepository>(
-            instanceName: args.market.name,
-          ).countProjects,
+          ProjectsMarket.privateDeal ||
+          ProjectsMarket.sold => getIt<ProjectsRepository>(instanceName: args.market.name).countProjects,
         },
         initial: args.filter,
         defaultCountry: getIt<SessionManager>().country,
@@ -288,18 +348,45 @@ void _registerDeals() {
           : DealsRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<DealsRepository>(() => DealsRepositoryImpl(getIt()))
-    ..registerFactory<DealsCubit>(() => DealsCubit(getIt()))
+    ..registerFactory<DealsCubit>(
+      () => DealsCubit(
+        getIt(),
+        initialTab: getIt<SessionManager>().businessAccount == null ? DealsTab.myBids : DealsTab.business,
+      ),
+    )
     ..registerFactory<MyBidsCubit>(() => MyBidsCubit(getIt()))
     ..registerFactory<MyAuctionsCubit>(() => MyAuctionsCubit(getIt()))
-    ..registerFactoryParam<MyBidDetailsCubit, String, void>(
-      (id, _) => MyBidDetailsCubit(getIt(), auctionId: id),
-    )
-    ..registerFactoryParam<AuctionBidsCubit, String, void>(
-      (id, _) => AuctionBidsCubit(getIt(), auctionId: id),
-    );
+    ..registerFactoryParam<MyBidDetailsCubit, String, void>((id, _) => MyBidDetailsCubit(getIt(), auctionId: id))
+    ..registerFactoryParam<AuctionBidsCubit, String, void>((id, _) => AuctionBidsCubit(getIt(), auctionId: id));
 }
 
 /// صفقاتي: إعلاناتي وإدارة الإعلان (DL03 / DL04).
+void _registerAddAd() {
+  getIt
+    ..registerLazySingleton<AddAdRemoteDataSource>(
+      () => Env.useFakeData ? AddAdFakeDataSource() : AddAdRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<AddAdRepository>(() => AddAdRepositoryImpl(getIt()))
+    ..registerFactoryParam<AddAdFormCubit, AdTarget, void>((target, _) => AddAdFormCubit(getIt(), target));
+}
+
+/// إعلانات الحسابات التجارية (DL00 / DL00-1 / AD-AG / AD-DS / AD-PR / AD-FC).
+void _registerBusinessAds() {
+  getIt
+    ..registerLazySingleton<BusinessAdsRemoteDataSource>(
+      () => Env.useFakeData
+          ? BusinessAdsFakeDataSource(kind: () => getIt<SessionManager>().businessAccount ?? BusinessKind.agency)
+          : BusinessAdsRemoteDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<BusinessAdsRepository>(() => BusinessAdsRepositoryImpl(getIt()))
+    ..registerFactory<MyBusinessAdsCubit>(() => MyBusinessAdsCubit(getIt()))
+    ..registerFactoryParam<BusinessAdCubit, BusinessAd, void>((ad, _) => BusinessAdCubit(getIt(), ad: ad))
+    ..registerFactoryParam<BusinessAdFormCubit, BusinessKind, void>((kind, _) {
+      final session = getIt<SessionManager>();
+      return BusinessAdFormCubit(getIt(), kind: kind, company: session.businessName ?? '', country: session.country);
+    });
+}
+
 void _registerMyAds() {
   getIt
     ..registerLazySingleton<MyAdsRemoteDataSource>(

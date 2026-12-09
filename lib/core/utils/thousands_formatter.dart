@@ -20,6 +20,9 @@ class ThousandsFormatter extends TextInputFormatter {
     if (digits.length > maxDigits) digits = digits.substring(0, maxDigits);
     if (digits.isEmpty) return TextEditingValue.empty;
     final text = _format.format(int.parse(digits));
-    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 }

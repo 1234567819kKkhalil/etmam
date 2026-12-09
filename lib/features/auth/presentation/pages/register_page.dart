@@ -40,11 +40,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _bioController = TextEditingController();
-  late final Listenable _requiredFields = Listenable.merge([
-    _nameController,
-    _phoneController,
-    _passwordController,
-  ]);
+  late final Listenable _requiredFields = Listenable.merge([_nameController, _phoneController, _passwordController]);
 
   @override
   void dispose() {
@@ -109,12 +105,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   EtmamHeroHeader(title: l10n.registerTitle, subtitle: l10n.registerSubtitle),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSizes.screenPadding,
-                      14,
-                      AppSizes.screenPadding,
-                      AppSizes.lg,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(AppSizes.screenPadding, 14, AppSizes.screenPadding, AppSizes.lg),
                     child: AutofillGroup(
                       child: Form(
                         key: _formKey,

@@ -14,7 +14,10 @@ class AccountAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = ClipOval(
-      child: SizedBox.square(dimension: size, child: EtmamImage(url, placeholderIcon: AppIcons.user)),
+      child: SizedBox.square(
+        dimension: size,
+        child: EtmamImage(url, placeholderIcon: AppIcons.user),
+      ),
     );
     if (!ring) return image;
     return Container(

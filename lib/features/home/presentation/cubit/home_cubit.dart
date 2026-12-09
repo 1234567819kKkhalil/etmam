@@ -91,9 +91,8 @@ class HomeCubit extends Cubit<HomeState> {
     if (isClosed || request != _listingsRequest) return;
     result.fold(
       (failure) => emit(state.copyWith(listingsStatus: LoadStatus.failure, errorMessage: failure.message)),
-      (page) => emit(
-        state.copyWith(listingsStatus: LoadStatus.ready, listings: page.items, hasMoreListings: page.hasMore),
-      ),
+      (page) =>
+          emit(state.copyWith(listingsStatus: LoadStatus.ready, listings: page.items, hasMoreListings: page.hasMore)),
     );
   }
 }

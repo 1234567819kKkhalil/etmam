@@ -114,10 +114,8 @@ class ChatsHeader extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         itemCount: online.length,
                         separatorBuilder: (_, _) => const SizedBox(width: 14),
-                        itemBuilder: (context, index) => _OnlineUser(
-                          user: online[index],
-                          onTap: () => onOpenUser(online[index]),
-                        ),
+                        itemBuilder: (context, index) =>
+                            _OnlineUser(user: online[index], onTap: () => onOpenUser(online[index])),
                       ),
                     ),
                   ],
@@ -138,7 +136,10 @@ class ChatsHeader extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.white.withValues(alpha: alpha),
+          ),
         ),
       ),
     );

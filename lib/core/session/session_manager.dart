@@ -17,6 +17,8 @@ class SessionManager extends ChangeNotifier {
   static const _countryKey = 'selected_country';
   static const _languageKey = 'app_language';
   static const _appearanceKey = 'app_appearance';
+  static const _businessKindKey = 'business_kind';
+  static const _businessNameKey = 'business_name';
 
   bool _isLoggedIn = false;
 
@@ -36,6 +38,13 @@ class SessionManager extends ChangeNotifier {
     orElse: () => AppearanceMode.light,
   );
 
+  /// نوع الحساب التجاري (`BusinessKind.apiValue`): وكالة، موزّع، منتجات، أو مصنع.
+  /// null = مشتري وبائع (أو زائر). منه بتطلع شارة الرئيسية وتاب «إعلانات الوكالة» وكرت «أضف إعلانك».
+  String? get businessKind => _isLoggedIn ? _prefs.getString(_businessKindKey) : null;
+
+  /// اسم الشركة / المؤسسة اللي بيطلع بشارة الرئيسية («مؤسسة رواسي للتجارة»).
+  String? get businessName => _isLoggedIn ? _prefs.getString(_businessNameKey) : null;
+
   Future<void> init() async {
     _isLoggedIn = await _tokenStorage.hasToken;
   }
@@ -46,8 +55,22 @@ class SessionManager extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// بعد تسجيل الدخول أو التحقق: الحساب التجاري (أو null لمسحه).
+  Future<void> setBusinessAccount({String? kind, String? name}) async {
+    if (kind == null) {
+      await _prefs.remove(_businessKindKey);
+      await _prefs.remove(_businessNameKey);
+    } else {
+      await _prefs.setString(_businessKindKey, kind);
+      await _prefs.setString(_businessNameKey, name ?? '');
+    }
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     await _tokenStorage.clear();
+    await _prefs.remove(_businessKindKey);
+    await _prefs.remove(_businessNameKey);
     if (!_isLoggedIn) return;
     _isLoggedIn = false;
     notifyListeners();

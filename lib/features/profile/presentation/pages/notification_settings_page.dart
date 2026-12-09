@@ -79,7 +79,8 @@ class NotificationSettingsPage extends StatelessWidget {
                   title: l10n.muteProjectsTitle,
                   body: l10n.muteProjectsBody,
                   value: settings.isOn(NotificationSetting.muteProjects),
-                  onChanged: (enabled) => unawaited(_toggle(context, NotificationSetting.muteProjects, enabled: enabled)),
+                  onChanged: (enabled) =>
+                      unawaited(_toggle(context, NotificationSetting.muteProjects, enabled: enabled)),
                 ),
                 divider,
                 InkWell(
@@ -146,9 +147,7 @@ class NotificationSettingsPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
-            SettingsCard(
-              children: [row(NotificationSetting.doNotDisturb, l10n.dndTitle, body: l10n.dndBody)],
-            ),
+            SettingsCard(children: [row(NotificationSetting.doNotDisturb, l10n.dndTitle, body: l10n.dndBody)]),
           ],
         );
       },

@@ -72,7 +72,11 @@ class OwnerBanner extends StatelessWidget {
                     ),
                     child: Text(
                       chip,
-                      style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.3),
+                      style: AppTextStyles.tiny.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.white,
+                        height: 1.3,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -119,7 +123,10 @@ class OwnerToggleCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
+                Text(
+                  title,
+                  style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
+                ),
                 const SizedBox(height: 3),
                 Text(body, style: AppTextStyles.caption.copyWith(color: AppColors.textMuted, height: 1.4)),
               ],
@@ -175,7 +182,11 @@ class OwnerActionRow extends StatelessWidget {
                           action.label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: action.color, height: 1.2),
+                          style: AppTextStyles.bodyMd.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: action.color,
+                            height: 1.2,
+                          ),
                         ),
                       ),
                     ],
@@ -227,7 +238,10 @@ class OwnerReviewSteps extends StatelessWidget {
                       ? AppIcon(index == 1 ? AppIcons.clock : AppIcons.check, size: 14, color: AppColors.white)
                       : Text(
                           '${index + 1}',
-                          style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.textMuted),
+                          style: AppTextStyles.caption.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                 ),
                 const SizedBox(height: 6),
@@ -273,7 +287,10 @@ class OwnerBottomBar extends StatelessWidget {
             children: [
               const AppIcon(AppIcons.share, size: 18, color: AppColors.primary),
               const SizedBox(width: 8),
-              Text(l10n.share, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary)),
+              Text(
+                l10n.share,
+                style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
+              ),
             ],
           ),
         ),

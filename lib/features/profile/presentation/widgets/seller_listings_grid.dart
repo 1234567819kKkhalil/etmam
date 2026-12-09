@@ -38,9 +38,8 @@ class SellerListingsGrid extends StatelessWidget {
         mainAxisSpacing: gap,
         childAspectRatio: _aspect,
       ),
-      itemBuilder: (context, index) => loading
-          ? const EtmamSkeleton(radius: 18)
-          : SellerListingTile(listing: items[index], index: index),
+      itemBuilder: (context, index) =>
+          loading ? const EtmamSkeleton(radius: 18) : SellerListingTile(listing: items[index], index: index),
     );
   }
 }

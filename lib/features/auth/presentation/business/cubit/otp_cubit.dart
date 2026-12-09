@@ -45,20 +45,19 @@ class OtpCubit extends Cubit<OtpState> {
     emit(state.copyWith(status: OtpStatus.resending));
     final result = await _repository.resendOtp(state.challenge.id);
     if (isClosed) return;
-    result.fold(
-      (failure) => emit(state.copyWith(status: OtpStatus.failure, errorMessage: failure.message)),
-      (challenge) {
-        emit(
-          state.copyWith(
-            challenge: challenge,
-            code: '',
-            secondsLeft: challenge.resendAfterSeconds,
-            status: OtpStatus.resent,
-          ),
-        );
-        _startCountdown();
-      },
-    );
+    result.fold((failure) => emit(state.copyWith(status: OtpStatus.failure, errorMessage: failure.message)), (
+      challenge,
+    ) {
+      emit(
+        state.copyWith(
+          challenge: challenge,
+          code: '',
+          secondsLeft: challenge.resendAfterSeconds,
+          status: OtpStatus.resent,
+        ),
+      );
+      _startCountdown();
+    });
   }
 
   @override

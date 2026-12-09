@@ -34,20 +34,14 @@ class DealHero extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [
-                  AppColors.primaryDeep.withValues(alpha: 0.45),
-                  AppColors.primaryDeep.withValues(alpha: 0.7),
-                ],
+                colors: [AppColors.primaryDeep.withValues(alpha: 0.45), AppColors.primaryDeep.withValues(alpha: 0.7)],
               ),
             ),
           ),
           PositionedDirectional(
             start: 16,
             top: top + 8,
-            child: _GlassButton(
-              label: MaterialLocalizations.of(context).backButtonTooltip,
-              onTap: () => context.pop(),
-            ),
+            child: _GlassButton(label: MaterialLocalizations.of(context).backButtonTooltip, onTap: () => context.pop()),
           ),
           if (listing != null)
             PositionedDirectional(
@@ -65,9 +59,11 @@ class DealHero extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    [listing.categoryLabel, '#${listing.number}', if (listing.location.isNotEmpty) listing.location]
-                        .where((part) => part.isNotEmpty)
-                        .join(' · '),
+                    [
+                      listing.categoryLabel,
+                      '#${listing.number}',
+                      if (listing.location.isNotEmpty) listing.location,
+                    ].where((part) => part.isNotEmpty).join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption.copyWith(
@@ -137,7 +133,10 @@ class DealSectionCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(title, style: AppTextStyles.title.copyWith(fontSize: 16, color: AppColors.ink, height: 1.2)),
+                  child: Text(
+                    title,
+                    style: AppTextStyles.title.copyWith(fontSize: 16, color: AppColors.ink, height: 1.2),
+                  ),
                 ),
                 ?trailing,
               ],
@@ -263,7 +262,11 @@ class BidRow extends StatelessWidget {
                         name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+                        style: AppTextStyles.bodyMd.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.ink,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                     if (top) ...[
@@ -273,7 +276,11 @@ class BidRow extends StatelessWidget {
                         decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(999)),
                         child: Text(
                           l10n.topBadge,
-                          style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.3),
+                          style: AppTextStyles.tiny.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.white,
+                            height: 1.3,
+                          ),
                         ),
                       ),
                     ],

@@ -12,7 +12,7 @@ enum VerificationState {
 
   verified('verified');
 
-  const VerificationState(this.apiValue);
+  VerificationState(this.apiValue);
 
   final String apiValue;
 
@@ -164,19 +164,14 @@ enum IdentityType {
   nationalId('national_id'),
   residency('residency');
 
-  const IdentityType(this.apiValue);
+  IdentityType(this.apiValue);
 
   final String apiValue;
 }
 
 /// ST05-1 · الهوية الوطنية / الإقامة بالوجهين.
 class IdentitySubmission extends Equatable {
-  const IdentitySubmission({
-    required this.type,
-    required this.number,
-    required this.frontPath,
-    required this.backPath,
-  });
+  const IdentitySubmission({required this.type, required this.number, required this.frontPath, required this.backPath});
 
   final IdentityType type;
   final String number;
@@ -245,7 +240,7 @@ enum NotificationSetting {
   whatsapp('whatsapp'),
   doNotDisturb('do_not_disturb');
 
-  const NotificationSetting(this.apiValue);
+  NotificationSetting(this.apiValue);
 
   final String apiValue;
 }

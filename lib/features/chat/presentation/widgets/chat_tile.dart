@@ -78,10 +78,7 @@ class _Body extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         _Preview(conversation: c),
-        if (listing != null) ...[
-          const SizedBox(height: 8),
-          _ListingChip(listing: listing),
-        ],
+        if (listing != null) ...[const SizedBox(height: 8), _ListingChip(listing: listing)],
       ],
     );
   }

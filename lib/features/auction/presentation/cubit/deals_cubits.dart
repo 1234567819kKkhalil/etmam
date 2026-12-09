@@ -8,7 +8,8 @@ import 'package:etmam/features/auction/domain/repositories/deals_repository.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// تابات «صفقاتي» بالترتيب من اليمين: مساوماتي، طلبات المساومة، إعلاناتي.
-enum DealsTab { myBids, received, myAds }
+/// [business] = «إعلانات الوكالة / الموزّع / المصنع» (DL00)، أول تاب للحسابات التجارية بس.
+enum DealsTab { business, myBids, received, myAds }
 
 final class DealsState extends Equatable {
   const DealsState({this.tab = DealsTab.myBids, this.summary});
@@ -27,7 +28,7 @@ final class DealsState extends Equatable {
 
 /// DL01 / DL02 / DL03 · الهيدر والأرقام والتابات.
 class DealsCubit extends Cubit<DealsState> {
-  DealsCubit(this._repository) : super(const DealsState());
+  DealsCubit(this._repository, {DealsTab initialTab = DealsTab.myBids}) : super(DealsState(tab: initialTab));
 
   final DealsRepository _repository;
 
@@ -87,7 +88,8 @@ abstract class PhasedListCubit<T> extends Cubit<PhasedState<T>> {
     if (!silent || (state.live.isEmpty && state.ended.isEmpty)) emit(state.copyWith(status: LoadStatus.loading));
     final (live, ended) = await (fetch(DealsPhase.live), fetch(DealsPhase.ended)).wait;
     if (isClosed) return;
-    final error = live.fold((failure) => failure.message, (_) => null) ?? ended.fold((failure) => failure.message, (_) => null);
+    final error =
+        live.fold((failure) => failure.message, (_) => null) ?? ended.fold((failure) => failure.message, (_) => null);
     if (error != null) {
       emit(state.copyWith(status: LoadStatus.failure, errorMessage: error));
       return;
@@ -176,18 +178,15 @@ class AuctionBidsCubit extends Cubit<DealDetailsState<AuctionBids>> {
   /// null إذا فشل (والرسالة بـ errorMessage).
   Future<AcceptedBid?> accept(DealBid bid) async {
     final result = await _repository.acceptBid(auctionId, bid.id);
-    return result.fold(
-      (failure) {
-        if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
-        return null;
-      },
-      (accepted) => accepted,
-    );
+    return result.fold<AcceptedBid?>((failure) {
+      if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
+      return null;
+    }, (accepted) => accepted);
   }
 
   Future<bool> extend(DateTime endsAt) async {
     final result = await _repository.extendAuction(auctionId, endsAt);
-    return result.fold(
+    return result.fold<bool>(
       (failure) {
         if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
         return false;
@@ -202,12 +201,9 @@ class AuctionBidsCubit extends Cubit<DealDetailsState<AuctionBids>> {
 
   Future<bool> end() async {
     final result = await _repository.endAuction(auctionId);
-    return result.fold(
-      (failure) {
-        if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
-        return false;
-      },
-      (_) => true,
-    );
+    return result.fold<bool>((failure) {
+      if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
+      return false;
+    }, (_) => true);
   }
 }

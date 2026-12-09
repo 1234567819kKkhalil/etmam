@@ -4,13 +4,7 @@ import 'package:etmam/features/home/domain/entities/listing_kind.dart';
 
 /// قصص شخص / نشاط واحد (الدائرة بالشريط).
 class StoryGroup extends Equatable {
-  const StoryGroup({
-    required this.id,
-    required this.ownerName,
-    required this.items,
-    this.avatarUrl,
-    this.seen = false,
-  });
+  const StoryGroup({required this.id, required this.ownerName, required this.items, this.avatarUrl, this.seen = false});
 
   final String id;
   final String ownerName;

@@ -69,11 +69,8 @@ class RentalDetailsPage extends StatelessWidget {
     );
   }
 
-  static ChatListingRef _chatListing(BuildContext context, RentalDetails rental) => ProjectActions.chatListing(
-    rental,
-    category: rental.category.label(context.l10n),
-    location: rental.address,
-  );
+  static ChatListingRef _chatListing(BuildContext context, RentalDetails rental) =>
+      ProjectActions.chatListing(rental, category: rental.category.label(context.l10n), location: rental.address);
 
   List<Widget> _cards(BuildContext context, RentalDetails rental, RentalDetailsState state) {
     final l10n = context.l10n;

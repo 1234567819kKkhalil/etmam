@@ -63,10 +63,7 @@ class MutedSellersPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              l10n.muteFollowedHint,
-              style: AppTextStyles.caption.copyWith(color: AppColors.textMuted, height: 1.6),
-            ),
+            Text(l10n.muteFollowedHint, style: AppTextStyles.caption.copyWith(color: AppColors.textMuted, height: 1.6)),
             const SizedBox(height: 14),
             if (state.status != LoadStatus.ready && state.sellers.isEmpty)
               SettingsLoadView(status: state.status, message: state.errorMessage, onRetry: cubit.load)
