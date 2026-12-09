@@ -97,10 +97,7 @@ class SelfiePage extends StatelessWidget {
                         ? Container(
                             key: const ValueKey('detected'),
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
+                            decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(999)),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -108,10 +105,7 @@ class SelfiePage extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Text(
                                   l10n.faceDetected,
-                                  style: AppTextStyles.caption.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.white,
-                                  ),
+                                  style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.white),
                                 ),
                               ],
                             ),
@@ -183,14 +177,8 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w800, color: AppColors.white),
-      ),
+      decoration: BoxDecoration(color: AppColors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(999)),
+      child: Text(label, style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w800, color: AppColors.white)),
     );
   }
 }
@@ -216,10 +204,7 @@ class _FaceFrame extends StatelessWidget {
             duration: const Duration(milliseconds: 300),
             child: path == null
                 ? ColoredBox(key: const ValueKey('empty'), color: AppColors.primaryDark.withValues(alpha: 0.45))
-                : SizedBox.expand(
-                    key: ValueKey(path),
-                    child: EtmamImage(path, placeholderIcon: AppIcons.user),
-                  ),
+                : SizedBox.expand(key: ValueKey(path), child: EtmamImage(path, placeholderIcon: AppIcons.user)),
           ),
         ),
       ),
@@ -272,10 +257,7 @@ class _Shutter extends StatelessWidget {
           width: 84,
           height: 84,
           padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: AppColors.white, width: 4),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.white, width: 4)),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
             alignment: Alignment.center,

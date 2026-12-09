@@ -158,4 +158,24 @@ abstract final class DemoImages {
   static const String pilates = '$_path/pilates.jpg';
   static const String waterBottle = '$_path/water_bottle.jpg';
   static const String avatarSaeed = '$_path/avatar_saeed.jpg';
+
+  // الوكالات والتوزيع (VD01–VD03 والتفاصيل)
+  static const String agencyDiapers = '$_path/agency_diapers.jpg';
+  static const String agencyWater = '$_path/agency_water.jpg';
+  static const String agencySkincare = '$_path/agency_skincare.jpg';
+  static const String agencyCleaning = '$_path/agency_cleaning.jpg';
+  static const String distributorSahel = '$_path/distributor_sahel.jpg';
+  static const String distributorDuroob = '$_path/distributor_duroob.jpg';
+  static const String distributorJahra = '$_path/distributor_jahra.jpg';
+  static const String distributorNajd = '$_path/distributor_najd.jpg';
+  static const String productTissues = '$_path/product_tissues.jpg';
+  static const String productJuice = '$_path/product_juice.jpg';
+  static const String productOud = '$_path/product_oud.jpg';
+  static const String productDates = '$_path/product_dates.jpg';
+
+  // الصناعات السعودية (SI01–SI02)
+  static const String factoryWater = '$_path/factory_water.jpg';
+  static const String factoryDates = '$_path/factory_dates.jpg';
+  static const String factoryTissues = '$_path/factory_tissues.jpg';
+  static const String factoryDairy = '$_path/factory_dairy.jpg';
 }

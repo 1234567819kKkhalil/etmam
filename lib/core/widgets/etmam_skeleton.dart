@@ -29,10 +29,7 @@ class _EtmamSkeletonState extends State<EtmamSkeleton> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     return FadeTransition(
-      opacity: Tween<double>(
-        begin: 0.45,
-        end: 1,
-      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
+      opacity: Tween<double>(begin: 0.45, end: 1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
       child: Container(
         width: widget.width,
         height: widget.height,

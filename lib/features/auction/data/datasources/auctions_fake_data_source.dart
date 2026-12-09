@@ -45,12 +45,7 @@ class AuctionsFakeDataSource implements AuctionsRemoteDataSource {
     }
     final start = (query.page - 1) * query.perPage;
     final items = matches.skip(start).take(query.perPage).map(_listing).toList();
-    return Paginated(
-      items: items,
-      page: query.page,
-      hasMore: start + items.length < matches.length,
-      total: matches.length,
-    );
+    return Paginated(items: items, page: query.page, hasMore: start + items.length < matches.length, total: matches.length);
   }
 
   @override
@@ -79,10 +74,7 @@ class AuctionsFakeDataSource implements AuctionsRemoteDataSource {
       endsAt: current.endsAt,
       bidsCount: current.bidsCount + 1,
       biddersCount: current.biddersCount + (current.bids.any((bid) => bid.isMine) ? 0 : 1),
-      bids: [
-        AuctionBid(bidderName: 'أنت', amount: amount, placedAt: _now(), isMine: true),
-        ...current.bids,
-      ],
+      bids: [AuctionBid(bidderName: 'أنت', amount: amount, placedAt: _now(), isMine: true), ...current.bids],
     );
     _all[index] = _all[index].withAuction(updated);
     return updated;
@@ -234,14 +226,9 @@ class AuctionsFakeDataSource implements AuctionsRemoteDataSource {
           _round(current * 0.72, small ? 100 : 1000),
           _round(current * 0.005, small ? 100 : 500).clamp(small ? 100 : 500, double.infinity),
         );
-    final endsIn =
-        _endingSoon[project.id] ?? Duration(days: index % 6 + 1, hours: index * 7 % 24, minutes: index * 13 % 60);
+    final endsIn = _endingSoon[project.id] ?? Duration(days: index % 6 + 1, hours: index * 7 % 24, minutes: index * 13 % 60);
     const minutesAgo = [1, 6, 12, 20, 34, 51];
-    const bidders = [
-      ('أبو فهد', DemoImages.avatarFahad),
-      ('سعود ع.', DemoImages.avatarAbdullah),
-      ('مزايد 4,821', null),
-    ];
+    const bidders = [('أبو فهد', DemoImages.avatarFahad), ('سعود ع.', DemoImages.avatarAbdullah), ('مزايد 4,821', null)];
 
     return AuctionInfo(
       openingPrice: opening,

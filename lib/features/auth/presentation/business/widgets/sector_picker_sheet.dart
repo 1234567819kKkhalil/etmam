@@ -193,13 +193,7 @@ class _SectorTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             border: selected ? null : Border.all(color: AppColors.borderSubtle),
             boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.25),
-                      blurRadius: 16,
-                      offset: const Offset(0, 8),
-                    ),
-                  ]
+                ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.25), blurRadius: 16, offset: const Offset(0, 8))]
                 : null,
           ),
           child: Column(
@@ -216,11 +210,7 @@ class _SectorTile extends StatelessWidget {
                       color: selected ? AppColors.white.withValues(alpha: 0.2) : AppColors.white,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: AppIcon(
-                      item.icon ?? AppIcons.store,
-                      size: 20,
-                      color: selected ? AppColors.white : AppColors.primary,
-                    ),
+                    child: AppIcon(item.icon ?? AppIcons.store, size: 20, color: selected ? AppColors.white : AppColors.primary),
                   ),
                   const Spacer(),
                   _TileRadio(selected: selected, size: 20, onGradient: selected),
@@ -280,11 +270,7 @@ class _IndustryTile extends StatelessWidget {
                   color: selected ? null : AppColors.white,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: AppIcon(
-                  item.icon ?? AppIcons.factory,
-                  size: 16,
-                  color: selected ? AppColors.white : AppColors.primary,
-                ),
+                child: AppIcon(item.icon ?? AppIcons.factory, size: 16, color: selected ? AppColors.white : AppColors.primary),
               ),
               const SizedBox(width: 8),
               Expanded(

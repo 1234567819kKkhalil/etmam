@@ -84,9 +84,7 @@ class DealsHeader extends StatelessWidget {
                 (summary?.myAds, l10n.statMyAds, AppColors.verifiedBadge),
               ].indexed) ...[
                 if (index > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: _Stat(value: value, label: label, color: color),
-                ),
+                Expanded(child: _Stat(value: value, label: label, color: color)),
               ],
             ],
           ),
@@ -103,10 +101,7 @@ class DealsHeader extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.white.withValues(alpha: alpha),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
         ),
       ),
     );
@@ -140,10 +135,7 @@ class _Stat extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
-            label,
-            style: AppTextStyles.tinyMedium.copyWith(fontSize: 11.5, color: AppColors.textMuted, height: 1.2),
-          ),
+          Text(label, style: AppTextStyles.tinyMedium.copyWith(fontSize: 11.5, color: AppColors.textMuted, height: 1.2)),
         ],
       ),
     );
@@ -310,7 +302,10 @@ class DealCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final (index, child) in children.indexed) ...[if (index > 0) const SizedBox(height: 10), child],
+                for (final (index, child) in children.indexed) ...[
+                  if (index > 0) const SizedBox(height: 10),
+                  child,
+                ],
               ],
             ),
           ),
@@ -378,7 +373,10 @@ class DealCardTop extends StatelessWidget {
             ],
           ),
         ),
-        if (chip != null) ...[const SizedBox(width: 12), DealStatusChip(chip: chip)],
+        if (chip != null) ...[
+          const SizedBox(width: 12),
+          DealStatusChip(chip: chip),
+        ],
       ],
     );
   }
@@ -397,12 +395,7 @@ class DealStatusChip extends StatelessWidget {
       decoration: BoxDecoration(color: chip.background, borderRadius: BorderRadius.circular(999)),
       child: Text(
         chip.label,
-        style: AppTextStyles.tiny.copyWith(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w700,
-          color: chip.ink,
-          height: 1.2,
-        ),
+        style: AppTextStyles.tiny.copyWith(fontSize: fontSize, fontWeight: FontWeight.w700, color: chip.ink, height: 1.2),
       ),
     );
   }
@@ -426,7 +419,11 @@ class DealNumTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, maxLines: 1, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2)),
+          Text(
+            label,
+            maxLines: 1,
+            style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2),
+          ),
           const SizedBox(height: 2),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -457,7 +454,10 @@ class DealNums extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        for (final (index, tile) in tiles.indexed) ...[if (index > 0) const SizedBox(width: 8), Expanded(child: tile)],
+        for (final (index, tile) in tiles.indexed) ...[
+          if (index > 0) const SizedBox(width: 8),
+          Expanded(child: tile),
+        ],
       ],
     );
   }
@@ -519,7 +519,10 @@ class DealButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (icon case final icon?) ...[AppIcon(icon, size: 15, color: ink), const SizedBox(width: 6)],
+                if (icon case final icon?) ...[
+                  AppIcon(icon, size: 15, color: ink),
+                  const SizedBox(width: 6),
+                ],
                 Flexible(
                   child: Text(
                     label,
@@ -596,11 +599,7 @@ class DealsMessage extends StatelessWidget {
                 color: AppColors.secondary,
                 borderRadius: BorderRadius.circular(999),
                 boxShadow: [
-                  BoxShadow(
-                    color: AppColors.secondary.withValues(alpha: 0.3),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
+                  BoxShadow(color: AppColors.secondary.withValues(alpha: 0.3), blurRadius: 16, offset: const Offset(0, 6)),
                 ],
               ),
               child: Material(

@@ -74,9 +74,7 @@ class _ConversationPageState extends State<ConversationPage> {
                               user: conversation?.user,
                               typing: conversation?.typing ?? false,
                               onProfile: () => ChatActions.openProfile(context, conversation!.user),
-                              onCall: conversation == null
-                                  ? null
-                                  : () => unawaited(ChatActions.call(context, conversation.user)),
+                              onCall: conversation == null ? null : () => unawaited(ChatActions.call(context, conversation.user)),
                               onMore: conversation == null ? null : () => unawaited(ChatActions.more(context)),
                             ),
                     ),
@@ -155,9 +153,7 @@ class _ConversationPageState extends State<ConversationPage> {
         onRetry: () => unawaited(context.read<ConversationCubit>().retry(message)),
         onVoice: () => ChatActions.voice(context),
       );
-      children.add(
-        _AppearIn(key: ValueKey('in-${message.id}'), animate: message.status == MessageStatus.sending, child: bubble),
-      );
+      children.add(_AppearIn(key: ValueKey('in-${message.id}'), animate: message.status == MessageStatus.sending, child: bubble));
     }
     if (conversation.typing && search == null) children.add(const TypingBubble());
 

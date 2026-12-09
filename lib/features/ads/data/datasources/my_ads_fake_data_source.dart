@@ -114,7 +114,9 @@ class MyAdsFakeDataSource implements MyAdsRemoteDataSource {
         for (final ad in _ads)
           if (filter.matches(ad.status)) ad,
       ],
-      counts: {for (final item in MyAdsFilter.values) item: _ads.where((ad) => item.matches(ad.status)).length},
+      counts: {
+        for (final item in MyAdsFilter.values) item: _ads.where((ad) => item.matches(ad.status)).length,
+      },
     );
   }
 
@@ -123,8 +125,10 @@ class MyAdsFakeDataSource implements MyAdsRemoteDataSource {
     await _wait();
     return _update(
       id,
-      (ad) =>
-          ad.copyWith(status: closed ? MyAdStatus.closed : MyAdStatus.active, closedAt: () => closed ? _clock() : null),
+      (ad) => ad.copyWith(
+        status: closed ? MyAdStatus.closed : MyAdStatus.active,
+        closedAt: () => closed ? _clock() : null,
+      ),
     );
   }
 

@@ -407,7 +407,12 @@ class _StoryGroupViewState extends State<_StoryGroupView> with SingleTickerProvi
                         ),
                         const SizedBox(height: 28),
                       ],
-                      StoryReplyBar(liked: _liked, onLike: _toggleLike, onFocus: _pause, onSend: _sendReply),
+                      StoryReplyBar(
+                        liked: _liked,
+                        onLike: _toggleLike,
+                        onFocus: _pause,
+                        onSend: _sendReply,
+                      ),
                     ],
                   ),
                 ),

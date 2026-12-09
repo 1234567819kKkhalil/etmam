@@ -59,7 +59,9 @@ class _AddAdRentTypePageState extends State<AddAdRentTypePage> {
             ),
           ),
           AddAdBottomBar(
-            label: selected == null ? l10n.addAdContinue : l10n.addAdContinueWith(AddAdLabels.rentType(l10n, selected)),
+            label: selected == null
+                ? l10n.addAdContinue
+                : l10n.addAdContinueWith(AddAdLabels.rentType(l10n, selected)),
             onContinue: selected == null
                 ? null
                 : () => context.push(AppRoutes.addListingForm, extra: AdTarget.rent(selected)),

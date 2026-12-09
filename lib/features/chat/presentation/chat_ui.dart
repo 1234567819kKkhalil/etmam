@@ -49,8 +49,7 @@ abstract final class ChatLabels {
       MessageKind.text => message.text,
       MessageKind.voice => l10n.voiceMessage,
       MessageKind.image => l10n.photoMessage,
-      MessageKind.listing ||
-      MessageKind.listingCard => message.text.isNotEmpty ? message.text : message.listing?.title ?? '',
+      MessageKind.listing || MessageKind.listingCard => message.text.isNotEmpty ? message.text : message.listing?.title ?? '',
     };
     return message.isMine ? l10n.youPrefix(body) : body;
   }

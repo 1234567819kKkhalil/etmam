@@ -77,12 +77,7 @@ class ListingCard extends StatelessWidget {
                       ? _Photo(listing: listing, badge: badge, cornerBadge: cornerBadge, overlay: photoOverlay)
                       : Hero(
                           tag: heroTag!,
-                          child: _Photo(
-                            listing: listing,
-                            badge: badge,
-                            cornerBadge: cornerBadge,
-                            overlay: photoOverlay,
-                          ),
+                          child: _Photo(listing: listing, badge: badge, cornerBadge: cornerBadge, overlay: photoOverlay),
                         ),
                 ),
                 Padding(
@@ -124,10 +119,7 @@ class ListingCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Semantics(
-                            label: listing.country.nameAr,
-                            child: CountryFlagBadge(country: listing.country),
-                          ),
+                          Semantics(label: listing.country.nameAr, child: CountryFlagBadge(country: listing.country)),
                         ],
                       ),
                     ],
@@ -216,11 +208,7 @@ class _Photo extends StatelessWidget {
                 child: Text(cornerBadge?.label ?? l10n.newTag, style: _badge.copyWith(fontSize: 10.5)),
               ),
             ),
-          PositionedDirectional(
-            end: 8,
-            top: 8,
-            child: _StatsPill(views: listing.views, number: listing.number),
-          ),
+          PositionedDirectional(end: 8, top: 8, child: _StatsPill(views: listing.views, number: listing.number)),
           PositionedDirectional(
             start: 8,
             bottom: 8,

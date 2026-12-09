@@ -184,11 +184,7 @@ class _DateSheetState extends State<_DateSheet> {
             children: [
               Text(
                 '${ArabicDate.weekday(_selected)} ${ArabicDate.long(_selected)}',
-                style: AppTextStyles.bodyMd.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                  height: 1.2,
-                ),
+                style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
               ),
               if (widget.quickPicks) ...[
                 const SizedBox(height: 4),
@@ -288,7 +284,11 @@ class AddAdCalendar extends StatelessWidget {
         children: [
           Row(
             children: [
-              _MonthArrow(symbol: '›', enabled: canGoBack, onTap: () => onMonth(DateTime(month.year, month.month - 1))),
+              _MonthArrow(
+                symbol: '›',
+                enabled: canGoBack,
+                onTap: () => onMonth(DateTime(month.year, month.month - 1)),
+              ),
               Expanded(
                 child: Text(
                   ArabicDate.monthYear(month),
@@ -507,10 +507,7 @@ class _AuctionTimeSheetState extends State<_AuctionTimeSheet> {
           style: AppTextStyles.title.copyWith(color: AppColors.ink, height: 1.2),
         ),
         const SizedBox(height: 12),
-        Text(
-          l10n.dateLabel,
-          style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-        ),
+        Text(l10n.dateLabel, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
         const SizedBox(height: 12),
         AddAdCalendar(
           month: _month,
@@ -520,10 +517,7 @@ class _AuctionTimeSheetState extends State<_AuctionTimeSheet> {
           onDay: (day) => setState(() => _day = day),
         ),
         const SizedBox(height: 12),
-        Text(
-          l10n.timeLabel,
-          style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-        ),
+        Text(l10n.timeLabel, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
         const SizedBox(height: 12),
         SizedBox(
           height: 72,
@@ -543,11 +537,7 @@ class _AuctionTimeSheetState extends State<_AuctionTimeSheet> {
                 child: Center(
                   child: Text(
                     ':',
-                    style: AppTextStyles.h2.copyWith(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
-                    ),
+                    style: AppTextStyles.h2.copyWith(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary),
                   ),
                 ),
               ),

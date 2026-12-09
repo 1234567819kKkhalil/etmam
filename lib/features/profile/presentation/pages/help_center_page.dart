@@ -57,11 +57,7 @@ class HelpCenterPage extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final topic in FaqTopic.values)
-                  _TopicChip(
-                    label: topic.label(l10n),
-                    selected: state.topic == topic,
-                    onTap: () => cubit.selectTopic(topic),
-                  ),
+                  _TopicChip(label: topic.label(l10n), selected: state.topic == topic, onTap: () => cubit.selectTopic(topic)),
               ],
             ),
             const SizedBox(height: 18),

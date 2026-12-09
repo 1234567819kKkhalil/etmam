@@ -58,11 +58,13 @@ class IndustriesFakeDataSource implements IndustriesRemoteDataSource {
         memberSince: 2022,
       ),
       images: const [
+        DemoImages.factoryWater,
         DemoImages.waterBottle,
         DemoImages.factory,
+        DemoImages.agencyWater,
         DemoImages.store,
         DemoImages.office,
-        DemoImages.landCruiser,
+        DemoImages.distributorSahel,
         DemoImages.land,
       ],
       postedAt: DateTime(2026, 12, 2),
@@ -85,7 +87,7 @@ class IndustriesFakeDataSource implements IndustriesRemoteDataSource {
         verified: true,
         memberSince: 2021,
       ),
-      images: const [DemoImages.sweets, DemoImages.factory],
+      images: const [DemoImages.factoryDates, DemoImages.productDates, DemoImages.sweets, DemoImages.factory],
       postedAt: DateTime(2026, 11, 30),
     ),
     SaudiFactory(
@@ -106,7 +108,12 @@ class IndustriesFakeDataSource implements IndustriesRemoteDataSource {
         verified: true,
         memberSince: 2020,
       ),
-      images: const [DemoImages.factory, DemoImages.store, DemoImages.office],
+      images: const [
+        DemoImages.factoryTissues,
+        DemoImages.productTissues,
+        DemoImages.agencyCleaning,
+        DemoImages.factory,
+      ],
       postedAt: DateTime(2026, 11, 26),
     ),
     SaudiFactory(
@@ -125,7 +132,7 @@ class IndustriesFakeDataSource implements IndustriesRemoteDataSource {
         avatarUrl: DemoImages.avatarSaeed,
         memberSince: 2023,
       ),
-      images: const [DemoImages.kitchen, DemoImages.factory, DemoImages.store],
+      images: const [DemoImages.factoryDairy, DemoImages.factory, DemoImages.store],
       postedAt: DateTime(2026, 11, 20),
     ),
   ];

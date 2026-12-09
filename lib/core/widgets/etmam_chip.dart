@@ -66,7 +66,11 @@ class EtmamChoiceChips<T> extends StatelessWidget {
       runSpacing: 8,
       children: [
         for (final option in options)
-          EtmamChip(label: labelOf(option), selected: selected.contains(option), onTap: () => onToggle(option)),
+          EtmamChip(
+            label: labelOf(option),
+            selected: selected.contains(option),
+            onTap: () => onToggle(option),
+          ),
         ?trailing,
       ],
     );

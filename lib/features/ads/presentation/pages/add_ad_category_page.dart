@@ -65,7 +65,10 @@ class _AddAdCategoryPageState extends State<AddAdCategoryPage> {
           Expanded(
             child: categories.isEmpty
                 ? Center(
-                    child: Text(l10n.addAdNoCategory, style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted)),
+                    child: Text(
+                      l10n.addAdNoCategory,
+                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted),
+                    ),
                   )
                 : GridView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 22, 16, 16),

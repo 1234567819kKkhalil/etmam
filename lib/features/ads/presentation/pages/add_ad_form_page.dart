@@ -319,10 +319,7 @@ class _Body extends StatelessWidget {
       ),
       AddAdOptionsCard(title: l10n.addAdAmenities, hint: l10n.addAdAmenitiesHint, addLabel: l10n.addAdAddFeature),
       _DescriptionCard(label: l10n.addAdFullDescription, hint: l10n.addAdDescriptionHintRent),
-      AddAdCard(
-        title: l10n.addAdRentTerms,
-        children: [AddAdSpecGrid(fields: spec.terms)],
-      ),
+      AddAdCard(title: l10n.addAdRentTerms, children: [AddAdSpecGrid(fields: spec.terms)]),
       AddAdMapCard(caption: l10n.addAdMapCaptionProperty),
     ];
   }
@@ -395,7 +392,8 @@ class _Availability extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<AddAdFormCubit>();
-    final (now, from) = context.selectAddAd((state) => (state.draft?.availableNow ?? true, state.draft?.availableFrom));
+    final (now, from) = context.selectAddAd((state) => (state.draft?.availableNow ?? true, state.draft?.availableFrom),
+    );
     Future<void> pick() async {
       final picked = await showAddAdDateSheet(
         context,

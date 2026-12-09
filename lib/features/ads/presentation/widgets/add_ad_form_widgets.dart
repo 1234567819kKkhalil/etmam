@@ -31,7 +31,9 @@ abstract final class AddAdStyle {
     stops: [0.14, 0.86],
   );
 
-  static const List<BoxShadow> cardShadow = [BoxShadow(color: Color(0x0D4A0F8C), offset: Offset(0, 6), blurRadius: 9)];
+  static const List<BoxShadow> cardShadow = [
+    BoxShadow(color: Color(0x0D4A0F8C), offset: Offset(0, 6), blurRadius: 9),
+  ];
 
   static Color tint(double alpha) => AppColors.primary.withValues(alpha: alpha);
 
@@ -230,7 +232,10 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 6,
-      decoration: BoxDecoration(color: AppColors.white.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)),
+      decoration: BoxDecoration(
+        color: AppColors.white.withValues(alpha: 0.25),
+        borderRadius: BorderRadius.circular(3),
+      ),
       alignment: AlignmentDirectional.centerStart,
       child: FractionallySizedBox(
         widthFactor: value,
@@ -280,7 +285,7 @@ class AddAdHeroHeader extends StatelessWidget {
             width: double.infinity,
             decoration: const BoxDecoration(gradient: AddAdStyle.gradient),
             child: Stack(
-              children: [
+                    children: [
                 _Bubble(left: 240, top: -90, size: 230, color: AppColors.white.withValues(alpha: 0.08)),
                 if (isType) ...[
                   _Bubble(left: -60, top: 120 - 44 + top, size: 150, color: AppColors.white.withValues(alpha: 0.06)),
@@ -310,10 +315,7 @@ class AddAdHeroHeader extends StatelessWidget {
                         onTap: () => Navigator.of(context).maybePop(),
                       ),
                       const Spacer(),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: AddAdStepPill(step: step),
-                      ),
+                      Padding(padding: const EdgeInsets.only(top: 8), child: AddAdStepPill(step: step)),
                     ],
                   ),
                 ),
@@ -420,9 +422,7 @@ class AddAdLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Flexible(
-          child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: AddAdStyle.label),
-        ),
+        Flexible(child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: AddAdStyle.label)),
         if (required) ...[
           const SizedBox(width: 4),
           Text('*', style: AddAdStyle.label.copyWith(color: AppColors.secondary)),
@@ -450,10 +450,7 @@ InputDecoration addAdInputDecoration({String? hint, String? suffix}) {
         ? null
         : Padding(
             padding: const EdgeInsetsDirectional.only(end: 14, start: 8),
-            child: Text(
-              suffix,
-              style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
-            ),
+            child: Text(suffix, style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary)),
           ),
     suffixIconConstraints: const BoxConstraints(),
     errorStyle: AppTextStyles.tinyMedium.copyWith(color: AppColors.error, height: 1.2),
@@ -548,12 +545,13 @@ class _AddAdTextFieldState extends State<AddAdTextField> {
           const SizedBox(height: 6),
           Row(
             children: [
-              if (widget.helper case final helper?)
-                Expanded(child: Text(helper, style: AddAdStyle.muted))
-              else
-                const Spacer(),
+              if (widget.helper case final helper?) Expanded(child: Text(helper, style: AddAdStyle.muted)) else const Spacer(),
               if (maxLength != null)
-                Text(l10n.addAdCounter(_length, maxLength), textDirection: TextDirection.ltr, style: AddAdStyle.muted),
+                Text(
+                  l10n.addAdCounter(_length, maxLength),
+                  textDirection: TextDirection.ltr,
+                  style: AddAdStyle.muted,
+                ),
             ],
           ),
         ],
@@ -938,11 +936,7 @@ class AddAdAddChip extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 label,
-                style: AppTextStyles.caption.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                  height: 1.2,
-                ),
+                style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
               ),
             ],
           ),
@@ -1003,7 +997,10 @@ class AddAdNote extends StatelessWidget {
           AppIcon(icon, size: 18, color: AppColors.primary),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: AppTextStyles.captionMedium.copyWith(color: AppColors.primary, height: 1.4)),
+            child: Text(
+              text,
+              style: AppTextStyles.captionMedium.copyWith(color: AppColors.primary, height: 1.4),
+            ),
           ),
         ],
       ),

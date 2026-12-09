@@ -185,18 +185,7 @@ class Conversation extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    id,
-    user,
-    listing,
-    lastMessage,
-    unread,
-    pinned,
-    archived,
-    mutedUntil,
-    mutedForever,
-    typing,
-  ];
+  List<Object?> get props => [id, user, listing, lastMessage, unread, pinned, archived, mutedUntil, mutedForever, typing];
 }
 
 /// تابات قائمة المحادثات (CH01).

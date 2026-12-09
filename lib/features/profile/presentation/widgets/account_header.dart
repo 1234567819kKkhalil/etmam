@@ -51,10 +51,7 @@ class AccountHeader extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Text(
-                      l10n.profile,
-                      style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white, height: 1.2),
-                    ),
+                    Text(l10n.profile, style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white, height: 1.2)),
                     PositionedDirectional(
                       end: 0,
                       child: Semantics(
@@ -93,10 +90,7 @@ class AccountHeader extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.white.withValues(alpha: alpha),
-        ),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
       ),
     );
   }
@@ -185,10 +179,7 @@ class _ProfileCard extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 Text(
                                   l10n.greetingWelcome,
-                                  style: AppTextStyles.tiny.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primary,
-                                  ),
+                                  style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
                                 ),
                               ],
                             ),
@@ -230,12 +221,7 @@ class _ProfileCard extends StatelessWidget {
                           children: [
                             Text(
                               '$value',
-                              style: AppTextStyles.h2.copyWith(
-                                fontSize: 19,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.primary,
-                                height: 1.2,
-                              ),
+                              style: AppTextStyles.h2.copyWith(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.primary, height: 1.2),
                             ),
                             const SizedBox(height: 2),
                             Text(label, style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted)),
@@ -274,10 +260,7 @@ class BecomeSellerBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.becomeSellerTitle,
-                  style: AppTextStyles.title.copyWith(fontSize: 15, color: AppColors.white, height: 1.2),
-                ),
+                Text(l10n.becomeSellerTitle, style: AppTextStyles.title.copyWith(fontSize: 15, color: AppColors.white, height: 1.2)),
                 const SizedBox(height: 4),
                 Text(
                   l10n.becomeSellerBody,

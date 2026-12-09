@@ -276,7 +276,11 @@ class _FeedSection extends StatelessWidget {
             onRetry: context.read<HomeCubit>().load,
           );
         } else {
-          child = const Padding(key: ValueKey('loading'), padding: EdgeInsets.only(top: 6), child: HomeFeedSkeleton());
+          child = const Padding(
+            key: ValueKey('loading'),
+            padding: EdgeInsets.only(top: 6),
+            child: HomeFeedSkeleton(),
+          );
         }
         return AnimatedSwitcher(duration: const Duration(milliseconds: 350), child: child);
       },
@@ -366,7 +370,9 @@ class _ListingsGrid extends StatelessWidget {
           );
         }
         if (state.listings.isEmpty) {
-          return SliverToBoxAdapter(child: _EmptyListings(onClear: cubit.clearFilters));
+          return SliverToBoxAdapter(
+            child: _EmptyListings(onClear: cubit.clearFilters),
+          );
         }
         return SliverPadding(
           padding: padding,
@@ -375,14 +381,20 @@ class _ListingsGrid extends StatelessWidget {
             opacity: state.listingsStatus == LoadStatus.loading ? 0.45 : 1,
             sliver: SliverGrid(
               gridDelegate: _grid,
-              delegate: SliverChildBuilderDelegate((context, index) {
-                final listing = state.listings[index];
-                return _FadeUpIn(
-                  key: ValueKey(listing.id),
-                  delay: Duration(milliseconds: 60 * index),
-                  child: ListingCard(listing: listing, onTap: () => context.push(AppRoutes.listingDetails(listing.id))),
-                );
-              }, childCount: state.listings.length),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final listing = state.listings[index];
+                  return _FadeUpIn(
+                    key: ValueKey(listing.id),
+                    delay: Duration(milliseconds: 60 * index),
+                    child: ListingCard(
+                      listing: listing,
+                      onTap: () => context.push(AppRoutes.listingDetails(listing.id)),
+                    ),
+                  );
+                },
+                childCount: state.listings.length,
+              ),
             ),
           ),
         );
@@ -427,11 +439,7 @@ class _AddListingFab extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFFF5926).withValues(alpha: 0.38),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
+          BoxShadow(color: const Color(0xFFFF5926).withValues(alpha: 0.38), blurRadius: 24, offset: const Offset(0, 10)),
         ],
       ),
       child: Material(
@@ -449,11 +457,7 @@ class _AddListingFab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   context.l10n.addYourListing,
-                  style: AppTextStyles.bodyLg.copyWith(
-                    color: AppColors.white,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.bodyLg.copyWith(color: AppColors.white, fontWeight: FontWeight.w700, height: 1.2),
                 ),
               ],
             ),
@@ -511,9 +515,7 @@ class _ErrorBox extends StatelessWidget {
           children: [
             const AppIcon(AppIcons.info, size: 20, color: AppColors.error),
             const SizedBox(width: 10),
-            Expanded(
-              child: Text(message, style: AppTextStyles.caption.copyWith(color: AppColors.error)),
-            ),
+            Expanded(child: Text(message, style: AppTextStyles.caption.copyWith(color: AppColors.error))),
             TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
           ],
         ),

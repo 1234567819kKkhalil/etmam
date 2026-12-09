@@ -137,7 +137,9 @@ class AddAdFormCubit extends Cubit<AddAdFormState> {
       country: spec.country,
       city: _city(spec.country, spec.city),
       includes: spec.defaultIncludes,
-      licenses: [for (final key in AdLicenseKey.all) AdLicense(key: key, active: key != AdLicenseKey.health)],
+      licenses: [
+        for (final key in AdLicenseKey.all) AdLicense(key: key, active: key != AdLicenseKey.health),
+      ],
       auctionStartsAt: start,
       auctionEndsAt: start.add(AuctionDuration.threeDays.duration),
     );
@@ -171,10 +173,12 @@ class AddAdFormCubit extends Cubit<AddAdFormState> {
 
   void setCity(String city) => _update((draft) => draft.copyWith(city: () => city));
 
-  void addPhotos(List<String> paths, {required int max}) =>
-      _update((draft) => draft.copyWith(photos: [...draft.photos, ...paths].take(max).toList()));
+  void addPhotos(List<String> paths, {required int max}) => _update(
+    (draft) => draft.copyWith(photos: [...draft.photos, ...paths].take(max).toList()),
+  );
 
-  void removePhoto(String path) => _update((draft) => draft.copyWith(photos: [...draft.photos]..remove(path)));
+  void removePhoto(String path) =>
+      _update((draft) => draft.copyWith(photos: [...draft.photos]..remove(path)));
 
   /// سحب الصور لترتيبها: أول صورة هي الغلاف.
   void movePhoto(int from, int to) => _update((draft) {
@@ -230,7 +234,8 @@ class AddAdFormCubit extends Cubit<AddAdFormState> {
 
   void addDocument(String path) => _update((draft) => draft.copyWith(documents: [...draft.documents, path]));
 
-  void removeDocument(String path) => _update((draft) => draft.copyWith(documents: [...draft.documents]..remove(path)));
+  void removeDocument(String path) =>
+      _update((draft) => draft.copyWith(documents: [...draft.documents]..remove(path)));
 
   /// «مدة السوم»: النهاية بتمشي مع البداية.
   void setAuctionDuration(AuctionDuration duration) => _update((draft) {
@@ -239,8 +244,10 @@ class AddAdFormCubit extends Cubit<AddAdFormState> {
   });
 
   void setAuctionStart(DateTime start) => _update(
-    (draft) =>
-        draft.copyWith(auctionStartsAt: () => start, auctionEndsAt: () => start.add(draft.auctionDuration.duration)),
+    (draft) => draft.copyWith(
+      auctionStartsAt: () => start,
+      auctionEndsAt: () => start.add(draft.auctionDuration.duration),
+    ),
   );
 
   /// «بينتهي» من شيت «متى بينتهي السوم؟».

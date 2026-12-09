@@ -190,10 +190,7 @@ class MyAdCard extends StatelessWidget {
                                 ),
                                 child: Text(
                                   ad.typeLabel(l10n),
-                                  style: AppTextStyles.tiny.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primary,
-                                  ),
+                                  style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -299,8 +296,12 @@ class MyAdCard extends StatelessWidget {
               label: ad.isRent ? l10n.markRented : l10n.markSold,
               icon: AppIcons.check,
               primary: true,
-              onTap: () =>
-                  MyAdActions.markClosed(context, ad, run: () => cubit.setClosed(ad, closed: true), error: error),
+              onTap: () => MyAdActions.markClosed(
+                context,
+                ad,
+                run: () => cubit.setClosed(ad, closed: true),
+                error: error,
+              ),
             ),
           ),
           const SizedBox(width: 8),
@@ -428,18 +429,16 @@ class _AdButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (icon case final icon?) ...[AppIcon(icon, size: 14, color: ink), const SizedBox(width: 6)],
+                if (icon case final icon?) ...[
+                  AppIcon(icon, size: 14, color: ink),
+                  const SizedBox(width: 6),
+                ],
                 Flexible(
                   child: Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: ink,
-                      height: 1.2,
-                    ),
+                    style: AppTextStyles.caption.copyWith(fontSize: 13, fontWeight: FontWeight.w700, color: ink, height: 1.2),
                   ),
                 ),
               ],

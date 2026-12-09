@@ -175,11 +175,7 @@ class _Header extends StatelessWidget {
                 color: AppColors.white,
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.10),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
+                  BoxShadow(color: AppColors.primary.withValues(alpha: 0.10), blurRadius: 16, offset: const Offset(0, 6)),
                 ],
               ),
               child: const AppIcon(AppIcons.arrowBack, size: 18, color: AppColors.textPrimary),

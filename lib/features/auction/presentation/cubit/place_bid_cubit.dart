@@ -59,9 +59,7 @@ class PlaceBidCubit extends Cubit<PlaceBidState> {
   final String id;
 
   /// الأزرار السريعة: أقل زيادة، ضعفها، و4 أضعافها (+2,500 / +5,000 / +10,000).
-  List<num> get quickSteps => [
-    for (final times in const [1, 2, 4]) state.auction.minIncrement * times,
-  ];
+  List<num> get quickSteps => [for (final times in const [1, 2, 4]) state.auction.minIncrement * times];
 
   void setAmount(num? amount) {
     final validity = amount == null

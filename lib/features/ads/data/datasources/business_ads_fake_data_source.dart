@@ -12,7 +12,7 @@ import 'package:etmam/features/industries/domain/entities/saudi_factory.dart';
 import 'package:etmam/features/projects/domain/entities/project_details.dart';
 
 /// إعلانات الحساب التجاري (DL00) بنفس محتوى فيجما لحد ما يجهز الـ API،
-/// حسب نوع الحساب المسجّل ([kind]). التوقيف والحذف والإضافة بينحفظوا طول ما التطبيق شغّال.
+/// حسب نوع الحساب المسجّل (`kind`). التوقيف والحذف والإضافة بينحفظوا طول ما التطبيق شغّال.
 /// لتشغيل الـ API الحقيقي: flutter run --dart-define=FAKE_DATA=false
 class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
   BusinessAdsFakeDataSource({
@@ -59,7 +59,7 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
             capitalFrom: 250000,
             description: 'حفاضات ومناديل أطفال بكل المقاسات، والمطلوب وكيل عنده مستودع ونقاط بيع بالرياض.',
             seller: _me,
-            images: const [DemoImages.store, DemoImages.factory, DemoImages.office, DemoImages.store],
+            images: const [DemoImages.agencyDiapers, DemoImages.store, DemoImages.factory, DemoImages.office],
             postedAt: daysAgo(12),
           ),
           status: BusinessAdStatus.active,
@@ -80,7 +80,7 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
             capitalFrom: 150000,
             description: 'مستلزمات عناية بالطفل من كريمات وشامبو ولوشن، والمطلوب وكيل بجدة.',
             seller: _me,
-            images: const [DemoImages.perfumeShop, DemoImages.store],
+            images: const [DemoImages.agencySkincare, DemoImages.perfumeShop],
             postedAt: daysAgo(20),
           ),
           status: BusinessAdStatus.paused,
@@ -109,7 +109,7 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
                 'بنوزّع مواد غذائية أساسية ومنظفات ع البقالات والسوبرماركت بالرياض والقصيم. '
                 'وبندوّر ع منتجات ووكالات جديدة نضيفها لخطوط التوزيع.',
             seller: _me,
-            images: const [DemoImages.landCruiser, DemoImages.factory, DemoImages.store, DemoImages.office],
+            images: const [DemoImages.distributorSahel, DemoImages.distributorDuroob, DemoImages.store, DemoImages.factory],
             postedAt: daysAgo(9),
           ),
           status: BusinessAdStatus.active,
@@ -132,7 +132,7 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
             foundedYear: 2019,
             description: 'تغطية مباشرة للبقالات والتموينات بالقصيم وحائل.',
             seller: _me,
-            images: const [DemoImages.store, DemoImages.factory],
+            images: const [DemoImages.distributorDuroob, DemoImages.store],
             postedAt: daysAgo(15),
           ),
           status: BusinessAdStatus.paused,
@@ -158,11 +158,11 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
             verified: true,
             seller: _me,
             images: const [
-              DemoImages.waterBottle,
+              DemoImages.factoryWater,
               DemoImages.factory,
               DemoImages.store,
               DemoImages.office,
-              DemoImages.waterBottle,
+              DemoImages.agencyWater,
               DemoImages.factory,
               DemoImages.store,
               DemoImages.office,
@@ -186,7 +186,7 @@ class BusinessAdsFakeDataSource implements BusinessAdsRemoteDataSource {
             leadTime: 'من 5 إلى 7 أيام',
             verified: true,
             seller: _me,
-            images: const [DemoImages.factory, DemoImages.waterBottle],
+            images: const [DemoImages.factoryDairy, DemoImages.factory],
             postedAt: daysAgo(14),
           ),
           status: BusinessAdStatus.paused,

@@ -29,8 +29,7 @@ abstract final class AppTextStyles {
   static TextStyle get bodyMd => _base.copyWith(fontSize: 14, fontWeight: FontWeight.w400);
   static TextStyle get bodySm => _base.copyWith(fontSize: 13, fontWeight: FontWeight.w400);
   static TextStyle get labelMd => _base.copyWith(fontSize: 13, fontWeight: FontWeight.w500);
-  static TextStyle get caption =>
-      _base.copyWith(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.textSecondary);
+  static TextStyle get caption => _base.copyWith(fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.textSecondary);
   static TextStyle get captionMedium => _base.copyWith(fontSize: 12, fontWeight: FontWeight.w500);
   static TextStyle get tiny => _base.copyWith(fontSize: 11, fontWeight: FontWeight.w400);
   static TextStyle get tinyMedium => _base.copyWith(fontSize: 11, fontWeight: FontWeight.w500, height: 16 / 11);

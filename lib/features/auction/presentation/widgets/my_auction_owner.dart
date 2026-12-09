@@ -25,7 +25,9 @@ OwnerView myAuctionOwnerView(BuildContext context, String auctionId) {
         builder: (context, count) => EtmamArrowPill(
           label: l10n.viewBids(count),
           // جاي من «شوف السومات» غالباً، فبنرجع لها
-          onTap: () => context.canPop() ? context.pop() : unawaited(context.push(AppRoutes.auctionBids(auctionId))),
+          onTap: () => context.canPop()
+              ? context.pop()
+              : unawaited(context.push(AppRoutes.auctionBids(auctionId))),
         ),
       ),
     ),

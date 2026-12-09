@@ -68,9 +68,7 @@ class ListingsGrid extends StatelessWidget {
           slivers: [
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(24, 10, 24, 16),
-              sliver: SliverToBoxAdapter(
-                child: _Toolbar(summary: summary, onSortTap: onSortTap),
-              ),
+              sliver: SliverToBoxAdapter(child: _Toolbar(summary: summary, onSortTap: onSortTap)),
             ),
             if (firstLoad)
               _grid(count: 6, builder: (_, _) => const EtmamSkeleton(height: ListingCard.height, radius: 18))
@@ -241,11 +239,7 @@ class _Message extends StatelessWidget {
             child: AppIcon(icon, size: 28, color: AppColors.primary),
           ),
           const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700),
-          ),
+          Text(title, textAlign: TextAlign.center, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700)),
           if (body != null) ...[
             const SizedBox(height: 4),
             Text(body!, textAlign: TextAlign.center, style: AppTextStyles.caption),

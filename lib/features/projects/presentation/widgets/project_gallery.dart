@@ -69,10 +69,8 @@ class _ProjectGalleryState extends State<ProjectGallery> {
         transitionDuration: const Duration(milliseconds: 260),
         reverseTransitionDuration: const Duration(milliseconds: 220),
         pageBuilder: (_, _, _) => _PhotoViewer(images: widget.images, initial: _index),
-        transitionsBuilder: (_, animation, _, child) => FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-          child: child,
-        ),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut), child: child),
       ),
     );
   }
@@ -164,11 +162,7 @@ class _ProjectGalleryState extends State<ProjectGallery> {
                 child: Text(
                   '${_index + 1} / ${images.length}',
                   textDirection: TextDirection.ltr,
-                  style: AppTextStyles.caption.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.white,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
                 ),
               ),
             ),
@@ -204,11 +198,7 @@ class LockedPhotosOverlay extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   l10n.lockedPhotosTitle,
-                  style: AppTextStyles.bodyLg.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.white,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -303,10 +293,7 @@ class _CircleButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
-          child: SizedBox.square(
-            dimension: 40,
-            child: Center(child: AppIcon(icon, size: 20, color: AppColors.ink)),
-          ),
+          child: SizedBox.square(dimension: 40, child: Center(child: AppIcon(icon, size: 20, color: AppColors.ink))),
         ),
       ),
     );

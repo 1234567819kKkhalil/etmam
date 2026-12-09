@@ -60,10 +60,7 @@ class RateSellerSheet extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          profile.name,
-                          style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-                        ),
+                        Text(profile.name, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
                         if (deal != null) ...[
                           const SizedBox(height: 2),
                           Text(
@@ -103,10 +100,7 @@ class RateSellerSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              l10n.whatDidYouLike,
-              style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-            ),
+            Text(l10n.whatDidYouLike, style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 16),
             Wrap(
               spacing: 8,
@@ -124,10 +118,7 @@ class RateSellerSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            Text(
-              l10n.writeComment,
-              style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-            ),
+            Text(l10n.writeComment, style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 16),
             SheetTextArea(
               hint: l10n.commentHint,
@@ -216,7 +207,10 @@ class _TagChip extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? AppColors.lavender : AppColors.white,
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: selected ? AppColors.primary : AppColors.borderInput, width: selected ? 1.4 : 1),
+            border: Border.all(
+              color: selected ? AppColors.primary : AppColors.borderInput,
+              width: selected ? 1.4 : 1,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

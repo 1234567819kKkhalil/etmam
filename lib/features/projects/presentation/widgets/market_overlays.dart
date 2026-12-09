@@ -139,11 +139,7 @@ class PrivateCardOverlay extends StatelessWidget {
                   decoration: BoxDecoration(color: AppColors.primaryDeep, borderRadius: BorderRadius.circular(999)),
                   child: Text(
                     context.l10n.privateBadge,
-                    style: AppTextStyles.caption.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.white,
-                      height: 1.2,
-                    ),
+                    style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
                   ),
                 ),
               ],

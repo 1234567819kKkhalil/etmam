@@ -10,7 +10,13 @@ import 'package:flutter/material.dart';
 /// الصورة الشخصية: دائرة 84 منقّطة فاضية مع كاميرا، أو الصورة بإطار بنفسجي.
 /// زر «+» البرتقالي تحت ع الطرف.
 class AvatarPicker extends StatelessWidget {
-  const AvatarPicker({required this.onTap, required this.title, required this.hint, super.key, this.imagePath});
+  const AvatarPicker({
+    required this.onTap,
+    required this.title,
+    required this.hint,
+    super.key,
+    this.imagePath,
+  });
 
   final String? imagePath;
   final String title;
@@ -81,10 +87,7 @@ class AvatarPicker extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              title,
-              style: AppTextStyles.bodySm.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700),
-            ),
+            Text(title, style: AppTextStyles.bodySm.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text(hint, style: AppTextStyles.tiny.copyWith(fontSize: 11.5, color: AppColors.textMuted)),
           ],

@@ -18,7 +18,10 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
   @override
   Future<LoginResponse> login({required String phone, required String password}) async {
     await Future<void>.delayed(_latency);
-    return (token: _token, user: UserModel(id: 'u1', name: 'سعيد القحطاني', phone: phone, countryCode: 'KW'));
+    return (
+      token: _token,
+      user: UserModel(id: 'u1', name: 'سعيد القحطاني', phone: phone, countryCode: 'KW'),
+    );
   }
 
   @override
@@ -95,6 +98,8 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
 
   String _nextId(String prefix) => '$prefix-${++_sequence}';
 
-  OtpChallengeModel _challenge(String id, String phone) =>
-      OtpChallengeModel(id: id, phoneLastDigits: phone.length > 4 ? phone.substring(phone.length - 4) : phone);
+  OtpChallengeModel _challenge(String id, String phone) => OtpChallengeModel(
+    id: id,
+    phoneLastDigits: phone.length > 4 ? phone.substring(phone.length - 4) : phone,
+  );
 }

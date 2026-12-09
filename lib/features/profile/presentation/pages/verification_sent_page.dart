@@ -75,7 +75,10 @@ class VerificationSentPage extends StatelessWidget {
                         (l10n.stepPhoneTitle, verification.phone),
                         (l10n.stepIdentityShort, verification.identity),
                         (l10n.stepSelfieTitle, verification.selfie),
-                      ].indexed) ...[if (index > 0) const SizedBox(height: 12), _StatusRow(title: title, state: state)],
+                      ].indexed) ...[
+                        if (index > 0) const SizedBox(height: 12),
+                        _StatusRow(title: title, state: state),
+                      ],
                     ],
                   ),
                 ),
@@ -112,10 +115,7 @@ class _StatusRow extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(
-            title,
-            style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-          ),
+          child: Text(title, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),

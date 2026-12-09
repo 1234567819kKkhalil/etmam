@@ -75,8 +75,10 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
             return RefreshIndicator(
               color: AppColors.primary,
               edgeOffset: MediaQuery.paddingOf(context).top,
-              onRefresh: () =>
-                  Future.wait([context.read<SellerProfileCubit>().load(), context.read<SellerListingsCubit>().load()]),
+              onRefresh: () => Future.wait([
+                context.read<SellerProfileCubit>().load(),
+                context.read<SellerListingsCubit>().load(),
+              ]),
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                 child: Column(
@@ -94,16 +96,19 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            top: _coverHeight - 44 + MediaQuery.paddingOf(context).top - _overlap,
-                          ),
+                          padding: EdgeInsets.only(top: _coverHeight - 44 + MediaQuery.paddingOf(context).top - _overlap),
                           child: SellerIdentity(profile: profile),
                         ),
                       ],
                     ),
                     Padding(
                       padding: EdgeInsets.fromLTRB(16, 20, 16, 32 + MediaQuery.paddingOf(context).bottom),
-                      child: _Body(profile: profile, tab: _tab, reviewsKey: _reviewsKey, onTab: _selectTab),
+                      child: _Body(
+                        profile: profile,
+                        tab: _tab,
+                        reviewsKey: _reviewsKey,
+                        onTab: _selectTab,
+                      ),
                     ),
                   ],
                 ),
@@ -199,10 +204,7 @@ class _Body extends StatelessWidget {
           key: reviewsKey,
           children: [
             Expanded(
-              child: Text(
-                l10n.sellerTabReviews,
-                style: AppTextStyles.title.copyWith(fontSize: 17, color: AppColors.ink),
-              ),
+              child: Text(l10n.sellerTabReviews, style: AppTextStyles.title.copyWith(fontSize: 17, color: AppColors.ink)),
             ),
             if (profile.rating.count > 0)
               GestureDetector(
@@ -384,9 +386,7 @@ class _ErrorView extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Center(
-              child: _InlineMessage(text: message ?? l10n.genericError, action: l10n.retry, onAction: onRetry),
-            ),
+            child: Center(child: _InlineMessage(text: message ?? l10n.genericError, action: l10n.retry, onAction: onRetry)),
           ),
         ],
       ),

@@ -175,7 +175,10 @@ class FollowingPage extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted),
                 ),
-                TextButton(onPressed: () => unawaited(context.read<FollowingCubit>().load()), child: Text(l10n.retry)),
+                TextButton(
+                  onPressed: () => unawaited(context.read<FollowingCubit>().load()),
+                  child: Text(l10n.retry),
+                ),
               ],
             ),
           ),

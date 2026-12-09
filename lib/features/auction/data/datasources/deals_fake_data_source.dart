@@ -8,8 +8,11 @@ import 'package:etmam/features/auction/domain/entities/deals.dart';
 /// قبول السوم والتمديد والإنهاء بينحفظوا هون طول ما التطبيق شغّال.
 /// لتشغيل الـ API الحقيقي: flutter run --dart-define=FAKE_DATA=false
 class DealsFakeDataSource implements DealsRemoteDataSource {
-  DealsFakeDataSource({DateTime Function()? clock, this._latency = const Duration(milliseconds: 500), this._market})
-    : _clock = clock ?? DateTime.now;
+  DealsFakeDataSource({
+    DateTime Function()? clock,
+    this._latency = const Duration(milliseconds: 500),
+    this._market,
+  }) : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
   final Duration _latency;
@@ -165,26 +168,14 @@ class DealsFakeDataSource implements DealsRemoteDataSource {
       _bid('b-3', 'فهد العتيبي', 180000, _now.subtract(const Duration(hours: 1)), 'u-507'),
       _bid('b-4', 'ماجد الشهري', 172000, _yesterdayAt(21).add(const Duration(minutes: 12)), 'u-511'),
       for (var i = 0; i < 8; i++)
-        _bid(
-          'b-${5 + i}',
-          'مزايد ${4810 + i * 7}',
-          168000 - i * 2000,
-          _now.subtract(Duration(days: 1, hours: 2 + i)),
-          null,
-        ),
+        _bid('b-${5 + i}', 'مزايد ${4810 + i * 7}', 168000 - i * 2000, _now.subtract(Duration(days: 1, hours: 2 + i)), null),
     ],
     'p-5896': [
       _bid('b-21', 'عبدالله الحربي', 64500, _now.subtract(const Duration(hours: 3)), 'u-506'),
       _bid('b-22', 'أم ريم', 62000, _now.subtract(const Duration(hours: 9)), 'u-512'),
       _bid('b-23', 'ماجد الشهري', 60000, _yesterdayAt(14), 'u-511'),
       for (var i = 0; i < 4; i++)
-        _bid(
-          'b-${24 + i}',
-          'مزايد ${3920 + i * 11}',
-          58000 - i * 1000,
-          _now.subtract(Duration(days: 2, hours: i)),
-          null,
-        ),
+        _bid('b-${24 + i}', 'مزايد ${3920 + i * 11}', 58000 - i * 1000, _now.subtract(Duration(days: 2, hours: i)), null),
     ],
     'p-5913': [
       _bid('b-31', 'فهد العتيبي', 240000, DateTime(_now.year, 11, 20, 19), 'u-507'),
@@ -330,10 +321,7 @@ class DealsFakeDataSource implements DealsRemoteDataSource {
       orElse: () => throw StateError('Bid $bidId not found'),
     );
     _auctions[auctionId] = _copy(auction, ended: true, endsAt: _clock(), highestBid: bid.amount, buyer: bid);
-    return AcceptedBid(
-      listing: _listing(auctionId, imageUrl: auction.imageUrl, country: auction.country),
-      bid: bid,
-    );
+    return AcceptedBid(listing: _listing(auctionId, imageUrl: auction.imageUrl, country: auction.country), bid: bid);
   }
 
   @override

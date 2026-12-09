@@ -227,7 +227,10 @@ class ProjectDetailsScaffold extends StatelessWidget {
       if (reason != null && reason.isNotEmpty) SaleReasonCard(reason: reason),
       if (project.licenses.isNotEmpty) LicensesCard(licenses: project.licenses),
       if (project.documents.isNotEmpty)
-        DocumentsCard(documents: project.documents, onOpen: (_) => context.showSnack(context.l10n.documentUnavailable)),
+        DocumentsCard(
+          documents: project.documents,
+          onOpen: (_) => context.showSnack(context.l10n.documentUnavailable),
+        ),
       LocationCard(
         address: project.address,
         onOpenMaps: () => ProjectActions.openMaps(
@@ -273,11 +276,7 @@ class _CardList extends StatelessWidget {
       children: [
         for (final (index, card) in cards.indexed) ...[
           if (index > 0) const SizedBox(height: 16),
-          EtmamFadeUpIn(
-            delay: Duration(milliseconds: 60 * (index < 4 ? index : 4)),
-            offset: 18,
-            child: card,
-          ),
+          EtmamFadeUpIn(delay: Duration(milliseconds: 60 * (index < 4 ? index : 4)), offset: 18, child: card),
         ],
       ],
     );

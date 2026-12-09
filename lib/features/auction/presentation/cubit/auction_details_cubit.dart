@@ -50,7 +50,9 @@ class AuctionDetailsCubit extends Cubit<AuctionDetailsState> {
     if (isClosed) return;
     result.fold(
       (failure) => emit(state.copyWith(status: LoadStatus.failure, errorMessage: failure.message)),
-      (details) => emit(state.copyWith(status: LoadStatus.ready, details: details, favorite: details.project.favorite)),
+      (details) => emit(
+        state.copyWith(status: LoadStatus.ready, details: details, favorite: details.project.favorite),
+      ),
     );
   }
 

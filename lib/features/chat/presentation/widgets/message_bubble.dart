@@ -149,12 +149,7 @@ class _TextBubble extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(maxWidth: MessageBubble.maxWidth + 28),
       // ترحيب الإعلان (CHD01) حشوته 12، والعادي 10
-      padding: EdgeInsets.fromLTRB(
-        14,
-        listing != null ? 8 : (message.autoWelcome ? 12 : 10),
-        14,
-        message.autoWelcome ? 12 : 8,
-      ),
+      padding: EdgeInsets.fromLTRB(14, listing != null ? 8 : (message.autoWelcome ? 12 : 10), 14, message.autoWelcome ? 12 : 8),
       decoration: MessageBubble.decoration(mine: mine),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -169,10 +164,7 @@ class _TextBubble extends StatelessWidget {
           if (message.autoWelcome)
             Text(context.l10n.autoWelcomeAt(ArabicDate.time(message.sentAt)), style: ChatText.meta)
           else
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: _TimeRow(message: message),
-            ),
+            Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
         ],
       ),
     );
@@ -244,10 +236,7 @@ class _SharedListing extends StatelessWidget {
                     Text(
                       ChatLabels.listingPriceLine(listing),
                       maxLines: 1,
-                      style: AppTextStyles.captionMedium.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
-                      ),
+                      style: AppTextStyles.captionMedium.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -337,11 +326,7 @@ class _ListingCardBubble extends StatelessWidget {
                     children: [
                       Text(
                         CurrencyFormatter.digits(price, listing.country),
-                        style: AppTextStyles.h3.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.white,
-                          height: 1.2,
-                        ),
+                        style: AppTextStyles.h3.copyWith(fontWeight: FontWeight.w800, color: AppColors.white, height: 1.2),
                       ),
                       const SizedBox(width: 6),
                       Text(listing.country.currencyNameAr, style: muted),
@@ -387,10 +372,7 @@ class _ListingCardBubble extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 6),
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: _TimeRow(message: message),
-            ),
+            child: Align(alignment: AlignmentDirectional.centerEnd, child: _TimeRow(message: message)),
           ),
         ],
       ),
@@ -551,11 +533,7 @@ class ChatSystemChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: AppTextStyles.tinyMedium.copyWith(
-            fontSize: 11.5,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textMuted,
-          ),
+          style: AppTextStyles.tinyMedium.copyWith(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.textMuted),
         ),
       ),
     );

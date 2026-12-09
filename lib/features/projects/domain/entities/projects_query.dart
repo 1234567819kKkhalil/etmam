@@ -48,14 +48,7 @@ class ProjectsFilter extends Equatable {
   bool get allCategories => categories.isEmpty;
 
   /// عدد الفلاتر المفعّلة (للرقم على زر «فلتر»).
-  int get activeCount => [
-    !allCategories,
-    country != null,
-    city != null,
-    maxPrice != null,
-    verifiedOnly,
-    endingSoon,
-  ].where((on) => on).length;
+  int get activeCount => [!allCategories, country != null, city != null, maxPrice != null, verifiedOnly, endingSoon].where((on) => on).length;
 
   bool get isEmpty => activeCount == 0;
 

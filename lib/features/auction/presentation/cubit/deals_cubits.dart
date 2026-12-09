@@ -88,8 +88,7 @@ abstract class PhasedListCubit<T> extends Cubit<PhasedState<T>> {
     if (!silent || (state.live.isEmpty && state.ended.isEmpty)) emit(state.copyWith(status: LoadStatus.loading));
     final (live, ended) = await (fetch(DealsPhase.live), fetch(DealsPhase.ended)).wait;
     if (isClosed) return;
-    final error =
-        live.fold((failure) => failure.message, (_) => null) ?? ended.fold((failure) => failure.message, (_) => null);
+    final error = live.fold((failure) => failure.message, (_) => null) ?? ended.fold((failure) => failure.message, (_) => null);
     if (error != null) {
       emit(state.copyWith(status: LoadStatus.failure, errorMessage: error));
       return;
@@ -178,10 +177,13 @@ class AuctionBidsCubit extends Cubit<DealDetailsState<AuctionBids>> {
   /// null إذا فشل (والرسالة بـ errorMessage).
   Future<AcceptedBid?> accept(DealBid bid) async {
     final result = await _repository.acceptBid(auctionId, bid.id);
-    return result.fold<AcceptedBid?>((failure) {
-      if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
-      return null;
-    }, (accepted) => accepted);
+    return result.fold<AcceptedBid?>(
+      (failure) {
+        if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
+        return null;
+      },
+      (accepted) => accepted,
+    );
   }
 
   Future<bool> extend(DateTime endsAt) async {
@@ -201,9 +203,12 @@ class AuctionBidsCubit extends Cubit<DealDetailsState<AuctionBids>> {
 
   Future<bool> end() async {
     final result = await _repository.endAuction(auctionId);
-    return result.fold<bool>((failure) {
-      if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
-      return false;
-    }, (_) => true);
+    return result.fold<bool>(
+      (failure) {
+        if (!isClosed) emit(state.copyWith(errorMessage: failure.message));
+        return false;
+      },
+      (_) => true,
+    );
   }
 }

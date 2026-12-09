@@ -15,7 +15,8 @@ abstract final class AddAdLabels {
   static List<ProjectCategory> get categories => ProjectCategory.saleFilter;
 
   /// اسم القسم بصيغة المفرد («مطعم»، «صالون كوافير نساء»).
-  static String category(AppLocalizations l10n, ProjectCategory category) => l10n.addAdCategoryName(category.apiValue);
+  static String category(AppLocalizations l10n, ProjectCategory category) =>
+      l10n.addAdCategoryName(category.apiValue);
 
   static String categoryIcon(ProjectCategory category) => AppIcons.category(category.apiValue);
 

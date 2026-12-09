@@ -200,11 +200,7 @@ class _Blob extends StatelessWidget {
     return Positioned(
       left: left,
       top: top,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      ),
+      child: Container(width: size, height: size, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
     );
   }
 }

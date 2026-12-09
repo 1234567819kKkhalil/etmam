@@ -109,8 +109,7 @@ class _AuctionBidsPageState extends State<AuctionBidsPage> {
     context.pop();
   }
 
-  void _failed(String? message) =>
-      showEtmamToast(context, title: message ?? context.l10n.genericError, icon: AppIcons.info);
+  void _failed(String? message) => showEtmamToast(context, title: message ?? context.l10n.genericError, icon: AppIcons.info);
 
   @override
   Widget build(BuildContext context) {

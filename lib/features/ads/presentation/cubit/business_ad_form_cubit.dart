@@ -34,7 +34,7 @@ final class BusinessAdFormState extends Equatable {
 }
 
 /// AD-AG / AD-DS / AD-PR / AD-FC · بيانات إعلان الحساب التجاري.
-/// «اسم المؤسسة أو الشركة» بيبدأ من بيانات الحساب ([company]).
+/// «اسم المؤسسة أو الشركة» بيبدأ من بيانات الحساب (`company`).
 class BusinessAdFormCubit extends Cubit<BusinessAdFormState> {
   BusinessAdFormCubit(this._repository, {required BusinessKind kind, String company = '', Country? country})
     : super(
@@ -111,7 +111,7 @@ class BusinessAdFormCubit extends Cubit<BusinessAdFormState> {
     emit(state.copyWith(submitting: true));
     final result = await _repository.submit(_draft);
     if (isClosed) return result.toNullable();
-    return result.fold(
+    return result.fold<BusinessAd?>(
       (failure) {
         emit(state.copyWith(submitting: false, errorMessage: failure.message));
         return null;

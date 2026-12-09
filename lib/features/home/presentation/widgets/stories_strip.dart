@@ -79,9 +79,7 @@ class _StoryBubble extends StatelessWidget {
           decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
           child: Hero(
             tag: heroTag,
-            child: ClipOval(
-              child: _Avatar(url: group.avatarUrl, name: group.ownerName),
-            ),
+            child: ClipOval(child: _Avatar(url: group.avatarUrl, name: group.ownerName)),
           ),
         ),
       ),
@@ -202,7 +200,10 @@ class _Avatar extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
       child: Center(
-        child: Text(name.characters.first, style: AppTextStyles.h2.copyWith(color: AppColors.white, fontSize: 24)),
+        child: Text(
+          name.characters.first,
+          style: AppTextStyles.h2.copyWith(color: AppColors.white, fontSize: 24),
+        ),
       ),
     );
   }

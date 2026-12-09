@@ -2,12 +2,7 @@ import 'package:equatable/equatable.dart';
 
 /// طلب رمز تحقق اتبعت للمستخدم.
 class OtpChallenge extends Equatable {
-  const OtpChallenge({
-    required this.id,
-    required this.phoneLastDigits,
-    this.resendAfterSeconds = 60,
-    this.codeLength = 4,
-  });
+  const OtpChallenge({required this.id, required this.phoneLastDigits, this.resendAfterSeconds = 60, this.codeLength = 4});
 
   final String id;
 

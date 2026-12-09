@@ -227,8 +227,9 @@ class SellerReviewsCubit extends Cubit<SellerReviewsState> {
     if (isClosed) return;
     result.fold(
       (failure) => emit(state.copyWith(status: LoadStatus.failure, errorMessage: failure.message)),
-      (page) =>
-          emit(state.copyWith(status: LoadStatus.ready, items: page.items, page: page.page, hasMore: page.hasMore)),
+      (page) => emit(
+        state.copyWith(status: LoadStatus.ready, items: page.items, page: page.page, hasMore: page.hasMore),
+      ),
     );
   }
 

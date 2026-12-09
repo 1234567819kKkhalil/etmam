@@ -20,9 +20,7 @@ class SellerPanel extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final double radius;
 
-  static List<BoxShadow> get shadow => const [
-    BoxShadow(color: AppColors.cardShadow, blurRadius: 18, offset: Offset(0, 6)),
-  ];
+  static List<BoxShadow> get shadow => const [BoxShadow(color: AppColors.cardShadow, blurRadius: 18, offset: Offset(0, 6))];
 
   @override
   Widget build(BuildContext context) {
@@ -98,10 +96,7 @@ class CoverCircleButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: SizedBox.square(
-            dimension: 40,
-            child: Center(child: AppIcon(icon, size: 20, color: AppColors.white)),
-          ),
+          child: SizedBox.square(dimension: 40, child: Center(child: AppIcon(icon, size: 20, color: AppColors.white))),
         ),
       ),
     );
@@ -151,10 +146,7 @@ class SellerCoverBackground extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.white.withValues(alpha: alpha),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
         ),
       ),
     );

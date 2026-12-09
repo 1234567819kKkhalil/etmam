@@ -109,7 +109,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2022,
       ),
-      images: const [DemoImages.store, DemoImages.factory, DemoImages.office],
+      images: const [DemoImages.agencyDiapers, DemoImages.store, DemoImages.factory, DemoImages.office],
       postedAt: DateTime(2026, 11, 28),
     ),
     Agency(
@@ -131,7 +131,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2021,
       ),
-      images: const [DemoImages.waterBottle, DemoImages.factory, DemoImages.store],
+      images: const [DemoImages.agencyWater, DemoImages.waterBottle, DemoImages.factory, DemoImages.store],
       postedAt: DateTime(2026, 11, 25),
     ),
     Agency(
@@ -153,7 +153,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2023,
       ),
-      images: const [DemoImages.perfumeShop, DemoImages.store, DemoImages.office],
+      images: const [DemoImages.agencySkincare, DemoImages.perfumeShop, DemoImages.store, DemoImages.office],
       postedAt: DateTime(2026, 11, 20),
     ),
     Agency(
@@ -174,7 +174,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2020,
       ),
-      images: const [DemoImages.office, DemoImages.store, DemoImages.factory],
+      images: const [DemoImages.agencyCleaning, DemoImages.store, DemoImages.factory, DemoImages.office],
       postedAt: DateTime(2026, 11, 16),
     ),
   ];
@@ -206,7 +206,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2019,
       ),
-      images: const [DemoImages.landCruiser, DemoImages.factory, DemoImages.store],
+      images: const [DemoImages.distributorSahel, DemoImages.distributorDuroob, DemoImages.store, DemoImages.factory],
       postedAt: DateTime(2026, 11, 27),
     ),
     Distributor(
@@ -232,7 +232,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2018,
       ),
-      images: const [DemoImages.factory, DemoImages.landCruiser, DemoImages.store, DemoImages.office],
+      images: const [DemoImages.distributorDuroob, DemoImages.distributorSahel, DemoImages.store, DemoImages.office],
       postedAt: DateTime(2026, 11, 24),
     ),
     Distributor(
@@ -257,7 +257,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2017,
       ),
-      images: const [DemoImages.office, DemoImages.perfumeShop, DemoImages.store],
+      images: const [DemoImages.distributorJahra, DemoImages.perfumeShop, DemoImages.store, DemoImages.office],
       postedAt: DateTime(2026, 11, 21),
     ),
     Distributor(
@@ -280,7 +280,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         avatarUrl: DemoImages.avatarFahad,
         memberSince: 2023,
       ),
-      images: const [DemoImages.store, DemoImages.waterBottle, DemoImages.factory],
+      images: const [DemoImages.distributorNajd, DemoImages.waterBottle, DemoImages.store, DemoImages.factory],
       postedAt: DateTime(2026, 11, 18),
     ),
   ];
@@ -310,7 +310,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2021,
       ),
-      images: const [DemoImages.store, DemoImages.factory],
+      images: const [DemoImages.productTissues, DemoImages.factoryTissues, DemoImages.store, DemoImages.factory],
       postedAt: DateTime(2026, 11, 29),
     ),
     WholesaleProduct(
@@ -335,7 +335,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2022,
       ),
-      images: const [DemoImages.waterBottle, DemoImages.store, DemoImages.factory],
+      images: const [DemoImages.productJuice, DemoImages.waterBottle, DemoImages.store, DemoImages.factory],
       postedAt: DateTime(2026, 11, 26),
     ),
     WholesaleProduct(
@@ -360,7 +360,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2023,
       ),
-      images: const [DemoImages.perfumeShop, DemoImages.store, DemoImages.office],
+      images: const [DemoImages.productOud, DemoImages.perfumeShop, DemoImages.store, DemoImages.office],
       postedAt: DateTime(2026, 11, 22),
     ),
     WholesaleProduct(
@@ -385,7 +385,7 @@ class AgenciesFakeDataSource implements AgenciesRemoteDataSource {
         verified: true,
         memberSince: 2021,
       ),
-      images: const [DemoImages.sweets, DemoImages.store, DemoImages.factory],
+      images: const [DemoImages.productDates, DemoImages.factoryDates, DemoImages.store, DemoImages.factory],
       postedAt: DateTime(2026, 11, 19),
     ),
   ];

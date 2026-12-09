@@ -101,7 +101,10 @@ class _UnfollowSheetState extends State<UnfollowSheet> {
                     width: 42,
                     height: 42,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: AppColors.white.withValues(alpha: 0.18), shape: BoxShape.circle),
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
+                    ),
                     child: const AppIcon(AppIcons.arrowNext, size: 18, color: AppColors.white),
                   ),
                 ],

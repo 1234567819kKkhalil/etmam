@@ -86,7 +86,8 @@ class _SecurityPageState extends State<SecurityPage> {
     return null;
   }
 
-  String? _validateConfirm(String? value) => (value ?? '') == _password.text ? null : context.l10n.passwordMismatch;
+  String? _validateConfirm(String? value) =>
+      (value ?? '') == _password.text ? null : context.l10n.passwordMismatch;
 
   @override
   Widget build(BuildContext context) {

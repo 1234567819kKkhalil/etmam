@@ -36,18 +36,22 @@ abstract final class ProjectActions {
 
   /// كرت الإعلان بأول رسالة بالشات («مطاعم · #5732»، «السعودية · الرياض · حي النرجس»).
   /// [kind]: بدل نوع الإعلان (السوم بيفتح صفحة المزاد).
-  static ChatListingRef chatListing(Listing listing, {String category = '', String location = '', ListingKind? kind}) =>
-      ChatListingRef(
-        id: listing.id,
-        kind: kind ?? listing.kind,
-        title: listing.title,
-        number: listing.number,
-        country: listing.country,
-        price: listing.price,
-        imageUrl: listing.imageUrl,
-        categoryLabel: category,
-        location: location,
-      );
+  static ChatListingRef chatListing(
+    Listing listing, {
+    String category = '',
+    String location = '',
+    ListingKind? kind,
+  }) => ChatListingRef(
+    id: listing.id,
+    kind: kind ?? listing.kind,
+    title: listing.title,
+    number: listing.number,
+    country: listing.country,
+    price: listing.price,
+    imageUrl: listing.imageUrl,
+    categoryLabel: category,
+    location: location,
+  );
 
   /// [title] و[number] للرسالة الجاهزة («شفت إعلانك ... (#5732)»).
   static Future<void> whatsApp(
@@ -69,12 +73,7 @@ abstract final class ProjectActions {
     if (!opened && context.mounted) context.showSnack(context.l10n.callUnavailable, isError: true);
   }
 
-  static Future<void> openMaps(
-    BuildContext context, {
-    required String address,
-    double? latitude,
-    double? longitude,
-  }) async {
+  static Future<void> openMaps(BuildContext context, {required String address, double? latitude, double? longitude}) async {
     final opened = await getIt<ExternalLauncher>().maps(address: address, latitude: latitude, longitude: longitude);
     if (!opened && context.mounted) context.showSnack(context.l10n.mapsUnavailable, isError: true);
   }

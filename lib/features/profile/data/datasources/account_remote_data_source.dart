@@ -77,8 +77,10 @@ class AccountRemoteDataSourceImpl implements AccountRemoteDataSource {
   }
 
   @override
-  Future<void> changePassword({required String current, required String password}) =>
-      _dio.post<void>(ApiEndpoints.mePassword, data: {'current_password': current, 'password': password});
+  Future<void> changePassword({required String current, required String password}) => _dio.post<void>(
+    ApiEndpoints.mePassword,
+    data: {'current_password': current, 'password': password},
+  );
 
   @override
   Future<SecuritySettings> getSecurity() async =>

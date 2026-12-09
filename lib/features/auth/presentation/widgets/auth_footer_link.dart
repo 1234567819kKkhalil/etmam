@@ -27,10 +27,7 @@ class AuthFooterLink extends StatelessWidget {
               style: AppTextStyles.bodySm.copyWith(color: AppColors.textGrey),
               children: [
                 TextSpan(text: prompt),
-                TextSpan(
-                  text: link,
-                  style: const TextStyle(color: AppColors.primary),
-                ),
+                TextSpan(text: link, style: const TextStyle(color: AppColors.primary)),
               ],
             ),
             textAlign: TextAlign.center,
@@ -48,6 +45,10 @@ class HaveAccountLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AuthFooterLink(prompt: l10n.haveAccount, link: l10n.loginLink, onTap: () => context.go(AppRoutes.login));
+    return AuthFooterLink(
+      prompt: l10n.haveAccount,
+      link: l10n.loginLink,
+      onTap: () => context.go(AppRoutes.login),
+    );
   }
 }

@@ -86,11 +86,7 @@ class ShareSellerSheet extends StatelessWidget {
           decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(18)),
           child: Row(
             children: [
-              SellerAvatar(
-                url: profile.avatarUrl,
-                size: 54,
-                border: Border.all(color: AppColors.white, width: 2),
-              ),
+              SellerAvatar(url: profile.avatarUrl, size: 54, border: Border.all(color: AppColors.white, width: 2)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -204,10 +200,7 @@ class ShareSellerSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.profileQrTitle,
-                    style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-                  ),
+                  Text(l10n.profileQrTitle, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
                   const SizedBox(height: 2),
                   Text(l10n.profileQrHint, style: SellerText.mutedSmall),
                 ],

@@ -60,11 +60,7 @@ class NotificationTile extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           n.body,
-                          style: AppTextStyles.bodySm.copyWith(
-                            fontSize: 12.5,
-                            height: 19 / 12.5,
-                            color: AppColors.textMuted,
-                          ),
+                          style: AppTextStyles.bodySm.copyWith(fontSize: 12.5, height: 19 / 12.5, color: AppColors.textMuted),
                         ),
                       ],
                       if (action != null) ...[

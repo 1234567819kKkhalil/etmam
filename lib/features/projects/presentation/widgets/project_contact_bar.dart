@@ -45,14 +45,14 @@ class ProjectContactBar extends StatelessWidget {
     bool showCall = true,
     ChatListingRef? listing,
   }) => Builder(
-    builder: (context) => ProjectContactBar(
-      primary: primary,
-      showCall: showCall,
-      onChat: () => ProjectActions.chat(context, seller, listing: listing),
-      onWhatsApp: () => ProjectActions.whatsApp(context, seller, title: title, number: number),
-      onCall: () => ProjectActions.call(context, seller),
-    ),
-  );
+        builder: (context) => ProjectContactBar(
+          primary: primary,
+          showCall: showCall,
+          onChat: () => ProjectActions.chat(context, seller, listing: listing),
+          onWhatsApp: () => ProjectActions.whatsApp(context, seller, title: title, number: number),
+          onCall: () => ProjectActions.call(context, seller),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -149,11 +149,7 @@ class _PillButton extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyMd.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.white,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
                 ),
               ),
             ],

@@ -39,10 +39,7 @@ class ChatAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = ClipOval(
-      child: ColoredBox(
-        color: AppColors.lavender,
-        child: EtmamImage(url, placeholderIcon: AppIcons.user),
-      ),
+      child: ColoredBox(color: AppColors.lavender, child: EtmamImage(url, placeholderIcon: AppIcons.user)),
     );
     return SizedBox.square(
       dimension: size,
@@ -117,11 +114,7 @@ class ChatCircleButton extends StatelessWidget {
           child: SizedBox.square(
             dimension: size,
             child: Center(
-              child: AppIcon(
-                icon,
-                size: iconSize,
-                color: onTap == null ? iconColor.withValues(alpha: 0.35) : iconColor,
-              ),
+              child: AppIcon(icon, size: iconSize, color: onTap == null ? iconColor.withValues(alpha: 0.35) : iconColor),
             ),
           ),
         ),

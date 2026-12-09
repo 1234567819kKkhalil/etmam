@@ -48,7 +48,10 @@ class EtmamPhoneField extends StatelessWidget {
       textDirection: TextDirection.ltr,
       textAlign: TextAlign.right,
       autofillHints: const [AutofillHints.telephoneNumberNational],
-      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(country.phoneLength)],
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(country.phoneLength),
+      ],
       validator: Validators.phoneFor(country),
       suffix: Padding(
         padding: const EdgeInsetsDirectional.only(end: 13, start: 8),

@@ -63,16 +63,10 @@ class ReportDetailsPage extends StatelessWidget {
           children: [
             EtmamFadeUpIn(child: _SummaryCard(details: details)),
             const SizedBox(height: 14),
-            EtmamFadeUpIn(
-              delay: const Duration(milliseconds: 50),
-              child: _StagesCard(details: details),
-            ),
+            EtmamFadeUpIn(delay: const Duration(milliseconds: 50), child: _StagesCard(details: details)),
             if (reply != null) ...[
               const SizedBox(height: 14),
-              EtmamFadeUpIn(
-                delay: const Duration(milliseconds: 100),
-                child: _ReplyCard(reply: reply),
-              ),
+              EtmamFadeUpIn(delay: const Duration(milliseconds: 100), child: _ReplyCard(reply: reply)),
               const SizedBox(height: 14),
               SettingsCard(
                 title: l10n.wasHelpful,
@@ -188,10 +182,7 @@ class _SummaryCard extends StatelessWidget {
         info(l10n.sentAtLabel, ArabicDate.withTime(report.createdAt)),
         if (details.description.isNotEmpty) ...[
           const SizedBox(height: 14),
-          Text(
-            l10n.whatYouWrote,
-            style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-          ),
+          Text(l10n.whatYouWrote, style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
           const SizedBox(height: 6),
           Text(details.description, style: AppTextStyles.caption.copyWith(color: AppColors.textMuted, height: 1.7)),
         ],

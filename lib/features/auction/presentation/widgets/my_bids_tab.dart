@@ -132,18 +132,16 @@ class MyBidCard extends StatelessWidget {
           ),
         DealNums(
           tiles: switch (status) {
-            MyBidStatus.won => [DealNumTile(label: l10n.finalPrice, value: money(bid.myAmount), highlight: true)],
+            MyBidStatus.won => [
+              DealNumTile(label: l10n.finalPrice, value: money(bid.myAmount), highlight: true),
+            ],
             MyBidStatus.lost => [
               DealNumTile(label: l10n.yourBid, value: money(bid.myAmount)),
               DealNumTile(label: l10n.finalPrice, value: money(bid.highestAmount)),
             ],
             MyBidStatus.outbid || MyBidStatus.leading => [
               DealNumTile(label: l10n.yourBid, value: money(bid.myAmount), highlight: status == MyBidStatus.leading),
-              DealNumTile(
-                label: l10n.highestBid,
-                value: money(bid.highestAmount),
-                highlight: status == MyBidStatus.outbid,
-              ),
+              DealNumTile(label: l10n.highestBid, value: money(bid.highestAmount), highlight: status == MyBidStatus.outbid),
             ],
           },
         ),

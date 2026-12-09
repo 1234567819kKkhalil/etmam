@@ -60,10 +60,7 @@ class EtmamSheetHeader extends StatelessWidget {
         children: [
           if (leading != null) ...[leading!, const SizedBox(width: 8)],
           Expanded(
-            child: Text(
-              title,
-              style: AppTextStyles.title.copyWith(fontSize: fontSize, color: AppColors.ink),
-            ),
+            child: Text(title, style: AppTextStyles.title.copyWith(fontSize: fontSize, color: AppColors.ink)),
           ),
           Semantics(
             button: true,

@@ -31,10 +31,7 @@ class FinancingHeader extends StatelessWidget {
         children: [
           const HeaderBackButton(),
           const SizedBox(height: 10),
-          Text(
-            l10n.financingTitle,
-            style: AppTextStyles.h1.copyWith(color: AppColors.white, height: 26 / 22),
-          ),
+          Text(l10n.financingTitle, style: AppTextStyles.h1.copyWith(color: AppColors.white, height: 26 / 22)),
           const SizedBox(height: 8),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 220),

@@ -10,7 +10,10 @@ abstract final class CurrencyFormatter {
   /// الرقم لحاله بدون العملة (450,000).
   static String digits(num amount, Country country) {
     final isWhole = amount % 1 == 0;
-    final formatter = NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: isWhole ? 0 : country.decimals);
+    final formatter = NumberFormat.decimalPatternDigits(
+      locale: 'en',
+      decimalDigits: isWhole ? 0 : country.decimals,
+    );
     return formatter.format(amount);
   }
 

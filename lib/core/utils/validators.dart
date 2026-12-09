@@ -2,7 +2,8 @@ import 'package:etmam/core/constants/countries.dart';
 
 /// فالديشن الحقول المشتركة.
 abstract final class Validators {
-  static String? required(String? value) => (value == null || value.trim().isEmpty) ? 'هذا الحقل مطلوب' : null;
+  static String? required(String? value) =>
+      (value == null || value.trim().isEmpty) ? 'هذا الحقل مطلوب' : null;
 
   static String? fullName(String? value) {
     final v = value?.trim() ?? '';

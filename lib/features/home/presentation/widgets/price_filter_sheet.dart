@@ -14,7 +14,11 @@ import 'package:flutter/services.dart';
 typedef PriceFilterResult = ({PriceCap? cap});
 
 /// «حدّد سقف السعر» (فيجما 212:1165، 539:1215، 539:754).
-Future<PriceFilterResult?> showPriceFilterSheet(BuildContext context, {required Country country, PriceCap? current}) {
+Future<PriceFilterResult?> showPriceFilterSheet(
+  BuildContext context, {
+  required Country country,
+  PriceCap? current,
+}) {
   return showModalBottomSheet<PriceFilterResult>(
     context: context,
     isScrollControlled: true,
@@ -84,10 +88,7 @@ class _PriceFilterSheetState extends State<_PriceFilterSheet> {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            l10n.priceFilterTitle,
-            style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.w700, color: AppColors.primaryInk, height: 1.2),
-          ),
+          Text(l10n.priceFilterTitle, style: AppTextStyles.bodyLg.copyWith(fontWeight: FontWeight.w700, color: AppColors.primaryInk, height: 1.2)),
           const SizedBox(height: 6),
           Text('${l10n.priceFilterSubtitle} ${_currency.flag}', style: hint),
           const SizedBox(height: 18),
@@ -135,9 +136,7 @@ class _PriceFilterSheetState extends State<_PriceFilterSheet> {
                 child: FilledButton(
                   onPressed: value == null || value == 0
                       ? null
-                      : () =>
-                            Navigator.of(context)
-                                .pop<PriceFilterResult>((cap: PriceCap(amount: value, country: _currency))),
+                      : () => Navigator.of(context).pop<PriceFilterResult>((cap: PriceCap(amount: value, country: _currency))),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primaryDeep,
                     disabledBackgroundColor: AppColors.surfaceSunken,
@@ -153,7 +152,10 @@ class _PriceFilterSheetState extends State<_PriceFilterSheet> {
           Center(
             child: TextButton(
               onPressed: () => Navigator.of(context).pop<PriceFilterResult>((cap: null)),
-              child: Text(l10n.clearFilter, style: AppTextStyles.captionMedium.copyWith(color: AppColors.violet)),
+              child: Text(
+                l10n.clearFilter,
+                style: AppTextStyles.captionMedium.copyWith(color: AppColors.violet),
+              ),
             ),
           ),
         ],

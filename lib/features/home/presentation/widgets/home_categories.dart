@@ -66,13 +66,9 @@ class HomeCategories extends StatelessWidget {
           for (var i = 0; i < half.length; i += 2) ...[
             Row(
               children: [
-                Expanded(
-                  child: _CategoryTile(category: half[i], onTap: onTap),
-                ),
+                Expanded(child: _CategoryTile(category: half[i], onTap: onTap)),
                 const SizedBox(width: _gap),
-                Expanded(
-                  child: _CategoryTile(category: half[i + 1], onTap: onTap),
-                ),
+                Expanded(child: _CategoryTile(category: half[i + 1], onTap: onTap)),
               ],
             ),
             const SizedBox(height: _gap),
@@ -166,12 +162,7 @@ class NewTag extends StatelessWidget {
       decoration: BoxDecoration(color: AppColors.secondary, borderRadius: BorderRadius.circular(10)),
       child: Text(
         context.l10n.newTag,
-        style: AppTextStyles.tiny.copyWith(
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-          color: AppColors.white,
-          height: 1.2,
-        ),
+        style: AppTextStyles.tiny.copyWith(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.white, height: 1.2),
       ),
     );
   }

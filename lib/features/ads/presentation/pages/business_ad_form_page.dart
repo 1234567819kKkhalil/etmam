@@ -84,8 +84,8 @@ class _BusinessAdFormPageState extends State<BusinessAdFormPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final kind = context.read<BusinessAdFormCubit>().state.draft.kind;
-    final busy = context.select((cubit) => cubit.state.busy);
-    final (submitting, saving) = context.select(
+    final busy = context.select<BusinessAdFormCubit, bool>((cubit) => cubit.state.busy);
+    final (submitting, saving) = context.select<BusinessAdFormCubit, (bool, bool)>(
       (cubit) => (cubit.state.submitting, cubit.state.saving),
     );
     final cards = switch (kind) {
@@ -153,7 +153,7 @@ extension on BuildContext {
   BusinessAdFormCubit get form => read<BusinessAdFormCubit>();
 
   T selectDraft<T>(T Function(BusinessAdDraft draft) selector) =>
-      select((cubit) => selector(cubit.state.draft));
+      select<BusinessAdFormCubit, T>((cubit) => selector(cubit.state.draft));
 }
 
 /// «صورة الوكالة / صورة / صورة المصنع»: صندوق الرفع البرتقالي، وفوقه الصور اللي انختارت.

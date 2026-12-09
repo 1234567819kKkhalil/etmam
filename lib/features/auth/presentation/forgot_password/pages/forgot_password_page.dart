@@ -311,7 +311,11 @@ class _CodeStep extends StatelessWidget {
 
 /// 12 · كلمة جديدة: الحقلين وتحتهم الشروط.
 class _NewPasswordStep extends StatelessWidget {
-  const _NewPasswordStep({required this.passwordController, required this.confirmController, required this.rules});
+  const _NewPasswordStep({
+    required this.passwordController,
+    required this.confirmController,
+    required this.rules,
+  });
 
   final TextEditingController passwordController;
   final TextEditingController confirmController;

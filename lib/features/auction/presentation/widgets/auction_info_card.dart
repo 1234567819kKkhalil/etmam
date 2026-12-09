@@ -22,8 +22,10 @@ class LiveAuctionPill extends StatefulWidget {
 }
 
 class _LiveAuctionPillState extends State<LiveAuctionPill> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-    ..repeat(reverse: true);
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
 
   @override
   void dispose() {
@@ -151,17 +153,11 @@ class AuctionInfoCard extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(
-                child: _SmallStat(label: l10n.biddersLabel, value: l10n.biddersCount(auction.biddersCount)),
-              ),
+              Expanded(child: _SmallStat(label: l10n.biddersLabel, value: l10n.biddersCount(auction.biddersCount))),
               const SizedBox(width: 8),
-              Expanded(
-                child: _SmallStat(label: l10n.bidsCountLabel, value: l10n.bidsCount(auction.bidsCount)),
-              ),
+              Expanded(child: _SmallStat(label: l10n.bidsCountLabel, value: l10n.bidsCount(auction.bidsCount))),
               const SizedBox(width: 8),
-              Expanded(
-                child: _SmallStat(label: l10n.minIncrement, value: money(auction.minIncrement)),
-              ),
+              Expanded(child: _SmallStat(label: l10n.minIncrement, value: money(auction.minIncrement))),
             ],
           ),
           if (auction.bids.isNotEmpty) ...[
@@ -173,11 +169,7 @@ class AuctionInfoCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.bidHistory,
-                    style: AppTextStyles.bodyMd.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
-                      height: 1.2,
-                    ),
+                    style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
                   ),
                 ),
                 if (auction.bids.length > _visibleBids)
@@ -234,9 +226,7 @@ class AuctionCountdown extends StatelessWidget {
           children: [
             for (final (index, (value, unit, accent)) in parts.indexed) ...[
               if (index > 0) const SizedBox(width: 8),
-              Expanded(
-                child: AuctionCountdownBox(value: value, unit: unit, accent: accent),
-              ),
+              Expanded(child: AuctionCountdownBox(value: value, unit: unit, accent: accent)),
             ],
           ],
         );

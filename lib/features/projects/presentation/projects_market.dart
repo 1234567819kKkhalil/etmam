@@ -64,9 +64,12 @@ enum ProjectsMarket {
   };
 
   List<ProjectSort> get sorts => switch (this) {
-    sale ||
-    privateDeal ||
-    sold => const [ProjectSort.newest, ProjectSort.priceLow, ProjectSort.priceHigh, ProjectSort.mostViewed],
+    sale || privateDeal || sold => const [
+      ProjectSort.newest,
+      ProjectSort.priceLow,
+      ProjectSort.priceHigh,
+      ProjectSort.mostViewed,
+    ],
     auction => const [ProjectSort.endingSoon, ProjectSort.newest, ProjectSort.priceLow, ProjectSort.priceHigh],
   };
 

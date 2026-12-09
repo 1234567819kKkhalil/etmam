@@ -149,7 +149,10 @@ abstract final class AppRouter {
       return null;
     },
     routes: [
-      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashPage()),
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashPage(),
+      ),
       GoRoute(
         path: AppRoutes.welcome,
         pageBuilder: (context, state) => _dissolve(state, const WelcomePage(), milliseconds: 400),
@@ -168,17 +171,17 @@ abstract final class AppRouter {
           BlocProvider(create: (_) => getIt<ForgotPasswordCubit>(), child: const ForgotPasswordPage()),
         ),
       ),
-      GoRoute(path: AppRoutes.accountType, builder: (context, state) => const AccountTypePage()),
+      GoRoute(
+        path: AppRoutes.accountType,
+        builder: (context, state) => const AccountTypePage(),
+      ),
       GoRoute(
         path: AppRoutes.register,
         pageBuilder: (context, state) {
           final type = AccountType.fromApi(state.uri.queryParameters['type']);
           return _dissolve(
             state,
-            BlocProvider(
-              create: (_) => getIt<RegisterCubit>(param1: type),
-              child: const RegisterPage(),
-            ),
+            BlocProvider(create: (_) => getIt<RegisterCubit>(param1: type), child: const RegisterPage()),
           );
         },
       ),
@@ -349,7 +352,10 @@ abstract final class AppRouter {
       ),
 
       // ---------- أضف إعلانك (AD01 ← AD03 / AR01 ← البيانات) ----------
-      GoRoute(path: AppRoutes.addListing, pageBuilder: (context, state) => _dissolve(state, const AddAdTypePage())),
+      GoRoute(
+        path: AppRoutes.addListing,
+        pageBuilder: (context, state) => _dissolve(state, const AddAdTypePage()),
+      ),
       GoRoute(
         path: AppRoutes.addListingCategory,
         redirect: (context, state) => state.extra is AdType ? null : AppRoutes.addListing,
@@ -435,17 +441,24 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: '${AppRoutes.agency}/:id',
-        pageBuilder: (context, state) => _dissolve(state, _tradeDetails<Agency>(state, const AgencyDetailsPage())),
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          _tradeDetails<Agency>(state, const AgencyDetailsPage()),
+        ),
       ),
       GoRoute(
         path: '${AppRoutes.distributor}/:id',
-        pageBuilder: (context, state) =>
-            _dissolve(state, _tradeDetails<Distributor>(state, const DistributorDetailsPage())),
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          _tradeDetails<Distributor>(state, const DistributorDetailsPage()),
+        ),
       ),
       GoRoute(
         path: '${AppRoutes.wholesaleProduct}/:id',
-        pageBuilder: (context, state) =>
-            _dissolve(state, _tradeDetails<WholesaleProduct>(state, const ProductDetailsPage())),
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          _tradeDetails<WholesaleProduct>(state, const ProductDetailsPage()),
+        ),
       ),
 
       // ---------- الصناعات والمنتجات السعودية ----------
@@ -465,8 +478,10 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: '${AppRoutes.saudiFactory}/:id',
-        pageBuilder: (context, state) =>
-            _dissolve(state, _tradeDetails<SaudiFactory>(state, const FactoryDetailsPage())),
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          _tradeDetails<SaudiFactory>(state, const FactoryDetailsPage()),
+        ),
       ),
 
       // ---------- مشاريع البيع والتقبيل والسوم المباشر (نفس الشاشات) ----------
@@ -942,14 +957,15 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.selfie,
-        pageBuilder: (context, state) =>
-            _slideUp(state, BlocProvider(create: (_) => getIt<SelfieCubit>(), child: const SelfiePage())),
+        pageBuilder: (context, state) => _slideUp(
+          state,
+          BlocProvider(create: (_) => getIt<SelfieCubit>(), child: const SelfiePage()),
+        ),
       ),
       GoRoute(
         path: AppRoutes.verificationSent,
         redirect: (context, state) => state.extra is AccountVerification ? null : AppRoutes.verification,
-        pageBuilder: (context, state) =>
-            _dissolve(state, VerificationSentPage(verification: state.extra! as AccountVerification)),
+        pageBuilder: (context, state) => _dissolve(state, VerificationSentPage(verification: state.extra! as AccountVerification)),
       ),
       // ST06 / ST06B
       GoRoute(

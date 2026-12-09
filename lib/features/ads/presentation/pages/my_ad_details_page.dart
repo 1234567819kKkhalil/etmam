@@ -63,12 +63,21 @@ class MyAdDetailsPage extends StatelessWidget {
     return switch (ad.status) {
       // DL03-6 / DL03-7 / DL03-11
       MyAdStatus.active => [
-        OwnerBanner(chip: '${l10n.adStatusActive} •', title: l10n.yourAdBanner(ad.typeLabel(l10n)), body: stats),
+        OwnerBanner(
+          chip: '${l10n.adStatusActive} •',
+          title: l10n.yourAdBanner(ad.typeLabel(l10n)),
+          body: stats,
+        ),
         OwnerToggleCard(
           title: ad.isRent ? l10n.toggleRentedTitle : l10n.toggleSoldTitle,
           body: ad.isRent ? l10n.toggleRentedBody : l10n.toggleSoldBody,
           value: false,
-          onChanged: (_) => MyAdActions.markClosed(context, ad, run: () => cubit.setClosed(closed: true), error: error),
+          onChanged: (_) => MyAdActions.markClosed(
+            context,
+            ad,
+            run: () => cubit.setClosed(closed: true),
+            error: error,
+          ),
         ),
         OwnerActionRow(
           actions: [
@@ -117,10 +126,9 @@ class MyAdDetailsPage extends StatelessWidget {
           icon: AppIcons.check,
           title: ad.isRent ? l10n.rentedBannerTitle : l10n.soldBannerTitle,
           body: switch (ad.closedAt) {
-            final closedAt? =>
-              ad.isRent
-                  ? l10n.rentedBannerBody(ArabicDate.long(closedAt))
-                  : l10n.soldBannerBody(ArabicDate.long(closedAt)),
+            final closedAt? => ad.isRent
+                ? l10n.rentedBannerBody(ArabicDate.long(closedAt))
+                : l10n.soldBannerBody(ArabicDate.long(closedAt)),
             null => l10n.adClosedBody,
           },
         ),

@@ -70,11 +70,7 @@ class _ChangePhonePageState extends State<ChangePhonePage> {
     );
     if (updated == null || !mounted) return;
     unawaited(HapticFeedback.lightImpact());
-    showEtmamToast(
-      context,
-      title: l10n.phoneChanged,
-      subtitle: l10n.phoneChangedBody(PhoneFormatter.display(updated.phone)),
-    );
+    showEtmamToast(context, title: l10n.phoneChanged, subtitle: l10n.phoneChangedBody(PhoneFormatter.display(updated.phone)));
     context.pop(updated);
   }
 
@@ -97,20 +93,13 @@ class _ChangePhonePageState extends State<ChangePhonePage> {
                       child: Text(
                         PhoneFormatter.display(widget.account.phone),
                         textDirection: TextDirection.ltr,
-                        style: AppTextStyles.title.copyWith(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.ink,
-                        ),
+                        style: AppTextStyles.title.copyWith(fontSize: 17, fontWeight: FontWeight.w800, color: AppColors.ink),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       l10n.verifiedShort,
-                      style: AppTextStyles.caption.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.verifiedBadge,
-                      ),
+                      style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: AppColors.verifiedBadge),
                     ),
                   ],
                 ),

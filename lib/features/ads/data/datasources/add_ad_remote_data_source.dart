@@ -28,9 +28,10 @@ class AddAdRemoteDataSourceImpl implements AddAdRemoteDataSource {
   }
 
   @override
-  Future<CategoryFormSpec> getCategorySpec(ProjectCategory category) async => CategoryFormSpecModel.fromJson(
-    _data(await _dio.get<Map<String, dynamic>>(ApiEndpoints.adCategorySpec(category.apiValue))),
-  );
+  Future<CategoryFormSpec> getCategorySpec(ProjectCategory category) async =>
+      CategoryFormSpecModel.fromJson(
+        _data(await _dio.get<Map<String, dynamic>>(ApiEndpoints.adCategorySpec(category.apiValue))),
+      );
 
   @override
   Future<RentFormSpec> getRentSpec(RentPropertyType type) async =>

@@ -186,7 +186,9 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
         id: 's3',
         ownerName: 'محمصة بُن',
         avatarUrl: DemoImages.coffee,
-        items: [StoryItem(id: 's3-1', imageUrl: DemoImages.coffee, createdAt: now.subtract(const Duration(hours: 4)))],
+        items: [
+          StoryItem(id: 's3-1', imageUrl: DemoImages.coffee, createdAt: now.subtract(const Duration(hours: 4))),
+        ],
       ),
       StoryGroup(
         id: 's4',
@@ -214,11 +216,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
         avatarUrl: DemoImages.restaurantChain,
         seen: true,
         items: [
-          StoryItem(
-            id: 's5-1',
-            imageUrl: DemoImages.restaurantChain,
-            createdAt: now.subtract(const Duration(hours: 9)),
-          ),
+          StoryItem(id: 's5-1', imageUrl: DemoImages.restaurantChain, createdAt: now.subtract(const Duration(hours: 9))),
         ],
       ),
       StoryGroup(
@@ -265,15 +263,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
     );
 
     return [
-      item(
-        5800,
-        'مطعم مشويات عائلي',
-        ListingKind.sale,
-        DemoImages.grillRestaurant,
-        sar: 450000,
-        isNew: true,
-        views: 1240,
-      ),
+      item(5800, 'مطعم مشويات عائلي', ListingKind.sale, DemoImages.grillRestaurant, sar: 450000, isNew: true, views: 1240),
       item(
         5801,
         'سلسلة مطاعم · 3 فروع',
@@ -284,37 +274,13 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
         isNew: true,
         views: 86,
       ),
-      item(
-        5802,
-        'شقة 3 غرف · حي الملقا',
-        ListingKind.rent,
-        DemoImages.apartment,
-        sar: 4500,
-        rent: RentPeriod.monthly,
-        views: 412,
-      ),
+      item(5802, 'شقة 3 غرف · حي الملقا', ListingKind.rent, DemoImages.apartment, sar: 4500, rent: RentPeriod.monthly, views: 412),
       item(5803, 'تويوتا لاندكروزر 2022', ListingKind.auction, DemoImages.landCruiser, sar: 268000, views: 2031),
       item(5804, 'كافيه مختص للبيع', ListingKind.sale, DemoImages.coffee, sar: 320000, views: 322),
-      item(
-        5805,
-        'فيلا دورين مع ملحق',
-        ListingKind.rent,
-        DemoImages.villa,
-        sar: 120000,
-        rent: RentPeriod.yearly,
-        views: 190,
-      ),
+      item(5805, 'فيلا دورين مع ملحق', ListingKind.rent, DemoImages.villa, sar: 120000, rent: RentPeriod.yearly, views: 190),
       item(5806, 'تمويل شراء مطعم جاهز', ListingKind.financing, DemoImages.restaurantChain, sar: 500000, views: 73),
       item(5807, 'مقهى مختص · تم البيع', ListingKind.sold, DemoImages.coffee, sar: 210000, views: 958),
-      item(
-        5808,
-        'وكالة معدات مطابخ',
-        ListingKind.agency,
-        DemoImages.grillRestaurant,
-        sar: 8000,
-        isNew: true,
-        views: 41,
-      ),
+      item(5808, 'وكالة معدات مطابخ', ListingKind.agency, DemoImages.grillRestaurant, sar: 8000, isNew: true, views: 41),
       item(5809, 'موزع مواد غذائية', ListingKind.distributor, DemoImages.apartment, sar: 9500, views: 57),
       item(5810, 'أجهزة قهوة مختصة بالجملة', ListingKind.products, DemoImages.coffee, sar: 3200, views: 120),
       item(5811, 'مصنع مفروشات سعودي', ListingKind.saudiFactory, DemoImages.villa, sar: 2500000, views: 305),

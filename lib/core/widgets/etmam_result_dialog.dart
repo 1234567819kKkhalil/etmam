@@ -63,7 +63,6 @@ class _ResultDialog extends StatelessWidget {
   final String title;
   final String body;
   final String actionLabel;
-
   /// تحت العنوان (مثلاً نجوم التقييم بـ SP04).
   final Widget? extra;
 

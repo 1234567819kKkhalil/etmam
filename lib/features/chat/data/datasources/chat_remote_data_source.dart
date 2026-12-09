@@ -38,7 +38,10 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
   Future<ChatsOverview> getChats({ChatsFilter filter = ChatsFilter.all, String query = ''}) async {
     final response = await _dio.get<Map<String, dynamic>>(
       ApiEndpoints.chats,
-      queryParameters: {'filter': filter.name, if (query.trim().isNotEmpty) 'q': query.trim()},
+      queryParameters: {
+        'filter': filter.name,
+        if (query.trim().isNotEmpty) 'q': query.trim(),
+      },
     );
     return ChatModels.overview(response.data ?? const {});
   }

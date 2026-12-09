@@ -91,10 +91,7 @@ class FollowingHeader extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.white.withValues(alpha: alpha),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: alpha)),
         ),
       ),
     );
@@ -130,11 +127,7 @@ class FollowingSearchField extends StatelessWidget {
           fillColor: AppColors.white,
           isDense: true,
           hintText: context.l10n.searchSellersHint,
-          hintStyle: AppTextStyles.bodyMd.copyWith(
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            color: AppColors.textMuted,
-          ),
+          hintStyle: AppTextStyles.bodyMd.copyWith(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textMuted),
           contentPadding: const EdgeInsets.symmetric(vertical: 16),
           prefixIcon: const Padding(
             padding: EdgeInsetsDirectional.only(start: 16, end: 10),
@@ -274,10 +267,7 @@ class FollowedSellerTile extends StatelessWidget {
                               ].join(' · '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.caption.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textMuted,
-                              ),
+                              style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w500, color: AppColors.textMuted),
                             ),
                           ),
                         ],
@@ -324,10 +314,7 @@ class FollowedAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = ClipOval(
-      child: ColoredBox(
-        color: AppColors.lavender,
-        child: EtmamImage(seller.avatarUrl, placeholderIcon: AppIcons.user),
-      ),
+      child: ColoredBox(color: AppColors.lavender, child: EtmamImage(seller.avatarUrl, placeholderIcon: AppIcons.user)),
     );
     return SizedBox.square(
       dimension: size,

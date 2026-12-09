@@ -56,9 +56,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
       (failure) => emit(state.copyWith(status: ForgotPasswordStatus.failure, errorMessage: failure.message, code: '')),
       (token) {
         _timer?.cancel();
-        emit(
-          state.copyWith(step: ForgotPasswordStep.newPassword, status: ForgotPasswordStatus.idle, resetToken: token),
-        );
+        emit(state.copyWith(step: ForgotPasswordStep.newPassword, status: ForgotPasswordStatus.idle, resetToken: token));
       },
     );
   }

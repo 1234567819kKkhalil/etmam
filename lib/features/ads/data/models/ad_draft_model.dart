@@ -46,7 +46,9 @@ abstract final class AdDraftModel {
         },
       if (target.type == AdType.rent) ...{
         'available_from': draft.availableNow ? null : draft.availableFrom?.toIso8601String(),
-        'periods': {for (final period in draft.periods) period.apiValue: number(AdFieldKey.period(period))},
+        'periods': {
+          for (final period in draft.periods) period.apiValue: number(AdFieldKey.period(period)),
+        },
       },
     };
   }

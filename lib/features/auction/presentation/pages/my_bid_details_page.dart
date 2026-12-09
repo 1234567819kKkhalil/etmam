@@ -169,7 +169,8 @@ class _HistoryCard extends StatelessWidget {
     return DealSectionCard(
       title: l10n.myBidHistory,
       children: [
-        for (final (index, bid) in history.indexed) BidRow(bid: bid, country: details.listing.country, top: index == 0),
+        for (final (index, bid) in history.indexed)
+          BidRow(bid: bid, country: details.listing.country, top: index == 0),
       ],
     );
   }

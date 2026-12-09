@@ -99,7 +99,8 @@ class _BusinessRegisterPageState extends State<BusinessRegisterPage> {
     final config = cubit.config;
 
     return BlocConsumer<BusinessRegisterCubit, BusinessRegisterState>(
-      listenWhen: (previous, current) => previous.status != current.status || previous.stepIndex != current.stepIndex,
+      listenWhen: (previous, current) =>
+          previous.status != current.status || previous.stepIndex != current.stepIndex,
       listener: (context, state) {
         if (state.status == BusinessRegisterStatus.otpSent) {
           unawaited(_openOtp(state));

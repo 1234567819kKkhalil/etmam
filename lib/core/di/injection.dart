@@ -160,7 +160,9 @@ Future<void> configureDependencies() async {
 }
 
 Future<void> _registerCore() async {
-  final prefs = await SharedPreferencesWithCache.create(cacheOptions: const SharedPreferencesWithCacheOptions());
+  final prefs = await SharedPreferencesWithCache.create(
+    cacheOptions: const SharedPreferencesWithCacheOptions(),
+  );
 
   getIt
     ..registerSingleton<SharedPreferencesWithCache>(prefs)
@@ -194,7 +196,9 @@ void _registerAuth() {
         initialCountry: getIt<SessionManager>().country,
       ),
     )
-    ..registerFactoryParam<OtpCubit, OtpChallenge, void>((challenge, _) => OtpCubit(getIt(), challenge: challenge))
+    ..registerFactoryParam<OtpCubit, OtpChallenge, void>(
+      (challenge, _) => OtpCubit(getIt(), challenge: challenge),
+    )
     ..registerFactory<ForgotPasswordCubit>(
       () => ForgotPasswordCubit(getIt(), initialCountry: getIt<SessionManager>().country),
     );
@@ -220,7 +224,9 @@ void _registerFinancing() {
       () => Env.useFakeData ? FinancingFakeDataSource() : FinancingRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<FinancingRepository>(() => FinancingRepositoryImpl(getIt()))
-    ..registerFactory<FinancingCubit>(() => FinancingCubit(getIt(), initialCountry: getIt<SessionManager>().country))
+    ..registerFactory<FinancingCubit>(
+      () => FinancingCubit(getIt(), initialCountry: getIt<SessionManager>().country),
+    )
     ..registerFactoryParam<FinancierProfileCubit, String, Financier?>(
       (id, initial) => FinancierProfileCubit(getIt(), id: id, initial: initial),
     );
@@ -276,8 +282,9 @@ void _registerProjects() {
         switch (args.market) {
           ProjectsMarket.sale => getIt<ProjectsRepository>().countProjects,
           ProjectsMarket.auction => getIt<AuctionsRepository>().countAuctions,
-          ProjectsMarket.privateDeal ||
-          ProjectsMarket.sold => getIt<ProjectsRepository>(instanceName: args.market.name).countProjects,
+          ProjectsMarket.privateDeal || ProjectsMarket.sold => getIt<ProjectsRepository>(
+            instanceName: args.market.name,
+          ).countProjects,
         },
         initial: args.filter,
         defaultCountry: getIt<SessionManager>().country,
@@ -356,8 +363,12 @@ void _registerDeals() {
     )
     ..registerFactory<MyBidsCubit>(() => MyBidsCubit(getIt()))
     ..registerFactory<MyAuctionsCubit>(() => MyAuctionsCubit(getIt()))
-    ..registerFactoryParam<MyBidDetailsCubit, String, void>((id, _) => MyBidDetailsCubit(getIt(), auctionId: id))
-    ..registerFactoryParam<AuctionBidsCubit, String, void>((id, _) => AuctionBidsCubit(getIt(), auctionId: id));
+    ..registerFactoryParam<MyBidDetailsCubit, String, void>(
+      (id, _) => MyBidDetailsCubit(getIt(), auctionId: id),
+    )
+    ..registerFactoryParam<AuctionBidsCubit, String, void>(
+      (id, _) => AuctionBidsCubit(getIt(), auctionId: id),
+    );
 }
 
 /// صفقاتي: إعلاناتي وإدارة الإعلان (DL03 / DL04).

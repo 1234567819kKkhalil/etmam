@@ -67,7 +67,10 @@ class _SplashPageState extends State<SplashPage> {
                     const SizedBox(height: 14),
                     Text(l10n.appName, style: AppTextStyles.display.copyWith(color: AppColors.primary)),
                     const SizedBox(height: 28),
-                    Text(l10n.splashTagline, style: AppTextStyles.bodyMd.copyWith(color: AppColors.textTertiary)),
+                    Text(
+                      l10n.splashTagline,
+                      style: AppTextStyles.bodyMd.copyWith(color: AppColors.textTertiary),
+                    ),
                   ],
                 ),
               ),

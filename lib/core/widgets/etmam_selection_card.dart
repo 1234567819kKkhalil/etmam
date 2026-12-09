@@ -46,13 +46,7 @@ class EtmamSelectionCard extends StatelessWidget {
               width: _selected || hasError ? 1.2 : 1,
             ),
             boxShadow: _selected
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.08),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ]
+                ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.08), blurRadius: 16, offset: const Offset(0, 6))]
                 : null,
           ),
           child: Row(

@@ -58,10 +58,7 @@ class ChatMediaPage extends StatelessWidget {
                                   style: AppTextStyles.title.copyWith(fontSize: 17, color: AppColors.ink),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
-                                  l10n.withUser(userName),
-                                  style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
-                                ),
+                                Text(l10n.withUser(userName), style: AppTextStyles.caption.copyWith(color: AppColors.textMuted)),
                               ],
                             ),
                           ),
@@ -178,7 +175,10 @@ List<(String, List<T>)> _sections<T>(BuildContext context, List<T> items, DateTi
   final weekAgo = DateTime.now().subtract(const Duration(days: 7));
   final recent = items.where((item) => date(item).isAfter(weekAgo)).toList();
   final older = items.where((item) => !date(item).isAfter(weekAgo)).toList();
-  return [if (recent.isNotEmpty) (l10n.thisWeek, recent), if (older.isNotEmpty) (l10n.earlier, older)];
+  return [
+    if (recent.isNotEmpty) (l10n.thisWeek, recent),
+    if (older.isNotEmpty) (l10n.earlier, older),
+  ];
 }
 
 class _SectionTitle extends StatelessWidget {
@@ -190,10 +190,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
-      child: Text(
-        label,
-        style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-      ),
+      child: Text(label, style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink)),
     );
   }
 }
@@ -238,9 +235,7 @@ class _PhotoTile extends StatelessWidget {
         builder: (context) => GestureDetector(
           onTap: () => Navigator.of(context).pop(),
           child: InteractiveViewer(
-            child: Center(
-              child: EtmamImage(photo.url, fit: BoxFit.contain, placeholderIcon: AppIcons.image),
-            ),
+            child: Center(child: EtmamImage(photo.url, fit: BoxFit.contain, placeholderIcon: AppIcons.image)),
           ),
         ),
       ),
@@ -320,10 +315,7 @@ class _LinksList extends StatelessWidget {
                                 link.title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.labelMd.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.ink,
-                                ),
+                                style: AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
                               ),
                               const SizedBox(height: 3),
                               Text(

@@ -42,12 +42,7 @@ class RentalsFakeDataSource implements RentalsRemoteDataSource {
     }
     final start = (query.page - 1) * query.perPage;
     final items = matches.skip(start).take(query.perPage).map(_listing).toList();
-    return Paginated(
-      items: items,
-      page: query.page,
-      hasMore: start + items.length < matches.length,
-      total: matches.length,
-    );
+    return Paginated(items: items, page: query.page, hasMore: start + items.length < matches.length, total: matches.length);
   }
 
   @override
@@ -362,16 +357,7 @@ class RentalsFakeDataSource implements RentalsRemoteDataSource {
       ('المطبخ', 'مجهّز بالكامل'),
       ('الأقسام', 'رجال + نساء'),
     ]),
-    amenities: const [
-      'مسبح مدفأ',
-      'شواية',
-      'سماعات',
-      'إنترنت',
-      'موقف سيارات',
-      'إطلالة بحرية',
-      'ملعب صابوني',
-      'ألعاب أطفال',
-    ],
+    amenities: const ['مسبح مدفأ', 'شواية', 'سماعات', 'إنترنت', 'موقف سيارات', 'إطلالة بحرية', 'ملعب صابوني', 'ألعاب أطفال'],
     description:
         'شاليه هادي على البحر في أبحر الشمالية بمسبح مدفأ وجلسات داخلية وخارجية، فيه 3 غرف نوم وقسم رجال وقسم نساء ومطبخ مجهّز بالكامل.\n\n'
         'مناسب للعوائل والمناسبات الصغيرة، مع ملعب صابوني وألعاب أطفال وشواية. الإلغاء مجاني قبل 48 ساعة.',

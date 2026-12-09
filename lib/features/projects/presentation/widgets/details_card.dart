@@ -78,10 +78,7 @@ class StatTile extends StatelessWidget {
         children: [
           Text(label, style: DetailsText.muted),
           const SizedBox(height: 4),
-          Text(
-            value,
-            style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
-          ),
+          Text(value, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2)),
         ],
       ),
     );
@@ -105,14 +102,10 @@ class StatGrid extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: StatTile(label: tiles[i].$1, value: tiles[i].$2),
-              ),
+              Expanded(child: StatTile(label: tiles[i].$1, value: tiles[i].$2)),
               const SizedBox(width: _gap),
               Expanded(
-                child: i + 1 < tiles.length
-                    ? StatTile(label: tiles[i + 1].$1, value: tiles[i + 1].$2)
-                    : const SizedBox(),
+                child: i + 1 < tiles.length ? StatTile(label: tiles[i + 1].$1, value: tiles[i + 1].$2) : const SizedBox(),
               ),
             ],
           ),
@@ -143,9 +136,7 @@ class AnimatedBar extends StatelessWidget {
         builder: (context, fraction, _) => FractionallySizedBox(
           widthFactor: fraction,
           heightFactor: 1,
-          child: DecoratedBox(
-            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4)),
-          ),
+          child: DecoratedBox(decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4))),
         ),
       ),
     );
@@ -161,5 +152,6 @@ abstract final class DetailsText {
 
   static TextStyle get mutedMd => AppTextStyles.labelMd.copyWith(color: AppColors.textMuted, height: 1.2);
 
-  static TextStyle get tinyMuted => AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2);
+  static TextStyle get tinyMuted =>
+      AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2);
 }

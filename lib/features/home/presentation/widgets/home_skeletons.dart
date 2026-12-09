@@ -27,7 +27,10 @@ class HomeFeedSkeleton extends StatelessWidget {
             ),
           ),
         ),
-        const Padding(padding: EdgeInsets.fromLTRB(24, 2, 24, 0), child: EtmamSkeleton(height: 150, radius: 24)),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(24, 2, 24, 0),
+          child: EtmamSkeleton(height: 150, radius: 24),
+        ),
         const SizedBox(height: 28),
       ],
     );

@@ -171,7 +171,12 @@ enum IdentityType {
 
 /// ST05-1 · الهوية الوطنية / الإقامة بالوجهين.
 class IdentitySubmission extends Equatable {
-  const IdentitySubmission({required this.type, required this.number, required this.frontPath, required this.backPath});
+  const IdentitySubmission({
+    required this.type,
+    required this.number,
+    required this.frontPath,
+    required this.backPath,
+  });
 
   final IdentityType type;
   final String number;

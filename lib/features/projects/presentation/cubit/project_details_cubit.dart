@@ -22,7 +22,12 @@ final class ProjectDetailsState extends Equatable {
   final bool favorite;
   final String? errorMessage;
 
-  ProjectDetailsState copyWith({LoadStatus? status, ProjectDetails? details, bool? favorite, String? errorMessage}) {
+  ProjectDetailsState copyWith({
+    LoadStatus? status,
+    ProjectDetails? details,
+    bool? favorite,
+    String? errorMessage,
+  }) {
     return ProjectDetailsState(
       status: status ?? this.status,
       preview: preview,

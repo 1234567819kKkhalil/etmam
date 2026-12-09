@@ -113,14 +113,8 @@ class StoryHeader extends StatelessWidget {
         Container(
           width: 40,
           height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: AppColors.white, width: 2),
-          ),
-          child: Hero(
-            tag: heroTag,
-            child: ClipOval(child: EtmamImage(avatarUrl)),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.white, width: 2)),
+          child: Hero(tag: heroTag, child: ClipOval(child: EtmamImage(avatarUrl))),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -172,9 +166,7 @@ class _RoundButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           child: SizedBox.square(
             dimension: 32,
-            child: Center(
-              child: AppIcon(icon, size: iconSize, color: AppColors.white),
-            ),
+            child: Center(child: AppIcon(icon, size: iconSize, color: AppColors.white)),
           ),
         ),
       ),
@@ -221,11 +213,7 @@ class StoryListingCard extends StatelessWidget {
                   decoration: BoxDecoration(color: AppColors.secondary, borderRadius: BorderRadius.circular(999)),
                   child: Text(
                     listing.kind.badgeLabel(l10n),
-                    style: AppTextStyles.tiny.copyWith(
-                      color: AppColors.white,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
+                    style: AppTextStyles.tiny.copyWith(color: AppColors.white, fontWeight: FontWeight.w700, height: 1.2),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -233,11 +221,7 @@ class StoryListingCard extends StatelessWidget {
                   listing.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyLg.copyWith(
-                    color: AppColors.white,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.bodyLg.copyWith(color: AppColors.white, fontWeight: FontWeight.w700, height: 1.2),
                 ),
                 const SizedBox(height: 8),
                 Row(

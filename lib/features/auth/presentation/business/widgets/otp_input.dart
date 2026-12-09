@@ -6,13 +6,7 @@ import 'package:flutter/services.dart';
 /// مربعات الرمز 68×68 (فيجما A05): المربع النشط أبيض بإطار بنفسجي ومؤشر بيرمش،
 /// والمعبّى رمادي فاتح برقم بولد 20. بيقرأ الرمز من SMS تلقائياً (oneTimeCode).
 class OtpInput extends StatefulWidget {
-  const OtpInput({
-    required this.length,
-    required this.value,
-    required this.onChanged,
-    super.key,
-    this.hasError = false,
-  });
+  const OtpInput({required this.length, required this.value, required this.onChanged, super.key, this.hasError = false});
 
   final int length;
   final String value;
@@ -129,7 +123,10 @@ class _Box extends StatelessWidget {
         border: Border.all(color: active || hasError ? borderColor : Colors.transparent, width: 1.4),
       ),
       child: digit != null
-          ? Text(digit!, style: AppTextStyles.h2.copyWith(color: _OtpInputState._digitColor, height: 1.2))
+          ? Text(
+              digit!,
+              style: AppTextStyles.h2.copyWith(color: _OtpInputState._digitColor, height: 1.2),
+            )
           : (active ? const _BlinkingCursor() : null),
     );
   }

@@ -29,8 +29,7 @@ abstract final class ArabicDate {
   static String long(DateTime date) => '${date.day} ${_months[date.month - 1]} ${date.year}';
 
   /// اليوم برقمين مثل التراخيص بفيجما («03 فبراير 2027»).
-  static String padded(DateTime date) =>
-      '${date.day.toString().padLeft(2, '0')} ${_months[date.month - 1]} ${date.year}';
+  static String padded(DateTime date) => '${date.day.toString().padLeft(2, '0')} ${_months[date.month - 1]} ${date.year}';
 
   /// تاريخ ووقت النشر («23 نوفمبر 2026 · 4:30 م»).
   static String withTime(DateTime date) => '${long(date)} · ${time(date)}';

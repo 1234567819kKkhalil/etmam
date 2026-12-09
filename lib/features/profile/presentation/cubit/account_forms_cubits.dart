@@ -156,7 +156,12 @@ final class SecurityState extends Equatable {
   final bool savingPassword;
   final String? errorMessage;
 
-  SecurityState copyWith({LoadStatus? status, SecuritySettings? settings, bool? savingPassword, String? errorMessage}) {
+  SecurityState copyWith({
+    LoadStatus? status,
+    SecuritySettings? settings,
+    bool? savingPassword,
+    String? errorMessage,
+  }) {
     return SecurityState(
       status: status ?? this.status,
       settings: settings ?? this.settings,

@@ -76,12 +76,7 @@ class CallSellerSheet extends StatelessWidget {
                 child: Text(
                   local,
                   textDirection: TextDirection.ltr,
-                  style: AppTextStyles.h1.copyWith(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.ink,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.h1.copyWith(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1.2),
                 ),
               ),
             ],

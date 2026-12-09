@@ -69,7 +69,8 @@ class EtmamTermsCheckbox extends StatelessWidget {
               ),
             ),
           ),
-          if (state.hasError) Text(state.errorText!, style: AppTextStyles.tiny.copyWith(color: AppColors.error)),
+          if (state.hasError)
+            Text(state.errorText!, style: AppTextStyles.tiny.copyWith(color: AppColors.error)),
         ],
       ),
     );

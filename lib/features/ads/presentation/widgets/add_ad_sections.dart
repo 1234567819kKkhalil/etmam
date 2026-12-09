@@ -107,11 +107,7 @@ class _AddPhotoTile extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 label,
-                style: AppTextStyles.tiny.copyWith(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
+                style: AppTextStyles.tiny.copyWith(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
             ],
           ),
@@ -156,7 +152,10 @@ class _PhotoTile extends StatelessWidget {
                     width: 24,
                     height: 24,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: AppColors.ink.withValues(alpha: 0.55), shape: BoxShape.circle),
+                    decoration: BoxDecoration(
+                      color: AppColors.ink.withValues(alpha: 0.55),
+                      shape: BoxShape.circle,
+                    ),
                     child: const AppIcon(AppIcons.x, size: 12, color: AppColors.white),
                   ),
                 ),
@@ -171,11 +170,7 @@ class _PhotoTile extends StatelessWidget {
                   decoration: BoxDecoration(gradient: AddAdStyle.gradient, borderRadius: BorderRadius.circular(8)),
                   child: Text(
                     l10n.addAdCover,
-                    style: AppTextStyles.tiny.copyWith(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.white,
-                    ),
+                    style: AppTextStyles.tiny.copyWith(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.white),
                   ),
                 ),
               ),
@@ -198,7 +193,8 @@ class AddAdLocationFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<AddAdFormCubit>();
-    final (country, city) = context.selectAddAd((state) => (state.draft?.country ?? Country.saudi, state.draft?.city));
+    final (country, city) = context.selectAddAd((state) => (state.draft?.country ?? Country.saudi, state.draft?.city),
+    );
     return AddAdRow(
       start: AddAdSelectField(
         label: l10n.addAdCountry,
@@ -711,12 +707,7 @@ class AddAdOwnershipCard extends StatelessWidget {
       value: leaseEnd == null ? null : ArabicDate.long(leaseEnd),
       hint: l10n.addAdPickDate,
       onTap: () async {
-        final picked = await showAddAdDateSheet(
-          context,
-          title: label,
-          subtitle: l10n.addAdOwnership,
-          initial: leaseEnd,
-        );
+        final picked = await showAddAdDateSheet(context, title: label, subtitle: l10n.addAdOwnership, initial: leaseEnd);
         if (picked != null) cubit.setLeaseEnd(picked);
       },
     );
@@ -730,7 +721,9 @@ class AddAdOwnershipCard extends StatelessWidget {
             AddAdLabel(l10n.addAdOwnershipQuestion),
             const SizedBox(height: 6),
             AddAdSegmented<PropertyOwnership>(
-              options: [for (final value in PropertyOwnership.values) (value, AddAdLabels.ownership(l10n, value))],
+              options: [
+                for (final value in PropertyOwnership.values) (value, AddAdLabels.ownership(l10n, value)),
+              ],
               value: draft.ownership,
               onChanged: cubit.setOwnership,
             ),
@@ -1330,11 +1323,7 @@ class AddAdPrivateBanner extends StatelessWidget {
               children: [
                 Text(
                   l10n.addAdPrivateBannerTitle,
-                  style: AppTextStyles.bodyMd.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
-                    height: 1.2,
-                  ),
+                  style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.primary, height: 1.2),
                 ),
                 const SizedBox(height: 3),
                 Text(

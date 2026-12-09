@@ -97,7 +97,10 @@ class SellerRemoteDataSourceImpl implements SellerRemoteDataSource {
   Future<String> report(ReportSellerParams params) async {
     final response = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.sellerReport(params.sellerId),
-      data: {'reason': params.reason.apiValue, if (params.details.trim().isNotEmpty) 'details': params.details.trim()},
+      data: {
+        'reason': params.reason.apiValue,
+        if (params.details.trim().isNotEmpty) 'details': params.details.trim(),
+      },
     );
     final data = response.data ?? const <String, dynamic>{};
     return (data['reference'] ?? (data['data'] as Map<String, dynamic>?)?['reference'] ?? '').toString();

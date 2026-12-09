@@ -25,10 +25,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
   @override
   Future<HomeFeed> getFeed({required Country country}) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      ApiEndpoints.home,
-      queryParameters: {'country': country.code},
-    );
+    final response = await _dio.get<Map<String, dynamic>>(ApiEndpoints.home, queryParameters: {'country': country.code});
     return HomeModels.feed(response.data ?? const {});
   }
 
@@ -58,12 +55,15 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
   @override
   Future<void> publishStory(PublishStoryParams params) async {
-    final form = FormData.fromMap({
-      'images': [for (final path in params.imagePaths) await MultipartFile.fromFile(path)],
-      if (params.caption != null && params.caption!.isNotEmpty) 'caption': params.caption,
-      if (params.sticker != null) 'sticker': params.sticker,
-      if (params.linkedListingId != null) 'listing_id': params.linkedListingId,
-    }, ListFormat.multiCompatible);
+    final form = FormData.fromMap(
+      {
+        'images': [for (final path in params.imagePaths) await MultipartFile.fromFile(path)],
+        if (params.caption != null && params.caption!.isNotEmpty) 'caption': params.caption,
+        if (params.sticker != null) 'sticker': params.sticker,
+        if (params.linkedListingId != null) 'listing_id': params.linkedListingId,
+      },
+      ListFormat.multiCompatible,
+    );
     await _dio.post<void>(ApiEndpoints.stories, data: form);
   }
 }

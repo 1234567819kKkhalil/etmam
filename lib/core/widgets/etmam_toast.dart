@@ -169,11 +169,7 @@ class _Toast extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: AppColors.white.withValues(alpha: 0.08)),
             boxShadow: [
-              BoxShadow(
-                color: AppColors.primaryDark.withValues(alpha: 0.30),
-                blurRadius: 28,
-                offset: const Offset(0, 12),
-              ),
+              BoxShadow(color: AppColors.primaryDark.withValues(alpha: 0.30), blurRadius: 28, offset: const Offset(0, 12)),
             ],
           ),
           child: Row(

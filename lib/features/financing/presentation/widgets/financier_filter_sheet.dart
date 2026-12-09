@@ -130,7 +130,8 @@ class _FilterSheetState extends State<_FilterSheet> {
           const SizedBox(height: 6),
           Center(
             child: TextButton(
-              onPressed: () => Navigator.of(context).pop<FinancierFilter>((country: widget.defaultCountry, city: null)),
+              onPressed: () =>
+                  Navigator.of(context).pop<FinancierFilter>((country: widget.defaultCountry, city: null)),
               style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
               child: Text(l10n.resetFilter, style: label),
             ),

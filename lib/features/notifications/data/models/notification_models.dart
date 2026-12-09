@@ -31,9 +31,7 @@ abstract final class NotificationModels {
       target: target is Map<String, dynamic>
           ? NotificationTarget(
               listingId: target['listing_id']?.toString(),
-              listingKind: target['listing_kind'] == null
-                  ? null
-                  : ListingKind.fromApi(target['listing_kind'] as String?),
+              listingKind: target['listing_kind'] == null ? null : ListingKind.fromApi(target['listing_kind'] as String?),
               listingTitle: target['listing_title'] as String?,
               userId: target['user_id']?.toString(),
             )

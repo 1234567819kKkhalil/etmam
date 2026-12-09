@@ -104,7 +104,12 @@ class FollowingCubit extends Cubit<FollowingState> {
     final index = state.sellers.indexWhere((item) => item.id == seller.id);
     if (index < 0) return null;
     final before = state;
-    emit(state.copyWith(sellers: [...state.sellers]..removeAt(index), total: (state.total - 1).clamp(0, state.total)));
+    emit(
+      state.copyWith(
+        sellers: [...state.sellers]..removeAt(index),
+        total: (state.total - 1).clamp(0, state.total),
+      ),
+    );
     final result = await _repository.setFollowing(seller.id, following: false);
     final error = result.fold((failure) => failure.message, (_) => null);
     if (error != null) {

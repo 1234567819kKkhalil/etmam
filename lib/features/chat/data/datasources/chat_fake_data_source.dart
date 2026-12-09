@@ -32,27 +32,25 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
     await _wait();
     final term = query.trim();
     final visible = _conversations.values.where((c) => !_blocked.contains(c.user.id));
-    final matches =
-        visible.where((c) {
-            final inTab = switch (filter) {
-              ChatsFilter.all => !c.archived,
-              ChatsFilter.unread => !c.archived && c.unread > 0,
-              ChatsFilter.archived => c.archived,
-            };
-            if (!inTab) return false;
-            if (term.isEmpty) return true;
-            final listing = c.listing;
-            return c.user.name.contains(term) ||
-                (listing != null &&
-                    (listing.title.contains(term) || '${listing.number}'.contains(term.replaceAll('#', ''))));
-          }).toList()
-          // المثبّتة فوق، وبعدين الأحدث
-          ..sort((a, b) {
-            if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
-            final at = a.lastMessage?.sentAt ?? DateTime(0);
-            final bt = b.lastMessage?.sentAt ?? DateTime(0);
-            return bt.compareTo(at);
-          });
+    final matches = visible.where((c) {
+      final inTab = switch (filter) {
+        ChatsFilter.all => !c.archived,
+        ChatsFilter.unread => !c.archived && c.unread > 0,
+        ChatsFilter.archived => c.archived,
+      };
+      if (!inTab) return false;
+      if (term.isEmpty) return true;
+      final listing = c.listing;
+      return c.user.name.contains(term) ||
+          (listing != null && (listing.title.contains(term) || '${listing.number}'.contains(term.replaceAll('#', ''))));
+    }).toList()
+      // المثبّتة فوق، وبعدين الأحدث
+      ..sort((a, b) {
+        if (a.pinned != b.pinned) return a.pinned ? -1 : 1;
+        final at = a.lastMessage?.sentAt ?? DateTime(0);
+        final bt = b.lastMessage?.sentAt ?? DateTime(0);
+        return bt.compareTo(at);
+      });
     return ChatsOverview(
       conversations: matches,
       online: _online.where((user) => !_blocked.contains(user.id)).toList(),
@@ -115,12 +113,7 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
   Future<ChatMessage> sendImage(String conversationId, String path) =>
       _append(conversationId, kind: MessageKind.image, imageUrl: path);
 
-  Future<ChatMessage> _append(
-    String conversationId, {
-    required MessageKind kind,
-    String text = '',
-    String? imageUrl,
-  }) async {
+  Future<ChatMessage> _append(String conversationId, {required MessageKind kind, String text = '', String? imageUrl}) async {
     await _wait();
     final message = ChatMessage(
       id: '$conversationId-s${++_counter}',
@@ -199,11 +192,7 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
           DemoImages.villa,
           DemoImages.office,
         ].indexed)
-          ChatPhoto(
-            url: image,
-            sentAt: now.subtract(Duration(days: index)),
-            isVideo: index == 0,
-          ),
+          ChatPhoto(url: image, sentAt: now.subtract(Duration(days: index)), isVideo: index == 0),
       ],
       links: [
         ChatLink(url: 'https://etmam.app/project/p-5732', title: 'مطعم مشويات جاهز للبيع · #5732', sentAt: now),
@@ -239,7 +228,12 @@ class ChatFakeDataSource implements ChatRemoteDataSource {
 
   late final Map<String, ChatUser> _users = {
     // ST11-1
-    ChatUser.supportId: const ChatUser(id: ChatUser.supportId, name: 'دعم إتمام', verified: true, online: true),
+    ChatUser.supportId: const ChatUser(
+      id: ChatUser.supportId,
+      name: 'دعم إتمام',
+      verified: true,
+      online: true,
+    ),
     'u-501': ChatUser(
       id: 'u-501',
       phone: '+966551234567',

@@ -236,11 +236,7 @@ class _Message extends StatelessWidget {
             child: AppIcon(icon, size: 28, color: AppColors.primary),
           ),
           const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700),
-          ),
+          Text(title, textAlign: TextAlign.center, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700)),
           if (body != null) ...[
             const SizedBox(height: 4),
             Text(body!, textAlign: TextAlign.center, style: AppTextStyles.caption),

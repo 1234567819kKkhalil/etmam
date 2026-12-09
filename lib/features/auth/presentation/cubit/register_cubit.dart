@@ -25,7 +25,12 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   void setTermsAccepted({required bool accepted}) => emit(state.copyWith(acceptedTerms: accepted));
 
-  Future<void> submit({required String fullName, required String phone, required String password, String? bio}) async {
+  Future<void> submit({
+    required String fullName,
+    required String phone,
+    required String password,
+    String? bio,
+  }) async {
     final city = state.city;
     if (state.isSubmitting || city == null || !state.acceptedTerms) return;
 

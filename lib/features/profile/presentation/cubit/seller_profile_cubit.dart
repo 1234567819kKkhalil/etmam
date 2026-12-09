@@ -30,7 +30,9 @@ class SellerProfileCubit extends Cubit<SellerProfileState> {
   /// [initial]: البروفايل لو كان محمّل (من SP01 لـ SP02) عشان يطلع فوراً.
   SellerProfileCubit(this._repository, {required this.sellerId, SellerProfile? initial})
     : super(
-        initial == null ? const SellerProfileState() : SellerProfileState(status: LoadStatus.ready, profile: initial),
+        initial == null
+            ? const SellerProfileState()
+            : SellerProfileState(status: LoadStatus.ready, profile: initial),
       );
 
   final SellerRepository _repository;
@@ -61,12 +63,7 @@ class SellerProfileCubit extends Cubit<SellerProfileState> {
     final result = await _repository.setFollowing(sellerId, following: following);
     final failure = result.fold((failure) => failure, (_) => null);
     if (failure == null || isClosed) return failure == null;
-    emit(
-      state.copyWith(
-        profile: profile.copyWith(isFollowing: !following),
-        errorMessage: failure.message,
-      ),
-    );
+    emit(state.copyWith(profile: profile.copyWith(isFollowing: !following), errorMessage: failure.message));
     return false;
   }
 }

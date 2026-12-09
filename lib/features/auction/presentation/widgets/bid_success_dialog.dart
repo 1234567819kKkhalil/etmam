@@ -102,7 +102,11 @@ class _BidSuccessDialog extends StatelessWidget {
                         style: AppTextStyles.h2.copyWith(fontSize: 24, color: AppColors.primary, height: 1.2),
                       ),
                       const SizedBox(height: 4),
-                      Text('${project.title} · #${project.number}', textAlign: TextAlign.center, style: muted),
+                      Text(
+                        '${project.title} · #${project.number}',
+                        textAlign: TextAlign.center,
+                        style: muted,
+                      ),
                     ],
                   ),
                 ),
