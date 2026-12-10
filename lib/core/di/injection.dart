@@ -77,8 +77,10 @@ import 'package:etmam/features/financing/presentation/cubit/financing_cubit.dart
 import 'package:etmam/features/home/data/datasources/home_fake_data_source.dart';
 import 'package:etmam/features/home/data/datasources/home_remote_data_source.dart';
 import 'package:etmam/features/home/data/repositories/home_repository_impl.dart';
+import 'package:etmam/features/home/domain/entities/listing_kind.dart';
 import 'package:etmam/features/home/domain/repositories/home_repository.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_cubit.dart';
+import 'package:etmam/features/home/presentation/cubit/all_listings_cubit.dart';
 import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
 import 'package:etmam/features/industries/data/datasources/industries_fake_data_source.dart';
 import 'package:etmam/features/industries/data/datasources/industries_remote_data_source.dart';
@@ -212,6 +214,9 @@ void _registerHome() {
     )
     ..registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(getIt()))
     ..registerFactory<HomeCubit>(() => HomeCubit(getIt(), getIt()))
+    ..registerFactoryParam<AllListingsCubit, ListingKind?, void>(
+      (kind, _) => AllListingsCubit(getIt(), getIt(), initialKind: kind),
+    )
     ..registerFactoryParam<AddStoryCubit, String, void>(
       (firstImage, _) => AddStoryCubit(getIt(), getIt(), firstImage: firstImage),
     );

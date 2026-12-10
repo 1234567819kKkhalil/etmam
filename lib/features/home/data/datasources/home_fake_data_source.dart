@@ -20,14 +20,26 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
 
   static const Duration _latency = Duration(milliseconds: 700);
 
+  /// أرقام إعلانات «كل المشاريع» ← معرّفاتها بمصادر التفاصيل الوهمية (عشان التفاصيل تفتح فعلاً).
+  static const Map<int, String> _detailIds = {
+    5800: 'p-5750',
+    5801: 'p-5751',
+    5802: 'r-7101',
+    5803: 'p-5740',
+    5804: 'p-5688',
+    5805: 'r-7108',
+    5806: 'f1',
+    5807: 'p-5702',
+    5808: 'ag1',
+    5809: 'ds1',
+    5810: 'pr1',
+    5811: 'sf1',
+  };
+
   /// قيمة كل عملة بالريال السعودي (تقريبية، بس للعرض).
   static const Map<Country, double> _sarRate = {
     Country.saudi: 1,
     Country.kuwait: 12.2,
-    Country.uae: 1.02,
-    Country.qatar: 1.03,
-    Country.bahrain: 9.95,
-    Country.oman: 9.74,
   };
 
   @override
@@ -36,6 +48,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
     final now = _clock();
     return HomeFeed(
       userName: 'خالد',
+      accountType: 'seller_buyer',
       myStoryAvatarUrl: DemoImages.avatarKhaled,
       hasUnreadNotifications: true,
       unreadMessages: 3,
@@ -116,6 +129,19 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
       headline: 'زايد الآن على أفضل المشاريع',
       body: 'سوم مباشر على مطاعم ومقاهي ومحلات جاهزة',
       cta: 'شارك بالسوم',
+      mediaUrl: DemoImages.landCruiser,
+    ),
+    Promo(
+      id: 'p4',
+      kind: PromoKind.listing,
+      tag: 'إعلان إتمام',
+      headline: 'مشروعك يوصل لآلاف المشترين',
+      body: 'صوّر مشروعك ونزّله على إتمام بدقايق',
+      cta: 'أضف إعلانك',
+      // فيديو تجريبي (بيتبدّل بفيديو إعلان إتمام من الإدارة)
+      mediaUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4',
+      mediaType: PromoMediaType.video,
+      posterUrl: DemoImages.grillRestaurant,
     ),
     Promo(
       id: 'p2',
@@ -124,6 +150,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
       headline: 'تمويل لصفقتك خلال 48 ساعة',
       body: 'تواصل مع مندوبي بنوك وجهات تمويل موثّقة',
       cta: 'اكتشف التمويل',
+      mediaUrl: DemoImages.office,
     ),
     Promo(
       id: 'p3',
@@ -132,6 +159,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
       headline: 'اعرض مشروعك أو منتجك للبيع',
       body: 'آلاف المشترين بانتظار إعلانك على إتمام',
       cta: 'أضف إعلانك',
+      mediaUrl: DemoImages.coffee,
     ),
   ];
 
@@ -158,7 +186,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
             imageUrl: DemoImages.grillRestaurant,
             createdAt: now.subtract(const Duration(hours: 2)),
             city: 'الرياض',
-            linkedListing: listing('l1', 'مطعم جاهز للبيع · حي النرجس', 450000, DemoImages.grillRestaurant),
+            linkedListing: listing('p-5750', 'مطعم جاهز للبيع · حي النرجس', 450000, DemoImages.grillRestaurant),
           ),
           StoryItem(
             id: 's1-2',
@@ -178,7 +206,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
             imageUrl: DemoImages.apartment,
             createdAt: now.subtract(const Duration(minutes: 35)),
             city: 'جدة',
-            linkedListing: listing('l3', 'شقة 3 غرف · حي الملقا', 4500, DemoImages.apartment, kind: ListingKind.rent),
+            linkedListing: listing('r-7101', 'شقة 3 غرف · حي الملقا', 4500, DemoImages.apartment, kind: ListingKind.rent),
           ),
         ],
       ),
@@ -201,7 +229,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
             createdAt: now.subtract(const Duration(hours: 6)),
             city: 'الدمام',
             linkedListing: listing(
-              'l4',
+              'p-5740',
               'تويوتا لاندكروزر 2022',
               268000,
               DemoImages.landCruiser,
@@ -230,7 +258,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
             imageUrl: DemoImages.villa,
             createdAt: now.subtract(const Duration(hours: 12)),
             city: 'الخبر',
-            linkedListing: listing('l6', 'فيلا دورين مع ملحق', 120000, DemoImages.villa, kind: ListingKind.rent),
+            linkedListing: listing('r-7108', 'فيلا دورين مع ملحق', 120000, DemoImages.villa, kind: ListingKind.rent),
           ),
         ],
       ),
@@ -249,7 +277,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
       bool isNew = false,
       int views = 0,
     }) => Listing(
-      id: '$number',
+      id: _detailIds[number] ?? '$number',
       number: number,
       title: title,
       kind: kind,

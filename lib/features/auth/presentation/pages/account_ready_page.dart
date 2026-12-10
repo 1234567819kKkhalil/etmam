@@ -54,6 +54,23 @@ class AccountReadyPage extends StatelessWidget {
             child: Stack(
               children: [
                 if (args.celebrate) const Positioned.fill(child: _Confetti()),
+                // سهم رجوع: الحساب انعمل، فبيكمّل لنفس وجهة الزر بدل ما يرجع للتسجيل
+                PositionedDirectional(
+                  top: 8,
+                  start: 16,
+                  child: Semantics(
+                    button: true,
+                    label: MaterialLocalizations.of(context).backButtonTooltip,
+                    child: InkResponse(
+                      onTap: () => context.go(args.actionRoute),
+                      radius: 22,
+                      child: const Padding(
+                        padding: EdgeInsets.all(4),
+                        child: AppIcon(AppIcons.arrowBack, size: 22, color: AppColors.white),
+                      ),
+                    ),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSizes.screenPadding),
                   child: Column(

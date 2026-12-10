@@ -9,8 +9,9 @@ import 'package:etmam/features/notifications/domain/entities/app_notification.da
 import 'package:etmam/features/notifications/presentation/notifications_ui.dart';
 import 'package:flutter/material.dart';
 
-/// NT01 · كرت الإشعار (14×12، زوايا 18):
-/// الجديد أبيض بظل خفيف وعنوان بولد ونقطة برتقالية تحت الوقت، والمقروء #FBFAFE بدون ظل وعنوان Medium.
+/// NT01 · كرت الإشعار المميّز: شريط ملوّن بلون نوع الإشعار على طرف الكرت الجديد،
+/// شيب القسم («السوم»، «الرسائل») مع الوقت فوق، العنوان والنص، وزر الإجراء.
+/// الجديد أبيض بحدود ملوّنة خفيفة وظل ونقطة برتقالية، والمقروء #FBFAFE بدون ظل وعنوان Medium.
 class NotificationTile extends StatelessWidget {
   const NotificationTile({required this.notification, required this.onTap, super.key, this.onAction});
 
@@ -18,79 +19,131 @@ class NotificationTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onAction;
 
+  static const double _radius = 20;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final n = notification;
     final unread = !n.read;
     final action = unread ? n.type.action(l10n) : null;
+    final accent = n.type.accent;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
         color: unread ? AppColors.white : AppColors.surfaceRead,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: unread ? const [BoxShadow(color: AppColors.softShadow, blurRadius: 14, offset: Offset(0, 4))] : null,
+        borderRadius: BorderRadius.circular(_radius),
+        border: Border.all(color: unread ? accent.withValues(alpha: 0.22) : AppColors.borderFaint),
+        boxShadow: unread
+            ? [BoxShadow(color: accent.withValues(alpha: 0.12), blurRadius: 18, offset: const Offset(0, 6))]
+            : null,
       ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _Leading(notification: n),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        n.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.bodyMd.copyWith(
-                          fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                      if (n.body.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          n.body,
-                          style: AppTextStyles.bodySm.copyWith(fontSize: 12.5, height: 19 / 12.5, color: AppColors.textMuted),
-                        ),
-                      ],
-                      if (action != null) ...[
-                        const SizedBox(height: 4),
-                        _ActionChip(action: action, onTap: onAction ?? onTap),
-                      ],
-                    ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(_radius),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // شريط اللون على طرف الكرت (للجديد بس)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: unread ? 4 : 0,
+                    color: accent,
                   ),
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  children: [
-                    Text(
-                      NotificationLabels.time(l10n, n.createdAt),
-                      style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2),
-                    ),
-                    if (unread) ...[
-                      const SizedBox(height: 8),
-                      Container(
-                        width: 9,
-                        height: 9,
-                        decoration: const BoxDecoration(color: AppColors.secondary, shape: BoxShape.circle),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 14, 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _Leading(notification: n),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    _CategoryChip(label: n.category.label(l10n), color: accent),
+                                    const Spacer(),
+                                    Text(
+                                      NotificationLabels.time(l10n, n.createdAt),
+                                      style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2),
+                                    ),
+                                    if (unread) ...[
+                                      const SizedBox(width: 6),
+                                      Container(
+                                        width: 8,
+                                        height: 8,
+                                        decoration: const BoxDecoration(
+                                          color: AppColors.secondary,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  n.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTextStyles.bodyMd.copyWith(
+                                    fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                                    color: AppColors.ink,
+                                  ),
+                                ),
+                                if (n.body.isNotEmpty) ...[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    n.body,
+                                    style: AppTextStyles.bodySm.copyWith(
+                                      fontSize: 12.5,
+                                      height: 19 / 12.5,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ],
+                                if (action != null) ...[
+                                  const SizedBox(height: 8),
+                                  _ActionChip(action: action, onTap: onAction ?? onTap),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ],
-                ),
-              ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// شيب القسم الصغير بلون نوع الإشعار (خلفية 10%).
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(999)),
+      child: Text(
+        label,
+        style: AppTextStyles.tinyMedium.copyWith(fontSize: 10.5, fontWeight: FontWeight.w700, color: color, height: 1.2),
       ),
     );
   }
@@ -110,7 +163,11 @@ class _Leading extends StatelessWidget {
         width: 46,
         height: 46,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: look.tint, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(
+          color: look.tint,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: look.ink.withValues(alpha: 0.18), width: 1.5),
+        ),
         child: AppIcon(look.icon, size: 22, color: look.ink),
       );
     }

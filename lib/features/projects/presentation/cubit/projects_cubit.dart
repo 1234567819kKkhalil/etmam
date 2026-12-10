@@ -40,6 +40,12 @@ class ProjectsCubit<T extends SaleProject> extends Cubit<ProjectsState<T>> {
     );
   }
 
+  /// أول تحميل بفلتر وبحث جاهزين (جاي من شاشة البحث بالرئيسية).
+  Future<void> start({required ProjectsFilter filter, String search = ''}) {
+    emit(state.copyWith(filter: filter, search: search.trim()));
+    return load();
+  }
+
   Future<void> search(String term) {
     final value = term.trim();
     if (value == state.search) return Future.value();

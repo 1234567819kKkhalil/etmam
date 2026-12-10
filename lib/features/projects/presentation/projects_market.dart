@@ -88,3 +88,6 @@ enum ProjectsMarket {
 
 /// اللي بينبعت لشاشة الفلتر: السوق والفلتر الحالي.
 typedef ProjectsFilterArgs = ({ProjectsMarket market, ProjectsFilter filter});
+
+/// من شاشة البحث بالرئيسية لقائمة المشاريع: الفلتر وكلمة البحث.
+typedef ProjectsSearchArgs = ({ProjectsFilter filter, String search});

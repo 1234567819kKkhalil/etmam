@@ -13,7 +13,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'ETMAM';
 
   @override
-  String get splashTagline => 'The Gulf\'s business opportunities platform';
+  String get splashTagline =>
+      'Business opportunities in Saudi Arabia and Kuwait';
 
   @override
   String get welcomeTitle => 'Every business opportunity\nin one place';
@@ -768,7 +769,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeGreeting(String name) {
-    return 'Hi $name';
+    return 'Welcome, $name';
   }
 
   @override
@@ -5494,4 +5495,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessAdActivate => 'Activate';
+
+  @override
+  String get welcomeAgencies => 'Agents, distributors & products';
+
+  @override
+  String get welcomeSaudiIndustries => 'Saudi industries';
+
+  @override
+  String homeAccountBadge(String type) {
+    return '$type account';
+  }
+
+  @override
+  String get homeGuestBadge => 'Browsing as a guest';
+
+  @override
+  String get searchFilterTitle => 'Search & filter';
+
+  @override
+  String get searchFilterSubtitle =>
+      'Type what you\'re looking for and pick your filters';
+
+  @override
+  String get allListingsSubtitle =>
+      'Every listing from every section in one place';
 }

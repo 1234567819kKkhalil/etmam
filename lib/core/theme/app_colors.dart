@@ -101,6 +101,9 @@ abstract final class AppColors {
   static const Color borderStrong = Color(0xFFA9A2BC);
   static const Color borderFocus = primary;
 
+  /// إطار حقول إنشاء الحساب الرفيع (بنفسجي الشعار بشفافية 40%).
+  static const Color signUpFieldBorder = Color(0x664B0F8C);
+
   /// إطار الكروت الخفيف (كروت اختيار نوع الحساب).
   static const Color borderSubtle = Color(0xFFE8E3F2);
 

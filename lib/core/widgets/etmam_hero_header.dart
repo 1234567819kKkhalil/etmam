@@ -1,16 +1,18 @@
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
+import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_sizes.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 /// الهيدر البنفسجي بزوايا مدوّرة من تحت (إنشاء حساب، تسجيل الدخول، رمز التحقق...).
 /// - [progress] (0..1): شريط الخطوات البرتقالي تحت العنوان.
 /// - [bottom]: أي محتوى إضافي تحت (مثلاً خطوات رمز التحقق).
-/// - [showLogo]: شعار «إتمام» بالنص بدل سهم الرجوع (تسجيل الدخول، فيجما 65:174).
+/// - [showLogo]: شعار «إتمام» بالنص وسهم الرجوع ع الطرف (تسجيل الدخول، فيجما 65:174).
 ///
 /// المسافات من فيجما (58:57): السهم 8 تحت الستاتس بار، العنوان 16 تحت السهم،
 /// الوصف 4 تحت العنوان، و28 تحت لآخر الهيدر.
@@ -30,7 +32,7 @@ class EtmamHeroHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// إذا null بيرجع للشاشة اللي قبل (Navigator.maybePop).
+  /// إذا null بيرجع للشاشة اللي قبل (وإذا ما في، للواجهة الافتتاحية).
   final VoidCallback? onBack;
   final double? progress;
   final Widget? bottom;
@@ -60,17 +62,19 @@ class EtmamHeroHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (showLogo)
-            const Center(child: _HeroLogo())
-          else
-            Semantics(
-              button: true,
-              label: MaterialLocalizations.of(context).backButtonTooltip,
-              child: InkResponse(
-                onTap: onBack ?? () => Navigator.of(context).maybePop(),
-                radius: 22,
-                child: const AppIcon(AppIcons.arrowBack, size: 22, color: AppColors.white),
+            // الشعار بالنص وسهم الرجوع ع الطرف (كل شاشة فيها رجوع)
+            SizedBox(
+              height: 32,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  const _HeroLogo(),
+                  PositionedDirectional(start: 0, child: _BackArrow(onBack: onBack)),
+                ],
               ),
-            ),
+            )
+          else
+            _BackArrow(onBack: onBack),
           SizedBox(height: showLogo ? 24 : 16),
           Text(title, style: AppTextStyles.h1.copyWith(color: AppColors.white)),
           if (subtitle != null) ...[
@@ -111,6 +115,35 @@ class EtmamHeroHeader extends StatelessWidget {
           ],
           if (bottom != null) ...[const SizedBox(height: 18), bottom!],
         ],
+      ),
+    );
+  }
+}
+
+/// سهم الرجوع الأبيض. إذا ما في شاشة قبل (مثلاً فتحها رابط أو تحويل من الحارس) بيرجع للرئيسية.
+class _BackArrow extends StatelessWidget {
+  const _BackArrow({this.onBack});
+
+  final VoidCallback? onBack;
+
+  void _back(BuildContext context) {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.maybePop();
+    } else {
+      context.go(AppRoutes.home);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: MaterialLocalizations.of(context).backButtonTooltip,
+      child: InkResponse(
+        onTap: onBack ?? () => _back(context),
+        radius: 22,
+        child: const AppIcon(AppIcons.arrowBack, size: 22, color: AppColors.white),
       ),
     );
   }

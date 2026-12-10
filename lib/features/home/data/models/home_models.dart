@@ -10,6 +10,7 @@ import 'package:etmam/features/home/domain/entities/story.dart';
 abstract final class HomeModels {
   static HomeFeed feed(Map<String, dynamic> json) => HomeFeed(
     userName: json['user_name'] as String?,
+    accountType: json['account_type'] as String?,
     myStoryAvatarUrl: json['my_avatar'] as String?,
     hasUnreadNotifications: json['has_unread_notifications'] as bool? ?? false,
     unreadMessages: json['unread_messages'] as int? ?? 0,
@@ -50,6 +51,9 @@ abstract final class HomeModels {
     headline: json['headline'] as String? ?? '',
     body: json['body'] as String? ?? '',
     cta: json['cta'] as String? ?? '',
+    mediaUrl: json['media_url'] as String?,
+    mediaType: PromoMediaType.fromApi(json['media_type'] as String?),
+    posterUrl: json['poster_url'] as String?,
   );
 
   static StoryGroup storyGroup(Map<String, dynamic> json) => StoryGroup(

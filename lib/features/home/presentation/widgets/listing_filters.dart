@@ -7,7 +7,8 @@ import 'package:etmam/features/home/domain/entities/listings_query.dart';
 import 'package:etmam/features/home/presentation/widgets/listing_kind_ui.dart';
 import 'package:flutter/material.dart';
 
-/// شيبس «كل المشاريع» بترتيب فيجما + شيب سقف السعر البرتقالي (✎ بيفتح النافذة).
+/// شيبس «كل المشاريع» بليست أفقية بسطرين (الأنواع فوق، والسعر والحسابات التجارية تحت)
+/// + شيب سقف السعر البرتقالي (✎ بيفتح النافذة).
 class ListingFilters extends StatelessWidget {
   const ListingFilters({
     required this.selected,
@@ -21,6 +22,8 @@ class ListingFilters extends StatelessWidget {
   final PriceCap? priceCap;
   final ValueChanged<ListingKind?> onKindSelected;
   final VoidCallback onPriceTap;
+
+  static const double _gap = 6;
 
   static const List<ListingKind> _firstRow = [
     ListingKind.sale,
@@ -50,17 +53,42 @@ class ListingFilters extends StatelessWidget {
       onTap: () => onKindSelected(kind),
     );
 
+    // ليست أفقية بسطرين جوا كونتينر أبيض: كل الشيبس بتبين بسكرول جانبي بدل ما تنزل لتحت
+    final firstRow = <Widget>[
+      _FilterChip(label: l10n.filterAll, selected: selected == null, onTap: () => onKindSelected(null)),
+      for (final kind in _firstRow) kindChip(kind),
+    ];
+    final secondRow = <Widget>[
+      _PriceChip(cap: priceCap, onTap: onPriceTap),
+      for (final kind in _business) kindChip(kind),
+    ];
+
+    Widget row(List<Widget> chips) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final (index, chip) in chips.indexed) ...[if (index > 0) const SizedBox(width: _gap), chip],
+      ],
+    );
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Wrap(
-        spacing: 6,
-        runSpacing: 8,
-        children: [
-          _FilterChip(label: l10n.filterAll, selected: selected == null, onTap: () => onKindSelected(null)),
-          for (final kind in _firstRow) kindChip(kind),
-          _PriceChip(cap: priceCap, onTap: onPriceTap),
-          for (final kind in _business) kindChip(kind),
-        ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.borderCard),
+          boxShadow: const [BoxShadow(color: AppColors.cardShadow, blurRadius: 16, offset: Offset(0, 6))],
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [row(firstRow), const SizedBox(height: 8), row(secondRow)],
+          ),
+        ),
       ),
     );
   }

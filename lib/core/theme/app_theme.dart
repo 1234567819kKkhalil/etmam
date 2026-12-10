@@ -79,4 +79,34 @@ abstract final class AppTheme {
       ),
     );
   }
+
+  /// حقول شاشات إنشاء الحساب: إطار رفيع بلون الشعار البنفسجي، ولما ينضغط الحقل بيصير أسمك.
+  static ThemeData signUpFields(ThemeData theme) {
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+      borderSide: BorderSide(color: color, width: width),
+    );
+
+    final idle = border(AppColors.signUpFieldBorder, AppSizes.fieldBorderIdle);
+    return theme.copyWith(
+      inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+        border: idle,
+        enabledBorder: idle,
+        disabledBorder: idle,
+        focusedBorder: border(AppColors.borderFocus, AppSizes.fieldBorderFocused),
+        errorBorder: border(AppColors.error, AppSizes.fieldBorderIdle),
+        focusedErrorBorder: border(AppColors.error, AppSizes.fieldBorderFocused),
+      ),
+    );
+  }
+}
+
+/// بيلبّس الحقول اللي تحته شكل حقول إنشاء الحساب ([AppTheme.signUpFields]).
+class SignUpFieldsTheme extends StatelessWidget {
+  const SignUpFieldsTheme({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Theme(data: AppTheme.signUpFields(Theme.of(context)), child: child);
 }

@@ -46,6 +46,13 @@ class _ProjectsPageState<T extends SaleProject> extends State<ProjectsPage<T>> {
   ProjectsMarket get _market => widget.market;
 
   @override
+  void initState() {
+    super.initState();
+    // جاي من شاشة البحث؟ كلمة البحث بتضل ظاهرة بالحقل
+    _search.text = context.read<ProjectsCubit<T>>().state.search;
+  }
+
+  @override
   void dispose() {
     _debounce?.cancel();
     _search.dispose();

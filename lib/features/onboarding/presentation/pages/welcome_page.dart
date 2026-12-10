@@ -75,6 +75,26 @@ class WelcomePage extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CategoryTile(
+                              label: l10n.welcomeAgencies,
+                              iconAsset: AppIcons.truck,
+                              onTap: browse,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: CategoryTile(
+                              label: l10n.welcomeSaudiIndustries,
+                              iconAsset: AppIcons.factory,
+                              onTap: browse,
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 30),
                       Text(l10n.welcomeTitle, style: AppTextStyles.h1.copyWith(color: AppColors.white)),
                       const SizedBox(height: 8),

@@ -122,6 +122,14 @@ abstract final class AppIcons {
   static String category(String apiValue) => '$_path/cat_$apiValue.svg';
 }
 
+/// صور ثابتة بالتطبيق (مش تجريبية).
+abstract final class AppImages {
+  static const String _path = 'assets/images';
+
+  /// صورة شخص سعودي وهمي بدائرة «أضف صورتك» عشان يعرف المستخدم شو المطلوب.
+  static const String avatarPlaceholder = '$_path/avatar_placeholder.jpg';
+}
+
 /// صور تجريبية من فيجما للـ Fake data (الرئيسية والستوري).
 /// بتنشال لما يركب الـ API الحقيقي.
 abstract final class DemoImages {

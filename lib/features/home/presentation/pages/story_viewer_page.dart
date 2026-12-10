@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
-import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/utils/time_ago.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_bottom_sheet.dart';
 import 'package:etmam/core/widgets/etmam_image.dart';
 import 'package:etmam/features/home/domain/entities/story.dart';
+import 'package:etmam/features/home/presentation/widgets/listing_kind_ui.dart';
 import 'package:etmam/features/home/presentation/widgets/stories_strip.dart';
 import 'package:etmam/features/home/presentation/widgets/story_overlays.dart';
 import 'package:flutter/material.dart';
@@ -302,7 +302,7 @@ class _StoryGroupViewState extends State<_StoryGroupView> with SingleTickerProvi
 
   Future<void> _openListing(StoryListing listing) async {
     _pause();
-    await context.push(AppRoutes.listingDetails(listing.id));
+    await context.push(listing.kind.detailsRoute(listing.id));
     if (mounted) _resume();
   }
 

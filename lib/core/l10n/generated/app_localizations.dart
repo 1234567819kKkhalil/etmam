@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @splashTagline.
   ///
   /// In ar, this message translates to:
-  /// **'منصّة الفرص التجارية في الخليج'**
+  /// **'منصّة الفرص التجارية في السعودية والكويت'**
   String get splashTagline;
 
   /// No description provided for @welcomeTitle.
@@ -1499,19 +1499,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeGreeting.
   ///
   /// In ar, this message translates to:
-  /// **'أهلاً {name}'**
+  /// **'هلا والله يا {name}'**
   String homeGreeting(String name);
 
   /// No description provided for @homeGreetingGuest.
   ///
   /// In ar, this message translates to:
-  /// **'أهلاً فيك'**
+  /// **'يا هلا ومرحبا'**
   String get homeGreetingGuest;
 
   /// No description provided for @homeSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'شو بتدوّر عليه اليوم؟'**
+  /// **'وش تدوّر عليه اليوم؟'**
   String get homeSubtitle;
 
   /// No description provided for @homeSearchHint.
@@ -5753,7 +5753,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppMessage.
   ///
   /// In ar, this message translates to:
-  /// **'جرّب إتمام: فرص البيع والتقبيل بالخليج {link}'**
+  /// **'جرّب إتمام: فرص البيع والتقبيل بالسعودية والكويت {link}'**
   String shareAppMessage(String link);
 
   /// No description provided for @bioLabel.
@@ -8929,6 +8929,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تفعيل'**
   String get businessAdActivate;
+
+  /// No description provided for @welcomeAgencies.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوكلاء والموزعين والمنتجات'**
+  String get welcomeAgencies;
+
+  /// No description provided for @welcomeSaudiIndustries.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصناعات السعودية'**
+  String get welcomeSaudiIndustries;
+
+  /// No description provided for @homeAccountBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب {type}'**
+  String homeAccountBadge(String type);
+
+  /// No description provided for @homeGuestBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'تتصفّح كزائر'**
+  String get homeGuestBadge;
+
+  /// No description provided for @searchFilterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث والفلتر'**
+  String get searchFilterTitle;
+
+  /// No description provided for @searchFilterSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب وش تدوّر عليه وحدّد الفلاتر اللي تناسبك'**
+  String get searchFilterSubtitle;
+
+  /// No description provided for @allListingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الإعلانات بكل الأقسام بمكان واحد'**
+  String get allListingsSubtitle;
 }
 
 class _AppLocalizationsDelegate

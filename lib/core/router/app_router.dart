@@ -1,11 +1,9 @@
 import 'dart:async';
 
 import 'package:etmam/core/di/injection.dart';
-import 'package:etmam/core/extensions/context_extensions.dart';
-import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/session/session_manager.dart';
-import 'package:etmam/core/widgets/placeholder_page.dart';
+import 'package:etmam/core/theme/app_theme.dart';
 import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
 import 'package:etmam/features/ads/domain/entities/business_ad.dart';
 import 'package:etmam/features/ads/domain/entities/my_ad.dart';
@@ -69,8 +67,10 @@ import 'package:etmam/features/financing/presentation/pages/financier_profile_pa
 import 'package:etmam/features/financing/presentation/pages/financing_page.dart';
 import 'package:etmam/features/home/domain/entities/listing_kind.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_cubit.dart';
+import 'package:etmam/features/home/presentation/cubit/all_listings_cubit.dart';
 import 'package:etmam/features/home/presentation/cubit/home_cubit.dart';
 import 'package:etmam/features/home/presentation/pages/add_story_page.dart';
+import 'package:etmam/features/home/presentation/pages/all_listings_page.dart';
 import 'package:etmam/features/home/presentation/pages/home_page.dart';
 import 'package:etmam/features/home/presentation/pages/story_viewer_page.dart';
 import 'package:etmam/features/industries/domain/entities/saudi_factory.dart';
@@ -110,6 +110,7 @@ import 'package:etmam/features/profile/presentation/pages/seller_listings_page.d
 import 'package:etmam/features/profile/presentation/pages/seller_profile_page.dart';
 import 'package:etmam/features/profile/presentation/pages/verification_page.dart';
 import 'package:etmam/features/profile/presentation/pages/verification_sent_page.dart';
+import 'package:etmam/features/projects/domain/entities/projects_query.dart';
 import 'package:etmam/features/projects/domain/entities/sale_project.dart';
 import 'package:etmam/features/projects/presentation/cubit/project_details_cubit.dart';
 import 'package:etmam/features/projects/presentation/cubit/projects_cubit.dart';
@@ -181,7 +182,7 @@ abstract final class AppRouter {
           final type = AccountType.fromApi(state.uri.queryParameters['type']);
           return _dissolve(
             state,
-            BlocProvider(create: (_) => getIt<RegisterCubit>(param1: type), child: const RegisterPage()),
+            BlocProvider(create: (_) => getIt<RegisterCubit>(param1: type), child: const SignUpFieldsTheme(child: RegisterPage())),
           );
         },
       ),
@@ -193,7 +194,7 @@ abstract final class AppRouter {
             state,
             BlocProvider(
               create: (_) => getIt<BusinessRegisterCubit>(param1: kind),
-              child: const BusinessRegisterPage(),
+              child: const SignUpFieldsTheme(child: BusinessRegisterPage()),
             ),
           );
         },
@@ -492,7 +493,9 @@ abstract final class AppRouter {
           BlocProvider(
             create: (_) {
               final cubit = getIt<ProjectsCubit<SaleProject>>();
-              unawaited(cubit.load());
+              // من شاشة البحث بالرئيسية بييجي الفلتر وكلمة البحث جاهزين
+              final search = state.extra is ProjectsSearchArgs ? state.extra! as ProjectsSearchArgs : null;
+              unawaited(search == null ? cubit.load() : cubit.start(filter: search.filter, search: search.search));
               return cubit;
             },
             child: const ProjectsPage<SaleProject>(market: ProjectsMarket.sale),
@@ -1121,27 +1124,44 @@ abstract final class AppRouter {
         ),
       ),
 
-      // ---------- شاشات لسا ما انبنت (بتنبني بالتاسكات الجاية) ----------
-      _placeholder(AppRoutes.search, (l10n) => l10n.search),
-      _placeholder(
-        AppRoutes.listings,
-        (l10n) => l10n.allProjects,
-        routes: [_placeholder(':id', (l10n) => l10n.listingDetails)],
+      // ---------- البحث من الرئيسية: البحث والفلتر الكامل بشاشة وحدة ----------
+      GoRoute(
+        path: AppRoutes.search,
+        pageBuilder: (context, state) => _slideUp(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<ProjectsFilterCubit>(
+                param1: (market: ProjectsMarket.sale, filter: const ProjectsFilter()),
+              );
+              unawaited(cubit.refreshCount());
+              return cubit;
+            },
+            child: const ProjectsFilterPage(market: ProjectsMarket.sale, withSearch: true),
+          ),
+        ),
+      ),
+
+      // ---------- «عرض كل المشاريع» (مع فلتر النوع: /listings?kind=rent) ----------
+      GoRoute(
+        path: AppRoutes.listings,
+        pageBuilder: (context, state) {
+          final kind = state.uri.queryParameters['kind'];
+          return _dissolve(
+            state,
+            BlocProvider(
+              create: (_) {
+                final cubit = getIt<AllListingsCubit>(param1: kind == null ? null : ListingKind.fromApi(kind));
+                unawaited(cubit.load());
+                return cubit;
+              },
+              child: const AllListingsPage(),
+            ),
+          );
+        },
       ),
     ],
   );
-
-  static GoRoute _placeholder(
-    String path,
-    String Function(AppLocalizations l10n) title, {
-    List<RouteBase> routes = const [],
-  }) {
-    return GoRoute(
-      path: path,
-      routes: routes,
-      pageBuilder: (context, state) => _dissolve(state, PlaceholderPage(title: title(context.l10n))),
-    );
-  }
 
   /// فتح القصة: بتكبر من النص مع fade (مثل إنستغرام).
   static CustomTransitionPage<T> _zoom<T>(GoRouterState state, Widget child) {

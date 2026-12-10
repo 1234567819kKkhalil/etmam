@@ -121,10 +121,6 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
   /// سعر تقريبي بالريال عشان سقف السعر يشتغل بين العملات.
   static double _sarRate(Country country) => switch (country) {
     Country.kuwait => 12.2,
-    Country.bahrain => 9.95,
-    Country.oman => 9.74,
-    Country.qatar => 1.03,
-    Country.uae => 1.02,
     Country.saudi => 1,
   };
 

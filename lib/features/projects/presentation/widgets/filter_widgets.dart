@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
+import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/country_flag_badge.dart';
 import 'package:etmam/features/financing/presentation/widgets/financing_header.dart';
 import 'package:flutter/material.dart';
@@ -96,6 +98,47 @@ class FilterSwitchGroup extends StatelessWidget {
           if (trailing != null) ...[trailing!, const SizedBox(width: 8)],
           EtmamToggle(value: value, onChanged: onChanged),
         ],
+      ),
+    );
+  }
+}
+
+/// حقل البحث بشاشة البحث والفلتر (من الرئيسية): أيقونة بحث وزر مسح.
+class FilterSearchField extends StatelessWidget {
+  const FilterSearchField({required this.controller, super.key, this.onSubmitted});
+
+  final TextEditingController controller;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return TextField(
+      controller: controller,
+      autofocus: true,
+      textInputAction: TextInputAction.search,
+      onSubmitted: onSubmitted,
+      textAlignVertical: TextAlignVertical.center,
+      style: AppTextStyles.bodySm.copyWith(color: AppColors.ink),
+      decoration: InputDecoration(
+        hintText: l10n.homeSearchHint,
+        contentPadding: const EdgeInsetsDirectional.symmetric(horizontal: 12, vertical: 14),
+        prefixIcon: const Padding(
+          padding: EdgeInsetsDirectional.only(start: 12, end: 8),
+          child: AppIcon(AppIcons.search, size: 20, color: AppColors.textMuted),
+        ),
+        prefixIconConstraints: const BoxConstraints(),
+        suffixIcon: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => controller.text.isEmpty
+              ? const SizedBox.shrink()
+              : IconButton(
+                  tooltip: l10n.clear,
+                  onPressed: controller.clear,
+                  icon: const AppIcon(AppIcons.x, size: 16, color: AppColors.textMuted),
+                ),
+        ),
+        suffixIconConstraints: const BoxConstraints(),
       ),
     );
   }

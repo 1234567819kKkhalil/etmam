@@ -25,6 +25,14 @@ class VerificationSentPage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: () => context.pop(),
+                  icon: const AppIcon(AppIcons.arrowBack, size: 22, color: AppColors.textPrimary),
+                ),
+              ),
               const Spacer(),
               EtmamFadeUpIn(
                 child: Container(

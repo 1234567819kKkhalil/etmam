@@ -14,7 +14,21 @@ enum PromoKind {
       values.firstWhere((kind) => kind.apiValue == value, orElse: () => PromoKind.listing);
 }
 
-/// بانر من كاروسيل الرئيسية (بييجي من السيرفر عشان الإدارة تغيّره).
+/// خلفية البانر الإعلاني: صورة أو فيديو (بيشتغل صامت وبيعيد لحاله).
+enum PromoMediaType {
+  image('image'),
+  video('video');
+
+  PromoMediaType(this.apiValue);
+
+  final String apiValue;
+
+  static PromoMediaType fromApi(String? value) =>
+      values.firstWhere((type) => type.apiValue == value, orElse: () => PromoMediaType.image);
+}
+
+/// بانر إعلاني لإتمام بكاروسيل الرئيسية (بييجي من السيرفر عشان الإدارة تغيّره):
+/// صورة أو فيديو، وفوقها النص وزر.
 class Promo extends Equatable {
   const Promo({
     required this.id,
@@ -23,6 +37,9 @@ class Promo extends Equatable {
     required this.headline,
     required this.body,
     required this.cta,
+    this.mediaUrl,
+    this.mediaType = PromoMediaType.image,
+    this.posterUrl,
   });
 
   final String id;
@@ -32,6 +49,13 @@ class Promo extends Equatable {
   final String body;
   final String cta;
 
+  /// الصورة أو الفيديو ورا النص. null = التدرّج اللوني بس.
+  final String? mediaUrl;
+  final PromoMediaType mediaType;
+
+  /// صورة الفيديو لحد ما يحمّل (أو إذا فشل).
+  final String? posterUrl;
+
   @override
-  List<Object?> get props => [id, kind, tag, headline, body, cta];
+  List<Object?> get props => [id, kind, tag, headline, body, cta, mediaUrl, mediaType, posterUrl];
 }

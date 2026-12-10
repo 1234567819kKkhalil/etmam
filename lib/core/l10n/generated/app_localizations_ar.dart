@@ -13,7 +13,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appName => 'إتمام';
 
   @override
-  String get splashTagline => 'منصّة الفرص التجارية في الخليج';
+  String get splashTagline => 'منصّة الفرص التجارية في السعودية والكويت';
 
   @override
   String get welcomeTitle => 'كل الفرص التجارية\nبمكان واحد';
@@ -757,14 +757,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeGreeting(String name) {
-    return 'أهلاً $name';
+    return 'هلا والله يا $name';
   }
 
   @override
-  String get homeGreetingGuest => 'أهلاً فيك';
+  String get homeGreetingGuest => 'يا هلا ومرحبا';
 
   @override
-  String get homeSubtitle => 'شو بتدوّر عليه اليوم؟';
+  String get homeSubtitle => 'وش تدوّر عليه اليوم؟';
 
   @override
   String get homeSearchHint => 'ابحث عن مشروع، سوم أو برقم الإعلان…';
@@ -3497,7 +3497,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String shareAppMessage(String link) {
-    return 'جرّب إتمام: فرص البيع والتقبيل بالخليج $link';
+    return 'جرّب إتمام: فرص البيع والتقبيل بالسعودية والكويت $link';
   }
 
   @override
@@ -5538,4 +5538,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get businessAdActivate => 'تفعيل';
+
+  @override
+  String get welcomeAgencies => 'الوكلاء والموزعين والمنتجات';
+
+  @override
+  String get welcomeSaudiIndustries => 'الصناعات السعودية';
+
+  @override
+  String homeAccountBadge(String type) {
+    return 'حساب $type';
+  }
+
+  @override
+  String get homeGuestBadge => 'تتصفّح كزائر';
+
+  @override
+  String get searchFilterTitle => 'البحث والفلتر';
+
+  @override
+  String get searchFilterSubtitle =>
+      'اكتب وش تدوّر عليه وحدّد الفلاتر اللي تناسبك';
+
+  @override
+  String get allListingsSubtitle => 'كل الإعلانات بكل الأقسام بمكان واحد';
 }

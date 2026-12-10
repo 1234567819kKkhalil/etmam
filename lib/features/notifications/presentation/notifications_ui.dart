@@ -30,6 +30,12 @@ extension NotificationTypeUi on NotificationType {
     NotificationType.account => (icon: AppIcons.shield, tint: AppColors.lavender, ink: AppColors.primary, avatar: false),
   };
 
+  /// لون نوع الإشعار: شريط طرف الكرت الجديد وشيب القسم.
+  Color get accent {
+    final look = this.look;
+    return look.avatar ? look.tint : look.ink;
+  }
+
   /// الزر بيطلع بس مع الإشعار الجديد (المقروء بيكتفي بالضغط على الكرت).
   NotificationAction? action(AppLocalizations l10n) => switch (this) {
     NotificationType.outbid => (label: l10n.notifRaiseBid, background: AppColors.secondarySoft, ink: AppColors.secondary),

@@ -206,8 +206,7 @@ class _Header extends StatelessWidget {
                       _CircleButton(
                         icon: AppIcons.settings,
                         tooltip: l10n.notificationSettings,
-                        // إعدادات الإشعارات (ST06) بتنبني مع قسم «حسابي»
-                        onTap: () => context.showSnack(l10n.comingSoon),
+                        onTap: () => context.push(AppRoutes.notificationSettings),
                       ),
                     ],
                   ),
@@ -382,7 +381,7 @@ class _Tabs extends StatelessWidget {
   }
 }
 
-/// «اليوم» / «أمس» (12.5 بولد رمادي، 6 فوقه).
+/// «اليوم» / «أمس»: كبسولة بنفسجية فاتحة وخط فاصل لآخر السطر.
 class _GroupTitle extends StatelessWidget {
   const _GroupTitle(this.label);
 
@@ -391,10 +390,25 @@ class _GroupTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Text(
-        label,
-        style: AppTextStyles.labelMd.copyWith(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textMuted),
+      padding: const EdgeInsets.only(top: 8, bottom: 2),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(999)),
+            child: Text(
+              label,
+              style: AppTextStyles.labelMd.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+                height: 1.2,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          const Expanded(child: Divider(color: AppColors.divider, height: 1)),
+        ],
       ),
     );
   }

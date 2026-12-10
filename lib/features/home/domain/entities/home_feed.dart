@@ -10,6 +10,7 @@ class HomeFeed extends Equatable {
     required this.promos,
     required this.auctions,
     this.userName,
+    this.accountType,
     this.myStoryAvatarUrl,
     this.hasUnreadNotifications = false,
     this.unreadMessages = 0,
@@ -19,6 +20,9 @@ class HomeFeed extends Equatable {
 
   /// null للزائر («أهلاً فيك»).
   final String? userName;
+
+  /// نوع الحساب (`AccountType.apiValue`) اللي بيطلع تحت الترحيب. null للزائر.
+  final String? accountType;
   final String? myStoryAvatarUrl;
   final bool hasUnreadNotifications;
   final int unreadMessages;
@@ -37,6 +41,7 @@ class HomeFeed extends Equatable {
     promos: promos,
     auctions: auctions,
     userName: userName,
+    accountType: accountType,
     myStoryAvatarUrl: myStoryAvatarUrl,
     hasUnreadNotifications: hasUnreadNotifications,
     unreadMessages: unreadMessages,
@@ -47,6 +52,7 @@ class HomeFeed extends Equatable {
   @override
   List<Object?> get props => [
     userName,
+    accountType,
     myStoryAvatarUrl,
     hasUnreadNotifications,
     unreadMessages,

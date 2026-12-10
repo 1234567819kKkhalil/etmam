@@ -134,8 +134,6 @@ abstract final class AppRoutes {
   static String listingsFor({String? kind}) =>
       kind == null ? listings : Uri(path: listings, queryParameters: {'kind': kind}).toString();
 
-  static String listingDetails(String id) => '$listings/$id';
-
   static String auctionDetails(String id) => '$auctions/$id';
 
   static String financierProfile(String id) => '$financier/$id';

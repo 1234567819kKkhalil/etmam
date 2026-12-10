@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appName": "ETMAM",
-  "splashTagline": "The Gulf's business opportunities platform",
+  "splashTagline": "Business opportunities in Saudi Arabia and Kuwait",
   "welcomeTitle": "Every business opportunity\nin one place",
   "welcomeSubtitle": "Buy, sell and rent projects, bid on opportunities, and request financing directly.",
   "categorySaleProjects": "Projects for sale",
@@ -357,7 +357,7 @@
   "savePassword": "Save password",
   "passwordChangedTitle": "Password changed",
   "passwordChangedBody": "Log in now with your new password.",
-  "homeGreeting": "Hi {name}",
+  "homeGreeting": "Welcome, {name}",
   "@homeGreeting": {
     "placeholders": {
       "name": {
@@ -1845,5 +1845,12 @@
   "businessAdPostedDays": "{count, plural, =0{Posted today} =1{Posted 1 day ago} other{Posted {count} days ago}}",
   "businessAdEdit": "Edit ad",
   "businessAdPause": "Pause",
-  "businessAdActivate": "Activate"
+  "businessAdActivate": "Activate",
+  "welcomeAgencies": "Agents, distributors & products",
+  "welcomeSaudiIndustries": "Saudi industries",
+  "homeAccountBadge": "{type} account",
+  "homeGuestBadge": "Browsing as a guest",
+  "searchFilterTitle": "Search & filter",
+  "searchFilterSubtitle": "Type what you're looking for and pick your filters",
+  "allListingsSubtitle": "Every listing from every section in one place"
 }

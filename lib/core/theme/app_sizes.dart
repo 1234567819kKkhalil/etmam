@@ -19,4 +19,8 @@ abstract final class AppSizes {
   static const double buttonHeight = 56;
   static const double iconMd = 20;
   static const double screenPadding = 24;
+
+  /// إطار حقول إنشاء الحساب: رفيع عادةً، وأسمك وقت الكتابة.
+  static const double fieldBorderIdle = 1;
+  static const double fieldBorderFocused = 2.2;
 }

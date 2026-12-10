@@ -27,7 +27,7 @@ class CategoryTile extends StatelessWidget {
           height: 122,
           child: Column(
             children: [
-              const SizedBox(height: 21),
+              const SizedBox(height: 16),
               Container(
                 width: 52,
                 height: 52,
@@ -35,15 +35,15 @@ class CategoryTile extends StatelessWidget {
                 decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(16)),
                 child: AppIcon(iconAsset, size: 26, color: AppColors.primary),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   label,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.labelMd.copyWith(color: AppColors.white),
+                  style: AppTextStyles.labelMd.copyWith(color: AppColors.white, height: 1.25),
                 ),
               ),
             ],

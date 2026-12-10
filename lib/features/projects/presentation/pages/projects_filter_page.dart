@@ -2,12 +2,14 @@ import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/constants/cities.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
+import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/utils/currency_formatter.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_bottom_sheet.dart';
 import 'package:etmam/features/home/presentation/widgets/price_filter_sheet.dart';
+import 'package:etmam/features/projects/domain/entities/projects_query.dart';
 import 'package:etmam/features/projects/presentation/cubit/projects_filter_cubit.dart';
 import 'package:etmam/features/projects/presentation/projects_market.dart';
 import 'package:etmam/features/projects/presentation/widgets/filter_widgets.dart';
@@ -19,10 +21,41 @@ import 'package:go_router/go_router.dart';
 
 /// SP02 / SM02 · الفلتر بشاشة كاملة (البيع والسوم).
 /// كل تغيير بيحدّث «عرض N مشروع»، والفلتر ما بيتطبّق إلا لما يضغط عليه.
-class ProjectsFilterPage extends StatelessWidget {
-  const ProjectsFilterPage({required this.market, super.key});
+/// [withSearch]: شاشة البحث من الرئيسية: حقل بحث فوق الفلتر، و«عرض النتائج» بيفتح قائمة المشاريع.
+class ProjectsFilterPage extends StatefulWidget {
+  const ProjectsFilterPage({required this.market, super.key, this.withSearch = false});
 
   final ProjectsMarket market;
+  final bool withSearch;
+
+  @override
+  State<ProjectsFilterPage> createState() => _ProjectsFilterPageState();
+}
+
+class _ProjectsFilterPageState extends State<ProjectsFilterPage> {
+  final _search = TextEditingController();
+
+  ProjectsMarket get market => widget.market;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _apply(ProjectsFilter filter) {
+    if (!widget.withSearch) {
+      context.pop(filter);
+      return;
+    }
+    final args = (filter: filter, search: _search.text);
+    context.pushReplacement(AppRoutes.projects, extra: args);
+  }
+
+  void _clear(ProjectsFilterCubit cubit) {
+    _search.clear();
+    cubit.clear();
+  }
 
   Future<void> _pickCity(BuildContext context, Country country, String? current) async {
     final l10n = context.l10n;
@@ -72,12 +105,23 @@ class ProjectsFilterPage extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                FilterHeader(title: market.filterTitle(l10n), subtitle: market.filterSubtitle(l10n)),
+                FilterHeader(
+                  title: widget.withSearch ? l10n.searchFilterTitle : market.filterTitle(l10n),
+                  subtitle: widget.withSearch ? l10n.searchFilterSubtitle : market.filterSubtitle(l10n),
+                ),
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                     physics: const BouncingScrollPhysics(),
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     children: [
+                      if (widget.withSearch) ...[
+                        FilterGroup(
+                          title: l10n.search,
+                          child: FilterSearchField(controller: _search, onSubmitted: (_) => _apply(filter)),
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       FilterGroup(
                         title: l10n.filterSections,
                         hint: l10n.filterSectionsHint(market.categories.length),
@@ -160,8 +204,8 @@ class ProjectsFilterPage extends StatelessWidget {
                   count: state.count,
                   counting: state.counting,
                   countLabel: (count) => market.showCount(l10n, count),
-                  onApply: () => context.pop(filter),
-                  onClear: cubit.clear,
+                  onApply: () => _apply(filter),
+                  onClear: () => _clear(cubit),
                 ),
               ],
             );

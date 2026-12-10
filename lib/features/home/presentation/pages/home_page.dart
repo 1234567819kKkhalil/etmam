@@ -24,6 +24,7 @@ import 'package:etmam/features/home/presentation/widgets/home_section_header.dar
 import 'package:etmam/features/home/presentation/widgets/home_skeletons.dart';
 import 'package:etmam/features/home/presentation/widgets/listing_card.dart';
 import 'package:etmam/features/home/presentation/widgets/listing_filters.dart';
+import 'package:etmam/features/home/presentation/widgets/listing_kind_ui.dart';
 import 'package:etmam/features/home/presentation/widgets/price_filter_sheet.dart';
 import 'package:etmam/features/home/presentation/widgets/promo_carousel.dart';
 import 'package:etmam/features/home/presentation/widgets/stories_strip.dart';
@@ -215,25 +216,31 @@ class _Header extends StatelessWidget {
       builder: (context, state) => HomeHeader(
         country: state.country,
         userName: state.feed?.userName,
+        avatarUrl: state.feed?.myStoryAvatarUrl,
         hasUnreadNotifications: state.feed?.hasUnreadNotifications ?? false,
         onCountryTap: onCountryTap,
         onNotificationsTap: () => context.push(AppRoutes.notifications),
         onSearchTap: () => context.push(AppRoutes.search),
-        businessBadge: _businessBadge(context),
+        accountBadge: _accountBadge(context, state.feed?.accountType),
       ),
     );
   }
 }
 
-/// شارة الحساب التجاري (وكالة، موزّع، منتجات، مصنع) من الجلسة.
-({String label, String icon})? _businessBadge(BuildContext context) {
+/// شارة نوع الحساب: التجاري (وكالة، موزّع، منتجات، مصنع) من الجلسة، وإلا النوع اللي راجع مع الرئيسية.
+({String label, String icon}) _accountBadge(BuildContext context, String? accountType) {
+  final l10n = context.l10n;
   final session = getIt<SessionManager>();
   final kind = session.businessAccount;
-  if (kind == null) return null;
-  return (
-    label: context.l10n.homeBusinessBadge(kind.apiValue, session.businessName ?? ''),
-    icon: kind == BusinessKind.factory ? AppIcons.factory : AppIcons.truck,
-  );
+  if (kind != null) {
+    return (
+      label: l10n.homeBusinessBadge(kind.apiValue, session.businessName ?? ''),
+      icon: kind == BusinessKind.factory ? AppIcons.factory : AppIcons.truck,
+    );
+  }
+  if (session.isGuest || accountType == null) return (label: l10n.homeGuestBadge, icon: AppIcons.user);
+  final type = AccountType.fromApi(accountType);
+  return (label: l10n.homeAccountBadge(type.title(l10n)), icon: type.icon);
 }
 
 /// القصص والبانرات (أو السكلتون، أو رسالة الخطأ).
@@ -389,7 +396,7 @@ class _ListingsGrid extends StatelessWidget {
                     delay: Duration(milliseconds: 60 * index),
                     child: ListingCard(
                       listing: listing,
-                      onTap: () => context.push(AppRoutes.listingDetails(listing.id)),
+                      onTap: () => context.push(listing.kind.detailsRoute(listing.id)),
                     ),
                   );
                 },

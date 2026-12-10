@@ -4,11 +4,14 @@ import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
+import 'package:etmam/core/widgets/etmam_image.dart';
 import 'package:etmam/features/home/domain/entities/promo.dart';
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 
-/// كاروسيل البانرات (فيجما Ad carousel 129:523): بيقلب لحاله كل 4 ثواني،
-/// وبيوقف لما المستخدم يمسكه، والنقطة الحالية بتطوّل وبتصير برتقالية.
+/// كاروسيل البانرات الإعلانية لإتمام (فيجما Ad carousel 129:523): كل بانر صورة أو فيديو
+/// وفوقه النص والزر. بيقلب لحاله (الصورة 4 ثواني والفيديو 8)، وبيوقف لما المستخدم يمسكه،
+/// والنقطة الحالية بتطوّل وبتصير برتقالية.
 class PromoCarousel extends StatefulWidget {
   const PromoCarousel({required this.promos, required this.onTap, super.key});
 
@@ -24,7 +27,8 @@ class _PromoCarouselState extends State<PromoCarousel> {
   Timer? _autoPlay;
   int _page = 0;
 
-  static const Duration _interval = Duration(seconds: 4);
+  static const Duration _imageInterval = Duration(seconds: 4);
+  static const Duration _videoInterval = Duration(seconds: 8);
 
   @override
   void initState() {
@@ -32,12 +36,16 @@ class _PromoCarouselState extends State<PromoCarousel> {
     _startAutoPlay();
   }
 
+  /// مؤقّت لمرة وحدة على مدة البانر الحالي (الفيديو بياخد وقت أطول)، وبيتجدّد مع كل قلبة.
   void _startAutoPlay() {
     _autoPlay?.cancel();
-    if (widget.promos.length < 2) return;
-    _autoPlay = Timer.periodic(_interval, (_) {
+    final promos = widget.promos;
+    if (promos.length < 2) return;
+    final current = promos[_page.clamp(0, promos.length - 1)];
+    final interval = current.mediaType == PromoMediaType.video ? _videoInterval : _imageInterval;
+    _autoPlay = Timer(interval, () {
       if (!_controller.hasClients) return;
-      final next = (_page + 1) % widget.promos.length;
+      final next = (_page + 1) % promos.length;
       _controller.animateToPage(next, duration: const Duration(milliseconds: 500), curve: Curves.easeOutCubic);
     });
   }
@@ -64,7 +72,10 @@ class _PromoCarouselState extends State<PromoCarousel> {
             child: PageView.builder(
               controller: _controller,
               itemCount: promos.length,
-              onPageChanged: (page) => setState(() => _page = page),
+              onPageChanged: (page) {
+                setState(() => _page = page);
+                _startAutoPlay();
+              },
               itemBuilder: (context, index) => AnimatedBuilder(
                 animation: _controller,
                 builder: (context, child) {
@@ -77,7 +88,11 @@ class _PromoCarouselState extends State<PromoCarousel> {
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: _PromoSlide(promo: promos[index], onTap: () => widget.onTap(promos[index])),
+                  child: _PromoSlide(
+                    promo: promos[index],
+                    active: index == _page,
+                    onTap: () => widget.onTap(promos[index]),
+                  ),
                 ),
               ),
             ),
@@ -91,9 +106,12 @@ class _PromoCarouselState extends State<PromoCarousel> {
 }
 
 class _PromoSlide extends StatelessWidget {
-  const _PromoSlide({required this.promo, required this.onTap});
+  const _PromoSlide({required this.promo, required this.active, required this.onTap});
 
   final Promo promo;
+
+  /// البانر الظاهر هلّق: الفيديو بيشتغل بس وهو ظاهر.
+  final bool active;
   final VoidCallback onTap;
 
   @override
@@ -110,16 +128,28 @@ class _PromoSlide extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(gradient: style.gradient, borderRadius: BorderRadius.circular(24)),
           child: Stack(
+            fit: StackFit.expand,
             children: [
-              // الدوائر الزخرفية (مواقعها من فيجما، يسار البانر)
-              _Blob(left: -60, top: -70, size: 200, color: style.glow),
-              _Blob(left: -20, top: 80, size: 120, color: AppColors.white.withValues(alpha: 0.08)),
-              _Blob(left: 250, top: -40, size: 90, color: AppColors.white.withValues(alpha: 0.07)),
-              Positioned(
-                left: 8,
-                top: 22,
-                child: Opacity(opacity: 0.22, child: AppIcon(style.icon, size: 110, color: AppColors.white)),
-              ),
+              if (promo.mediaUrl case final media?) ...[
+                // صورة أو فيديو الإعلان، وفوقه تظليل من جهة النص عشان يضل مقروء
+                if (promo.mediaType == PromoMediaType.video)
+                  _PromoVideo(url: media, posterUrl: promo.posterUrl, playing: active)
+                else
+                  EtmamImage(media),
+                DecoratedBox(decoration: BoxDecoration(gradient: _mediaShade)),
+              ] else ...[
+                // الدوائر الزخرفية (مواقعها من فيجما، يسار البانر)
+                _Blob(left: -60, top: -70, size: 200, color: style.glow),
+                _Blob(left: -20, top: 80, size: 120, color: AppColors.white.withValues(alpha: 0.08)),
+                _Blob(left: 250, top: -40, size: 90, color: AppColors.white.withValues(alpha: 0.07)),
+                Positioned(
+                  left: 8,
+                  top: 22,
+                  child: Opacity(opacity: 0.22, child: AppIcon(style.icon, size: 110, color: AppColors.white)),
+                ),
+              ],
+              if (promo.mediaType == PromoMediaType.video && promo.mediaUrl != null)
+                const PositionedDirectional(top: 14, end: 14, child: _VideoBadge()),
               Padding(
                 padding: const EdgeInsetsDirectional.only(start: 20, end: 20, top: 18),
                 child: Column(
@@ -183,6 +213,105 @@ class _PromoSlide extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// تظليل الصورة / الفيديو: غامق من جهة النص وبيخفّ للطرف التاني.
+final LinearGradient _mediaShade = LinearGradient(
+  begin: AlignmentDirectional.centerStart,
+  end: AlignmentDirectional.centerEnd,
+  colors: [
+    AppColors.shade.withValues(alpha: 0.85),
+    AppColors.shade.withValues(alpha: 0.4),
+    AppColors.shade.withValues(alpha: 0.1),
+  ],
+  stops: const [0, 0.6, 1],
+);
+
+/// فيديو الإعلان: صامت وبيعيد لحاله، وبيشتغل بس والبانر ظاهر. لحد ما يحمّل (أو إذا فشل) بتطلع [posterUrl].
+class _PromoVideo extends StatefulWidget {
+  const _PromoVideo({required this.url, required this.playing, this.posterUrl});
+
+  final String url;
+  final String? posterUrl;
+  final bool playing;
+
+  @override
+  State<_PromoVideo> createState() => _PromoVideoState();
+}
+
+class _PromoVideoState extends State<_PromoVideo> {
+  late final VideoPlayerController _video = widget.url.startsWith('assets/')
+      ? VideoPlayerController.asset(widget.url)
+      : VideoPlayerController.networkUrl(Uri.parse(widget.url));
+  bool _ready = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_init());
+  }
+
+  Future<void> _init() async {
+    try {
+      await _video.initialize();
+      await _video.setLooping(true);
+      await _video.setVolume(0);
+      if (!mounted) return;
+      setState(() => _ready = true);
+      _sync();
+    } on Object {
+      // ما في نت أو الفيديو خربان: بتضل صورة الغلاف
+    }
+  }
+
+  void _sync() {
+    if (!_ready) return;
+    unawaited(widget.playing ? _video.play() : _video.pause());
+  }
+
+  @override
+  void didUpdateWidget(covariant _PromoVideo oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.playing != widget.playing) _sync();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_video.dispose());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = _video.value.size;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 300),
+      child: _ready && size.width > 0
+          ? FittedBox(
+              key: const ValueKey('video'),
+              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox(width: size.width, height: size.height, child: VideoPlayer(_video)),
+            )
+          : EtmamImage(widget.posterUrl, key: const ValueKey('poster')),
+    );
+  }
+}
+
+/// شارة ▶ «فيديو» الصغيرة بزاوية البانر.
+class _VideoBadge extends StatelessWidget {
+  const _VideoBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 28,
+      height: 28,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: AppColors.white.withValues(alpha: 0.22), shape: BoxShape.circle),
+      child: const AppIcon(AppIcons.play, size: 12, color: AppColors.white),
     );
   }
 }

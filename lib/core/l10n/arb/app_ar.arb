@@ -1,7 +1,7 @@
 {
   "@@locale": "ar",
   "appName": "إتمام",
-  "splashTagline": "منصّة الفرص التجارية في الخليج",
+  "splashTagline": "منصّة الفرص التجارية في السعودية والكويت",
   "welcomeTitle": "كل الفرص التجارية\nبمكان واحد",
   "welcomeSubtitle": "بيع واشترِ وأجّر المشاريع، سوم على الفرص، واطلب تمويل لصفقتك مباشرة.",
   "categorySaleProjects": "مشاريع البيع والتقبيل",
@@ -357,7 +357,7 @@
   "savePassword": "حفظ كلمة المرور",
   "passwordChangedTitle": "تم تغيير كلمة المرور",
   "passwordChangedBody": "سجّل دخولك هلأ بكلمة المرور الجديدة.",
-  "homeGreeting": "أهلاً {name}",
+  "homeGreeting": "هلا والله يا {name}",
   "@homeGreeting": {
     "placeholders": {
       "name": {
@@ -365,8 +365,8 @@
       }
     }
   },
-  "homeGreetingGuest": "أهلاً فيك",
-  "homeSubtitle": "شو بتدوّر عليه اليوم؟",
+  "homeGreetingGuest": "يا هلا ومرحبا",
+  "homeSubtitle": "وش تدوّر عليه اليوم؟",
   "homeSearchHint": "ابحث عن مشروع، سوم أو برقم الإعلان…",
   "notifications": "الإشعارات",
   "search": "البحث",
@@ -2094,7 +2094,7 @@
       }
     }
   },
-  "shareAppMessage": "جرّب إتمام: فرص البيع والتقبيل بالخليج {link}",
+  "shareAppMessage": "جرّب إتمام: فرص البيع والتقبيل بالسعودية والكويت {link}",
   "@shareAppMessage": {
     "placeholders": {
       "link": {
@@ -3183,5 +3183,19 @@
   },
   "businessAdEdit": "تعديل الإعلان",
   "businessAdPause": "توقيف",
-  "businessAdActivate": "تفعيل"
+  "businessAdActivate": "تفعيل",
+  "welcomeAgencies": "الوكلاء والموزعين والمنتجات",
+  "welcomeSaudiIndustries": "الصناعات السعودية",
+  "homeAccountBadge": "حساب {type}",
+  "@homeAccountBadge": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGuestBadge": "تتصفّح كزائر",
+  "searchFilterTitle": "البحث والفلتر",
+  "searchFilterSubtitle": "اكتب وش تدوّر عليه وحدّد الفلاتر اللي تناسبك",
+  "allListingsSubtitle": "كل الإعلانات بكل الأقسام بمكان واحد"
 }
