@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:etmam/core/constants/app_assets.dart';
+import 'package:etmam/core/di/injection.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/router/app_routes.dart';
+import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_fade_up_in.dart';
+import 'package:etmam/features/auth/presentation/account_type_ui.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
 import 'package:etmam/features/profile/presentation/cubit/support_cubits.dart';
 import 'package:etmam/features/profile/presentation/widgets/settings_widgets.dart';
@@ -14,7 +17,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-/// ST05 · توثيق الحساب: التقدّم والخطوات الثلاثة.
+/// ST05 · توثيق الحساب: التقدّم والخطوات (الجوال، بيانات الحساب، الهوية، السيلفي).
+/// «بيانات الحساب» هي اللي كانت بإنشاء الحساب: للفرد الاسم والدولة والمدينة،
+/// وللحساب التجاري خطوات الشركة والسجل التجاري.
 class VerificationPage extends StatelessWidget {
   const VerificationPage({required this.initial, super.key});
 
@@ -34,6 +39,7 @@ class VerificationPage extends StatelessWidget {
       builder: (context, state) {
         final verification = state.data ?? initial;
         final identityStarted = verification.identity != VerificationState.none;
+        final business = getIt<SessionManager>().businessAccount;
         return SettingsScaffold(
           title: l10n.accountVerification,
           children: [
@@ -46,6 +52,21 @@ class VerificationPage extends StatelessWidget {
                   title: l10n.stepPhoneTitle,
                   body: l10n.stepDone,
                   state: verification.phone,
+                ),
+                const SizedBox(height: 10),
+                _StepTile(
+                  icon: business == null ? AppIcons.user : AppIcons.building,
+                  title: l10n.stepProfileTitle,
+                  body: business == null ? l10n.stepProfileBody : l10n.stepBusinessProfileBody,
+                  state: verification.profile,
+                  onStart: () => unawaited(
+                    _open(
+                      context,
+                      business == null
+                          ? AppRoutes.verificationProfile
+                          : AppRoutes.verificationBusinessFor(business.apiValue),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 _StepTile(

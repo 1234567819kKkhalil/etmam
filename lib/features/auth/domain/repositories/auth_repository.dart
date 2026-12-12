@@ -1,21 +1,19 @@
 import 'package:etmam/core/error/error_handler.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/auth/domain/entities/register_params.dart';
 import 'package:etmam/features/auth/domain/entities/user.dart';
 import 'package:fpdart/fpdart.dart';
 
 /// العقد اللي الشاشات بتتعامل معه. ما بيعرف إشي عن Dio ولا السيرفر.
+/// الدخول وإنشاء الحساب برقم الجوال ورمز التحقق بس (بدون كلمة مرور).
 abstract interface class AuthRepository {
-  ResultFuture<User> login({required String phone, required String password});
+  /// تسجيل الدخول: بيبعت رمز تحقق على الجوال ([phone] بمفتاح الدولة: +966551234567).
+  ResultFuture<OtpChallenge> requestLoginOtp({required String phone});
 
-  /// بائع / مشتري أو تمويل مالي: بيرجع المستخدم مسجّل دخول على طول.
-  ResultFuture<User> register(RegisterParams params);
+  /// إنشاء حساب لأي نوع (بائع / مشتري، تمويل، وكالة، موزّع، منتجات، مصنع): بيرجع طلب رمز تحقق.
+  ResultFuture<OtpChallenge> register(RegisterParams params);
 
-  /// وكالة، موزّع، منتجات، مصنع: بيرجع طلب رمز تحقق.
-  ResultFuture<OtpChallenge> registerBusiness(BusinessRegisterParams params);
-
-  /// تأكيد الرمز: إذا صح بيسجّل الدخول.
+  /// تأكيد الرمز (دخول أو إنشاء حساب): إذا صح بيسجّل الدخول.
   ResultFuture<User> verifyOtp({required String challengeId, required String code});
 
   ResultFuture<OtpChallenge> resendOtp(String challengeId);

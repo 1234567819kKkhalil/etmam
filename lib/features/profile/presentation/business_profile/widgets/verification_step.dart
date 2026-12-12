@@ -5,12 +5,11 @@ import 'package:etmam/core/services/media_picker.dart';
 import 'package:etmam/core/widgets/etmam_field_shell.dart';
 import 'package:etmam/core/widgets/etmam_note_box.dart';
 import 'package:etmam/core/widgets/etmam_section_header.dart';
-import 'package:etmam/core/widgets/etmam_terms_checkbox.dart';
 import 'package:etmam/core/widgets/etmam_text_field.dart';
 import 'package:etmam/core/widgets/etmam_upload_box.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/business_form_controllers.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_form_controllers.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,7 +22,7 @@ class VerificationStep extends StatelessWidget {
   final BusinessFormControllers controllers;
 
   Future<void> _pickFile(BuildContext context) async {
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final tooLarge = context.l10n.fileTooLarge;
     final messenger = ScaffoldMessenger.of(context);
     final file = await getIt<MediaPicker>().pickDocument();
@@ -38,9 +37,9 @@ class VerificationStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final config = cubit.config;
-    final state = context.watch<BusinessRegisterCubit>().state;
+    final state = context.watch<BusinessProfileCubit>().state;
     final required = config.verificationRequired;
 
     return Column(
@@ -88,11 +87,6 @@ class VerificationStep extends StatelessWidget {
                     onRemove: () => cubit.setCrFile(null),
                   ),
           ),
-        ),
-        const SizedBox(height: 6),
-        EtmamTermsCheckbox(
-          value: state.acceptedTerms,
-          onChanged: (accepted) => cubit.setTermsAccepted(accepted: accepted),
         ),
         const SizedBox(height: 6),
         EtmamNoteBox(config.reviewNote(l10n)),

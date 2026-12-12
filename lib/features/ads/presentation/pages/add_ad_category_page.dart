@@ -11,11 +11,13 @@ import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
 import 'package:etmam/features/ads/presentation/add_ad_ui.dart';
 import 'package:etmam/features/ads/presentation/widgets/add_ad_form_widgets.dart';
 import 'package:etmam/features/projects/domain/entities/project_category.dart';
+import 'package:etmam/features/projects/presentation/widgets/filter_widgets.dart';
 import 'package:etmam/features/projects/presentation/widgets/project_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// AD03 / AS01 / AP01 · «اختر القسم»: شبكة الأقسام الـ 31 مع بحث.
+/// AD03 / AS01 / AP01 · «اختر القسم»: شبكة الأقسام (كل قسم بصورته) مع بحث.
+/// القسم اللي إله أقسام فرعية («السيارات» ← «اللوحات المميزة») بيفتح تحت الشبكة اختيار القسم الفرعي.
 class AddAdCategoryPage extends StatefulWidget {
   const AddAdCategoryPage({required this.type, super.key});
 
@@ -39,14 +41,18 @@ class _AddAdCategoryPageState extends State<AddAdCategoryPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final query = _query.trim();
+    bool matches(ProjectCategory category) =>
+        AddAdLabels.category(l10n, category).contains(query) || category.label(l10n).contains(query);
     final categories = [
-      for (final category in AddAdLabels.categories)
-        if (query.isEmpty ||
-            AddAdLabels.category(l10n, category).contains(query) ||
-            category.label(l10n).contains(query))
-          category,
+      for (final category in AddAdLabels.categories) ...[
+        if (query.isEmpty || matches(category)) category,
+        // البحث بيلاقي الأقسام الفرعية كمان («لوحات»)
+        if (query.isNotEmpty) ...category.subcategories.where(matches),
+      ],
     ];
     final selected = _selected;
+    // «السيارات» أو وحدة من أقسامها الفرعية: بنعرض اختيار القسم الفرعي
+    final family = selected?.parent ?? selected;
     return Scaffold(
       backgroundColor: AddAdStyle.background,
       body: Column(
@@ -77,20 +83,26 @@ class _AddAdCategoryPageState extends State<AddAdCategoryPage> {
                       crossAxisCount: 3,
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 11,
-                      mainAxisExtent: 100,
+                      mainAxisExtent: 120,
                     ),
                     itemCount: categories.length,
                     itemBuilder: (context, index) {
                       final category = categories[index];
                       return _CategoryTile(
                         label: AddAdLabels.category(l10n, category),
-                        icon: AddAdLabels.categoryIcon(category),
-                        selected: category == selected,
+                        image: category.image,
+                        selected: category == selected || (category == family && selected != family),
                         onTap: () => setState(() => _selected = category),
                       );
                     },
                   ),
           ),
+          if (family != null && family.subcategories.isNotEmpty)
+            _SubcategoryPicker(
+              parent: family,
+              selected: selected!,
+              onSelected: (category) => setState(() => _selected = category),
+            ),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 10, 16, 12 + MediaQuery.paddingOf(context).bottom),
             child: EtmamPillButton(
@@ -141,12 +153,64 @@ class _SearchBox extends StatelessWidget {
   }
 }
 
-/// مربع القسم 112×100: أيقونة 44 بنفسجي فاتح، والمختار متدرّج بإطار 2.
+/// القسم الفرعي تحت الشبكة: «كل السيارات» أو «اللوحات المميزة».
+class _SubcategoryPicker extends StatelessWidget {
+  const _SubcategoryPicker({required this.parent, required this.selected, required this.onSelected});
+
+  final ProjectCategory parent;
+  final ProjectCategory selected;
+  final ValueChanged<ProjectCategory> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final parentName = parent.label(l10n);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        border: Border(top: BorderSide(color: AppColors.borderSubtle)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.addAdSubcategoryTitle(parentName),
+            style: AppTextStyles.tiny.copyWith(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.ink),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              CategoryChip(
+                label: l10n.addAdSubcategoryAll(parentName),
+                image: parent.image,
+                selected: selected == parent,
+                onTap: () => onSelected(parent),
+              ),
+              for (final subcategory in parent.subcategories)
+                CategoryChip(
+                  label: subcategory.label(l10n),
+                  image: subcategory.image,
+                  selected: selected == subcategory,
+                  onTap: () => onSelected(subcategory),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// مربع القسم 112×120: صورة القسم 62، والمختار بإطار متدرّج 2.
 class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({required this.label, required this.icon, required this.selected, required this.onTap});
+  const _CategoryTile({required this.label, required this.image, required this.selected, required this.onTap});
 
   final String label;
-  final String icon;
+  final String image;
   final bool selected;
   final VoidCallback onTap;
 
@@ -160,7 +224,7 @@ class _CategoryTile extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.fromLTRB(6, 14, 6, 12),
+          padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
           decoration: BoxDecoration(
             color: selected ? const Color(0xFFF9F5FF) : AppColors.white,
             borderRadius: BorderRadius.circular(18),
@@ -173,15 +237,18 @@ class _CategoryTile extends StatelessWidget {
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
+                width: 62,
+                height: 62,
+                padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   color: selected ? null : AppColors.lavender,
                   gradient: selected ? AddAdStyle.gradient : null,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(17),
                 ),
-                child: AppIcon(icon, color: selected ? AppColors.white : AppColors.primary),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Image.asset(image, fit: BoxFit.cover, cacheWidth: 186),
+                ),
               ),
               const SizedBox(height: 8),
               Expanded(

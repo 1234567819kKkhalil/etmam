@@ -54,6 +54,7 @@ abstract final class HomeModels {
     mediaUrl: json['media_url'] as String?,
     mediaType: PromoMediaType.fromApi(json['media_type'] as String?),
     posterUrl: json['poster_url'] as String?,
+    country: json['country'] == null ? null : Country.fromCode(json['country'] as String?),
   );
 
   static StoryGroup storyGroup(Map<String, dynamic> json) => StoryGroup(

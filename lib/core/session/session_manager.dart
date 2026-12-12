@@ -19,6 +19,7 @@ class SessionManager extends ChangeNotifier {
   static const _appearanceKey = 'app_appearance';
   static const _businessKindKey = 'business_kind';
   static const _businessNameKey = 'business_name';
+  static const _nationalityKey = 'nationality';
 
   bool _isLoggedIn = false;
 
@@ -45,6 +46,14 @@ class SessionManager extends ChangeNotifier {
   /// اسم الشركة / المؤسسة اللي بيطلع بشارة الرئيسية («مؤسسة رواسي للتجارة»).
   String? get businessName => _isLoggedIn ? _prefs.getString(_businessNameKey) : null;
 
+  /// جنسية الحساب (دولة رقم الجوال اللي سجّل فيه). منها بتطلع بانرات الرئيسية:
+  /// السعودي بيشوف عقارات وسيارات ومشاريع السعودية، والكويتي تبع الكويت.
+  /// null للزائر (بيشوف بانرات الدولة اللي مختارها).
+  Country? get nationality {
+    final code = _isLoggedIn ? _prefs.getString(_nationalityKey) : null;
+    return code == null ? null : Country.fromCode(code);
+  }
+
   Future<void> init() async {
     _isLoggedIn = await _tokenStorage.hasToken;
   }
@@ -67,10 +76,17 @@ class SessionManager extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// بعد تسجيل الدخول أو التحقق.
+  Future<void> setNationality(Country country) async {
+    await _prefs.setString(_nationalityKey, country.code);
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     await _tokenStorage.clear();
     await _prefs.remove(_businessKindKey);
     await _prefs.remove(_businessNameKey);
+    await _prefs.remove(_nationalityKey);
     if (!_isLoggedIn) return;
     _isLoggedIn = false;
     notifyListeners();

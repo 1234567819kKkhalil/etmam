@@ -70,7 +70,8 @@ class HomeCubit extends Cubit<HomeState> {
   // ---------------------------------------------------------------------------
 
   Future<void> _loadFeed() async {
-    final result = await _repository.getFeed(country: state.country);
+    // البانرات حسب جنسية المستخدم (سعودي ← بانرات السعودية)، والزائر حسب الدولة المختارة
+    final result = await _repository.getFeed(country: state.country, nationality: _session.nationality);
     if (isClosed) return;
     result.fold(
       (failure) => emit(

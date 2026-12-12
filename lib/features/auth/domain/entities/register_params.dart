@@ -2,32 +2,25 @@ import 'package:equatable/equatable.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 
-/// بيانات إنشاء حساب بائع / مشتري (أو تمويل مالي).
+/// إنشاء حساب لأي نوع: رقم الجوال بس، وبعده رمز تحقق.
+/// باقي البيانات (الاسم، المدينة، بيانات الشركة...) بتنطلب بـ «توثيق الحساب»،
+/// والاسم لحاله أول ما يضيف إعلان.
 class RegisterParams extends Equatable {
-  const RegisterParams({
-    required this.accountType,
-    required this.fullName,
-    required this.phone,
-    required this.country,
-    required this.city,
-    required this.password,
-    this.bio,
-    this.avatarPath,
-  });
+  const RegisterParams({required this.accountType, required this.phone, required this.country, this.businessKind});
 
   final AccountType accountType;
-  final String fullName;
+
+  /// للحسابات التجارية بس: وكالة، موزّع، منتجات، أو مصنع.
+  final BusinessKind? businessKind;
 
   /// الرقم بدون مفتاح الدولة.
   final String phone;
+
+  /// دولة الرقم، وهي جنسية الحساب (منها بتطلع بانرات الرئيسية).
   final Country country;
-  final String city;
-  final String password;
-  final String? bio;
-  final String? avatarPath;
 
   String get fullPhone => '${country.dialCode}$phone';
 
   @override
-  List<Object?> get props => [accountType, fullName, phone, country, city, password, bio, avatarPath];
+  List<Object?> get props => [accountType, businessKind, phone, country];
 }

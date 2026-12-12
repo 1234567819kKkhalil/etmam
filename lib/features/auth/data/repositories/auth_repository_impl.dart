@@ -1,7 +1,7 @@
+import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/error/error_handler.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/auth/domain/entities/register_params.dart';
 import 'package:etmam/features/auth/domain/entities/user.dart';
@@ -15,37 +15,25 @@ class AuthRepositoryImpl implements AuthRepository {
   final SessionManager _session;
 
   @override
-  ResultFuture<User> login({required String phone, required String password}) {
-    return safeCall<User>(() async {
-      final result = await _remote.login(phone: phone, password: password);
-      await _session.onLoggedIn(result.token);
-      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
-      return result.user;
-    });
+  ResultFuture<OtpChallenge> requestLoginOtp({required String phone}) {
+    return safeCall<OtpChallenge>(() => _remote.requestLoginOtp(phone: phone));
   }
 
   @override
-  ResultFuture<User> register(RegisterParams params) {
-    return safeCall<User>(() async {
-      final result = await _remote.register(params);
-      await _session.onLoggedIn(result.token);
-      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
-      return result.user;
-    });
-  }
-
-  @override
-  ResultFuture<OtpChallenge> registerBusiness(BusinessRegisterParams params) {
-    return safeCall<OtpChallenge>(() => _remote.registerBusiness(params));
+  ResultFuture<OtpChallenge> register(RegisterParams params) {
+    return safeCall<OtpChallenge>(() => _remote.register(params));
   }
 
   @override
   ResultFuture<User> verifyOtp({required String challengeId, required String code}) {
     return safeCall<User>(() async {
       final result = await _remote.verifyOtp(challengeId: challengeId, code: code);
+      final user = result.user;
       await _session.onLoggedIn(result.token);
-      await _session.setBusinessAccount(kind: result.user.businessKind?.apiValue, name: result.user.businessName);
-      return result.user;
+      await _session.setBusinessAccount(kind: user.businessKind?.apiValue, name: user.businessName);
+      // جنسية الحساب: منها بتطلع بانرات الرئيسية (سعودي ← بانرات السعودية)
+      await _session.setNationality(Country.fromCode(user.countryCode));
+      return user;
     });
   }
 

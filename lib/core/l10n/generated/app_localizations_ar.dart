@@ -47,7 +47,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeBack => 'أهلاً بعودتك';
 
   @override
-  String get loginSubtitle => 'سجّل دخولك برقم جوالك وكلمة المرور';
+  String get loginSubtitle => 'سجّل دخولك برقم جوالك، وبنبعتلك رمز تحقق';
 
   @override
   String get phone => 'رقم الجوال';
@@ -187,7 +187,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get registerLaterNote =>
-      'باقي البيانات (الإيميل، الواتساب، الهوية) بنطلبها لما تضيف إعلان أو تسوم أول مرة.';
+      'باقي بياناتك بتكمّلها من «توثيق الحساب»، ولما تضيف أول إعلان بنسألك عن اسمك بس.';
 
   @override
   String get haveAccount => 'عندك حساب؟  ';
@@ -1241,6 +1241,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'health_institute': 'معاهد صحية وعلاج طبيعي',
       'produce': 'خضار وفواكه',
       'refreshments': 'المرطبات',
+      'distinctive_plates': 'اللوحات المميزة',
       'other': 'أخرى',
       'car_wash': 'غسيل سيارات',
       'cars': 'سيارات',
@@ -1281,6 +1282,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'health_institute': 'معاهد صحية',
       'produce': 'خضار وفواكه',
       'refreshments': 'مرطبات',
+      'distinctive_plates': 'اللوحات المميزة',
       'other': 'أخرى',
       'car_wash': 'غسيل سيارات',
       'cars': 'سيارات',
@@ -3543,8 +3545,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmNewNumber => 'تأكيد الرقم الجديد';
 
   @override
-  String otpSentTo(String digits) {
-    return 'أرسلنا الرمز للرقم المنتهي بـ $digits';
+  String otpSentTo(String phone) {
+    return 'بعتنالك رمز من 4 أرقام على $phone';
   }
 
   @override
@@ -4256,6 +4258,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'produce': 'خضار وفواكه',
       'refreshments': 'مرطبات',
       'cars': 'سيارات',
+      'distinctive_plates': 'لوحة مميزة',
       'other': 'أخرى',
     });
     return '$_temp0';
@@ -5562,4 +5565,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get allListingsSubtitle => 'كل الإعلانات بكل الأقسام بمكان واحد';
+
+  @override
+  String get registerPhoneSubtitle =>
+      'رقم جوالك بس، وبنبعتلك رمز تحقق تفعّل فيه حسابك';
+
+  @override
+  String get registerSuccessPhoneBody =>
+      'أهلاً فيك! تصفّح كل الفرص هلأ، ولما بدك توثّق حسابك بنطلب منك باقي بياناتك.';
+
+  @override
+  String get otpStepPhone => '1 · رقم الجوال';
+
+  @override
+  String get businessProfileSent =>
+      'انحفظت بيانات حسابك التجاري وبعتناها للمراجعة';
+
+  @override
+  String get stepProfileTitle => 'بيانات الحساب';
+
+  @override
+  String get stepProfileBody => 'اسمك، صورتك، مدينتك ونبذة عنك';
+
+  @override
+  String get stepBusinessProfileBody => 'بيانات المسؤول والشركة والسجل التجاري';
+
+  @override
+  String get saveAndContinue => 'حفظ ومتابعة';
+
+  @override
+  String get profileDetailsSavedBody =>
+      'خلصت خطوة بيانات الحساب، كمّل باقي خطوات التوثيق';
+
+  @override
+  String get profileDetailsNote =>
+      'هاي البيانات بتظهر بصفحتك كمعلن وبتزيد ثقة الناس فيك';
+
+  @override
+  String get advertiserNameTitle => 'شو اسمك؟';
+
+  @override
+  String get advertiserNameSubtitle => 'قبل ما تنشر إعلانك بنحتاج اسمك بس';
+
+  @override
+  String get advertiserNameHelper => 'بيظهر على إعلاناتك كاسم المعلن';
+
+  @override
+  String addAdSubcategoryTitle(String name) {
+    return 'داخل قسم «$name»';
+  }
+
+  @override
+  String addAdSubcategoryAll(String name) {
+    return 'كل $name';
+  }
+
+  @override
+  String get accountNoName => 'مستخدم إتمام';
 }

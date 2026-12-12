@@ -54,6 +54,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/demo/
+    - assets/images/categories/
     - assets/icons/
 
 # أيقونة التطبيق (الشعار الأبيض على بنفسجي إتمام). بعد أي تعديل عليها:

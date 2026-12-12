@@ -4,6 +4,7 @@ import 'package:etmam/features/auth/data/models/otp_challenge_model.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/profile/data/models/account_models.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
 
 abstract interface class AccountRemoteDataSource {
   Future<MyAccount> getAccount();
@@ -23,6 +24,12 @@ abstract interface class AccountRemoteDataSource {
   Future<SecuritySettings> setBiometric({required bool enabled});
 
   Future<SecuritySettings> signOutDevice(String deviceId);
+
+  Future<MyAccount> updateName(String name);
+
+  Future<AccountVerification> submitProfileDetails(ProfileUpdate details);
+
+  Future<AccountVerification> submitBusinessProfile(BusinessProfile profile);
 
   Future<AccountVerification> submitIdentity(IdentitySubmission submission);
 
@@ -98,6 +105,55 @@ class AccountRemoteDataSourceImpl implements AccountRemoteDataSource {
   @override
   Future<SecuritySettings> signOutDevice(String deviceId) async =>
       AccountModels.security(_data(await _dio.delete<Map<String, dynamic>>(ApiEndpoints.meDevice(deviceId))));
+
+  @override
+  Future<MyAccount> updateName(String name) async {
+    final response = await _dio.patch<Map<String, dynamic>>(ApiEndpoints.meName, data: {'name': name});
+    return AccountModels.account(_data(response));
+  }
+
+  @override
+  Future<AccountVerification> submitProfileDetails(ProfileUpdate details) async {
+    final avatar = details.avatarPath;
+    final form = FormData.fromMap({
+      'name': details.name,
+      'country': details.country.code,
+      'city': details.city,
+      'bio': details.bio,
+      if (avatar != null) 'avatar': await MultipartFile.fromFile(avatar),
+    });
+    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.meVerificationProfile, data: form);
+    return AccountModels.verification(_data(response));
+  }
+
+  @override
+  Future<AccountVerification> submitBusinessProfile(BusinessProfile profile) async {
+    final form = FormData.fromMap({
+      'business_kind': profile.kind.apiValue,
+      'full_name': profile.fullName,
+      'role': profile.roleId,
+      'company_name': profile.companyName,
+      'hq_country_code': profile.hqCountry.code,
+      'hq_city': profile.hqCity,
+      'sector_ids': profile.sectorIds,
+      'skip_verification': profile.skipVerification,
+      if (profile.brandName != null && profile.brandName!.isNotEmpty) 'brand_name': profile.brandName,
+      if (profile.establishedYear != null) 'established_year': profile.establishedYear,
+      if (profile.coverageIds.isNotEmpty) 'coverage_ids': profile.coverageIds,
+      if (profile.supplierTypeId != null) 'supplier_type': profile.supplierTypeId,
+      if (profile.shippingIds.isNotEmpty) 'shipping_scopes': profile.shippingIds,
+      if (profile.fleetSize != null) 'fleet_size': profile.fleetSize,
+      if (profile.pointsOfSale != null) 'points_of_sale': profile.pointsOfSale,
+      if (profile.channelIds.isNotEmpty) 'channels': profile.channelIds,
+      if (!profile.skipVerification && profile.crNumber != null) 'cr_number': profile.crNumber,
+      if (profile.avatarPath != null) 'avatar': await MultipartFile.fromFile(profile.avatarPath!),
+      if (profile.logoPath != null) 'logo': await MultipartFile.fromFile(profile.logoPath!),
+      if (!profile.skipVerification && profile.crFilePath != null)
+        'cr_file': await MultipartFile.fromFile(profile.crFilePath!),
+    }, ListFormat.multiCompatible);
+    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.meVerificationBusiness, data: form);
+    return AccountModels.verification(_data(response));
+  }
 
   @override
   Future<AccountVerification> submitIdentity(IdentitySubmission submission) async {

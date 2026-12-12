@@ -6,19 +6,17 @@ import 'package:etmam/core/services/media_picker.dart';
 import 'package:etmam/core/utils/validators.dart';
 import 'package:etmam/core/widgets/etmam_chip.dart';
 import 'package:etmam/core/widgets/etmam_field_shell.dart';
-import 'package:etmam/core/widgets/etmam_phone_field.dart';
 import 'package:etmam/core/widgets/etmam_section_header.dart';
 import 'package:etmam/core/widgets/etmam_text_field.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/business_form_controllers.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_state.dart';
-import 'package:etmam/features/auth/presentation/widgets/auth_footer_link.dart';
 import 'package:etmam/features/auth/presentation/widgets/avatar_picker.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_form_controllers.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// الخطوة 1: بيانات الممثل / الشخص المسؤول (فيجما A02).
+/// الخطوة 1: بيانات الممثل / الشخص المسؤول (فيجما A02، بدون الجوال وكلمة المرور: الجوال من التسجيل).
 class PersonStep extends StatelessWidget {
   const PersonStep({required this.number, required this.controllers, super.key});
 
@@ -26,7 +24,7 @@ class PersonStep extends StatelessWidget {
   final BusinessFormControllers controllers;
 
   Future<void> _pickAvatar(BuildContext context) async {
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final file = await getIt<MediaPicker>().pickImage();
     if (file != null) cubit.setAvatar(file.path);
   }
@@ -34,9 +32,9 @@ class PersonStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final config = cubit.config;
-    final state = context.watch<BusinessRegisterCubit>().state;
+    final state = context.watch<BusinessProfileCubit>().state;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,27 +66,6 @@ class PersonStep extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         _RoleChips(config: config, state: state),
-        const SizedBox(height: 14),
-        EtmamPhoneField(
-          label: config.phoneLabel(l10n),
-          helper: config.phoneHelper(l10n),
-          controller: controllers.phone,
-          country: state.phoneCountry,
-          onCountryChanged: cubit.setPhoneCountry,
-        ),
-        const SizedBox(height: 14),
-        EtmamTextField(
-          label: l10n.password,
-          controller: controllers.password,
-          hint: l10n.passwordHint,
-          iconAsset: AppIcons.lock,
-          isPassword: true,
-          textInputAction: TextInputAction.done,
-          autofillHints: const [AutofillHints.newPassword],
-          validator: Validators.newPassword,
-        ),
-        const SizedBox(height: 8),
-        const HaveAccountLink(),
       ],
     );
   }
@@ -98,7 +75,7 @@ class _RoleChips extends StatelessWidget {
   const _RoleChips({required this.config, required this.state});
 
   final BusinessFlowConfig config;
-  final BusinessRegisterState state;
+  final BusinessProfileState state;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +87,7 @@ class _RoleChips extends StatelessWidget {
         options: config.roles,
         selected: {?BusinessCatalog.byId(config.roles, state.roleId)},
         labelOf: (role) => role.label,
-        onToggle: (role) => context.read<BusinessRegisterCubit>().selectRole(role.id),
+        onToggle: (role) => context.read<BusinessProfileCubit>().selectRole(role.id),
       ),
     );
   }

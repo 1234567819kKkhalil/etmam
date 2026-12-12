@@ -49,8 +49,9 @@ void main() {
     repository = _MockHomeRepository();
     session = _MockSession();
     when(() => session.country).thenReturn(Country.saudi);
+    when(() => session.nationality).thenReturn(null);
     when(() => session.setCountry(any())).thenAnswer((_) async {});
-    when(() => repository.getFeed(country: any(named: 'country'))).thenAnswer((_) async => Right<Failure, HomeFeed>(feed));
+    when(() => repository.getFeed(country: any(named: 'country'), nationality: any(named: 'nationality'))).thenAnswer((_) async => Right<Failure, HomeFeed>(feed));
     when(() => repository.getListings(any())).thenAnswer((_) async => const Right<Failure, Paginated<Listing>>(page));
   });
 
@@ -67,6 +68,14 @@ void main() {
         expect(cubit.state.listings, [listing]);
         verify(() => repository.getFeed(country: Country.saudi)).called(1);
       },
+    );
+
+    blocTest<HomeCubit, HomeState>(
+      'a Kuwaiti user browsing Saudi gets the banners of their nationality',
+      setUp: () => when(() => session.nationality).thenReturn(Country.kuwait),
+      build: build,
+      act: (cubit) => cubit.load(),
+      verify: (_) => verify(() => repository.getFeed(country: Country.saudi, nationality: Country.kuwait)).called(1),
     );
 
     blocTest<HomeCubit, HomeState>(
@@ -113,7 +122,7 @@ void main() {
       build: build,
       seed: () => HomeState(country: Country.saudi, feedStatus: LoadStatus.ready, feed: feed),
       setUp: () => when(
-        () => repository.getFeed(country: any(named: 'country')),
+        () => repository.getFeed(country: any(named: 'country'), nationality: any(named: 'nationality')),
       ).thenAnswer((_) async => const Left(NetworkFailure())),
       act: (cubit) => cubit.refresh(),
       verify: (cubit) {

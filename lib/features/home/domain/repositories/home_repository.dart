@@ -9,7 +9,9 @@ import 'package:fpdart/fpdart.dart';
 
 abstract interface class HomeRepository {
   /// القصص، البانرات، السوم اللي بينتهي قريباً، والإشعارات — بعملة [country].
-  ResultFuture<HomeFeed> getFeed({required Country country});
+  /// [country] دولة التصفّح (الأسعار والمزادات)، و[nationality] جنسية المستخدم المسجّل:
+  /// البانرات الإعلانية بتنعرض حسبها (null للزائر ← حسب [country]).
+  ResultFuture<HomeFeed> getFeed({required Country country, Country? nationality});
 
   ResultFuture<Paginated<Listing>> getListings(ListingsQuery query);
 

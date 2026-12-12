@@ -1,11 +1,11 @@
+import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:etmam/features/auth/data/models/otp_challenge_model.dart';
 import 'package:etmam/features/auth/data/models/user_model.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
 import 'package:etmam/features/auth/domain/entities/register_params.dart';
 
-/// تسجيل دخول وإنشاء حساب تجريبي لحد ما يجهز الـ API: أي رقم وكلمة سر وأي رمز تحقق بيمشوا.
+/// تسجيل دخول وإنشاء حساب تجريبي لحد ما يجهز الـ API: أي رقم وأي رمز تحقق بيمشوا.
 /// لتشغيل الـ API الحقيقي: flutter run --dart-define=FAKE_DATA=false
 class AuthFakeDataSource implements AuthRemoteDataSource {
   static const Duration _latency = Duration(milliseconds: 700);
@@ -16,43 +16,30 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
   int _sequence = 0;
 
   @override
-  Future<LoginResponse> login({required String phone, required String password}) async {
+  Future<OtpChallengeModel> requestLoginOtp({required String phone}) async {
     await Future<void>.delayed(_latency);
-    return (
-      token: _token,
-      user: UserModel(id: 'u1', name: 'سعيد القحطاني', phone: phone, countryCode: 'KW'),
+    final challengeId = _nextId('login');
+    _pending[challengeId] = UserModel(
+      id: 'u1',
+      name: 'سعيد القحطاني',
+      phone: phone,
+      countryCode: _countryOf(phone).code,
     );
+    return _challenge(challengeId, phone);
   }
 
   @override
-  Future<LoginResponse> register(RegisterParams params) async {
-    await Future<void>.delayed(_latency);
-    return (
-      token: _token,
-      user: UserModel(
-        id: _nextId('u'),
-        name: params.fullName,
-        phone: params.fullPhone,
-        countryCode: params.country.code,
-        city: params.city,
-        accountType: params.accountType,
-      ),
-    );
-  }
-
-  @override
-  Future<OtpChallengeModel> registerBusiness(BusinessRegisterParams params) async {
+  Future<OtpChallengeModel> register(RegisterParams params) async {
     await Future<void>.delayed(_latency);
     final challengeId = _nextId('otp');
+    // حساب جديد: لسا ما في اسم ولا بيانات، بتنطلب بالتوثيق (والاسم مع أول إعلان)
     _pending[challengeId] = UserModel(
-      id: _nextId('b'),
-      name: params.companyName,
+      id: _nextId(params.businessKind == null ? 'u' : 'b'),
+      name: '',
       phone: params.fullPhone,
-      countryCode: params.hqCountry.code,
-      city: params.hqCity,
-      accountType: params.kind == BusinessKind.factory ? AccountType.saudiFactory : AccountType.business,
-      businessKind: params.kind,
-      businessName: params.companyName,
+      countryCode: params.country.code,
+      accountType: params.accountType,
+      businessKind: params.businessKind,
     );
     return _challenge(challengeId, params.fullPhone);
   }
@@ -64,12 +51,11 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
         _pending.remove(challengeId) ??
         const UserModel(
           id: 'b1',
-          name: 'شركة إتمام',
+          name: '',
           phone: '',
           countryCode: 'KW',
           accountType: AccountType.business,
           businessKind: BusinessKind.agency,
-          businessName: 'شركة إتمام',
         );
     return (token: _token, user: user);
   }
@@ -97,6 +83,10 @@ class AuthFakeDataSource implements AuthRemoteDataSource {
       Future<void>.delayed(_latency);
 
   String _nextId(String prefix) => '$prefix-${++_sequence}';
+
+  /// الدولة من مفتاح الرقم (+966 ← السعودية).
+  static Country _countryOf(String phone) =>
+      Country.values.firstWhere((country) => phone.startsWith(country.dialCode), orElse: () => Country.kuwait);
 
   OtpChallengeModel _challenge(String id, String phone) => OtpChallengeModel(
     id: id,

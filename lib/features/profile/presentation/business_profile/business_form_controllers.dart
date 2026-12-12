@@ -1,11 +1,9 @@
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
 import 'package:flutter/widgets.dart';
 
 /// كل حقول النص بالخطوات. عايشين بالصفحة عشان القيم ما تضيع لما يتنقّل بين الخطوات.
 class BusinessFormControllers {
   final fullName = TextEditingController();
-  final phone = TextEditingController();
-  final password = TextEditingController();
   final companyName = TextEditingController();
   final brandName = TextEditingController();
   final establishedYear = TextEditingController();
@@ -15,8 +13,6 @@ class BusinessFormControllers {
 
   BusinessTextValues get values => (
     fullName: fullName.text,
-    phone: phone.text,
-    password: password.text,
     companyName: companyName.text,
     brandName: brandName.text,
     establishedYear: establishedYear.text,
@@ -26,17 +22,7 @@ class BusinessFormControllers {
   );
 
   void dispose() {
-    for (final controller in [
-      fullName,
-      phone,
-      password,
-      companyName,
-      brandName,
-      establishedYear,
-      fleetSize,
-      pointsOfSale,
-      crNumber,
-    ]) {
+    for (final controller in [fullName, companyName, brandName, establishedYear, fleetSize, pointsOfSale, crNumber]) {
       controller.dispose();
     }
   }

@@ -109,7 +109,7 @@ class AuctionsFakeDataSource implements AuctionsRemoteDataSource {
     return _all.where((auction) {
       final project = auction.project;
       if (filter.country != null && project.country != filter.country) return false;
-      if (!filter.allCategories && !filter.categories.contains(project.category)) return false;
+      if (!project.category.matchesAny(filter.categories)) return false;
       if (filter.city != null && project.city != filter.city) return false;
       if (filter.verifiedOnly && !project.seller.verified) return false;
       if (filter.endingSoon && !auction.auction.isEndingSoon(now)) return false;

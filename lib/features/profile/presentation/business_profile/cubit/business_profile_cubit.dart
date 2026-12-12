@@ -1,16 +1,14 @@
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/services/media_picker.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
-import 'package:etmam/features/auth/domain/repositories/auth_repository.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_state.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
+import 'package:etmam/features/profile/domain/repositories/account_repository.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// النصوص اللي بيكتبها المستخدم (من الـ controllers بالصفحة).
 typedef BusinessTextValues = ({
   String fullName,
-  String phone,
-  String password,
   String companyName,
   String brandName,
   String establishedYear,
@@ -19,13 +17,14 @@ typedef BusinessTextValues = ({
   String crNumber,
 });
 
-/// خطوات إنشاء حساب الوكالة / الموزّع / المنتجات / المصنع.
+/// «بيانات الحساب» بتوثيق الوكالة / الموزّع / المنتجات / المصنع (كانت خطوات إنشاء الحساب،
+/// وهلّق الحساب بينعمل برقم الجوال بس وهاي البيانات بتنطلب بالتوثيق).
 /// الفالديشن تبع كل خطوة بالصفحة (Form)، وهون التنقّل والاختيارات والإرسال.
-class BusinessRegisterCubit extends Cubit<BusinessRegisterState> {
-  BusinessRegisterCubit(this._repository, {required this.config, required Country initialCountry})
-    : super(BusinessRegisterState(phoneCountry: initialCountry, hqCountry: initialCountry));
+class BusinessProfileCubit extends Cubit<BusinessProfileState> {
+  BusinessProfileCubit(this._repository, {required this.config, required Country initialCountry})
+    : super(BusinessProfileState(hqCountry: initialCountry));
 
-  final AuthRepository _repository;
+  final AccountRepository _repository;
   final BusinessFlowConfig config;
 
   BusinessStep get currentStep => config.steps[state.stepIndex];
@@ -48,8 +47,6 @@ class BusinessRegisterCubit extends Cubit<BusinessRegisterState> {
   // ---------- الخطوة 1 ----------
 
   void selectRole(String roleId) => emit(state.copyWith(roleId: roleId));
-
-  void setPhoneCountry(Country country) => emit(state.copyWith(phoneCountry: country));
 
   void setAvatar(String? path) => emit(state.copyWith(avatarPath: () => path));
 
@@ -81,23 +78,18 @@ class BusinessRegisterCubit extends Cubit<BusinessRegisterState> {
 
   void setCrFile(PickedFile? file) => emit(state.copyWith(crFile: () => file));
 
-  void setTermsAccepted({required bool accepted}) => emit(state.copyWith(acceptedTerms: accepted));
-
   Future<void> submit(BusinessTextValues values, {bool skipVerification = false}) async {
     final city = state.hqCity;
     final roleId = state.roleId;
-    if (state.isSubmitting || city == null || roleId == null || !state.acceptedTerms) return;
+    if (state.isSubmitting || city == null || roleId == null) return;
 
-    emit(state.copyWith(status: BusinessRegisterStatus.submitting));
+    emit(state.copyWith(status: BusinessProfileStatus.submitting));
     final skip = skipVerification && !config.verificationRequired;
-    final result = await _repository.registerBusiness(
-      BusinessRegisterParams(
+    final result = await _repository.submitBusinessProfile(
+      BusinessProfile(
         kind: config.kind,
         fullName: values.fullName.trim(),
         roleId: roleId,
-        phone: values.phone,
-        phoneCountry: state.phoneCountry,
-        password: values.password,
         avatarPath: config.hasAvatar ? state.avatarPath : null,
         companyName: values.companyName.trim(),
         brandName: config.hasBrandName ? _nullIfEmpty(values.brandName) : null,
@@ -119,13 +111,10 @@ class BusinessRegisterCubit extends Cubit<BusinessRegisterState> {
     );
     if (isClosed) return;
     result.fold(
-      (failure) => emit(state.copyWith(status: BusinessRegisterStatus.failure, errorMessage: failure.message)),
-      (challenge) => emit(state.copyWith(status: BusinessRegisterStatus.otpSent, challenge: challenge)),
+      (failure) => emit(state.copyWith(status: BusinessProfileStatus.failure, errorMessage: failure.message)),
+      (verification) => emit(state.copyWith(status: BusinessProfileStatus.submitted, verification: verification)),
     );
   }
-
-  /// بعد ما نروح على رمز التحقق ونرجع (تغيير الرقم)، بنرجّع الحالة لتعديل.
-  void resetStatus() => emit(state.copyWith(status: BusinessRegisterStatus.editing));
 
   static Set<String> _toggle(Set<String> set, String id) =>
       Set.unmodifiable(set.contains(id) ? ({...set}..remove(id)) : {...set, id});

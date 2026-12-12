@@ -2,6 +2,7 @@ import 'package:etmam/core/error/error_handler.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/profile/data/datasources/account_remote_data_source.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
 import 'package:etmam/features/profile/domain/repositories/account_repository.dart';
 
 class AccountRepositoryImpl implements AccountRepository {
@@ -39,6 +40,17 @@ class AccountRepositoryImpl implements AccountRepository {
 
   @override
   ResultFuture<SecuritySettings> signOutDevice(String deviceId) => safeCall(() => _remote.signOutDevice(deviceId));
+
+  @override
+  ResultFuture<MyAccount> updateName(String name) => safeCall(() => _remote.updateName(name));
+
+  @override
+  ResultFuture<AccountVerification> submitProfileDetails(ProfileUpdate details) =>
+      safeCall(() => _remote.submitProfileDetails(details));
+
+  @override
+  ResultFuture<AccountVerification> submitBusinessProfile(BusinessProfile profile) =>
+      safeCall(() => _remote.submitBusinessProfile(profile));
 
   @override
   ResultFuture<AccountVerification> submitIdentity(IdentitySubmission submission) =>

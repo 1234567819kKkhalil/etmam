@@ -3,23 +3,23 @@ import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/l10n/generated/app_localizations.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
-import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 
 /// أقسام الرئيسية بترتيب فيجما (عمودين، وآخر تنين بعرض كامل وعليهم «جديد»).
+/// كل قسم إله صورة بتعبّر عنه.
 enum HomeCategory {
-  salesProjects(AppIcons.store),
-  privateProjects(AppIcons.shield),
-  rentals(AppIcons.building),
-  liveAuctions(AppIcons.gavel),
-  financing(AppIcons.coins),
-  sold(AppIcons.handshake),
-  agencies(AppIcons.handshake, isNew: true),
-  saudiIndustries(AppIcons.factory, isNew: true);
+  salesProjects(DemoImages.store),
+  privateProjects(CategoryImages.homePrivateProjects),
+  rentals(DemoImages.apartment),
+  liveAuctions(CategoryImages.homeLiveAuctions),
+  financing(CategoryImages.homeFinancing),
+  sold(CategoryImages.homeSold),
+  agencies(DemoImages.agencyWater, isNew: true),
+  saudiIndustries(DemoImages.factoryWater, isNew: true);
 
-  HomeCategory(this.icon, {this.isNew = false});
+  HomeCategory(this.image, {this.isNew = false});
 
-  final String icon;
+  final String image;
 
   /// الأقسام الجديدة بتاخد عرض كامل وعليها شارة «جديد».
   final bool isNew;
@@ -92,10 +92,6 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // «تم البيع» أيقونته على خلفية بنفسجي أغمق شوي (مثل فيجما)
-    final iconBg = category == HomeCategory.sold
-        ? AppColors.primaryVivid.withValues(alpha: 0.12)
-        : AppColors.primarySoft;
 
     return Material(
       color: AppColors.white,
@@ -107,17 +103,20 @@ class _CategoryTile extends StatelessWidget {
         onTap: () => onTap(category),
         borderRadius: BorderRadius.circular(16),
         child: SizedBox(
-          height: 58,
+          height: 64,
           child: Padding(
             padding: const EdgeInsetsDirectional.only(start: 10, end: 8),
             child: Row(
               children: [
                 Container(
-                  width: 34,
-                  height: 34,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(12)),
-                  child: AppIcon(category.icon, size: 22, color: AppColors.primary),
+                  width: 48,
+                  height: 48,
+                  padding: const EdgeInsets.all(1.5),
+                  decoration: BoxDecoration(color: AppColors.primarySoft, borderRadius: BorderRadius.circular(12)),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10.5),
+                    child: Image.asset(category.image, fit: BoxFit.cover, cacheWidth: 144),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(

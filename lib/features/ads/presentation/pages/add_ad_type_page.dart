@@ -10,14 +10,18 @@ import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_pill_button.dart';
 import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
+import 'package:etmam/features/ads/presentation/cubit/advertiser_name_cubit.dart';
 import 'package:etmam/features/ads/presentation/widgets/add_ad_form_widgets.dart';
+import 'package:etmam/features/ads/presentation/widgets/advertiser_name_sheet.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 import 'package:etmam/features/auth/presentation/account_type_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// AD01 / AD02 · «أضف إعلانك»: بيع وتقبيل، مشروع خاص، سوم، أو إيجار.
 /// الحسابات التجارية بتشوف كارد خامس: وكالة، موزّع، أضف المنتج، أو أضف مصنعك (فيجما AD01).
+/// إذا الحساب لسا بدون اسم (التسجيل برقم الجوال بس) بنطلب الاسم لحاله أول إشي.
 class AddAdTypePage extends StatefulWidget {
   const AddAdTypePage({super.key});
 
@@ -29,6 +33,12 @@ class _AddAdTypePageState extends State<AddAdTypePage> {
   AdType? _selected;
   bool _businessSelected = false;
   late final BusinessKind? _business = getIt<SessionManager>().businessAccount;
+
+  /// الاسم الناقص: بنسأل عنه، وإذا سكّر النافذة بدون اسم بنرجع (ما في إعلان بدون اسم المعلن).
+  Future<void> _askForName() async {
+    final saved = await showAdvertiserNameSheet(context);
+    if (!saved && mounted) context.pop();
+  }
 
   void _continue() {
     if (_businessSelected) {
@@ -48,66 +58,71 @@ class _AddAdTypePageState extends State<AddAdTypePage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final top = MediaQuery.paddingOf(context).top;
-    return Scaffold(
-      backgroundColor: AddAdStyle.background,
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Stack(
-                children: [
-                  AddAdHeroHeader(
-                    title: l10n.addAdTitle,
-                    subtitle: l10n.addAdTypeQuestion,
-                    step: 1,
-                    style: AddAdHeroStyle.type,
-                  ),
-                  Padding(
-                    // الكروت بتبدأ عند 172 بفيجما (فوق آخر 28 من الهيدر)
-                    padding: EdgeInsets.fromLTRB(16, 172 - 44 + top, 16, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final type in AdType.values) ...[
-                          _TypeCard(
-                            option: _TypeOption.ad(context, type),
-                            selected: _selected == type,
-                            onTap: () => setState(() {
-                              _selected = type;
-                              _businessSelected = false;
-                            }),
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                        if (_business case final kind?) ...[
-                          _TypeCard(
-                            option: _TypeOption.business(context, kind),
-                            selected: _businessSelected,
-                            onTap: () => setState(() {
-                              _selected = null;
-                              _businessSelected = true;
-                            }),
-                          ),
-                          const SizedBox(height: 12),
-                        ],
-                        const SizedBox(height: 2),
-                        AddAdNote(text: l10n.addAdReviewNote),
-                      ],
+    return BlocListener<AdvertiserNameCubit, AdvertiserNameState>(
+      listenWhen: (previous, current) =>
+          previous.status == AdvertiserNameStatus.checking && current.status == AdvertiserNameStatus.missing,
+      listener: (context, state) => unawaited(_askForName()),
+      child: Scaffold(
+        backgroundColor: AddAdStyle.background,
+        body: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Stack(
+                  children: [
+                    AddAdHeroHeader(
+                      title: l10n.addAdTitle,
+                      subtitle: l10n.addAdTypeQuestion,
+                      step: 1,
+                      style: AddAdHeroStyle.type,
                     ),
-                  ),
-                ],
+                    Padding(
+                      // الكروت بتبدأ عند 172 بفيجما (فوق آخر 28 من الهيدر)
+                      padding: EdgeInsets.fromLTRB(16, 172 - 44 + top, 16, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final type in AdType.values) ...[
+                            _TypeCard(
+                              option: _TypeOption.ad(context, type),
+                              selected: _selected == type,
+                              onTap: () => setState(() {
+                                _selected = type;
+                                _businessSelected = false;
+                              }),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          if (_business case final kind?) ...[
+                            _TypeCard(
+                              option: _TypeOption.business(context, kind),
+                              selected: _businessSelected,
+                              onTap: () => setState(() {
+                                _selected = null;
+                                _businessSelected = true;
+                              }),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          const SizedBox(height: 2),
+                          AddAdNote(text: l10n.addAdReviewNote),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16, 10, 16, 12 + MediaQuery.paddingOf(context).bottom),
-            child: EtmamPillButton(
-              label: l10n.addAdContinue,
-              onPressed: _selected == null && !_businessSelected ? null : _continue,
-              labelStyle: AppTextStyles.title.copyWith(fontSize: 15.5, height: 1.2),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 10, 16, 12 + MediaQuery.paddingOf(context).bottom),
+              child: EtmamPillButton(
+                label: l10n.addAdContinue,
+                onPressed: _selected == null && !_businessSelected ? null : _continue,
+                labelStyle: AppTextStyles.title.copyWith(fontSize: 15.5, height: 1.2),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

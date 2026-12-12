@@ -12,7 +12,7 @@
   "login": "تسجيل الدخول",
   "browseAsGuest": "تصفّح كزائر",
   "welcomeBack": "أهلاً بعودتك",
-  "loginSubtitle": "سجّل دخولك برقم جوالك وكلمة المرور",
+  "loginSubtitle": "سجّل دخولك برقم جوالك، وبنبعتلك رمز تحقق",
   "phone": "رقم الجوال",
   "password": "كلمة المرور",
   "forgotPassword": "نسيت كلمة المرور؟",
@@ -66,7 +66,7 @@
   "termsAnd": " و",
   "privacyPolicy": "سياسة الخصوصية",
   "termsRequired": "لازم توافق على الشروط والأحكام عشان تكمل",
-  "registerLaterNote": "باقي البيانات (الإيميل، الواتساب، الهوية) بنطلبها لما تضيف إعلان أو تسوم أول مرة.",
+  "registerLaterNote": "باقي بياناتك بتكمّلها من «توثيق الحساب»، ولما تضيف أول إعلان بنسألك عن اسمك بس.",
   "haveAccount": "عندك حساب؟  ",
   "loginLink": "سجّل دخول",
   "createAccountAction": "إنشاء الحساب",
@@ -556,7 +556,7 @@
     }
   },
   "whatsAppUnavailable": "ما قدرنا نفتح واتساب على جهازك",
-  "projectCategory": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "projectCategory": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
   "@projectCategory": {
     "placeholders": {
       "key": {
@@ -564,7 +564,7 @@
       }
     }
   },
-  "projectCategoryShort": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "projectCategoryShort": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
   "@projectCategoryShort": {
     "placeholders": {
       "key": {
@@ -2116,10 +2116,10 @@
   "codeSentTitle": "أرسلنا رمز التحقق",
   "codeSentBody": "دخّل الرمز اللي وصلك على الرقم الجديد",
   "confirmNewNumber": "تأكيد الرقم الجديد",
-  "otpSentTo": "أرسلنا الرمز للرقم المنتهي بـ {digits}",
+  "otpSentTo": "بعتنالك رمز من 4 أرقام على {phone}",
   "@otpSentTo": {
     "placeholders": {
-      "digits": {
+      "phone": {
         "type": "String"
       }
     }
@@ -2502,7 +2502,7 @@
   "addAdCategorySubtitlePrivate": "مشروع خاص · بيانات مختصرة وسرّية",
   "addAdSearchCategory": "ابحث عن قسم…",
   "addAdNoCategory": "ما في قسم بهالاسم",
-  "addAdCategoryName": "{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} other{أخرى}}",
+  "addAdCategoryName": "{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} distinctive_plates{لوحة مميزة} other{أخرى}}",
   "@addAdCategoryName": {
     "placeholders": {
       "key": {
@@ -3197,5 +3197,35 @@
   "homeGuestBadge": "تتصفّح كزائر",
   "searchFilterTitle": "البحث والفلتر",
   "searchFilterSubtitle": "اكتب وش تدوّر عليه وحدّد الفلاتر اللي تناسبك",
-  "allListingsSubtitle": "كل الإعلانات بكل الأقسام بمكان واحد"
+  "allListingsSubtitle": "كل الإعلانات بكل الأقسام بمكان واحد",
+  "registerPhoneSubtitle": "رقم جوالك بس، وبنبعتلك رمز تحقق تفعّل فيه حسابك",
+  "registerSuccessPhoneBody": "أهلاً فيك! تصفّح كل الفرص هلأ، ولما بدك توثّق حسابك بنطلب منك باقي بياناتك.",
+  "otpStepPhone": "1 · رقم الجوال",
+  "businessProfileSent": "انحفظت بيانات حسابك التجاري وبعتناها للمراجعة",
+  "stepProfileTitle": "بيانات الحساب",
+  "stepProfileBody": "اسمك، صورتك، مدينتك ونبذة عنك",
+  "stepBusinessProfileBody": "بيانات المسؤول والشركة والسجل التجاري",
+  "saveAndContinue": "حفظ ومتابعة",
+  "profileDetailsSavedBody": "خلصت خطوة بيانات الحساب، كمّل باقي خطوات التوثيق",
+  "profileDetailsNote": "هاي البيانات بتظهر بصفحتك كمعلن وبتزيد ثقة الناس فيك",
+  "advertiserNameTitle": "شو اسمك؟",
+  "advertiserNameSubtitle": "قبل ما تنشر إعلانك بنحتاج اسمك بس",
+  "advertiserNameHelper": "بيظهر على إعلاناتك كاسم المعلن",
+  "addAdSubcategoryTitle": "داخل قسم «{name}»",
+  "@addAdSubcategoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdSubcategoryAll": "كل {name}",
+  "@addAdSubcategoryAll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNoName": "مستخدم إتمام"
 }

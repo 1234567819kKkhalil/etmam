@@ -15,7 +15,8 @@ class HomeRepositoryImpl implements HomeRepository {
   final HomeRemoteDataSource _remote;
 
   @override
-  ResultFuture<HomeFeed> getFeed({required Country country}) => safeCall(() => _remote.getFeed(country: country));
+  ResultFuture<HomeFeed> getFeed({required Country country, Country? nationality}) =>
+      safeCall(() => _remote.getFeed(country: country, nationality: nationality));
 
   @override
   ResultFuture<Paginated<Listing>> getListings(ListingsQuery query) => safeCall(() => _remote.getListings(query));

@@ -92,6 +92,10 @@ abstract final class AppRoutes {
 
   /// ST05 (AccountVerification كـ extra) وخطواته.
   static const String verification = '/settings/verification';
+
+  /// ST05-0 · بيانات الحساب (اللي كانت بالتسجيل): للفرد، وللحساب التجاري: /settings/verification/business?kind=agency
+  static const String verificationProfile = '/settings/verification/profile';
+  static const String verificationBusiness = '/settings/verification/business';
   static const String identityUpload = '/settings/verification/identity';
   static const String selfie = '/settings/verification/selfie';
   static const String verificationSent = '/settings/verification/sent';
@@ -180,11 +184,8 @@ abstract final class AppRoutes {
   // ---------- إنشاء الحساب ----------
   static const String accountType = '/account-type';
 
-  /// بائع / مشتري أو تمويل مالي: /register?type=seller_buyer
+  /// أي نوع حساب برقم الجوال بس: /register?type=seller_buyer، /register?type=business&kind=agency
   static const String register = '/register';
-
-  /// وكالة / موزّع / منتجات / مصنع: /register-business?kind=agency
-  static const String registerBusiness = '/register-business';
   static const String verifyOtp = '/verify-otp';
 
   /// «تم إنشاء حسابك» / «شكراً لانضمامك» (النصوص بتنبعت كـ extra).
@@ -193,13 +194,13 @@ abstract final class AppRoutes {
   /// نسيت كلمة المرور (رقم الجوال ← الرمز ← كلمة جديدة).
   static const String forgotPassword = '/forgot-password';
 
-  /// [accountType] = AccountType.apiValue
-  static String registerFor(String accountType) =>
-      Uri(path: register, queryParameters: {'type': accountType}).toString();
+  /// [accountType] = AccountType.apiValue، و[kind] = BusinessKind.apiValue للحسابات التجارية.
+  static String registerFor(String accountType, {String? kind}) =>
+      Uri(path: register, queryParameters: {'type': accountType, 'kind': ?kind}).toString();
 
   /// [kind] = BusinessKind.apiValue
-  static String registerBusinessFor(String kind) =>
-      Uri(path: registerBusiness, queryParameters: {'kind': kind}).toString();
+  static String verificationBusinessFor(String kind) =>
+      Uri(path: verificationBusiness, queryParameters: {'kind': kind}).toString();
 
   /// الشاشات اللي الزائر ما بيقدر يفوتها بدون تسجيل دخول (وكل اللي تحتها، مثل /profile/edit).
   /// زيد هون أي شاشة جديدة بتحتاج حساب.

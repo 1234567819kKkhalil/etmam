@@ -1,6 +1,7 @@
 import 'package:etmam/core/bloc/load_status.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/services/media_picker.dart';
+import 'package:etmam/features/ads/presentation/cubit/advertiser_name_cubit.dart';
 import 'package:etmam/features/profile/data/datasources/account_fake_data_source.dart';
 import 'package:etmam/features/profile/data/datasources/seller_fake_data_source.dart';
 import 'package:etmam/features/profile/data/datasources/support_fake_data_source.dart';
@@ -34,11 +35,13 @@ void main() {
 
   Future<MyAccount> account() async => (await accounts.getAccount()).getOrElse((_) => throw StateError('no account'));
 
-  test('ST01 the account has Figma numbers and only the phone is verified', () async {
+  test('ST01 the account has Figma numbers and only the phone and account details are verified', () async {
     final me = await account();
     expect(me.name, 'خالد العنزي');
     expect(me.favoritesCount, 8);
-    expect(me.verification.doneCount, 1);
+    expect(me.verification.steps, hasLength(4));
+    expect(me.verification.doneCount, 2);
+    expect(me.verification.profile, VerificationState.verified);
     expect(SettingsLabels.phoneShort(me.phone), '+966 55…');
   });
 
@@ -79,6 +82,28 @@ void main() {
     expect(await cubit.changePassword(current: 'short', password: 'Etmam2026'), isFalse);
     expect(await cubit.changePassword(current: 'OldPass99', password: 'Etmam2026'), isTrue);
     await cubit.close();
+  });
+
+  test('ST04b registration details now live in the «account details» verification step', () async {
+    final profile = CompleteProfileCubit(accounts, _FakePicker(), initialCountry: Country.saudi);
+    expect(await profile.submit(fullName: 'خالد العنزي'), isNull, reason: 'the city is required');
+    profile.selectCity('جدة');
+    final verification = await profile.submit(fullName: ' سعد الشمري ', bio: 'مستثمر');
+    expect(verification?.profile, VerificationState.verified);
+    final me = await account();
+    expect(me.name, 'سعد الشمري');
+    expect(me.city, 'جدة');
+    await profile.close();
+  });
+
+  test('ST04c the advertiser name is the only thing asked before the first ad', () async {
+    final gate = AdvertiserNameCubit(accounts);
+    await gate.check();
+    expect(gate.state.status, AdvertiserNameStatus.ready, reason: 'the demo account already has a name');
+    expect(await gate.save('  '), isFalse);
+    expect(await gate.save(' نورة '), isTrue);
+    expect((await account()).name, 'نورة');
+    await gate.close();
   });
 
   test('ST05 identity and selfie end up in review', () async {

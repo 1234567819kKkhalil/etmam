@@ -173,7 +173,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'سجّل دخولك برقم جوالك وكلمة المرور'**
+  /// **'سجّل دخولك برقم جوالك، وبنبعتلك رمز تحقق'**
   String get loginSubtitle;
 
   /// No description provided for @phone.
@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerLaterNote.
   ///
   /// In ar, this message translates to:
-  /// **'باقي البيانات (الإيميل، الواتساب، الهوية) بنطلبها لما تضيف إعلان أو تسوم أول مرة.'**
+  /// **'باقي بياناتك بتكمّلها من «توثيق الحساب»، ولما تضيف أول إعلان بنسألك عن اسمك بس.'**
   String get registerLaterNote;
 
   /// No description provided for @haveAccount.
@@ -2315,13 +2315,13 @@ abstract class AppLocalizations {
   /// No description provided for @projectCategory.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
+  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
   String projectCategory(String key);
 
   /// No description provided for @projectCategoryShort.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
+  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
   String projectCategoryShort(String key);
 
   /// No description provided for @projectsCount.
@@ -5843,8 +5843,8 @@ abstract class AppLocalizations {
   /// No description provided for @otpSentTo.
   ///
   /// In ar, this message translates to:
-  /// **'أرسلنا الرمز للرقم المنتهي بـ {digits}'**
-  String otpSentTo(String digits);
+  /// **'بعتنالك رمز من 4 أرقام على {phone}'**
+  String otpSentTo(String phone);
 
   /// No description provided for @phoneChanged.
   ///
@@ -7067,7 +7067,7 @@ abstract class AppLocalizations {
   /// No description provided for @addAdCategoryName.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} other{أخرى}}'**
+  /// **'{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} distinctive_plates{لوحة مميزة} other{أخرى}}'**
   String addAdCategoryName(String key);
 
   /// No description provided for @addAdRentType.
@@ -8971,6 +8971,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كل الإعلانات بكل الأقسام بمكان واحد'**
   String get allListingsSubtitle;
+
+  /// No description provided for @registerPhoneSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم جوالك بس، وبنبعتلك رمز تحقق تفعّل فيه حسابك'**
+  String get registerPhoneSubtitle;
+
+  /// No description provided for @registerSuccessPhoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً فيك! تصفّح كل الفرص هلأ، ولما بدك توثّق حسابك بنطلب منك باقي بياناتك.'**
+  String get registerSuccessPhoneBody;
+
+  /// No description provided for @otpStepPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'1 · رقم الجوال'**
+  String get otpStepPhone;
+
+  /// No description provided for @businessProfileSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظت بيانات حسابك التجاري وبعتناها للمراجعة'**
+  String get businessProfileSent;
+
+  /// No description provided for @stepProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الحساب'**
+  String get stepProfileTitle;
+
+  /// No description provided for @stepProfileBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك، صورتك، مدينتك ونبذة عنك'**
+  String get stepProfileBody;
+
+  /// No description provided for @stepBusinessProfileBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المسؤول والشركة والسجل التجاري'**
+  String get stepBusinessProfileBody;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ومتابعة'**
+  String get saveAndContinue;
+
+  /// No description provided for @profileDetailsSavedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت خطوة بيانات الحساب، كمّل باقي خطوات التوثيق'**
+  String get profileDetailsSavedBody;
+
+  /// No description provided for @profileDetailsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاي البيانات بتظهر بصفحتك كمعلن وبتزيد ثقة الناس فيك'**
+  String get profileDetailsNote;
+
+  /// No description provided for @advertiserNameTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو اسمك؟'**
+  String get advertiserNameTitle;
+
+  /// No description provided for @advertiserNameSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل ما تنشر إعلانك بنحتاج اسمك بس'**
+  String get advertiserNameSubtitle;
+
+  /// No description provided for @advertiserNameHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيظهر على إعلاناتك كاسم المعلن'**
+  String get advertiserNameHelper;
+
+  /// No description provided for @addAdSubcategoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'داخل قسم «{name}»'**
+  String addAdSubcategoryTitle(String name);
+
+  /// No description provided for @addAdSubcategoryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل {name}'**
+  String addAdSubcategoryAll(String name);
+
+  /// No description provided for @accountNoName.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستخدم إتمام'**
+  String get accountNoName;
 }
 
 class _AppLocalizationsDelegate

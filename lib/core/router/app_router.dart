@@ -8,6 +8,7 @@ import 'package:etmam/features/ads/domain/entities/ad_draft.dart';
 import 'package:etmam/features/ads/domain/entities/business_ad.dart';
 import 'package:etmam/features/ads/domain/entities/my_ad.dart';
 import 'package:etmam/features/ads/presentation/cubit/add_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/advertiser_name_cubit.dart';
 import 'package:etmam/features/ads/presentation/cubit/business_ad_form_cubit.dart';
 import 'package:etmam/features/ads/presentation/cubit/business_ads_cubits.dart';
 import 'package:etmam/features/ads/presentation/cubit/my_ads_cubit.dart';
@@ -40,14 +41,12 @@ import 'package:etmam/features/auction/presentation/widgets/auction_card_extras.
 import 'package:etmam/features/auction/presentation/widgets/my_auction_owner.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 import 'package:etmam/features/auth/presentation/account_type_ui.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/pages/business_register_page.dart';
-import 'package:etmam/features/auth/presentation/business/pages/otp_page.dart';
 import 'package:etmam/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:etmam/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:etmam/features/auth/presentation/forgot_password/cubit/forgot_password_cubit.dart';
 import 'package:etmam/features/auth/presentation/forgot_password/pages/forgot_password_page.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_cubit.dart';
+import 'package:etmam/features/auth/presentation/otp/pages/otp_page.dart';
 import 'package:etmam/features/auth/presentation/pages/account_ready_page.dart';
 import 'package:etmam/features/auth/presentation/pages/account_type_page.dart';
 import 'package:etmam/features/auth/presentation/pages/login_page.dart';
@@ -84,6 +83,8 @@ import 'package:etmam/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
 import 'package:etmam/features/profile/domain/entities/seller_profile.dart';
 import 'package:etmam/features/profile/domain/entities/support.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/pages/business_profile_page.dart';
 import 'package:etmam/features/profile/presentation/cubit/account_cubit.dart';
 import 'package:etmam/features/profile/presentation/cubit/account_forms_cubits.dart';
 import 'package:etmam/features/profile/presentation/cubit/following_cubit.dart';
@@ -94,6 +95,7 @@ import 'package:etmam/features/profile/presentation/cubit/support_cubits.dart';
 import 'package:etmam/features/profile/presentation/cubit/verification_cubits.dart';
 import 'package:etmam/features/profile/presentation/pages/account_page.dart';
 import 'package:etmam/features/profile/presentation/pages/change_phone_page.dart';
+import 'package:etmam/features/profile/presentation/pages/complete_profile_page.dart';
 import 'package:etmam/features/profile/presentation/pages/contact_legal_pages.dart';
 import 'package:etmam/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:etmam/features/profile/presentation/pages/following_page.dart';
@@ -172,29 +174,18 @@ abstract final class AppRouter {
           BlocProvider(create: (_) => getIt<ForgotPasswordCubit>(), child: const ForgotPasswordPage()),
         ),
       ),
-      GoRoute(
-        path: AppRoutes.accountType,
-        builder: (context, state) => const AccountTypePage(),
-      ),
+      GoRoute(path: AppRoutes.accountType, builder: (context, state) => const AccountTypePage()),
       GoRoute(
         path: AppRoutes.register,
         pageBuilder: (context, state) {
           final type = AccountType.fromApi(state.uri.queryParameters['type']);
-          return _dissolve(
-            state,
-            BlocProvider(create: (_) => getIt<RegisterCubit>(param1: type), child: const SignUpFieldsTheme(child: RegisterPage())),
-          );
-        },
-      ),
-      GoRoute(
-        path: AppRoutes.registerBusiness,
-        pageBuilder: (context, state) {
-          final kind = BusinessKind.fromApi(state.uri.queryParameters['kind']);
+          final kindValue = state.uri.queryParameters['kind'];
+          final kind = type.isBusiness ? BusinessKind.fromApi(kindValue) : null;
           return _dissolve(
             state,
             BlocProvider(
-              create: (_) => getIt<BusinessRegisterCubit>(param1: kind),
-              child: const SignUpFieldsTheme(child: BusinessRegisterPage()),
+              create: (_) => getIt<RegisterCubit>(param1: type, param2: kind),
+              child: const SignUpFieldsTheme(child: RegisterPage()),
             ),
           );
         },
@@ -355,7 +346,17 @@ abstract final class AppRouter {
       // ---------- أضف إعلانك (AD01 ← AD03 / AR01 ← البيانات) ----------
       GoRoute(
         path: AppRoutes.addListing,
-        pageBuilder: (context, state) => _dissolve(state, const AddAdTypePage()),
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<AdvertiserNameCubit>();
+              unawaited(cubit.check());
+              return cubit;
+            },
+            child: const AddAdTypePage(),
+          ),
+        ),
       ),
       GoRoute(
         path: AppRoutes.addListingCategory,
@@ -949,6 +950,32 @@ abstract final class AppRouter {
           ),
           milliseconds: 300,
         ),
+      ),
+      // ST05-0 · بيانات الحساب (كانت بالتسجيل)
+      GoRoute(
+        path: AppRoutes.verificationProfile,
+        pageBuilder: (context, state) => _dissolve(
+          state,
+          BlocProvider(
+            create: (_) => getIt<CompleteProfileCubit>(),
+            child: const SignUpFieldsTheme(child: CompleteProfilePage()),
+          ),
+          milliseconds: 300,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.verificationBusiness,
+        pageBuilder: (context, state) {
+          final kind = BusinessKind.fromApi(state.uri.queryParameters['kind']);
+          return _dissolve(
+            state,
+            BlocProvider(
+              create: (_) => getIt<BusinessProfileCubit>(param1: kind),
+              child: const SignUpFieldsTheme(child: BusinessProfilePage()),
+            ),
+            milliseconds: 300,
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.identityUpload,

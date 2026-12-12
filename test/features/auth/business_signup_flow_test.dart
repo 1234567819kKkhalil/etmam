@@ -6,10 +6,10 @@ import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/widgets/etmam_pill_button.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
-import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/pages/otp_page.dart';
+import 'package:etmam/features/auth/presentation/cubit/register_cubit.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_cubit.dart';
+import 'package:etmam/features/auth/presentation/otp/pages/otp_page.dart';
+import 'package:etmam/features/auth/presentation/pages/register_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -19,7 +19,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
-/// بعد إنشاء حساب وكالة / موزّع / منتجات / مصنع: رمز التحقق ← «تم إنشاء حسابك» ← «ابدأ الآن» ← الرئيسية،
+/// إنشاء حساب وكالة / موزّع / منتجات / مصنع برقم الجوال بس: رمز التحقق ← «تم إنشاء حسابك» ← «ابدأ الآن» ← الرئيسية،
 /// بدون أي خطأ بالواجهة، والرئيسية بتعرض شارة الحساب التجاري.
 void main() {
   for (final kind in BusinessKind.values) {
@@ -49,23 +49,17 @@ void main() {
 
       await tester.pumpWidget(const EtmamApp());
       await settle();
-      // نفس الستاك الحقيقي: نوع الحساب ← تسجيل الحساب التجاري ← رمز التحقق
+      // نفس الستاك الحقيقي: نوع الحساب ← رقم الجوال بس ← رمز التحقق
       final router = GoRouter.of(tester.element(find.byType(Navigator).first))..go(AppRoutes.accountType);
       await settle();
-      unawaited(router.push<void>(AppRoutes.registerBusinessFor(kind.apiValue)));
+      unawaited(router.push<void>(AppRoutes.registerFor(AccountType.business.apiValue, kind: kind.apiValue)));
       await settle();
-      unawaited(
-        router.push<void>(
-        AppRoutes.verifyOtp,
-        extra: OtpArgs(
-          challenge: const OtpChallenge(id: 'test', phoneLastDigits: '4567'),
-          config: BusinessFlowConfig(kind),
-          personName: 'خالد',
-          companyName: 'مؤسسة رواسي',
-          ),
-        ),
-      );
+      final register = BlocProvider.of<RegisterCubit>(tester.element(find.byType(RegisterPage)))
+        ..setTermsAccepted(accepted: true);
+      expect(register.state.businessKind, kind);
+      await tester.runAsync(() => register.submit(phone: '55123456'));
       await settle();
+      expect(router.state.uri.path, AppRoutes.verifyOtp);
 
       final cubit = BlocProvider.of<OtpCubit>(tester.element(find.byType(OtpPage)))..codeChanged('1234');
       await tester.runAsync(cubit.verify);
@@ -75,7 +69,7 @@ void main() {
       await tester.tap(find.byType(EtmamPillButton).last);
       await settle();
       expect(router.state.uri.path, AppRoutes.home);
-      expect(getIt<SessionManager>().businessKind, isNotNull);
+      expect(getIt<SessionManager>().businessKind, kind.apiValue);
       expect(errors.map((error) => error.exceptionAsString()), isEmpty);
     });
   }

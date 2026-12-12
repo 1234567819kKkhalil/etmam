@@ -2,17 +2,16 @@ import 'package:dio/dio.dart';
 import 'package:etmam/core/network/api_endpoints.dart';
 import 'package:etmam/features/auth/data/models/otp_challenge_model.dart';
 import 'package:etmam/features/auth/data/models/user_model.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
 import 'package:etmam/features/auth/domain/entities/register_params.dart';
 
 typedef LoginResponse = ({String token, UserModel user});
 
 abstract interface class AuthRemoteDataSource {
-  Future<LoginResponse> login({required String phone, required String password});
+  /// بيبعت رمز تحقق لتسجيل الدخول.
+  Future<OtpChallengeModel> requestLoginOtp({required String phone});
 
-  Future<LoginResponse> register(RegisterParams params);
-
-  Future<OtpChallengeModel> registerBusiness(BusinessRegisterParams params);
+  /// إنشاء حساب برقم الجوال بس: بيبعت رمز تحقق.
+  Future<OtpChallengeModel> register(RegisterParams params);
 
   Future<LoginResponse> verifyOtp({required String challengeId, required String code});
 
@@ -32,61 +31,22 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<LoginResponse> login({required String phone, required String password}) async {
+  Future<OtpChallengeModel> requestLoginOtp({required String phone}) async {
+    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.login, data: {'phone': phone});
+    return OtpChallengeModel.fromJson(response.data ?? const {});
+  }
+
+  @override
+  Future<OtpChallengeModel> register(RegisterParams params) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      ApiEndpoints.login,
-      data: {'phone': phone, 'password': password},
-    );
-    return _parseSession(response.data);
-  }
-
-  @override
-  Future<LoginResponse> register(RegisterParams params) async {
-    final form = FormData.fromMap({
-      'account_type': params.accountType.apiValue,
-      'full_name': params.fullName,
-      'phone': params.fullPhone,
-      'country_code': params.country.code,
-      'city': params.city,
-      'password': params.password,
-      if (params.bio != null && params.bio!.isNotEmpty) 'bio': params.bio,
-      if (params.avatarPath != null) 'avatar': await MultipartFile.fromFile(params.avatarPath!),
-    });
-    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.register, data: form);
-    return _parseSession(response.data);
-  }
-
-  @override
-  Future<OtpChallengeModel> registerBusiness(BusinessRegisterParams params) async {
-    final form = FormData.fromMap(
-      {
-        'business_kind': params.kind.apiValue,
-        'full_name': params.fullName,
-        'role': params.roleId,
+      ApiEndpoints.register,
+      data: {
+        'account_type': params.accountType.apiValue,
+        if (params.businessKind != null) 'business_kind': params.businessKind!.apiValue,
         'phone': params.fullPhone,
-        'password': params.password,
-        'company_name': params.companyName,
-        'hq_country_code': params.hqCountry.code,
-        'hq_city': params.hqCity,
-        'sector_ids': params.sectorIds,
-        'skip_verification': params.skipVerification,
-        if (params.brandName != null && params.brandName!.isNotEmpty) 'brand_name': params.brandName,
-        if (params.establishedYear != null) 'established_year': params.establishedYear,
-        if (params.coverageIds.isNotEmpty) 'coverage_ids': params.coverageIds,
-        if (params.supplierTypeId != null) 'supplier_type': params.supplierTypeId,
-        if (params.shippingIds.isNotEmpty) 'shipping_scopes': params.shippingIds,
-        if (params.fleetSize != null) 'fleet_size': params.fleetSize,
-        if (params.pointsOfSale != null) 'points_of_sale': params.pointsOfSale,
-        if (params.channelIds.isNotEmpty) 'channels': params.channelIds,
-        if (!params.skipVerification && params.crNumber != null) 'cr_number': params.crNumber,
-        if (params.avatarPath != null) 'avatar': await MultipartFile.fromFile(params.avatarPath!),
-        if (params.logoPath != null) 'logo': await MultipartFile.fromFile(params.logoPath!),
-        if (!params.skipVerification && params.crFilePath != null)
-          'cr_file': await MultipartFile.fromFile(params.crFilePath!),
+        'country_code': params.country.code,
       },
-      ListFormat.multiCompatible,
     );
-    final response = await _dio.post<Map<String, dynamic>>(ApiEndpoints.registerBusiness, data: form);
     return OtpChallengeModel.fromJson(response.data ?? const {});
   }
 

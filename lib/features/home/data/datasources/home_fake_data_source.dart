@@ -43,7 +43,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
   };
 
   @override
-  Future<HomeFeed> getFeed({required Country country}) async {
+  Future<HomeFeed> getFeed({required Country country, Country? nationality}) async {
     await Future<void>.delayed(_latency);
     final now = _clock();
     return HomeFeed(
@@ -53,7 +53,7 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
       hasUnreadNotifications: true,
       unreadMessages: 3,
       stories: _stories(now, country),
-      promos: _promos,
+      promos: promosFor(nationality ?? country),
       auctions: [
         AuctionPreview(
           id: 'a1',
@@ -121,45 +121,111 @@ class HomeFakeDataSource implements HomeRemoteDataSource {
     return (value / step).round() * step;
   }
 
-  static const List<Promo> _promos = [
+  /// البانرات حسب جنسية المستخدم: سعودي ← عقارات وسيارات ومشاريع السعودية، كويتي ← الكويت.
+  static List<Promo> promosFor(Country nationality) => switch (nationality) {
+    Country.saudi => _saudiPromos,
+    Country.kuwait => _kuwaitPromos,
+  };
+
+  /// إعلان إتمام (فيديو) بيطلع للكل.
+  static const Promo _etmamVideo = Promo(
+    id: 'p4',
+    kind: PromoKind.listing,
+    tag: 'إعلان إتمام',
+    headline: 'مشروعك يوصل لآلاف المشترين',
+    body: 'صوّر مشروعك ونزّله على إتمام بدقايق',
+    cta: 'أضف إعلانك',
+    // فيديو تجريبي (بيتبدّل بفيديو إعلان إتمام من الإدارة)
+    mediaUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4',
+    mediaType: PromoMediaType.video,
+    posterUrl: DemoImages.grillRestaurant,
+  );
+
+  static const List<Promo> _saudiPromos = [
     Promo(
-      id: 'p1',
+      id: 'sa-real-estate',
+      kind: PromoKind.realEstate,
+      tag: 'عقارات السعودية',
+      headline: 'فلل وشقق بالرياض وجدة',
+      body: 'عقارات سعودية للإيجار والبيع من ملّاك موثّقين',
+      cta: 'تصفّح العقارات',
+      mediaUrl: DemoImages.villa,
+      country: Country.saudi,
+    ),
+    Promo(
+      id: 'sa-cars',
+      kind: PromoKind.cars,
+      tag: 'سيارات السعودية',
+      headline: 'سيارات ولوحات مميزة بالسعودية',
+      body: 'لاندكروزر، جمس، ولوحات بأرقام مميزة',
+      cta: 'تصفّح السيارات',
+      mediaUrl: DemoImages.landCruiser,
+      country: Country.saudi,
+    ),
+    _etmamVideo,
+    Promo(
+      id: 'sa-auction',
       kind: PromoKind.auction,
       tag: 'السوم المباشر',
-      headline: 'زايد الآن على أفضل المشاريع',
-      body: 'سوم مباشر على مطاعم ومقاهي ومحلات جاهزة',
+      headline: 'زايد على مشاريع السعودية',
+      body: 'سوم مباشر على مطاعم ومقاهي ومحلات بالرياض وجدة والدمام',
       cta: 'شارك بالسوم',
-      mediaUrl: DemoImages.landCruiser,
+      mediaUrl: DemoImages.restaurantChain,
+      country: Country.saudi,
     ),
     Promo(
-      id: 'p4',
-      kind: PromoKind.listing,
-      tag: 'إعلان إتمام',
-      headline: 'مشروعك يوصل لآلاف المشترين',
-      body: 'صوّر مشروعك ونزّله على إتمام بدقايق',
-      cta: 'أضف إعلانك',
-      // فيديو تجريبي (بيتبدّل بفيديو إعلان إتمام من الإدارة)
-      mediaUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4',
-      mediaType: PromoMediaType.video,
-      posterUrl: DemoImages.grillRestaurant,
-    ),
-    Promo(
-      id: 'p2',
+      id: 'sa-financing',
       kind: PromoKind.financing,
       tag: 'التمويل',
-      headline: 'تمويل لصفقتك خلال 48 ساعة',
-      body: 'تواصل مع مندوبي بنوك وجهات تمويل موثّقة',
+      headline: 'تمويل سعودي لصفقتك خلال 48 ساعة',
+      body: 'مندوبي بنوك وجهات تمويل سعودية موثّقة',
       cta: 'اكتشف التمويل',
       mediaUrl: DemoImages.office,
+      country: Country.saudi,
+    ),
+  ];
+
+  static const List<Promo> _kuwaitPromos = [
+    Promo(
+      id: 'kw-real-estate',
+      kind: PromoKind.realEstate,
+      tag: 'عقارات الكويت',
+      headline: 'شقق وشاليهات بالكويت',
+      body: 'عقارات كويتية للإيجار بالعاصمة وحولي والخيران',
+      cta: 'تصفّح العقارات',
+      mediaUrl: DemoImages.apartment,
+      country: Country.kuwait,
     ),
     Promo(
-      id: 'p3',
-      kind: PromoKind.listing,
-      tag: 'بيع وإيجار',
-      headline: 'اعرض مشروعك أو منتجك للبيع',
-      body: 'آلاف المشترين بانتظار إعلانك على إتمام',
-      cta: 'أضف إعلانك',
+      id: 'kw-cars',
+      kind: PromoKind.cars,
+      tag: 'سيارات الكويت',
+      headline: 'سيارات وأرقام لوحات مميزة بالكويت',
+      body: 'سيارات مستعملة ووكالة وأرقام مميزة',
+      cta: 'تصفّح السيارات',
+      mediaUrl: DemoImages.landCruiser,
+      country: Country.kuwait,
+    ),
+    _etmamVideo,
+    Promo(
+      id: 'kw-auction',
+      kind: PromoKind.auction,
+      tag: 'السوم المباشر',
+      headline: 'زايد على مشاريع الكويت',
+      body: 'سوم مباشر على مطاعم ومقاهي ومحلات بالكويت',
+      cta: 'شارك بالسوم',
       mediaUrl: DemoImages.coffee,
+      country: Country.kuwait,
+    ),
+    Promo(
+      id: 'kw-chalets',
+      kind: PromoKind.realEstate,
+      tag: 'شاليهات الكويت',
+      headline: 'شاليهات الخيران والجليعة',
+      body: 'شاليهات للإيجار اليومي والشهري',
+      cta: 'تصفّح الشاليهات',
+      mediaUrl: DemoImages.chalet,
+      country: Country.kuwait,
     ),
   ];
 

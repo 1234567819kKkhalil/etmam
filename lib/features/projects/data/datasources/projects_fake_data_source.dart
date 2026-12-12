@@ -25,6 +25,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
     _details.first,
     ..._figmaCards(),
     ..._details.skip(1),
+    ..._cars(),
   ];
 
   /// كل المشاريع التجريبية بترتيب SP01 (السوم والمشاريع المباعة بيبنوا عليها).
@@ -92,7 +93,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
     final cap = filter.maxPrice;
     return _all.where((project) {
       if (filter.country != null && project.country != filter.country) return false;
-      if (!filter.allCategories && !filter.categories.contains(project.category)) return false;
+      if (!project.category.matchesAny(filter.categories)) return false;
       if (filter.city != null && project.city != filter.city) return false;
       if (filter.verifiedOnly && !project.seller.verified) return false;
       if (cap != null && _inSar(project) >= cap.amount * _sarRate(cap.country)) return false;
@@ -1815,6 +1816,118 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
     DemoImages.chalet,
     DemoImages.jewelry,
     DemoImages.barber,
+  ];
+
+  /// قسم «السيارات» وتحته «اللوحات المميزة» (سعودي وكويتي).
+  List<ProjectDetails> _cars() => [
+    _project(
+      id: 'p-6101',
+      number: 6101,
+      category: ProjectCategory.cars,
+      title: 'لاندكروزر 2024 فل كامل',
+      subtitle: 'ممشى قليل وصيانة وكالة',
+      city: 'الرياض',
+      address: 'السعودية · الرياض · حي الملقا',
+      postedAt: DateTime(2026, 11, 30, 18),
+      images: const [
+        DemoImages.landCruiser,
+        CategoryImages.distinctivePlates,
+        CategoryImages.carWash,
+        DemoImages.villa,
+        DemoImages.land,
+      ],
+      price: 345000,
+      views: 860,
+      seller: _seller('u-610', 'نايف الحربي', 2024, avatar: DemoImages.avatarKhaled),
+      statsTitle: 'بيانات السيارة',
+      stats: const [
+        ('سنة الصنع', '2024'),
+        ('الممشى', '18,000 كم'),
+        ('ناقل الحركة', 'أوتوماتيك'),
+        ('الوقود', 'بنزين'),
+        ('اللون', 'أبيض لؤلؤي'),
+        ('الضمان', 'ساري حتى 2027'),
+      ],
+      description:
+          'لاندكروزر 2024 فل كامل، ممشى 18 ألف كم، كل الصيانات بالوكالة، بدون حوادث، والفحص الدوري ساري.\n\n'
+          'البيع مع اللوحة والاستمارة ونقل الملكية عن طريق أبشر.',
+      includes: const ['الاستمارة', 'نقل الملكية', 'سجل صيانة الوكالة', 'المفتاح الاحتياطي'],
+      reason: 'تغيير السيارة',
+      licenses: _standardLicenses(expired: 'الفحص الدوري القديم'),
+      documents: _documents('تقرير الفحص.pdf', 640),
+      location: const (24.8124, 46.6012),
+      isNew: true,
+    ),
+    _project(
+      id: 'p-6102',
+      number: 6102,
+      category: ProjectCategory.distinctivePlates,
+      title: 'لوحة مميزة ثلاثية · 777',
+      subtitle: 'لوحة خصوصي بأرقام مكررة',
+      city: 'الرياض',
+      address: 'السعودية · الرياض',
+      postedAt: DateTime(2026, 12, 1, 20),
+      images: const [
+        CategoryImages.distinctivePlates,
+        DemoImages.landCruiser,
+        CategoryImages.carWash,
+        DemoImages.land,
+        DemoImages.office,
+      ],
+      price: 180000,
+      views: 940,
+      seller: _seller('u-611', 'سلطان القحطاني', 2025, avatar: DemoImages.avatarAbdullah),
+      statsTitle: 'بيانات اللوحة',
+      stats: const [
+        ('الأرقام', '777'),
+        ('الحروف', 'ح ح ح'),
+        ('نوع اللوحة', 'خصوصي'),
+        ('نقل الملكية', 'عن طريق أبشر'),
+      ],
+      description:
+          'لوحة مميزة بأرقام ثلاثية مكررة وحروف متطابقة، جاهزة للتنازل ونقلها على سيارتك مباشرة عن طريق أبشر.',
+      includes: const ['التنازل عن اللوحة', 'رسوم النقل على البائع'],
+      reason: 'بيع السيارة',
+      licenses: _standardLicenses(expired: 'التفويض القديم'),
+      documents: _documents('صورة الاستمارة.pdf', 320),
+      location: const (24.7136, 46.6753),
+      stage: ProjectStage.stopped,
+      isNew: true,
+    ),
+    _project(
+      id: 'p-6103',
+      number: 6103,
+      category: ProjectCategory.distinctivePlates,
+      title: 'رقم لوحة مميز · 11/5',
+      subtitle: 'رقم خماسي سهل الحفظ',
+      city: 'العاصمة',
+      address: 'الكويت · العاصمة',
+      country: Country.kuwait,
+      postedAt: DateTime(2026, 12, 2, 19),
+      images: const [
+        CategoryImages.distinctivePlates,
+        DemoImages.landCruiser,
+        CategoryImages.carWash,
+        DemoImages.land,
+        DemoImages.office,
+      ],
+      price: 9500,
+      views: 720,
+      seller: _seller('u-612', 'عبدالله العنزي', 2025, avatar: DemoImages.avatarFahad),
+      statsTitle: 'بيانات اللوحة',
+      stats: const [
+        ('الرقم', '11/5'),
+        ('نوع اللوحة', 'خصوصي'),
+        ('نقل الملكية', 'عن طريق المرور'),
+      ],
+      description: 'رقم لوحة مميز قصير وسهل الحفظ، النقل عن طريق إدارة المرور مباشرة بعد الاتفاق.',
+      includes: const ['التنازل عن الرقم'],
+      reason: 'بيع السيارة',
+      licenses: _standardLicenses(expired: 'التفويض القديم'),
+      documents: _documents('صورة الدفتر.pdf', 280),
+      location: const (29.3759, 47.9774),
+      stage: ProjectStage.stopped,
+    ),
   ];
 
   ProjectDetails _project({

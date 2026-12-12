@@ -15,17 +15,36 @@ void main() {
       (await source.getProjects(query.copyWith(perPage: 100))).items.map((p) => p.id).toList();
 
   group('ProjectsFakeDataSource', () {
-    test('has a detail screen for every one of the 31 categories (D01–D31)', () async {
+    test('has a detail screen for every category (D01–D31, cars and distinctive plates)', () async {
       final page = await source.getProjects(const ProjectsQuery(filter: ProjectsFilter(), perPage: 100));
       final categories = page.items.map((project) => project.category).toSet();
-      expect(categories, ProjectCategory.saleFilter.toSet());
-      expect(ProjectCategory.saleFilter, hasLength(31));
+      expect(categories, {...ProjectCategory.saleFilter, ProjectCategory.distinctivePlates});
+      expect(ProjectCategory.saleFilter, hasLength(32));
+      expect(ProjectCategory.saleFilter, contains(ProjectCategory.cars));
+      expect(ProjectCategory.saleFilter, isNot(contains(ProjectCategory.distinctivePlates)));
       expect(ProjectCategory.auctionFilter, hasLength(32));
       for (final project in page.items) {
         final details = await source.getProject(project.id);
         expect(details.stats, isNotEmpty, reason: project.id);
         expect(details.images.length, 8, reason: project.id);
       }
+    });
+
+    test('cars include their distinctive plates, and plates filter alone', () async {
+      expect(ProjectCategory.distinctivePlates.parent, ProjectCategory.cars);
+      expect(ProjectCategory.cars.subcategories, [ProjectCategory.distinctivePlates]);
+      final cars = await ids(const ProjectsQuery(filter: ProjectsFilter(categories: {ProjectCategory.cars})));
+      expect(cars, containsAll(['p-6101', 'p-6102', 'p-6103']));
+      final plates = await ids(
+        const ProjectsQuery(filter: ProjectsFilter(categories: {ProjectCategory.distinctivePlates})),
+      );
+      expect(plates, unorderedEquals(['p-6102', 'p-6103']));
+      final kuwaitPlates = await ids(
+        const ProjectsQuery(
+          filter: ProjectsFilter(categories: {ProjectCategory.distinctivePlates}, country: Country.kuwait),
+        ),
+      );
+      expect(kuwaitPlates, ['p-6103']);
     });
 
     test('starts with the SP01 cards in Figma order', () async {

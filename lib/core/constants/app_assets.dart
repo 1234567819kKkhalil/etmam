@@ -130,6 +130,42 @@ abstract final class AppImages {
   static const String avatarPlaceholder = '$_path/avatar_placeholder.jpg';
 }
 
+/// صورة بتعبّر عن كل قسم (الأقسام الرئيسية بالرئيسية وأقسام البيع والتقبيل والأقسام الفرعية).
+/// اللي إله صورة بالمعارض بنستعمل نفسها ([DemoImages])، والباقي بـ assets/images/categories.
+abstract final class CategoryImages {
+  static const String _path = 'assets/images/categories';
+
+  // أقسام الرئيسية
+  static const String homePrivateProjects = '$_path/home_private_projects.jpg';
+  static const String homeLiveAuctions = '$_path/home_live_auctions.jpg';
+  static const String homeFinancing = '$_path/home_financing.jpg';
+  static const String homeSold = '$_path/home_sold.jpg';
+
+  // أقسام البيع والتقبيل
+  static const String company = '$_path/company.jpg';
+  static const String project = '$_path/project.jpg';
+  static const String bakery = '$_path/bakery.jpg';
+  static const String centralKitchen = '$_path/central_kitchen.jpg';
+  static const String platform = '$_path/platform.jpg';
+  static const String flowers = '$_path/flowers.jpg';
+  static const String clinic = '$_path/clinic.jpg';
+  static const String license = '$_path/license.jpg';
+  static const String juice = '$_path/juice.jpg';
+  static const String vacantShop = '$_path/vacant_shop.jpg';
+  static const String clothes = '$_path/clothes.jpg';
+  static const String grocery = '$_path/grocery.jpg';
+  static const String carWash = '$_path/car_wash.jpg';
+  static const String contracting = '$_path/contracting.jpg';
+  static const String carpentry = '$_path/carpentry.jpg';
+  static const String healthInstitute = '$_path/health_institute.jpg';
+  static const String produce = '$_path/produce.jpg';
+  static const String refreshments = '$_path/refreshments.jpg';
+  static const String other = '$_path/other.jpg';
+
+  /// قسم فرعي داخل «السيارات».
+  static const String distinctivePlates = '$_path/distinctive_plates.jpg';
+}
+
 /// صور تجريبية من فيجما للـ Fake data (الرئيسية والستوري).
 /// بتنشال لما يركب الـ API الحقيقي.
 abstract final class DemoImages {

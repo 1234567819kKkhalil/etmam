@@ -2,26 +2,24 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/error/failures.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
-import 'package:etmam/features/auth/domain/entities/business_register_params.dart';
-import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
-import 'package:etmam/features/auth/domain/repositories/auth_repository.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_state.dart';
+import 'package:etmam/features/profile/domain/entities/account.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
+import 'package:etmam/features/profile/domain/repositories/account_repository.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockAuthRepository extends Mock implements AuthRepository;
+class _MockAccountRepository extends Mock implements AccountRepository;
 
 void main() {
-  late _MockAuthRepository repository;
+  late _MockAccountRepository repository;
 
-  const challenge = OtpChallenge(id: 'c1', phoneLastDigits: '4567');
+  const verification = AccountVerification(profile: VerificationState.pending);
   const values = (
     fullName: 'خالد عبد الرحمن العنزي',
-    phone: '551234567',
-    password: '12345678',
     companyName: 'شركة الساحل للتوزيع',
     brandName: '',
     establishedYear: '2015',
@@ -32,13 +30,10 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(
-      const BusinessRegisterParams(
+      const BusinessProfile(
         kind: BusinessKind.agency,
         fullName: '',
         roleId: '',
-        phone: '',
-        phoneCountry: Country.kuwait,
-        password: '',
         companyName: '',
         hqCountry: Country.kuwait,
         hqCity: '',
@@ -48,10 +43,10 @@ void main() {
     );
   });
 
-  setUp(() => repository = _MockAuthRepository());
+  setUp(() => repository = _MockAccountRepository());
 
-  BusinessRegisterCubit build(BusinessKind kind) =>
-      BusinessRegisterCubit(repository, config: BusinessFlowConfig(kind), initialCountry: Country.saudi);
+  BusinessProfileCubit build(BusinessKind kind) =>
+      BusinessProfileCubit(repository, config: BusinessFlowConfig(kind), initialCountry: Country.saudi);
 
   group('BusinessFlowConfig', () {
     test('distributor has 4 steps, the others 3', () {
@@ -72,7 +67,7 @@ void main() {
     });
   });
 
-  group('BusinessRegisterCubit', () {
+  group('BusinessProfileCubit', () {
     test('moves forward and back between steps', () {
       final cubit = build(BusinessKind.agency)..nextStep();
       expect(cubit.state.stepIndex, 1);
@@ -81,55 +76,52 @@ void main() {
       expect(cubit.previousStep(), isFalse);
     });
 
-    blocTest<BusinessRegisterCubit, BusinessRegisterState>(
+    blocTest<BusinessProfileCubit, BusinessProfileState>(
       'changing the HQ country clears the city and coverage',
       build: () => build(BusinessKind.distributor),
-      seed: () => const BusinessRegisterState(
-        phoneCountry: Country.saudi,
+      seed: () => const BusinessProfileState(
         hqCountry: Country.saudi,
         hqCity: 'الرياض',
         coverageIds: {'riyadh'},
       ),
       act: (cubit) => cubit.setHqCountry(Country.kuwait),
-      expect: () => const [BusinessRegisterState(phoneCountry: Country.saudi, hqCountry: Country.kuwait)],
+      expect: () => const [BusinessProfileState(hqCountry: Country.kuwait)],
     );
 
-    blocTest<BusinessRegisterCubit, BusinessRegisterState>(
+    blocTest<BusinessProfileCubit, BusinessProfileState>(
       'toggling a channel twice removes it',
       build: () => build(BusinessKind.distributor),
       act: (cubit) => cubit
         ..toggleChannel('horeca')
         ..toggleChannel('horeca'),
       expect: () => [
-        isA<BusinessRegisterState>().having((s) => s.channelIds, 'channels', {'horeca'}),
-        isA<BusinessRegisterState>().having((s) => s.channelIds, 'channels', isEmpty),
+        isA<BusinessProfileState>().having((s) => s.channelIds, 'channels', {'horeca'}),
+        isA<BusinessProfileState>().having((s) => s.channelIds, 'channels', isEmpty),
       ],
     );
 
-    blocTest<BusinessRegisterCubit, BusinessRegisterState>(
-      'skip verification sends no CR data and opens OTP',
+    blocTest<BusinessProfileCubit, BusinessProfileState>(
+      'skip verification sends no CR data and finishes with the new verification state',
       setUp: () => when(
-        () => repository.registerBusiness(any()),
-      ).thenAnswer((_) async => const Right<Failure, OtpChallenge>(challenge)),
+        () => repository.submitBusinessProfile(any()),
+      ).thenAnswer((_) async => const Right<Failure, AccountVerification>(verification)),
       build: () => build(BusinessKind.distributor),
-      seed: () => const BusinessRegisterState(
-        phoneCountry: Country.saudi,
+      seed: () => const BusinessProfileState(
         hqCountry: Country.saudi,
         stepIndex: 3,
         roleId: 'owner',
         hqCity: 'الرياض',
         sectorIds: ['food_beverages'],
-        acceptedTerms: true,
       ),
       act: (cubit) => cubit.submit(values, skipVerification: true),
       expect: () => [
-        isA<BusinessRegisterState>().having((s) => s.status, 'status', BusinessRegisterStatus.submitting),
-        isA<BusinessRegisterState>()
-            .having((s) => s.status, 'status', BusinessRegisterStatus.otpSent)
-            .having((s) => s.challenge, 'challenge', challenge),
+        isA<BusinessProfileState>().having((s) => s.status, 'status', BusinessProfileStatus.submitting),
+        isA<BusinessProfileState>()
+            .having((s) => s.status, 'status', BusinessProfileStatus.submitted)
+            .having((s) => s.verification, 'verification', verification),
       ],
       verify: (_) {
-        final params = verify(() => repository.registerBusiness(captureAny())).captured.single as BusinessRegisterParams;
+        final params = verify(() => repository.submitBusinessProfile(captureAny())).captured.single as BusinessProfile;
         expect(params.skipVerification, isTrue);
         expect(params.crNumber, isNull);
         expect(params.establishedYear, 2015);
@@ -137,24 +129,22 @@ void main() {
       },
     );
 
-    blocTest<BusinessRegisterCubit, BusinessRegisterState>(
+    blocTest<BusinessProfileCubit, BusinessProfileState>(
       'agency cannot skip verification even if asked',
       setUp: () => when(
-        () => repository.registerBusiness(any()),
-      ).thenAnswer((_) async => const Right<Failure, OtpChallenge>(challenge)),
+        () => repository.submitBusinessProfile(any()),
+      ).thenAnswer((_) async => const Right<Failure, AccountVerification>(verification)),
       build: () => build(BusinessKind.agency),
-      seed: () => const BusinessRegisterState(
-        phoneCountry: Country.saudi,
+      seed: () => const BusinessProfileState(
         hqCountry: Country.saudi,
         stepIndex: 2,
         roleId: 'owner',
         hqCity: 'الرياض',
         sectorIds: ['food_beverages'],
-        acceptedTerms: true,
       ),
       act: (cubit) => cubit.submit(values, skipVerification: true),
       verify: (_) {
-        final params = verify(() => repository.registerBusiness(captureAny())).captured.single as BusinessRegisterParams;
+        final params = verify(() => repository.submitBusinessProfile(captureAny())).captured.single as BusinessProfile;
         expect(params.skipVerification, isFalse);
         expect(params.crNumber, '1010456789');
       },

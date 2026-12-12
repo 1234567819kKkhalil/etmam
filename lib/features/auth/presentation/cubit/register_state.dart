@@ -1,56 +1,53 @@
 import 'package:equatable/equatable.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
-import 'package:etmam/features/auth/domain/entities/user.dart';
-import 'package:flutter/foundation.dart';
+import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 
-enum RegisterStatus { editing, submitting, success, failure }
+enum RegisterStatus { editing, submitting, otpSent, failure }
 
 final class RegisterState extends Equatable {
   const RegisterState({
     required this.accountType,
     required this.country,
-    this.city,
-    this.avatarPath,
+    this.businessKind,
     this.acceptedTerms = false,
     this.status = RegisterStatus.editing,
     this.errorMessage,
-    this.user,
+    this.challenge,
   });
 
   final AccountType accountType;
+
+  /// للحسابات التجارية بس.
+  final BusinessKind? businessKind;
+
+  /// دولة رقم الجوال (وجنسية الحساب).
   final Country country;
-  final String? city;
-  final String? avatarPath;
   final bool acceptedTerms;
   final RegisterStatus status;
   final String? errorMessage;
-  final User? user;
+  final OtpChallenge? challenge;
 
   bool get isSubmitting => status == RegisterStatus.submitting;
 
-  /// لتغيير حقل لـ null استعمل دالة: copyWith(city: () => null).
   RegisterState copyWith({
     Country? country,
-    ValueGetter<String?>? city,
-    ValueGetter<String?>? avatarPath,
     bool? acceptedTerms,
     RegisterStatus? status,
     String? errorMessage,
-    User? user,
+    OtpChallenge? challenge,
   }) {
     return RegisterState(
       accountType: accountType,
+      businessKind: businessKind,
       country: country ?? this.country,
-      city: city != null ? city() : this.city,
-      avatarPath: avatarPath != null ? avatarPath() : this.avatarPath,
       acceptedTerms: acceptedTerms ?? this.acceptedTerms,
       status: status ?? this.status,
       errorMessage: errorMessage,
-      user: user ?? this.user,
+      challenge: challenge ?? this.challenge,
     );
   }
 
   @override
-  List<Object?> get props => [accountType, country, city, avatarPath, acceptedTerms, status, errorMessage, user];
+  List<Object?> get props => [accountType, businessKind, country, acceptedTerms, status, errorMessage, challenge];
 }

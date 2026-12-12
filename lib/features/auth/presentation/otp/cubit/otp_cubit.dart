@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/auth/domain/repositories/auth_repository.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_state.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// رمز التحقق: إدخال الرمز، العدّاد، التأكيد، وإعادة الإرسال.

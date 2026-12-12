@@ -1,15 +1,14 @@
 import 'package:equatable/equatable.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/core/services/media_picker.dart';
-import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
+import 'package:etmam/features/profile/domain/entities/account.dart';
 import 'package:flutter/foundation.dart';
 
-enum BusinessRegisterStatus { editing, submitting, otpSent, failure }
+enum BusinessProfileStatus { editing, submitting, submitted, failure }
 
 /// كل الاختيارات بالخطوات (النصوص بالـ controllers بالصفحة).
-final class BusinessRegisterState extends Equatable {
-  const BusinessRegisterState({
-    required this.phoneCountry,
+final class BusinessProfileState extends Equatable {
+  const BusinessProfileState({
     required this.hqCountry,
     this.stepIndex = 0,
     this.roleId,
@@ -22,15 +21,13 @@ final class BusinessRegisterState extends Equatable {
     this.supplierTypeId,
     this.shippingIds = const {},
     this.crFile,
-    this.acceptedTerms = false,
-    this.status = BusinessRegisterStatus.editing,
+    this.status = BusinessProfileStatus.editing,
     this.errorMessage,
-    this.challenge,
+    this.verification,
   });
 
   final int stepIndex;
   final String? roleId;
-  final Country phoneCountry;
   final String? avatarPath;
   final Country hqCountry;
   final String? hqCity;
@@ -41,18 +38,18 @@ final class BusinessRegisterState extends Equatable {
   final String? supplierTypeId;
   final Set<String> shippingIds;
   final PickedFile? crFile;
-  final bool acceptedTerms;
-  final BusinessRegisterStatus status;
+  final BusinessProfileStatus status;
   final String? errorMessage;
-  final OtpChallenge? challenge;
 
-  bool get isSubmitting => status == BusinessRegisterStatus.submitting;
+  /// حالة التوثيق بعد الإرسال.
+  final AccountVerification? verification;
+
+  bool get isSubmitting => status == BusinessProfileStatus.submitting;
 
   /// لتغيير حقل لـ null استعمل دالة: copyWith(hqCity: () => null).
-  BusinessRegisterState copyWith({
+  BusinessProfileState copyWith({
     int? stepIndex,
     String? roleId,
-    Country? phoneCountry,
     ValueGetter<String?>? avatarPath,
     Country? hqCountry,
     ValueGetter<String?>? hqCity,
@@ -63,15 +60,13 @@ final class BusinessRegisterState extends Equatable {
     String? supplierTypeId,
     Set<String>? shippingIds,
     ValueGetter<PickedFile?>? crFile,
-    bool? acceptedTerms,
-    BusinessRegisterStatus? status,
+    BusinessProfileStatus? status,
     String? errorMessage,
-    OtpChallenge? challenge,
+    AccountVerification? verification,
   }) {
-    return BusinessRegisterState(
+    return BusinessProfileState(
       stepIndex: stepIndex ?? this.stepIndex,
       roleId: roleId ?? this.roleId,
-      phoneCountry: phoneCountry ?? this.phoneCountry,
       avatarPath: avatarPath != null ? avatarPath() : this.avatarPath,
       hqCountry: hqCountry ?? this.hqCountry,
       hqCity: hqCity != null ? hqCity() : this.hqCity,
@@ -82,10 +77,9 @@ final class BusinessRegisterState extends Equatable {
       supplierTypeId: supplierTypeId ?? this.supplierTypeId,
       shippingIds: shippingIds ?? this.shippingIds,
       crFile: crFile != null ? crFile() : this.crFile,
-      acceptedTerms: acceptedTerms ?? this.acceptedTerms,
       status: status ?? this.status,
       errorMessage: errorMessage,
-      challenge: challenge ?? this.challenge,
+      verification: verification ?? this.verification,
     );
   }
 
@@ -93,7 +87,6 @@ final class BusinessRegisterState extends Equatable {
   List<Object?> get props => [
     stepIndex,
     roleId,
-    phoneCountry,
     avatarPath,
     hqCountry,
     hqCity,
@@ -104,9 +97,8 @@ final class BusinessRegisterState extends Equatable {
     supplierTypeId,
     shippingIds,
     crFile,
-    acceptedTerms,
     status,
     errorMessage,
-    challenge,
+    verification,
   ];
 }

@@ -201,16 +201,20 @@ class EtmamToggle extends StatelessWidget {
   }
 }
 
-/// شيب قسم (30، دائري). المختار برتقالي.
+/// شيب قسم (30، أو 38 مع صورة)، دائري. المختار برتقالي.
 class CategoryChip extends StatelessWidget {
-  const CategoryChip({required this.label, required this.selected, required this.onTap, super.key});
+  const CategoryChip({required this.label, required this.selected, required this.onTap, this.image, super.key});
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
+  /// صورة القسم (دائرة صغيرة قبل الاسم).
+  final String? image;
+
   @override
   Widget build(BuildContext context) {
+    final image = this.image;
     return Semantics(
       button: true,
       selected: selected,
@@ -218,22 +222,98 @@ class CategoryChip extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          height: 30,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          height: image == null ? 30 : 38,
+          padding: EdgeInsetsDirectional.only(start: image == null ? 12 : 4, end: 12),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected ? AppColors.secondary : AppColors.chipSurface,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(19),
             border: Border.all(color: selected ? AppColors.secondary : AppColors.borderFaint),
           ),
-          child: AnimatedDefaultTextStyle(
-            duration: const Duration(milliseconds: 180),
-            style: AppTextStyles.tiny.copyWith(
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? AppColors.white : AppColors.ink,
-              height: 1.2,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (image != null) ...[
+                ClipOval(child: Image.asset(image, width: 30, height: 30, fit: BoxFit.cover, cacheWidth: 90)),
+                const SizedBox(width: 6),
+              ],
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 180),
+                style: AppTextStyles.tiny.copyWith(
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: selected ? AppColors.white : AppColors.ink,
+                  height: 1.2,
+                ),
+                child: Text(label),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// مربع قسم بشبكة الفلتر (3 بالصف): صورة القسم 56 والاسم تحتها، والمختار برتقالي.
+/// بلا صورة («الكل») بتطلع أيقونة القائمة.
+class CategoryGridTile extends StatelessWidget {
+  const CategoryGridTile({required this.label, required this.selected, required this.onTap, this.image, super.key});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final String? image;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = this.image;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.secondarySoft : AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: selected ? AppColors.secondary : AppColors.borderFaint,
+              width: selected ? 1.5 : 1,
             ),
-            child: Text(label),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(14)),
+                child: image == null
+                    ? const AppIcon(AppIcons.list, size: 24, color: AppColors.primary)
+                    : ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.asset(image, width: 56, height: 56, fit: BoxFit.cover, cacheWidth: 168),
+                      ),
+              ),
+              const SizedBox(height: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.tiny.copyWith(
+                    fontSize: 11.5,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? AppColors.secondaryDeep : AppColors.ink,
+                    height: 1.2,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

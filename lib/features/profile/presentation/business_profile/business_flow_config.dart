@@ -6,7 +6,7 @@ import 'package:etmam/features/auth/domain/entities/account_type.dart';
 enum BusinessStep { person, company, operations, verification }
 
 /// كل اللي بيختلف بين الوكالة والموزّع والمنتجات والمصنع بمكان واحد.
-/// الصفحة والـ Cubit نفسهم للكل، وهاد الكلاس بيقلّهم شو يعرضوا.
+/// الصفحة والـ Cubit نفسهم للكل (بـ «توثيق الحساب ← بيانات الحساب»)، وهاد الكلاس بيقلّهم شو يعرضوا.
 class BusinessFlowConfig {
   const BusinessFlowConfig(this.kind);
 
@@ -108,10 +108,6 @@ class BusinessFlowConfig {
 
   String? nameHelper(AppLocalizations l10n) => _isSupplier ? l10n.personNameHelper : null;
 
-  String phoneLabel(AppLocalizations l10n) => _isAgency ? l10n.phone : l10n.phoneWhatsapp;
-
-  String? phoneHelper(AppLocalizations l10n) => _isAgency ? null : l10n.phoneOtpHelper;
-
   String companyNameLabel(AppLocalizations l10n) => switch (kind) {
     BusinessKind.agency => l10n.agencyCompanyName,
     BusinessKind.distributor => l10n.distributorCompanyName,
@@ -196,22 +192,5 @@ class BusinessFlowConfig {
     BusinessKind.agency => l10n.submitAgency,
     BusinessKind.distributor => l10n.submitDistributor,
     BusinessKind.products || BusinessKind.factory => l10n.submitGeneric,
-  };
-
-  String otpMessage(AppLocalizations l10n, String lastDigits) {
-    final account = switch (kind) {
-      BusinessKind.agency => l10n.otpAccountAgency,
-      BusinessKind.distributor => l10n.otpAccountDistributor,
-      BusinessKind.products => l10n.otpAccountProducts,
-      BusinessKind.factory => l10n.otpAccountFactory,
-    };
-    return _isAgency ? l10n.otpSentPhone(account, lastDigits) : l10n.otpSentWhatsapp(account, lastDigits);
-  }
-
-  String joinBody(AppLocalizations l10n, {required String name, required String company}) => switch (kind) {
-    BusinessKind.agency => l10n.joinBodyAgency(name, company),
-    BusinessKind.distributor => l10n.joinBodyDistributor(name, company),
-    BusinessKind.products => l10n.joinBodyProducts(name, company),
-    BusinessKind.factory => l10n.joinBodyFactory(name, company),
   };
 }

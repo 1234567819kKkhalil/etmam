@@ -28,6 +28,8 @@ import 'package:etmam/features/home/presentation/widgets/listing_kind_ui.dart';
 import 'package:etmam/features/home/presentation/widgets/price_filter_sheet.dart';
 import 'package:etmam/features/home/presentation/widgets/promo_carousel.dart';
 import 'package:etmam/features/home/presentation/widgets/stories_strip.dart';
+import 'package:etmam/features/projects/domain/entities/project_category.dart';
+import 'package:etmam/features/projects/domain/entities/projects_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -94,13 +96,20 @@ class _HomePageState extends State<HomePage> {
     if (seen != null) _cubit.markStoriesSeen(seen);
   }
 
-  void _openPromo(Promo promo) => unawaited(
-    context.push(switch (promo.kind) {
-      PromoKind.auction => AppRoutes.auctions,
-      PromoKind.financing => AppRoutes.financing,
-      PromoKind.listing => AppRoutes.addListing,
-    }),
-  );
+  void _openPromo(Promo promo) => unawaited(switch (promo.kind) {
+    PromoKind.auction => context.push(AppRoutes.auctions),
+    PromoKind.financing => context.push(AppRoutes.financing),
+    PromoKind.listing => context.push(AppRoutes.addListing),
+    PromoKind.realEstate => context.push(AppRoutes.rentals),
+    // بانر «سيارات السعودية» بيفتح قسم السيارات بدولة البانر
+    PromoKind.cars => context.push(
+      AppRoutes.projects,
+      extra: (
+        filter: ProjectsFilter(categories: const {ProjectCategory.cars}, country: promo.country),
+        search: '',
+      ),
+    ),
+  });
 
   void _openCategory(HomeCategory category) => unawaited(
     context.push(switch (category) {

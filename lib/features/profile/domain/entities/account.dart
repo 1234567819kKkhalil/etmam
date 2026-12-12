@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 
-/// حالة خطوة توثيق (رقم الجوال، الهوية، السيلفي).
+/// حالة خطوة توثيق (رقم الجوال، بيانات الحساب، الهوية، السيلفي).
 enum VerificationState {
   /// لسا ما بلّش («ابدأ»).
   none('none'),
@@ -20,21 +20,26 @@ enum VerificationState {
       values.firstWhere((state) => state.apiValue == value, orElse: () => VerificationState.none);
 }
 
-/// ST05 · خطوات التوثيق الثلاثة.
+/// ST05 · خطوات التوثيق: الجوال (من التسجيل)، بيانات الحساب، الهوية، والسيلفي.
 class AccountVerification extends Equatable {
   const AccountVerification({
     this.phone = VerificationState.verified,
+    this.profile = VerificationState.none,
     this.identity = VerificationState.none,
     this.selfie = VerificationState.none,
   });
 
   final VerificationState phone;
+
+  /// بيانات التسجيل اللي انتقلت للتوثيق: الاسم والدولة والمدينة للفرد،
+  /// وبيانات الشركة والسجل التجاري للحساب التجاري.
+  final VerificationState profile;
   final VerificationState identity;
   final VerificationState selfie;
 
-  List<VerificationState> get steps => [phone, identity, selfie];
+  List<VerificationState> get steps => [phone, profile, identity, selfie];
 
-  /// «1 من 3».
+  /// «1 من 4».
   int get doneCount => steps.where((step) => step == VerificationState.verified).length;
 
   bool get isVerified => doneCount == steps.length;
@@ -42,15 +47,20 @@ class AccountVerification extends Equatable {
   /// في خطوة بتنراجع ومافي ولا خطوة ناقصة.
   bool get isPending => !isVerified && steps.every((step) => step != VerificationState.none);
 
-  AccountVerification copyWith({VerificationState? phone, VerificationState? identity, VerificationState? selfie}) =>
-      AccountVerification(
-        phone: phone ?? this.phone,
-        identity: identity ?? this.identity,
-        selfie: selfie ?? this.selfie,
-      );
+  AccountVerification copyWith({
+    VerificationState? phone,
+    VerificationState? profile,
+    VerificationState? identity,
+    VerificationState? selfie,
+  }) => AccountVerification(
+    phone: phone ?? this.phone,
+    profile: profile ?? this.profile,
+    identity: identity ?? this.identity,
+    selfie: selfie ?? this.selfie,
+  );
 
   @override
-  List<Object?> get props => [phone, identity, selfie];
+  List<Object?> get props => [phone, profile, identity, selfie];
 }
 
 /// ST01 · حسابي: البيانات والأرقام.
@@ -73,6 +83,8 @@ class MyAccount extends Equatable {
   });
 
   final String id;
+
+  /// فاضي للحساب الجديد (التسجيل برقم الجوال بس): بينطلب أول ما يضيف إعلان أو بالتوثيق.
   final String name;
 
   /// دولي: +966551234567
@@ -119,6 +131,8 @@ class MyAccount extends Equatable {
       unreadMessages: unreadMessages,
     );
   }
+
+  bool get hasName => name.trim().isNotEmpty;
 
   @override
   List<Object?> get props => [

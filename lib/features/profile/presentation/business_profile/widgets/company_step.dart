@@ -10,12 +10,12 @@ import 'package:etmam/core/widgets/etmam_field_shell.dart';
 import 'package:etmam/core/widgets/etmam_section_header.dart';
 import 'package:etmam/core/widgets/etmam_selection_card.dart';
 import 'package:etmam/core/widgets/etmam_text_field.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/business_form_controllers.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_state.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/logo_field.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/sector_picker_sheet.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_form_controllers.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_state.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/logo_field.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/sector_picker_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,9 +34,9 @@ class CompanyStep extends StatefulWidget {
 class _CompanyStepState extends State<CompanyStep> {
   bool _showAllRegions = false;
 
-  Future<void> _pickSectors(BusinessFlowConfig config, BusinessRegisterState state) async {
+  Future<void> _pickSectors(BusinessFlowConfig config, BusinessProfileState state) async {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final picked = await showSectorPicker(
       context,
       options: config.sectorOptions,
@@ -53,9 +53,9 @@ class _CompanyStepState extends State<CompanyStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final config = cubit.config;
-    final state = context.watch<BusinessRegisterCubit>().state;
+    final state = context.watch<BusinessProfileCubit>().state;
     final controllers = widget.controllers;
 
     final selectedSectors = [
@@ -181,12 +181,12 @@ class _HeadquartersField extends StatelessWidget {
   const _HeadquartersField({required this.label, required this.state});
 
   final String label;
-  final BusinessRegisterState state;
+  final BusinessProfileState state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     return EtmamFieldShell(
       label: label,
       child: Row(
@@ -225,14 +225,14 @@ class _HeadquartersField extends StatelessWidget {
 class _CoverageField extends StatelessWidget {
   const _CoverageField({required this.state, required this.showAll, required this.onToggleShowAll});
 
-  final BusinessRegisterState state;
+  final BusinessProfileState state;
   final bool showAll;
   final VoidCallback onToggleShowAll;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final options = state.hqCountry == Country.saudi
         ? BusinessCatalog.saudiRegions
         : [for (final city in state.hqCountry.cities) CatalogItem(city, city)];

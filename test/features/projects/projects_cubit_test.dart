@@ -34,7 +34,7 @@ void main() {
       await cubit.load();
       expect(cubit.state.status, LoadStatus.ready);
       expect(cubit.state.items, hasLength(10));
-      expect(cubit.state.count, 37);
+      expect(cubit.state.count, 40);
       expect(cubit.state.hasMore, isTrue);
 
       await cubit.loadMore();
@@ -90,6 +90,22 @@ void main() {
       unawaited(cubit.close());
     });
 
+    test('cars and distinctive plates replace each other, and removing cars removes its plates', () {
+      final cubit = build()..toggleCategory(ProjectCategory.cars);
+      expect(cubit.state.filter.categories, {ProjectCategory.cars});
+      cubit.toggleCategory(ProjectCategory.distinctivePlates);
+      expect(cubit.state.filter.categories, {ProjectCategory.distinctivePlates});
+      cubit.toggleCategory(ProjectCategory.cars);
+      expect(cubit.state.filter.categories, {ProjectCategory.cars});
+      cubit
+        ..toggleCategory(ProjectCategory.distinctivePlates)
+        ..toggleCategory(ProjectCategory.restaurant)
+        ..toggleCategory(ProjectCategory.cars)
+        ..toggleCategory(ProjectCategory.cars);
+      expect(cubit.state.filter.categories, {ProjectCategory.restaurant});
+      unawaited(cubit.close());
+    });
+
     test('changing the country resets the city and moves the cap to its currency', () {
       final cubit = build()
         ..selectCountry(Country.saudi)
@@ -110,7 +126,7 @@ void main() {
     test('counts the results of the draft filter', () async {
       final cubit = build()..setVerifiedOnly(value: true);
       await cubit.refreshCount();
-      expect(cubit.state.count, 35);
+      expect(cubit.state.count, 38);
       expect(cubit.state.counting, isFalse);
 
       cubit.clear();

@@ -150,7 +150,7 @@ class _ProfileCard extends StatelessWidget {
                             children: [
                               Flexible(
                                 child: Text(
-                                  account.name,
+                                  account.hasName ? account.name : context.l10n.accountNoName,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.title.copyWith(fontSize: 19, color: AppColors.ink, height: 1.2),

@@ -9,7 +9,8 @@ import 'package:etmam/features/home/domain/entities/listings_query.dart';
 import 'package:etmam/features/home/domain/entities/publish_story_params.dart';
 
 abstract interface class HomeRemoteDataSource {
-  Future<HomeFeed> getFeed({required Country country});
+  /// البانرات بترجع حسب [nationality] (جنسية المستخدم)، وإلا حسب [country].
+  Future<HomeFeed> getFeed({required Country country, Country? nationality});
 
   Future<Paginated<Listing>> getListings(ListingsQuery query);
 
@@ -24,8 +25,11 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<HomeFeed> getFeed({required Country country}) async {
-    final response = await _dio.get<Map<String, dynamic>>(ApiEndpoints.home, queryParameters: {'country': country.code});
+  Future<HomeFeed> getFeed({required Country country, Country? nationality}) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiEndpoints.home,
+      queryParameters: {'country': country.code, 'nationality': ?nationality?.code},
+    );
     return HomeModels.feed(response.data ?? const {});
   }
 

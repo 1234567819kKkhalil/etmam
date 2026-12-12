@@ -43,10 +43,10 @@ class _AccountTypePageState extends State<AccountTypePage> {
       case AccountType.financier:
         await context.push(AppRoutes.registerFor(type.apiValue));
       case AccountType.saudiFactory:
-        await context.push(AppRoutes.registerBusinessFor(BusinessKind.factory.apiValue));
+        await context.push(AppRoutes.registerFor(type.apiValue, kind: BusinessKind.factory.apiValue));
       case AccountType.business:
         final kind = await _pickBusinessKind();
-        if (kind != null && mounted) await context.push(AppRoutes.registerBusinessFor(kind.apiValue));
+        if (kind != null && mounted) await context.push(AppRoutes.registerFor(type.apiValue, kind: kind.apiValue));
     }
   }
 

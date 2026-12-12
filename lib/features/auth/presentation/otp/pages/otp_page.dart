@@ -9,33 +9,31 @@ import 'package:etmam/core/widgets/etmam_hero_header.dart';
 import 'package:etmam/core/widgets/etmam_pill_button.dart';
 import 'package:etmam/core/widgets/etmam_steps_bar.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_state.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/otp_input.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/otp_resend_row.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_cubit.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_state.dart';
+import 'package:etmam/features/auth/presentation/otp/widgets/otp_input.dart';
+import 'package:etmam/features/auth/presentation/otp/widgets/otp_resend_row.dart';
 import 'package:etmam/features/auth/presentation/pages/account_ready_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-/// اللي بتحتاجه شاشة رمز التحقق من خطوات التسجيل.
+/// رمز التحقق لإنشاء حساب جديد أو لتسجيل الدخول (الاتنين برقم الجوال بس).
+enum OtpPurpose { signUp, login }
+
+/// اللي بتحتاجه شاشة رمز التحقق.
 class OtpArgs {
-  const OtpArgs({
-    required this.challenge,
-    required this.config,
-    required this.personName,
-    required this.companyName,
-  });
+  const OtpArgs({required this.challenge, required this.purpose, this.redirectTo});
 
   final OtpChallenge challenge;
-  final BusinessFlowConfig config;
-  final String personName;
-  final String companyName;
+  final OtpPurpose purpose;
+
+  /// للدخول: الشاشة المحمية اللي حاول يفوتها قبل ما ينطلب منه يسجّل.
+  final String? redirectTo;
 }
 
-/// A05 · رمز التحقق (فيجما 912:11435).
+/// A05 · رمز التحقق (فيجما 912:11435): بعد إنشاء الحساب (مع شريط الخطوات) أو تسجيل الدخول.
 class OtpPage extends StatelessWidget {
   const OtpPage({required this.args, super.key});
 
@@ -52,13 +50,15 @@ class OtpPage extends StatelessWidget {
         listener: (context, state) {
           switch (state.status) {
             case OtpStatus.verified:
-              context.go(
-                AppRoutes.accountReady,
-                extra: AccountReadyArgs(
-                  title: l10n.joinTitle,
-                  body: args.config.joinBody(l10n, name: args.personName, company: args.companyName),
-                ),
-              );
+              switch (args.purpose) {
+                case OtpPurpose.login:
+                  context.go(args.redirectTo ?? AppRoutes.home);
+                case OtpPurpose.signUp:
+                  context.go(
+                    AppRoutes.accountReady,
+                    extra: AccountReadyArgs(title: l10n.registerSuccessTitle, body: l10n.registerSuccessPhoneBody),
+                  );
+              }
             case OtpStatus.failure:
               unawaited(HapticFeedback.mediumImpact());
               context.showSnack(state.errorMessage ?? l10n.genericError, isError: true);
@@ -78,11 +78,10 @@ class OtpPage extends StatelessWidget {
                 children: [
                   EtmamHeroHeader(
                     title: l10n.otpTitle,
-                    subtitle: args.config.otpMessage(l10n, state.challenge.phoneLastDigits),
-                    bottom: EtmamStepsBar(
-                      labels: [l10n.otpStepAccount, l10n.otpStepCode, l10n.otpStepDone],
-                      current: 1,
-                    ),
+                    subtitle: l10n.otpSentTo(state.challenge.phoneLastDigits),
+                    bottom: args.purpose == OtpPurpose.signUp
+                        ? EtmamStepsBar(labels: [l10n.otpStepPhone, l10n.otpStepCode, l10n.otpStepDone], current: 1)
+                        : null,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(AppSizes.screenPadding, 26, AppSizes.screenPadding, 24),

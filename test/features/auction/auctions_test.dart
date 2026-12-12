@@ -38,7 +38,7 @@ void main() {
         'p-5755',
       ]);
       expect(page.items[1].category, ProjectCategory.cars);
-      expect(page.total, 38);
+      expect(page.total, 41);
     });
 
     test('SD01 has the Figma numbers', () async {

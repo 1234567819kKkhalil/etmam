@@ -11,14 +11,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// نصوص وأيقونات «أضف إعلانك» اللي بتمشي مع الـ enums.
 abstract final class AddAdLabels {
-  /// أقسام شبكة «اختر القسم» (31) بنفس ترتيب فيجما AD03.
+  /// أقسام شبكة «اختر القسم» الرئيسية بنفس ترتيب فيجما AD03 (زايد «السيارات»).
   static List<ProjectCategory> get categories => ProjectCategory.saleFilter;
 
   /// اسم القسم بصيغة المفرد («مطعم»، «صالون كوافير نساء»).
   static String category(AppLocalizations l10n, ProjectCategory category) =>
       l10n.addAdCategoryName(category.apiValue);
 
-  static String categoryIcon(ProjectCategory category) => AppIcons.category(category.apiValue);
+  /// السيارات وأقسامها الفرعية ما إلها cat_*.svg: بتاخد أيقونة السيارة.
+  static String categoryIcon(ProjectCategory category) => switch (category) {
+    ProjectCategory.cars || ProjectCategory.distinctivePlates || ProjectCategory.carWash => AppIcons.car,
+    _ => AppIcons.category(category.apiValue),
+  };
 
   static String rentType(AppLocalizations l10n, RentPropertyType type) => l10n.addAdRentType(type.apiValue);
 

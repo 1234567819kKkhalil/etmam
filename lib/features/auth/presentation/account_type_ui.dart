@@ -30,6 +30,15 @@ extension AccountTypeUi on AccountType {
   };
 
   bool get isRecommended => this == AccountType.sellerBuyer;
+
+  /// عنوان شاشة التسجيل برقم الجوال («إنشاء حساب»، «إنشاء حساب وكالة»...).
+  String registerTitle(AppLocalizations l10n, BusinessKind? kind) => switch (kind) {
+    BusinessKind.agency => l10n.businessTitleAgency,
+    BusinessKind.distributor => l10n.businessTitleDistributor,
+    BusinessKind.products => l10n.businessTitleProducts,
+    BusinessKind.factory => l10n.businessTitleFactory,
+    null => l10n.registerTitle,
+  };
 }
 
 extension BusinessKindUi on BusinessKind {

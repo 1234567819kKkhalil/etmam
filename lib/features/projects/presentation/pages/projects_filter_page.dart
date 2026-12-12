@@ -125,21 +125,39 @@ class _ProjectsFilterPageState extends State<ProjectsFilterPage> {
                       FilterGroup(
                         title: l10n.filterSections,
                         hint: l10n.filterSectionsHint(market.categories.length),
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
+                        child: GridView.count(
+                          crossAxisCount: 3,
+                          mainAxisSpacing: 8,
+                          crossAxisSpacing: 8,
+                          childAspectRatio: 0.95,
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          physics: const NeverScrollableScrollPhysics(),
                           children: [
-                            CategoryChip(
+                            CategoryGridTile(
                               label: l10n.filterAll,
                               selected: filter.allCategories,
                               onTap: () => cubit.toggleCategory(null),
                             ),
-                            for (final category in market.categories)
-                              CategoryChip(
+                            for (final category in market.categories) ...[
+                              CategoryGridTile(
                                 label: category.label(l10n),
+                                image: category.image,
                                 selected: filter.categories.contains(category),
                                 onTap: () => cubit.toggleCategory(category),
                               ),
+                              // الأقسام الفرعية بتطلع بس لما يختار أبوها («السيارات» ← «اللوحات المميزة»)
+                              if (category.subcategories.isNotEmpty &&
+                                  (filter.categories.contains(category) ||
+                                      category.subcategories.any(filter.categories.contains)))
+                                for (final subcategory in category.subcategories)
+                                  CategoryGridTile(
+                                    label: subcategory.label(l10n),
+                                    image: subcategory.image,
+                                    selected: filter.categories.contains(subcategory),
+                                    onTap: () => cubit.toggleCategory(subcategory),
+                                  ),
+                            ],
                           ],
                         ),
                       ),

@@ -2,16 +2,13 @@ import 'package:equatable/equatable.dart';
 import 'package:etmam/core/constants/countries.dart';
 import 'package:etmam/features/auth/domain/entities/account_type.dart';
 
-/// كل بيانات الحساب التجاري (وكالة، موزّع، منتجات، مصنع).
-/// الحقول اللي مش لنوع معيّن بتضل null أو فاضية.
-class BusinessRegisterParams extends Equatable {
-  const BusinessRegisterParams({
+/// بيانات الحساب التجاري (وكالة، موزّع، منتجات، مصنع) اللي بتنطلب بـ «توثيق الحساب»
+/// بعد ما ينعمل الحساب برقم الجوال. الحقول اللي مش لنوع معيّن بتضل null أو فاضية.
+class BusinessProfile extends Equatable {
+  const BusinessProfile({
     required this.kind,
     required this.fullName,
     required this.roleId,
-    required this.phone,
-    required this.phoneCountry,
-    required this.password,
     required this.companyName,
     required this.hqCountry,
     required this.hqCity,
@@ -36,9 +33,6 @@ class BusinessRegisterParams extends Equatable {
   // الخطوة 1: الشخص المسؤول
   final String fullName;
   final String roleId;
-  final String phone;
-  final Country phoneCountry;
-  final String password;
   final String? avatarPath;
 
   // الخطوة 2: الشركة
@@ -58,21 +52,16 @@ class BusinessRegisterParams extends Equatable {
   final int? pointsOfSale;
   final List<String> channelIds;
 
-  // التوثيق
+  // السجل التجاري
   final bool skipVerification;
   final String? crNumber;
   final String? crFilePath;
-
-  String get fullPhone => '${phoneCountry.dialCode}$phone';
 
   @override
   List<Object?> get props => [
     kind,
     fullName,
     roleId,
-    phone,
-    phoneCountry,
-    password,
     avatarPath,
     companyName,
     brandName,

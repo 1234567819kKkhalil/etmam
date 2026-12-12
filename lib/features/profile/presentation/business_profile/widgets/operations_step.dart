@@ -5,10 +5,10 @@ import 'package:etmam/core/widgets/etmam_chip.dart';
 import 'package:etmam/core/widgets/etmam_field_shell.dart';
 import 'package:etmam/core/widgets/etmam_section_header.dart';
 import 'package:etmam/core/widgets/etmam_text_field.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/business_form_controllers.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/logo_field.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_form_controllers.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/logo_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,9 +23,9 @@ class OperationsStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final config = cubit.config;
-    final state = context.watch<BusinessRegisterCubit>().state;
+    final state = context.watch<BusinessProfileCubit>().state;
 
     String? numberValidator(String? value) => (int.tryParse(value ?? '') ?? 0) <= 0 ? l10n.numberRequired : null;
     final digits = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)];

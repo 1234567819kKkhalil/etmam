@@ -22,6 +22,7 @@ import 'package:etmam/features/ads/domain/repositories/add_ad_repository.dart';
 import 'package:etmam/features/ads/domain/repositories/business_ads_repository.dart';
 import 'package:etmam/features/ads/domain/repositories/my_ads_repository.dart';
 import 'package:etmam/features/ads/presentation/cubit/add_ad_form_cubit.dart';
+import 'package:etmam/features/ads/presentation/cubit/advertiser_name_cubit.dart';
 import 'package:etmam/features/ads/presentation/cubit/business_ad_form_cubit.dart';
 import 'package:etmam/features/ads/presentation/cubit/business_ads_cubits.dart';
 import 'package:etmam/features/ads/presentation/cubit/my_ads_cubit.dart';
@@ -53,12 +54,10 @@ import 'package:etmam/features/auth/domain/entities/account_type.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/auth/domain/repositories/auth_repository.dart';
 import 'package:etmam/features/auth/presentation/account_type_ui.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/otp_cubit.dart';
 import 'package:etmam/features/auth/presentation/cubit/login_cubit.dart';
 import 'package:etmam/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:etmam/features/auth/presentation/forgot_password/cubit/forgot_password_cubit.dart';
+import 'package:etmam/features/auth/presentation/otp/cubit/otp_cubit.dart';
 import 'package:etmam/features/chat/data/datasources/chat_fake_data_source.dart';
 import 'package:etmam/features/chat/data/datasources/chat_remote_data_source.dart';
 import 'package:etmam/features/chat/data/repositories/chat_repository_impl.dart';
@@ -108,6 +107,8 @@ import 'package:etmam/features/profile/domain/entities/support.dart';
 import 'package:etmam/features/profile/domain/repositories/account_repository.dart';
 import 'package:etmam/features/profile/domain/repositories/seller_repository.dart';
 import 'package:etmam/features/profile/domain/repositories/support_repository.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
 import 'package:etmam/features/profile/presentation/cubit/account_cubit.dart';
 import 'package:etmam/features/profile/presentation/cubit/account_forms_cubits.dart';
 import 'package:etmam/features/profile/presentation/cubit/following_cubit.dart';
@@ -188,13 +189,12 @@ void _registerAuth() {
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt(), getIt()))
     // Cubit دايماً Factory: نسخة جديدة لكل شاشة
     ..registerFactory<LoginCubit>(() => LoginCubit(getIt()))
-    ..registerFactoryParam<RegisterCubit, AccountType, void>(
-      (type, _) => RegisterCubit(getIt(), accountType: type, initialCountry: getIt<SessionManager>().country),
-    )
-    ..registerFactoryParam<BusinessRegisterCubit, BusinessKind, void>(
-      (kind, _) => BusinessRegisterCubit(
+    // param2: BusinessKind للحسابات التجارية (null للفرد)
+    ..registerFactoryParam<RegisterCubit, AccountType, BusinessKind?>(
+      (type, kind) => RegisterCubit(
         getIt(),
-        config: BusinessFlowConfig(kind),
+        accountType: type,
+        businessKind: kind,
         initialCountry: getIt<SessionManager>().country,
       ),
     )
@@ -383,7 +383,8 @@ void _registerAddAd() {
       () => Env.useFakeData ? AddAdFakeDataSource() : AddAdRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<AddAdRepository>(() => AddAdRepositoryImpl(getIt()))
-    ..registerFactoryParam<AddAdFormCubit, AdTarget, void>((target, _) => AddAdFormCubit(getIt(), target));
+    ..registerFactoryParam<AddAdFormCubit, AdTarget, void>((target, _) => AddAdFormCubit(getIt(), target))
+    ..registerFactory<AdvertiserNameCubit>(() => AdvertiserNameCubit(getIt()));
 }
 
 /// إعلانات الحسابات التجارية (DL00 / DL00-1 / AD-AG / AD-DS / AD-PR / AD-FC).
@@ -433,6 +434,20 @@ void _registerAccount() {
     ..registerFactory<LoadCubit<AccountVerification>>(
       () => LoadCubit<AccountVerification>(
         () => getIt<AccountRepository>().getAccount().then((result) => result.map((account) => account.verification)),
+      ),
+    )
+    ..registerFactory<CompleteProfileCubit>(
+      () => CompleteProfileCubit(
+        getIt(),
+        getIt(),
+        initialCountry: getIt<SessionManager>().nationality ?? getIt<SessionManager>().country,
+      ),
+    )
+    ..registerFactoryParam<BusinessProfileCubit, BusinessKind, void>(
+      (kind, _) => BusinessProfileCubit(
+        getIt(),
+        config: BusinessFlowConfig(kind),
+        initialCountry: getIt<SessionManager>().nationality ?? getIt<SessionManager>().country,
       ),
     )
     ..registerFactory<IdentityUploadCubit>(() => IdentityUploadCubit(getIt(), getIt()))

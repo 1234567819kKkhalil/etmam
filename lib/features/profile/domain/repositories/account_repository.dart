@@ -1,6 +1,7 @@
 import 'package:etmam/core/error/error_handler.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
 
 /// الإعدادات · حسابي (ST01–ST06، ST13، ST14).
 abstract interface class AccountRepository {
@@ -26,6 +27,15 @@ abstract interface class AccountRepository {
 
   /// «تسجيل خروج» جهاز تاني.
   ResultFuture<SecuritySettings> signOutDevice(String deviceId);
+
+  /// الاسم لحاله: بينطلب أول ما يضيف إعلان إذا الحساب لسا بدون اسم.
+  ResultFuture<MyAccount> updateName(String name);
+
+  /// ST05-0 · بيانات التسجيل للفرد (الاسم، الدولة، المدينة، النبذة، الصورة).
+  ResultFuture<AccountVerification> submitProfileDetails(ProfileUpdate details);
+
+  /// ST05-0 · بيانات الحساب التجاري (الشخص المسؤول، الشركة، القدرة التشغيلية، السجل التجاري).
+  ResultFuture<AccountVerification> submitBusinessProfile(BusinessProfile profile);
 
   /// ST05-1.
   ResultFuture<AccountVerification> submitIdentity(IdentitySubmission submission);

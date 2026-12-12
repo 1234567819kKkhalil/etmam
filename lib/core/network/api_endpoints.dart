@@ -6,9 +6,11 @@ abstract final class ApiEndpoints {
   static const String baseUrl = Env.apiBaseUrl;
 
   // Auth
+  /// POST {phone} ← رمز تحقق (الدخول برقم الجوال بس).
   static const String login = '/auth/login';
+
+  /// POST {account_type, business_kind?, phone, country_code} ← رمز تحقق.
   static const String register = '/auth/register';
-  static const String registerBusiness = '/auth/register/business';
   static const String verifyOtp = '/auth/otp/verify';
   static const String resendOtp = '/auth/otp/resend';
   static const String forgotPassword = '/auth/forgot-password';
@@ -148,6 +150,14 @@ abstract final class ApiEndpoints {
   /// POST multipart: الهوية بالوجهين، أو السيلفي.
   static const String meVerificationIdentity = '/me/verification/identity';
   static const String meVerificationSelfie = '/me/verification/selfie';
+
+  /// بيانات التسجيل اللي انتقلت للتوثيق: الفرد (الاسم، الدولة، المدينة، النبذة، الصورة)
+  /// والحساب التجاري (الشخص المسؤول، الشركة، القدرة التشغيلية، السجل التجاري).
+  static const String meVerificationProfile = '/me/verification/profile';
+  static const String meVerificationBusiness = '/me/verification/business';
+
+  /// PATCH {name}: الاسم لحاله (بينطلب أول ما يضيف إعلان إذا ما كان معبّى).
+  static const String meName = '/me/name';
 
   /// GET / PATCH {key: bool}
   static const String meNotificationSettings = '/me/notification-settings';

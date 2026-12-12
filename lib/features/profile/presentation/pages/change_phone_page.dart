@@ -12,7 +12,7 @@ import 'package:etmam/core/widgets/etmam_bottom_sheet.dart';
 import 'package:etmam/core/widgets/etmam_pill_button.dart';
 import 'package:etmam/core/widgets/etmam_text_field.dart';
 import 'package:etmam/core/widgets/etmam_toast.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/otp_input.dart';
+import 'package:etmam/features/auth/presentation/otp/widgets/otp_input.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
 import 'package:etmam/features/profile/presentation/cubit/account_forms_cubits.dart';
 import 'package:etmam/features/profile/presentation/settings_ui.dart';

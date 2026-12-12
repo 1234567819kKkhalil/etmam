@@ -21,6 +21,7 @@ abstract final class AccountModels {
 
   static AccountVerification verification(Map<String, dynamic> json) => AccountVerification(
     phone: VerificationState.fromApi(json['phone'] as String? ?? 'verified'),
+    profile: VerificationState.fromApi(json['profile'] as String?),
     identity: VerificationState.fromApi(json['identity'] as String?),
     selfie: VerificationState.fromApi(json['selfie'] as String?),
   );

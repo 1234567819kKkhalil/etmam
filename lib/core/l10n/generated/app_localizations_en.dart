@@ -48,7 +48,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBack => 'Welcome back';
 
   @override
-  String get loginSubtitle => 'Log in with your phone number and password';
+  String get loginSubtitle =>
+      'Log in with your phone number and we\'ll text you a code';
 
   @override
   String get phone => 'Phone number';
@@ -191,7 +192,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLaterNote =>
-      'We\'ll ask for the rest (email, WhatsApp, ID) when you post or bid for the first time.';
+      'You\'ll complete the rest of your details from «Account verification». When you post your first ad, we\'ll only ask for your name.';
 
   @override
   String get haveAccount => 'Have an account?  ';
@@ -1251,6 +1252,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'health_institute': 'Health institutes',
       'produce': 'Fruit & veg',
       'refreshments': 'Refreshments',
+      'distinctive_plates': 'Distinctive plates',
       'other': 'Other',
       'car_wash': 'Car wash',
       'cars': 'Cars',
@@ -1291,6 +1293,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'health_institute': 'Health institutes',
       'produce': 'Fruit & veg',
       'refreshments': 'Refreshments',
+      'distinctive_plates': 'Distinctive plates',
       'other': 'Other',
       'car_wash': 'Car wash',
       'cars': 'Cars',
@@ -3509,8 +3512,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmNewNumber => 'Confirm new number';
 
   @override
-  String otpSentTo(String digits) {
-    return 'Code sent to the number ending in $digits';
+  String otpSentTo(String phone) {
+    return 'We sent a 4-digit code to $phone';
   }
 
   @override
@@ -4221,6 +4224,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'produce': 'Fruits & vegetables',
       'refreshments': 'Refreshments',
       'cars': 'Cars',
+      'distinctive_plates': 'Distinctive plate',
       'other': 'Other',
     });
     return '$_temp0';
@@ -5520,4 +5524,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get allListingsSubtitle =>
       'Every listing from every section in one place';
+
+  @override
+  String get registerPhoneSubtitle =>
+      'Just your phone number. We\'ll text you a code to activate your account';
+
+  @override
+  String get registerSuccessPhoneBody =>
+      'Welcome! Browse all opportunities now. We\'ll ask for the rest of your details when you verify your account.';
+
+  @override
+  String get otpStepPhone => '1 · Phone';
+
+  @override
+  String get businessProfileSent =>
+      'Your business details were saved and sent for review';
+
+  @override
+  String get stepProfileTitle => 'Account details';
+
+  @override
+  String get stepProfileBody => 'Your name, photo, city and a short bio';
+
+  @override
+  String get stepBusinessProfileBody =>
+      'Representative, company and commercial registration details';
+
+  @override
+  String get saveAndContinue => 'Save and continue';
+
+  @override
+  String get profileDetailsSavedBody =>
+      'Account details are done. Continue with the remaining verification steps';
+
+  @override
+  String get profileDetailsNote =>
+      'These details appear on your advertiser page and build trust with buyers';
+
+  @override
+  String get advertiserNameTitle => 'What\'s your name?';
+
+  @override
+  String get advertiserNameSubtitle =>
+      'Before you post, we only need your name';
+
+  @override
+  String get advertiserNameHelper => 'Shown on your ads as the advertiser name';
+
+  @override
+  String addAdSubcategoryTitle(String name) {
+    return 'Inside «$name»';
+  }
+
+  @override
+  String addAdSubcategoryAll(String name) {
+    return 'All $name';
+  }
+
+  @override
+  String get accountNoName => 'ETMAM user';
 }

@@ -62,11 +62,22 @@ class ProjectsFilterCubit extends Cubit<ProjectsFilterState> {
   }
 
   /// «الكل» بيمسح الاختيار، وأي قسم تاني بينضاف أو بينشال.
+  /// القسم الرئيسي والفرعي ما بيجتمعوا: الفرعي بيضيّق («اللوحات المميزة» بس)، والرئيسي بيرجّع كل القسم،
+  /// وشيل الرئيسي بيشيل الفرعي تبعه كمان.
   void toggleCategory(ProjectCategory? category) {
     final current = state.filter.categories;
-    final next = category == null
-        ? <ProjectCategory>{}
-        : (current.contains(category) ? ({...current}..remove(category)) : {...current, category});
+    final Set<ProjectCategory> next;
+    if (category == null) {
+      next = {};
+    } else if (current.contains(category)) {
+      next = {...current}
+        ..remove(category)
+        ..removeAll(category.subcategories);
+    } else {
+      next = {...current, category}
+        ..removeAll(category.subcategories)
+        ..remove(category.parent);
+    }
     _update(state.filter.copyWith(categories: next));
   }
 

@@ -12,7 +12,7 @@
   "login": "Log in",
   "browseAsGuest": "Browse as guest",
   "welcomeBack": "Welcome back",
-  "loginSubtitle": "Log in with your phone number and password",
+  "loginSubtitle": "Log in with your phone number and we'll text you a code",
   "phone": "Phone number",
   "password": "Password",
   "forgotPassword": "Forgot password?",
@@ -66,7 +66,7 @@
   "termsAnd": " and ",
   "privacyPolicy": "Privacy Policy",
   "termsRequired": "You need to accept the terms to continue",
-  "registerLaterNote": "We'll ask for the rest (email, WhatsApp, ID) when you post or bid for the first time.",
+  "registerLaterNote": "You'll complete the rest of your details from «Account verification». When you post your first ad, we'll only ask for your name.",
   "haveAccount": "Have an account?  ",
   "loginLink": "Log in",
   "createAccountAction": "Create account",
@@ -556,8 +556,8 @@
     }
   },
   "whatsAppUnavailable": "Couldn't open WhatsApp on this device",
-  "projectCategory": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} other{Other} car_wash{Car wash} cars{Cars}}",
-  "projectCategoryShort": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} other{Other} car_wash{Car wash} cars{Cars}}",
+  "projectCategory": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
+  "projectCategoryShort": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
   "projectsCount": "{count, plural, =0{No projects} =1{1 project} other{{formatted} projects}}",
   "projectsSectionsCount": "{count, plural, =1{1 category} other{{count} categories}}",
   "allTypes": "All types",
@@ -1144,7 +1144,7 @@
   "codeSentTitle": "Code sent",
   "codeSentBody": "Enter the code we sent to the new number",
   "confirmNewNumber": "Confirm new number",
-  "otpSentTo": "Code sent to the number ending in {digits}",
+  "otpSentTo": "We sent a 4-digit code to {phone}",
   "phoneChanged": "Phone number updated",
   "phoneChangedBody": "Your new number is {phone}",
   "changePasswordTitle": "Change password",
@@ -1365,7 +1365,7 @@
   "addAdCategorySubtitlePrivate": "Private project · short, confidential details",
   "addAdSearchCategory": "Search categories…",
   "addAdNoCategory": "No category matches",
-  "addAdCategoryName": "{key, select, restaurant{Restaurant} cafe{Café} women_salon{Women's salon} men_salon{Men's salon} company{Company} factory{Factory} shop{Shop} jewelry{Jewelry} chalet{Chalet} project{Project} bakery{Bakery} kitchen{Kitchen} central_kitchen{Central kitchen} platform{Online platform} gym{Gym} flowers{Flowers} perfumes{Perfumes & incense} office{Office} clinic{Medical clinic} license{Commercial license} juice{Juices} vacant_shop{Vacant shop} clothes{Clothes} grocery{Grocery} sweets{Sweets} car_wash{Car wash} contracting{Contracting} carpentry{Carpentry} health_institute{Health institute} produce{Fruits & vegetables} refreshments{Refreshments} cars{Cars} other{Other}}",
+  "addAdCategoryName": "{key, select, restaurant{Restaurant} cafe{Café} women_salon{Women's salon} men_salon{Men's salon} company{Company} factory{Factory} shop{Shop} jewelry{Jewelry} chalet{Chalet} project{Project} bakery{Bakery} kitchen{Kitchen} central_kitchen{Central kitchen} platform{Online platform} gym{Gym} flowers{Flowers} perfumes{Perfumes & incense} office{Office} clinic{Medical clinic} license{Commercial license} juice{Juices} vacant_shop{Vacant shop} clothes{Clothes} grocery{Grocery} sweets{Sweets} car_wash{Car wash} contracting{Contracting} carpentry{Carpentry} health_institute{Health institute} produce{Fruits & vegetables} refreshments{Refreshments} cars{Cars} distinctive_plates{Distinctive plate} other{Other}}",
   "@addAdCategoryName": {
     "placeholders": {
       "key": {
@@ -1852,5 +1852,42 @@
   "homeGuestBadge": "Browsing as a guest",
   "searchFilterTitle": "Search & filter",
   "searchFilterSubtitle": "Type what you're looking for and pick your filters",
-  "allListingsSubtitle": "Every listing from every section in one place"
+  "allListingsSubtitle": "Every listing from every section in one place",
+  "registerPhoneSubtitle": "Just your phone number. We'll text you a code to activate your account",
+  "registerSuccessPhoneBody": "Welcome! Browse all opportunities now. We'll ask for the rest of your details when you verify your account.",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpStepPhone": "1 · Phone",
+  "businessProfileSent": "Your business details were saved and sent for review",
+  "stepProfileTitle": "Account details",
+  "stepProfileBody": "Your name, photo, city and a short bio",
+  "stepBusinessProfileBody": "Representative, company and commercial registration details",
+  "saveAndContinue": "Save and continue",
+  "profileDetailsSavedBody": "Account details are done. Continue with the remaining verification steps",
+  "profileDetailsNote": "These details appear on your advertiser page and build trust with buyers",
+  "advertiserNameTitle": "What's your name?",
+  "advertiserNameSubtitle": "Before you post, we only need your name",
+  "advertiserNameHelper": "Shown on your ads as the advertiser name",
+  "addAdSubcategoryTitle": "Inside «{name}»",
+  "@addAdSubcategoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdSubcategoryAll": "All {name}",
+  "@addAdSubcategoryAll": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNoName": "ETMAM user"
 }

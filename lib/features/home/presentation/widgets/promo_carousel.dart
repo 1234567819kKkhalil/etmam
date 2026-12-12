@@ -385,6 +385,18 @@ class _PromoStyle {
       icon: AppIcons.store,
       ctaColor: AppColors.primaryInk,
     ),
+    PromoKind.realEstate => _PromoStyle(
+      gradient: _purple,
+      glow: AppColors.secondary.withValues(alpha: 0.22),
+      icon: AppIcons.building,
+      ctaColor: AppColors.primaryInk,
+    ),
+    PromoKind.cars => _PromoStyle(
+      gradient: _purple,
+      glow: AppColors.secondary.withValues(alpha: 0.22),
+      icon: AppIcons.car,
+      ctaColor: AppColors.primaryInk,
+    ),
   };
 
   static const LinearGradient _purple = LinearGradient(colors: [Color(0xFF2A0759), Color(0xFF6B1FC4)]);

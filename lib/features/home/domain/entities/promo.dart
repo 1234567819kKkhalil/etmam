@@ -1,10 +1,17 @@
 import 'package:equatable/equatable.dart';
+import 'package:etmam/core/constants/countries.dart';
 
-/// نوع البانر بيحدد لونه وأيقونته (بنفسجي للسوم والإعلانات، برتقالي للتمويل).
+/// نوع البانر بيحدد لونه وأيقونته ووين بيودّي (بنفسجي للسوم والإعلانات، برتقالي للتمويل).
 enum PromoKind {
   auction('auction'),
   financing('financing'),
-  listing('listing');
+  listing('listing'),
+
+  /// عقارات بلد المستخدم ← الإيجارات.
+  realEstate('real_estate'),
+
+  /// سيارات ولوحات بلد المستخدم ← قسم السيارات بالبيع والتقبيل.
+  cars('cars');
 
   PromoKind(this.apiValue);
 
@@ -28,7 +35,8 @@ enum PromoMediaType {
 }
 
 /// بانر إعلاني لإتمام بكاروسيل الرئيسية (بييجي من السيرفر عشان الإدارة تغيّره):
-/// صورة أو فيديو، وفوقها النص وزر.
+/// صورة أو فيديو، وفوقها النص وزر. البانرات بتنعرض حسب جنسية المستخدم
+/// (سعودي ← عقارات وسيارات السعودية، كويتي ← الكويت).
 class Promo extends Equatable {
   const Promo({
     required this.id,
@@ -40,6 +48,7 @@ class Promo extends Equatable {
     this.mediaUrl,
     this.mediaType = PromoMediaType.image,
     this.posterUrl,
+    this.country,
   });
 
   final String id;
@@ -56,6 +65,9 @@ class Promo extends Equatable {
   /// صورة الفيديو لحد ما يحمّل (أو إذا فشل).
   final String? posterUrl;
 
+  /// البلد اللي البانر عنه (لجنسية المستخدم). null = لكل البلدان.
+  final Country? country;
+
   @override
-  List<Object?> get props => [id, kind, tag, headline, body, cta, mediaUrl, mediaType, posterUrl];
+  List<Object?> get props => [id, kind, tag, headline, body, cta, mediaUrl, mediaType, posterUrl, country];
 }

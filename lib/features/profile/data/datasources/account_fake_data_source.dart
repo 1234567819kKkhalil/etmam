@@ -5,6 +5,7 @@ import 'package:etmam/core/network/api_endpoints.dart';
 import 'package:etmam/features/auth/domain/entities/otp_challenge.dart';
 import 'package:etmam/features/profile/data/datasources/account_remote_data_source.dart';
 import 'package:etmam/features/profile/domain/entities/account.dart';
+import 'package:etmam/features/profile/domain/entities/business_profile.dart';
 
 /// «حسابي» بنفس بيانات فيجما (خالد العنزي) لحد ما يجهز الـ API.
 /// كل التعديلات بتنحفظ هون طول ما التطبيق شغّال.
@@ -39,6 +40,8 @@ class AccountFakeDataSource implements AccountRemoteDataSource {
     city: 'الرياض',
     bio: 'مستثمر بمجال المطاعم والكوفيهات، بدور على فرص تقبيل بالرياض وجدة.',
     avatarUrl: DemoImages.avatarKhaled,
+    // حساب فيجما معبّى بياناته من قبل
+    verification: AccountVerification(profile: VerificationState.verified),
     favoritesCount: 8,
     myAdsCount: 6,
     myBidsCount: 6,
@@ -145,6 +148,44 @@ class AccountFakeDataSource implements AccountRemoteDataSource {
           if (device.id != deviceId || device.isCurrent) device,
       ],
     );
+  }
+
+  @override
+  Future<MyAccount> updateName(String name) async {
+    await _wait();
+    if (name.trim().isEmpty) _reject(ApiEndpoints.meName, 'اكتب اسمك');
+    return _account = _account.copyWith(name: name.trim());
+  }
+
+  @override
+  Future<AccountVerification> submitProfileDetails(ProfileUpdate details) async {
+    await _wait();
+    final verification = _account.verification.copyWith(profile: VerificationState.verified);
+    _account = _account.copyWith(
+      name: details.name,
+      country: details.country,
+      city: details.city,
+      bio: details.bio,
+      avatarUrl: details.avatarPath,
+      verification: verification,
+    );
+    return verification;
+  }
+
+  @override
+  Future<AccountVerification> submitBusinessProfile(BusinessProfile profile) async {
+    await _wait();
+    // السجل التجاري بيتراجع من الإدارة، وبدونه البيانات بتنحفظ على طول
+    final verification = _account.verification.copyWith(
+      profile: profile.skipVerification ? VerificationState.verified : VerificationState.pending,
+    );
+    _account = _account.copyWith(
+      name: profile.fullName,
+      country: profile.hqCountry,
+      city: profile.hqCity,
+      verification: verification,
+    );
+    return verification;
   }
 
   @override

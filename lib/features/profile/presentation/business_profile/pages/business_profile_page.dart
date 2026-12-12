@@ -1,36 +1,33 @@
-import 'dart:async';
-
 import 'package:etmam/core/extensions/context_extensions.dart';
-import 'package:etmam/core/router/app_routes.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_sizes.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/etmam_hero_header.dart';
 import 'package:etmam/core/widgets/etmam_pill_button.dart';
-import 'package:etmam/features/auth/presentation/business/business_flow_config.dart';
-import 'package:etmam/features/auth/presentation/business/business_form_controllers.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_cubit.dart';
-import 'package:etmam/features/auth/presentation/business/cubit/business_register_state.dart';
-import 'package:etmam/features/auth/presentation/business/pages/otp_page.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/company_step.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/operations_step.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/person_step.dart';
-import 'package:etmam/features/auth/presentation/business/widgets/verification_step.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_flow_config.dart';
+import 'package:etmam/features/profile/presentation/business_profile/business_form_controllers.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_cubit.dart';
+import 'package:etmam/features/profile/presentation/business_profile/cubit/business_profile_state.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/company_step.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/operations_step.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/person_step.dart';
+import 'package:etmam/features/profile/presentation/business_profile/widgets/verification_step.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-/// إنشاء حساب وكالة / موزّع / منتجات / مصنع (فيجما A02 → A04).
+/// توثيق الحساب ← بيانات الحساب التجاري: وكالة / موزّع / منتجات / مصنع (فيجما A02 → A04).
+/// الحساب انعمل برقم الجوال ورمز التحقق، وهون بيكمّل بياناته. بترجع حالة التوثيق بعد الإرسال.
 /// صفحة وحدة بتعرض الخطوة الحالية حسب [BusinessFlowConfig]، والانتقال Dissolve 0.25s مثل فيجما.
-class BusinessRegisterPage extends StatefulWidget {
-  const BusinessRegisterPage({super.key});
+class BusinessProfilePage extends StatefulWidget {
+  const BusinessProfilePage({super.key});
 
   @override
-  State<BusinessRegisterPage> createState() => _BusinessRegisterPageState();
+  State<BusinessProfilePage> createState() => _BusinessProfilePageState();
 }
 
-class _BusinessRegisterPageState extends State<BusinessRegisterPage> {
+class _BusinessProfilePageState extends State<BusinessProfilePage> {
   final _controllers = BusinessFormControllers();
   final _scrollController = ScrollController();
 
@@ -49,13 +46,9 @@ class _BusinessRegisterPageState extends State<BusinessRegisterPage> {
   bool _validateCurrent() => _formKey.currentState?.validate() ?? false;
 
   Future<void> _onPrimary({bool skipVerification = false}) async {
-    final cubit = context.read<BusinessRegisterCubit>();
-    // «تخطّي التوثيق» ما بيفحص حقول التوثيق، بس الشروط لازم تنعلّم
+    final cubit = context.read<BusinessProfileCubit>();
+    // «تخطّي التوثيق» ما بيفحص حقول السجل التجاري
     if (!skipVerification && !_validateCurrent()) return;
-    if (skipVerification && !cubit.state.acceptedTerms) {
-      _validateCurrent();
-      return;
-    }
     FocusScope.of(context).unfocus();
     if (cubit.isLastStep) {
       await cubit.submit(_controllers.values, skipVerification: skipVerification);
@@ -65,7 +58,7 @@ class _BusinessRegisterPageState extends State<BusinessRegisterPage> {
   }
 
   void _onBack() {
-    if (!context.read<BusinessRegisterCubit>().previousStep()) context.pop();
+    if (!context.read<BusinessProfileCubit>().previousStep()) context.pop();
   }
 
   Widget _stepBody(BusinessStep step, int number) => switch (step) {
@@ -75,36 +68,22 @@ class _BusinessRegisterPageState extends State<BusinessRegisterPage> {
     BusinessStep.verification => VerificationStep(number: number, controllers: _controllers),
   };
 
-  Future<void> _openOtp(BusinessRegisterState state) async {
-    final cubit = context.read<BusinessRegisterCubit>();
-    final challenge = state.challenge;
-    if (challenge == null) return;
-    await context.push(
-      AppRoutes.verifyOtp,
-      extra: OtpArgs(
-        challenge: challenge,
-        config: cubit.config,
-        personName: _controllers.fullName.text.trim().split(' ').first,
-        companyName: _controllers.companyName.text.trim(),
-      ),
-    );
-    // رجع من رمز التحقق (تغيير الرقم): بنرجع للخطوة الأولى عشان يعدّل الجوال
-    if (mounted) cubit.resetStatus();
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final cubit = context.read<BusinessRegisterCubit>();
+    final cubit = context.read<BusinessProfileCubit>();
     final config = cubit.config;
 
-    return BlocConsumer<BusinessRegisterCubit, BusinessRegisterState>(
+    return BlocConsumer<BusinessProfileCubit, BusinessProfileState>(
       listenWhen: (previous, current) =>
           previous.status != current.status || previous.stepIndex != current.stepIndex,
       listener: (context, state) {
-        if (state.status == BusinessRegisterStatus.otpSent) {
-          unawaited(_openOtp(state));
-        } else if (state.status == BusinessRegisterStatus.failure) {
+        if (state.status == BusinessProfileStatus.submitted) {
+          context
+            ..showSnack(l10n.businessProfileSent)
+            ..pop(state.verification);
+          return;
+        } else if (state.status == BusinessProfileStatus.failure) {
           context.showSnack(state.errorMessage ?? l10n.genericError, isError: true);
         }
         if (_scrollController.hasClients) {
