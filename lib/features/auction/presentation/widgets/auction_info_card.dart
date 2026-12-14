@@ -142,7 +142,7 @@ class AuctionInfoCard extends StatelessWidget {
                   child: Text(
                     money(auction.currentBid),
                     key: ValueKey(auction.currentBid),
-                    style: AppTextStyles.h2.copyWith(fontSize: 24, color: AppColors.primary, height: 1.2),
+                    style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.primary, height: 1.2),
                   ),
                 ),
                 const SizedBox(height: 4),

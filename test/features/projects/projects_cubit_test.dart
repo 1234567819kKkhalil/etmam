@@ -34,7 +34,7 @@ void main() {
       await cubit.load();
       expect(cubit.state.status, LoadStatus.ready);
       expect(cubit.state.items, hasLength(10));
-      expect(cubit.state.count, 40);
+      expect(cubit.state.count, 42);
       expect(cubit.state.hasMore, isTrue);
 
       await cubit.loadMore();
@@ -126,7 +126,7 @@ void main() {
     test('counts the results of the draft filter', () async {
       final cubit = build()..setVerifiedOnly(value: true);
       await cubit.refreshCount();
-      expect(cubit.state.count, 38);
+      expect(cubit.state.count, 40);
       expect(cubit.state.counting, isFalse);
 
       cubit.clear();

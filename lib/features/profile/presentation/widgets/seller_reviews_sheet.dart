@@ -1,7 +1,7 @@
 import 'package:etmam/core/bloc/load_status.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
-import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/widgets/etmam_action_sheet.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/core/widgets/etmam_skeleton.dart';
 import 'package:etmam/features/profile/presentation/cubit/seller_feedback_cubits.dart';
 import 'package:etmam/features/profile/presentation/widgets/seller_common.dart';
@@ -57,7 +57,7 @@ class SellerReviewsSheet extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
                       child: state.loadingMore
-                          ? const Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2.4))
+                          ? const Center(child: EtmamLoader())
                           : TextButton(onPressed: cubit.loadMore, child: Text(l10n.seeAll)),
                     ),
                 ],

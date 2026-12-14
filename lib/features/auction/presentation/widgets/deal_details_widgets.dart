@@ -61,7 +61,7 @@ class DealHero extends StatelessWidget {
                     listing.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.white, height: 1.3),
+                    style: AppTextStyles.h2.copyWith(fontSize: 18, color: AppColors.white, height: 1.3),
                   ),
                   const SizedBox(height: 6),
                   Text(

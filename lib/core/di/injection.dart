@@ -4,6 +4,7 @@ import 'package:etmam/core/network/api_endpoints.dart';
 import 'package:etmam/core/network/dio_client.dart';
 import 'package:etmam/core/services/external_launcher.dart';
 import 'package:etmam/core/services/media_picker.dart';
+import 'package:etmam/core/services/motivational_notifications.dart';
 import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/storage/token_storage.dart';
 import 'package:etmam/features/ads/data/datasources/add_ad_fake_data_source.dart';
@@ -173,6 +174,7 @@ Future<void> _registerCore() async {
     ..registerLazySingleton<TokenStorage>(() => TokenStorage(getIt()))
     ..registerLazySingleton<SessionManager>(() => SessionManager(getIt(), getIt()))
     ..registerLazySingleton<MediaPicker>(MediaPicker.new)
+    ..registerLazySingleton<MotivationalNotifications>(MotivationalNotifications.new)
     ..registerLazySingleton<Dio>(
       () => DioClient.create(getIt(), onUnauthorized: () => getIt<SessionManager>().logout()),
     );

@@ -50,7 +50,7 @@ class SellerIdentity extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Text(profile.name, style: AppTextStyles.h1.copyWith(fontSize: 24, color: AppColors.ink, height: 1.2)),
+        Text(profile.name, style: AppTextStyles.h1.copyWith(fontSize: 20, color: AppColors.ink, height: 1.2)),
         const SizedBox(height: 8),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -404,7 +404,7 @@ class SellerRatingSummary extends StatelessWidget {
             children: [
               Text(
                 rating.average.toStringAsFixed(1),
-                style: AppTextStyles.display.copyWith(fontSize: 38, fontWeight: FontWeight.w800, color: AppColors.ink),
+                style: AppTextStyles.display.copyWith(fontSize: 32, fontWeight: FontWeight.w800, color: AppColors.ink),
               ),
               const SizedBox(height: 2),
               StarsRow(value: rating.average, size: 13),

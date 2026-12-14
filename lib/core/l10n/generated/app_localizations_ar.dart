@@ -1241,6 +1241,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'health_institute': 'معاهد صحية وعلاج طبيعي',
       'produce': 'خضار وفواكه',
       'refreshments': 'المرطبات',
+      'electronics': 'إلكترونيات',
+      'animals': 'حيوانات',
       'distinctive_plates': 'اللوحات المميزة',
       'other': 'أخرى',
       'car_wash': 'غسيل سيارات',
@@ -1282,6 +1284,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'health_institute': 'معاهد صحية',
       'produce': 'خضار وفواكه',
       'refreshments': 'مرطبات',
+      'electronics': 'إلكترونيات',
+      'animals': 'حيوانات',
       'distinctive_plates': 'اللوحات المميزة',
       'other': 'أخرى',
       'car_wash': 'غسيل سيارات',
@@ -4258,6 +4262,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'produce': 'خضار وفواكه',
       'refreshments': 'مرطبات',
       'cars': 'سيارات',
+      'electronics': 'أجهزة إلكترونية',
+      'animals': 'حيوانات',
       'distinctive_plates': 'لوحة مميزة',
       'other': 'أخرى',
     });
@@ -5622,4 +5628,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountNoName => 'مستخدم إتمام';
+
+  @override
+  String get errorFallbackTitle => 'صار خلل بسيط بعرض الصفحة';
+
+  @override
+  String get errorFallbackAction => 'رجوع للرئيسية';
+
+  @override
+  String get categoryCarsHint => 'سيارات ولوحات مميزة';
+
+  @override
+  String get categoryElectronicsHint => 'جوالات، لابتوبات، أجهزة';
+
+  @override
+  String get categoryAnimalsHint => 'خيل، إبل، طيور';
+
+  @override
+  String get motivationalTitle => 'إتمام 💜';
+
+  @override
+  String get motivationalChannelName => 'رسائل تحفيزية من إتمام';
+
+  @override
+  String get motivationalChannelDescription =>
+      'رسالة تحفيزية من منصة إتمام كل 10 دقائق';
+
+  @override
+  String get motivationalMessage1 =>
+      'فرصتك الجاية ممكن تكون بإعلان واحد! أضف إعلانك الحين 🚀';
+
+  @override
+  String get motivationalMessage2 =>
+      'في مشاريع جديدة نزلت على إتمام، شوفها قبل غيرك 👀';
+
+  @override
+  String get motivationalMessage3 =>
+      'السوم شغّال! زايد على المشروع اللي عاجبك وخلّيه إلك 🔨';
+
+  @override
+  String get motivationalMessage4 =>
+      'كل صفقة كبيرة بلّشت بخطوة صغيرة. خطوتك اليوم على إتمام ✨';
+
+  @override
+  String get motivationalMessage5 =>
+      'وثّق حسابك وخلّي البائعين والمشترين يثقوا فيك أكتر ✅';
+
+  @override
+  String get motivationalMessage6 =>
+      'عندك مشروع بدك تبيعه؟ آلاف المستثمرين بيدوّروا عليه 💼';
+
+  @override
+  String get motivationalMessage7 =>
+      'سيارات ولوحات مميزة وإلكترونيات جديدة بانتظارك على إتمام 🚗';
+
+  @override
+  String get motivationalMessage8 =>
+      'لا تفوّت الفرصة! في سومات قربت تخلص اليوم ⏳';
 }

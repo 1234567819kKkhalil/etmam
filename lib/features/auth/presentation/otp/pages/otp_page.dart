@@ -50,6 +50,8 @@ class OtpPage extends StatelessWidget {
         listener: (context, state) {
           switch (state.status) {
             case OtpStatus.verified:
+              // الكيبورد بيتسكّر قبل الانتقال، عشان الرئيسية ما تنبني وهو مفتوح
+              FocusManager.instance.primaryFocus?.unfocus();
               switch (args.purpose) {
                 case OtpPurpose.login:
                   context.go(args.redirectTo ?? AppRoutes.home);

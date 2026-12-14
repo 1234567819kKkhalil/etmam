@@ -125,14 +125,7 @@ class _ProjectsFilterPageState extends State<ProjectsFilterPage> {
                       FilterGroup(
                         title: l10n.filterSections,
                         hint: l10n.filterSectionsHint(market.categories.length),
-                        child: GridView.count(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-                          childAspectRatio: 0.95,
-                          shrinkWrap: true,
-                          padding: EdgeInsets.zero,
-                          physics: const NeverScrollableScrollPhysics(),
+                        child: CategoryGrid(
                           children: [
                             CategoryGridTile(
                               label: l10n.filterAll,

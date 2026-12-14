@@ -62,7 +62,7 @@ class ChatsHeader extends StatelessWidget {
                               Text(
                                 l10n.messages,
                                 style: AppTextStyles.h1.copyWith(
-                                  fontSize: 26,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.w800,
                                   height: 1.2,
                                   color: AppColors.white,

@@ -1,4 +1,4 @@
-/// أقسام «مشاريع البيع والتقبيل» (فيجما SP02 و D01–D31) زايد «السيارات» وتحتها «اللوحات المميزة».
+/// أقسام «مشاريع البيع والتقبيل» (فيجما SP02 و D01–D31) زايد الإلكترونيات والحيوانات و«السيارات» وتحتها «اللوحات المميزة».
 /// كل قسم إله تفاصيل بتختلف (أرقام المطعم، بيانات الرخصة، الاستضافة...) وهاي بتيجي جاهزة من السيرفر.
 /// الأقسام الفرعية إلها [parent]: فلتر الأب بيجيب كمان إعلانات الأقسام الفرعية تبعه.
 enum ProjectCategory {
@@ -34,7 +34,13 @@ enum ProjectCategory {
   produce('produce'),
   refreshments('refreshments'),
 
-  /// السيارات: قسم رئيسي بالبيع والتقبيل (وبالسوم إعلانات سيارات كمان).
+  /// الأجهزة الإلكترونية (جوالات، لابتوبات، أجهزة منزلية).
+  electronics('electronics'),
+
+  /// الحيوانات (خيل، إبل، طيور، حيوانات أليفة).
+  animals('animals'),
+
+  /// السيارات: قسم رئيسي بالبيع والتقبيل، وجواته خيار «اللوحات المميزة».
   cars('cars'),
 
   /// قسم فرعي داخل «السيارات».
@@ -60,13 +66,16 @@ enum ProjectCategory {
   bool matchesAny(Set<ProjectCategory> selected) =>
       selected.isEmpty || selected.contains(this) || (parent != null && selected.contains(parent));
 
-  /// الأقسام الرئيسية لفلتر البيع والتقبيل (32: زايد «السيارات»). الفرعية بتطلع تحت أبوها.
+  /// أقسام السلع (مش مشاريع): الإلكترونيات والحيوانات والسيارات. ما إلها سوم مشاريع.
+  bool get isGoods => this == electronics || this == animals || this == cars;
+
+  /// الأقسام الرئيسية لفلتر البيع والتقبيل (34: زايد الإلكترونيات والحيوانات والسيارات). الفرعية بتطلع تحت أبوها.
   static List<ProjectCategory> get saleFilter =>
       values.where((category) => category != carWash && !category.isSubcategory).toList();
 
-  /// أقسام فلتر السوم (زايد «غسيل سيارات»).
+  /// أقسام فلتر السوم (زايد «غسيل سيارات»، وبدون السلع).
   static List<ProjectCategory> get auctionFilter =>
-      values.where((category) => category != cars && !category.isSubcategory).toList();
+      values.where((category) => !category.isGoods && !category.isSubcategory).toList();
 
   static ProjectCategory fromApi(String? value) =>
       values.firstWhere((category) => category.apiValue == value, orElse: () => ProjectCategory.other);

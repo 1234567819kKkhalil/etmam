@@ -14,7 +14,7 @@ class DesignScale extends StatelessWidget {
   /// حدود التكبير: الجوالات الصغيرة ما بتصغر أكتر من هيك، والتابلت ما بيكبر أكتر من هيك
   /// (بالتابلت بيضل في عرض زيادة والعناصر بتتمدد عليه بشكل طبيعي).
   static const double _minScale = 0.8;
-  static const double _maxScale = 1.3;
+  static const double _maxScale = 1;
 
   final Widget child;
 

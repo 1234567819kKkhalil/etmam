@@ -556,7 +556,7 @@
     }
   },
   "whatsAppUnavailable": "ما قدرنا نفتح واتساب على جهازك",
-  "projectCategory": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "projectCategory": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} electronics{إلكترونيات} animals{حيوانات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
   "@projectCategory": {
     "placeholders": {
       "key": {
@@ -564,7 +564,7 @@
       }
     }
   },
-  "projectCategoryShort": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
+  "projectCategoryShort": "{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} electronics{إلكترونيات} animals{حيوانات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}",
   "@projectCategoryShort": {
     "placeholders": {
       "key": {
@@ -2502,7 +2502,7 @@
   "addAdCategorySubtitlePrivate": "مشروع خاص · بيانات مختصرة وسرّية",
   "addAdSearchCategory": "ابحث عن قسم…",
   "addAdNoCategory": "ما في قسم بهالاسم",
-  "addAdCategoryName": "{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} distinctive_plates{لوحة مميزة} other{أخرى}}",
+  "addAdCategoryName": "{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} electronics{أجهزة إلكترونية} animals{حيوانات} distinctive_plates{لوحة مميزة} other{أخرى}}",
   "@addAdCategoryName": {
     "placeholders": {
       "key": {
@@ -3227,5 +3227,21 @@
       }
     }
   },
-  "accountNoName": "مستخدم إتمام"
+  "accountNoName": "مستخدم إتمام",
+  "errorFallbackTitle": "صار خلل بسيط بعرض الصفحة",
+  "errorFallbackAction": "رجوع للرئيسية",
+  "categoryCarsHint": "سيارات ولوحات مميزة",
+  "categoryElectronicsHint": "جوالات، لابتوبات، أجهزة",
+  "categoryAnimalsHint": "خيل، إبل، طيور",
+  "motivationalTitle": "إتمام 💜",
+  "motivationalChannelName": "رسائل تحفيزية من إتمام",
+  "motivationalChannelDescription": "رسالة تحفيزية من منصة إتمام كل 10 دقائق",
+  "motivationalMessage1": "فرصتك الجاية ممكن تكون بإعلان واحد! أضف إعلانك الحين 🚀",
+  "motivationalMessage2": "في مشاريع جديدة نزلت على إتمام، شوفها قبل غيرك 👀",
+  "motivationalMessage3": "السوم شغّال! زايد على المشروع اللي عاجبك وخلّيه إلك 🔨",
+  "motivationalMessage4": "كل صفقة كبيرة بلّشت بخطوة صغيرة. خطوتك اليوم على إتمام ✨",
+  "motivationalMessage5": "وثّق حسابك وخلّي البائعين والمشترين يثقوا فيك أكتر ✅",
+  "motivationalMessage6": "عندك مشروع بدك تبيعه؟ آلاف المستثمرين بيدوّروا عليه 💼",
+  "motivationalMessage7": "سيارات ولوحات مميزة وإلكترونيات جديدة بانتظارك على إتمام 🚗",
+  "motivationalMessage8": "لا تفوّت الفرصة! في سومات قربت تخلص اليوم ⏳"
 }

@@ -9,6 +9,7 @@ import 'package:etmam/core/services/external_launcher.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/features/financing/domain/entities/financier.dart';
 import 'package:etmam/features/financing/presentation/cubit/financier_profile_cubit.dart';
 import 'package:etmam/features/financing/presentation/widgets/financier_avatar.dart';
@@ -48,7 +49,7 @@ class FinancierProfilePage extends StatelessWidget {
                 message: state.errorMessage ?? context.l10n.genericError,
                 onRetry: context.read<FinancierProfileCubit>().load,
               ),
-              (null, _) => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+              (null, _) => const Center(child: EtmamLoader()),
             },
             bottomNavigationBar: financier == null
                 ? null

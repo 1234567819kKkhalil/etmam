@@ -193,7 +193,11 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.verifyOtp,
         // الصفحة بتحتاج بيانات من الخطوات، فبترجع لاختيار النوع إذا انفتحت بدونها
-        redirect: (context, state) => state.extra is OtpArgs ? null : AppRoutes.accountType,
+        // (وإذا خلص التحقق وسجّل دخوله، للرئيسية)
+        redirect: (context, state) {
+          if (state.extra is OtpArgs) return null;
+          return getIt<SessionManager>().isLoggedIn ? AppRoutes.home : AppRoutes.accountType;
+        },
         pageBuilder: (context, state) {
           final args = state.extra! as OtpArgs;
           return _dissolve(

@@ -220,7 +220,7 @@ class _Header extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l10n.notifications, style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white)),
+                              Text(l10n.notifications, style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.white)),
                               const SizedBox(height: 4),
                               Text(
                                 l10n.newNotificationsCount(unread),

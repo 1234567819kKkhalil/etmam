@@ -9,6 +9,7 @@ import 'package:etmam/core/session/session_manager.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/core/widgets/etmam_skeleton.dart';
 import 'package:etmam/features/financing/domain/entities/financier.dart';
 import 'package:etmam/features/financing/presentation/cubit/financing_cubit.dart';
@@ -203,7 +204,7 @@ class _SegmentList extends StatelessWidget {
               if (list.loadingMore)
                 const Padding(
                   padding: EdgeInsets.all(12),
-                  child: Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2.4)),
+                  child: Center(child: EtmamLoader()),
                 ),
             ],
           ],

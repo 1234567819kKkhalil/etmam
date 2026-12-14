@@ -59,7 +59,7 @@ class SoldSeal extends StatelessWidget {
                 Text(
                   l10n.soldTitle,
                   style: AppTextStyles.h2.copyWith(
-                    fontSize: 24 * k,
+                    fontSize: 20 * k,
                     fontWeight: FontWeight.w800,
                     color: AppColors.white,
                     height: 1.2,

@@ -350,14 +350,30 @@ class _StoryGroupViewState extends State<_StoryGroupView> with SingleTickerProvi
     return Stack(
       fit: StackFit.expand,
       children: [
-        // الصورة (بتتبدّل بـ fade بين القصص)
+        // الصورة (بتتبدّل بـ fade وتكبير خفيف بين القصص، وبتقرّب ببطء طول مدة القصة)
         GestureDetector(
           onTapUp: _onTapUp,
           onLongPressStart: (_) => _hold(),
           onLongPressEnd: (_) => _release(),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: SizedBox.expand(key: ValueKey(story.id), child: EtmamImage(story.imageUrl)),
+          child: ClipRect(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 320),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 1.04, end: 1).animate(
+                    CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+                  ),
+                  child: child,
+                ),
+              ),
+              child: AnimatedBuilder(
+                key: ValueKey(story.id),
+                animation: _progress,
+                builder: (context, child) => Transform.scale(scale: 1 + 0.06 * _progress.value, child: child),
+                child: SizedBox.expand(child: EtmamImage(story.imageUrl)),
+              ),
+            ),
           ),
         ),
         // ظل فوق وتحت (فيجما: 65% و 85%)

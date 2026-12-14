@@ -13,13 +13,13 @@ abstract final class AppTextStyles {
     height: 1.2,
   );
 
-  /// شعار «إتمام» الكبير بالسبلاش (40).
-  static TextStyle get display => _base.copyWith(fontSize: 40, fontWeight: FontWeight.w700, height: 1.2);
+  /// شعار «إتمام» الكبير بالسبلاش (32).
+  static TextStyle get display => _base.copyWith(fontSize: 32, fontWeight: FontWeight.w700, height: 1.2);
 
-  /// عناوين الشاشات (22، سطر 38).
-  static TextStyle get h1 => _base.copyWith(fontSize: 22, fontWeight: FontWeight.w700, height: 38 / 22);
-  static TextStyle get h2 => _base.copyWith(fontSize: 20, fontWeight: FontWeight.w700);
-  static TextStyle get h3 => _base.copyWith(fontSize: 18, fontWeight: FontWeight.w700);
+  /// عناوين الشاشات (20، سطر 34).
+  static TextStyle get h1 => _base.copyWith(fontSize: 20, fontWeight: FontWeight.w700, height: 34 / 20);
+  static TextStyle get h2 => _base.copyWith(fontSize: 18, fontWeight: FontWeight.w700);
+  static TextStyle get h3 => _base.copyWith(fontSize: 17, fontWeight: FontWeight.w700);
   static TextStyle get title => _base.copyWith(fontSize: 16, fontWeight: FontWeight.w700);
 
   /// عنوان الكرت (14.5 بولد).

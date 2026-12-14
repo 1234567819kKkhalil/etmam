@@ -9,6 +9,7 @@ import 'package:etmam/core/utils/currency_formatter.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_bottom_sheet.dart';
 import 'package:etmam/core/widgets/etmam_image.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/features/home/domain/entities/listing.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_cubit.dart';
 import 'package:etmam/features/home/presentation/cubit/add_story_state.dart';
@@ -85,7 +86,7 @@ class _AddStoryPageState extends State<AddStoryPage> {
             if (listings == null) {
               return const Padding(
                 padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                child: Center(child: EtmamLoader()),
               );
             }
             return Column(

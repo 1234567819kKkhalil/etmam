@@ -254,7 +254,28 @@ class CategoryChip extends StatelessWidget {
   }
 }
 
-/// مربع قسم بشبكة الفلتر (3 بالصف): صورة القسم 56 والاسم تحتها، والمختار برتقالي.
+/// شبكة أقسام الفلتر: 3 مربعات بكل صف (جوا [FilterGroup]، بدون سكرول خاص فيها).
+class CategoryGrid extends StatelessWidget {
+  const CategoryGrid({required this.children, super.key});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.count(
+      crossAxisCount: 3,
+      mainAxisSpacing: 10,
+      crossAxisSpacing: 10,
+      childAspectRatio: 0.8,
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(),
+      children: children,
+    );
+  }
+}
+
+/// مربع قسم بشبكة الفلتر: صورة القسم كبيرة وواضحة (عرض المربع) والاسم تحتها، والمختار برتقالي بـ ✓.
 /// بلا صورة («الكل») بتطلع أيقونة القائمة.
 class CategoryGridTile extends StatelessWidget {
   const CategoryGridTile({required this.label, required this.selected, required this.onTap, this.image, super.key});
@@ -273,47 +294,70 @@ class CategoryGridTile extends StatelessWidget {
       label: label,
       child: GestureDetector(
         onTap: onTap,
-        child: AnimatedContainer(
+        child: AnimatedScale(
           duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.secondarySoft : AppColors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? AppColors.secondary : AppColors.borderFaint,
-              width: selected ? 1.5 : 1,
-            ),
-          ),
-          child: Column(
-            children: [
-              Container(
-                width: 56,
-                height: 56,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: AppColors.lavender, borderRadius: BorderRadius.circular(14)),
-                child: image == null
-                    ? const AppIcon(AppIcons.list, size: 24, color: AppColors.primary)
-                    : ClipRRect(
-                        borderRadius: BorderRadius.circular(14),
-                        child: Image.asset(image, width: 56, height: 56, fit: BoxFit.cover, cacheWidth: 168),
-                      ),
+          scale: selected ? 1 : 0.97,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(
+              color: selected ? AppColors.secondarySoft : AppColors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: selected ? AppColors.secondary : AppColors.borderFaint,
+                width: selected ? 1.5 : 1,
               ),
-              const SizedBox(height: 6),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.tiny.copyWith(
-                    fontSize: 11.5,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    color: selected ? AppColors.secondaryDeep : AppColors.ink,
-                    height: 1.2,
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: image == null
+                            ? const ColoredBox(
+                                color: AppColors.lavender,
+                                child: Center(child: AppIcon(AppIcons.list, size: 28, color: AppColors.primary)),
+                              )
+                            : Image.asset(image, fit: BoxFit.cover, cacheWidth: 300),
+                      ),
+                      if (selected)
+                        PositionedDirectional(
+                          top: 5,
+                          end: 5,
+                          child: Container(
+                            width: 20,
+                            height: 20,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(color: AppColors.secondary, shape: BoxShape.circle),
+                            child: const AppIcon(AppIcons.check, size: 12, color: AppColors.white),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 6),
+                SizedBox(
+                  height: 30,
+                  child: Center(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.tiny.copyWith(
+                        fontSize: 11.5,
+                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        color: selected ? AppColors.secondaryDeep : AppColors.ink,
+                        height: 1.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

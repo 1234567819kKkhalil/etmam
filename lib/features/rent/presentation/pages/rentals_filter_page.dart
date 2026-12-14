@@ -78,18 +78,17 @@ class RentalsFilterPage extends StatelessWidget {
                       FilterGroup(
                         title: l10n.rentSections,
                         hint: l10n.rentSectionsHint(RentCategory.values.length),
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
+                        child: CategoryGrid(
                           children: [
-                            CategoryChip(
+                            CategoryGridTile(
                               label: l10n.filterAll,
                               selected: filter.categories.isEmpty,
                               onTap: () => cubit.toggleCategory(null),
                             ),
                             for (final category in RentCategory.values)
-                              CategoryChip(
+                              CategoryGridTile(
                                 label: category.label(l10n),
+                                image: category.image,
                                 selected: filter.categories.contains(category),
                                 onTap: () => cubit.toggleCategory(category),
                               ),

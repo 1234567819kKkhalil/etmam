@@ -4,6 +4,7 @@ import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_image.dart';
+import 'package:etmam/core/widgets/etmam_pressable.dart';
 import 'package:etmam/features/home/domain/entities/story.dart';
 import 'package:flutter/material.dart';
 
@@ -64,23 +65,28 @@ class _StoryBubble extends StatelessWidget {
     return _StoryTile(
       label: group.ownerName,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 400),
-        width: 68,
-        height: 68,
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: group.seen ? null : AppColors.storyRing,
-          color: group.seen ? AppColors.storySeen : null,
-        ),
-        child: Container(
-          padding: const EdgeInsets.all(3),
-          decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
-          child: Hero(
-            tag: heroTag,
-            child: ClipOval(child: _Avatar(url: group.avatarUrl, name: group.ownerName)),
-          ),
+      child: SizedBox.square(
+        dimension: 68,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // الحلقة: اللي ما انشافت متدرّجة وبتلف ببطء، واللي انشافت رمادية ثابتة
+            if (group.seen)
+              const DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.storySeen))
+            else
+              const _SpinningRing(),
+            Padding(
+              padding: const EdgeInsets.all(3),
+              child: Container(
+                padding: const EdgeInsets.all(3),
+                decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+                child: Hero(
+                  tag: heroTag,
+                  child: ClipOval(child: _Avatar(url: group.avatarUrl, name: group.ownerName)),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -163,9 +169,9 @@ class _StoryTile extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: EtmamPressable(
         onTap: onTap,
-        behavior: HitTestBehavior.opaque,
+        pressedScale: 0.92,
         child: SizedBox(
           width: 68,
           child: Column(
@@ -202,7 +208,7 @@ class _Avatar extends StatelessWidget {
       child: Center(
         child: Text(
           name.characters.first,
-          style: AppTextStyles.h2.copyWith(color: AppColors.white, fontSize: 24),
+          style: AppTextStyles.h2.copyWith(color: AppColors.white, fontSize: 20),
         ),
       ),
     );
@@ -229,6 +235,33 @@ class _StaggeredIn extends StatelessWidget {
         child: Transform.scale(scale: 0.85 + 0.15 * value, child: child),
       ),
       child: child,
+    );
+  }
+}
+
+/// حلقة القصة الجديدة: التدرّج بيلف ببطء (لفّة كل 4 ثواني) عشان تلفت النظر.
+class _SpinningRing extends StatefulWidget {
+  const _SpinningRing();
+
+  @override
+  State<_SpinningRing> createState() => _SpinningRingState();
+}
+
+class _SpinningRingState extends State<_SpinningRing> with SingleTickerProviderStateMixin {
+  late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 4))
+    ..repeat();
+
+  @override
+  void dispose() {
+    _spin.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RotationTransition(
+      turns: _spin,
+      child: const DecoratedBox(decoration: BoxDecoration(shape: BoxShape.circle, gradient: AppColors.storyRing)),
     );
   }
 }

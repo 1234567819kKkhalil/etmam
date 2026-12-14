@@ -99,7 +99,7 @@ class _BidSuccessDialog extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         CurrencyFormatter.format(amount, project.country),
-                        style: AppTextStyles.h2.copyWith(fontSize: 24, color: AppColors.primary, height: 1.2),
+                        style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.primary, height: 1.2),
                       ),
                       const SizedBox(height: 4),
                       Text(

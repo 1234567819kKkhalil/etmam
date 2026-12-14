@@ -45,6 +45,8 @@ extension ProjectCategoryLabels on ProjectCategory {
     ProjectCategory.healthInstitute => CategoryImages.healthInstitute,
     ProjectCategory.produce => CategoryImages.produce,
     ProjectCategory.refreshments => CategoryImages.refreshments,
+    ProjectCategory.electronics => CategoryImages.electronics,
+    ProjectCategory.animals => CategoryImages.animals,
     ProjectCategory.cars => DemoImages.landCruiser,
     ProjectCategory.distinctivePlates => CategoryImages.distinctivePlates,
     ProjectCategory.other => CategoryImages.other,

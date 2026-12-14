@@ -15,11 +15,11 @@ void main() {
       (await source.getProjects(query.copyWith(perPage: 100))).items.map((p) => p.id).toList();
 
   group('ProjectsFakeDataSource', () {
-    test('has a detail screen for every category (D01–D31, cars and distinctive plates)', () async {
+    test('has a detail screen for every category (D01–D31, goods and distinctive plates)', () async {
       final page = await source.getProjects(const ProjectsQuery(filter: ProjectsFilter(), perPage: 100));
       final categories = page.items.map((project) => project.category).toSet();
       expect(categories, {...ProjectCategory.saleFilter, ProjectCategory.distinctivePlates});
-      expect(ProjectCategory.saleFilter, hasLength(32));
+      expect(ProjectCategory.saleFilter, hasLength(34));
       expect(ProjectCategory.saleFilter, contains(ProjectCategory.cars));
       expect(ProjectCategory.saleFilter, isNot(contains(ProjectCategory.distinctivePlates)));
       expect(ProjectCategory.auctionFilter, hasLength(32));
@@ -96,7 +96,7 @@ void main() {
 
     test('sorts by price and views', () async {
       final low = await ids(const ProjectsQuery(filter: ProjectsFilter(), sort: ProjectSort.priceLow));
-      expect(low.first, 'p-5884');
+      expect(low.first, 'p-6201');
       final viewed = await ids(const ProjectsQuery(filter: ProjectsFilter(), sort: ProjectSort.mostViewed));
       expect(viewed.first, 'p-5803');
     });

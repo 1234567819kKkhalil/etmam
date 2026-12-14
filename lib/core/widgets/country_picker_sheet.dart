@@ -17,7 +17,7 @@ Future<Country?> showCountryPicker(BuildContext context, {required Country selec
         for (final country in Country.values)
           ListTile(
             onTap: () => Navigator.of(context).pop(country),
-            leading: Text(country.flag, style: const TextStyle(fontSize: 24)),
+            leading: Text(country.flag, style: const TextStyle(fontSize: 20)),
             title: Text(country.nameAr, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w500)),
             subtitle: Text(
               country.dialCode,

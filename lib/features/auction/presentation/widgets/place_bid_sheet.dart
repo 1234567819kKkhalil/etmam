@@ -250,7 +250,7 @@ class _AmountInput extends StatelessWidget {
               keyboardType: TextInputType.number,
               inputFormatters: [ThousandsFormatter()],
               onChanged: (text) => cubit.setAmount(ThousandsFormatter.parse(text)),
-              style: AppTextStyles.h2.copyWith(fontSize: 24, color: textColor, height: 1.2),
+              style: AppTextStyles.h2.copyWith(fontSize: 20, color: textColor, height: 1.2),
               decoration: InputDecoration(
                 filled: false,
                 border: InputBorder.none,
@@ -258,7 +258,7 @@ class _AmountInput extends StatelessWidget {
                 focusedBorder: InputBorder.none,
                 isCollapsed: true,
                 hintText: '0',
-                hintStyle: AppTextStyles.h2.copyWith(fontSize: 24, color: AppColors.borderStrong, height: 1.2),
+                hintStyle: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.borderStrong, height: 1.2),
               ),
             ),
           ),

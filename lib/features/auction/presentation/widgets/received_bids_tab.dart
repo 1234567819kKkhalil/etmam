@@ -44,7 +44,7 @@ class ReceivedBidsTab extends StatelessWidget {
               ...switch (state.status) {
                 LoadStatus.loading => [
                   for (var index = 0; index < 3; index++) ...[
-                    if (index > 0) const SizedBox(height: 12),
+                    if (index > 0) const SizedBox(height: 16),
                     const DealCardSkeleton(),
                   ],
                 ],
@@ -65,7 +65,7 @@ class ReceivedBidsTab extends StatelessWidget {
                 ],
                 LoadStatus.ready => [
                   for (final (index, auction) in state.items.indexed) ...[
-                    if (index > 0) const SizedBox(height: 12),
+                    if (index > 0) const SizedBox(height: 16),
                     EtmamFadeUpIn(
                       key: ValueKey('${state.phase.name}-${auction.id}'),
                       delay: Duration(milliseconds: 40 * index.clamp(0, 6)),

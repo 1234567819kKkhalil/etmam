@@ -26,6 +26,7 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
     ..._figmaCards(),
     ..._details.skip(1),
     ..._cars(),
+    ..._goods(),
   ];
 
   /// كل المشاريع التجريبية بترتيب SP01 (السوم والمشاريع المباعة بيبنوا عليها).
@@ -1927,6 +1928,81 @@ class ProjectsFakeDataSource implements ProjectsRemoteDataSource {
       documents: _documents('صورة الدفتر.pdf', 280),
       location: const (29.3759, 47.9774),
       stage: ProjectStage.stopped,
+    ),
+  ];
+
+  /// أقسام السلع: «الإلكترونيات» (سعودي) و«الحيوانات» (كويتي).
+  List<ProjectDetails> _goods() => [
+    _project(
+      id: 'p-6201',
+      number: 6201,
+      category: ProjectCategory.electronics,
+      title: 'آيفون 16 برو ماكس 256 جيجا',
+      subtitle: 'نظيف جداً وبطارية 96%',
+      city: 'الرياض',
+      address: 'السعودية · الرياض · حي النرجس',
+      postedAt: DateTime(2026, 10, 12, 16),
+      images: const [
+        CategoryImages.electronics,
+        CategoryImages.platform,
+        DemoImages.office,
+        DemoImages.store,
+        CategoryImages.license,
+      ],
+      price: 3900,
+      views: 210,
+      seller: _seller('u-620', 'سلطان القحطاني', 2025, avatar: DemoImages.avatarFahad),
+      statsTitle: 'بيانات الجهاز',
+      stats: const [
+        ('نوع الجهاز', 'آيفون 16 برو ماكس'),
+        ('السعة', '256 جيجا'),
+        ('البطارية', '96%'),
+        ('اللون', 'تيتانيوم صحراوي'),
+      ],
+      description:
+          'جهاز نظيف بدون خدوش، مستخدم بحرص مع كفر وشاشة حماية من أول يوم.\n\n'
+          'مع الكرتونة الأصلية والشاحن والفاتورة، والضمان ساري.',
+      includes: const ['الكرتونة الأصلية', 'الشاحن', 'الفاتورة', 'الضمان'],
+      reason: 'ترقية الجهاز',
+      licenses: const [],
+      documents: _documents('فاتورة الشراء.pdf', 120),
+      location: const (24.8361, 46.6603),
+    ),
+    _project(
+      id: 'p-6202',
+      number: 6202,
+      category: ProjectCategory.animals,
+      title: 'فرس عربية أصيلة للبيع',
+      subtitle: 'سلالة مسجّلة وصحتها ممتازة',
+      city: 'الجهراء',
+      address: 'الكويت · الجهراء',
+      postedAt: DateTime(2026, 10, 14, 11),
+      images: const [
+        CategoryImages.animals,
+        DemoImages.land,
+        DemoImages.chalet,
+        DemoImages.villa,
+        CategoryImages.produce,
+      ],
+      price: 6500,
+      views: 260,
+      seller: _seller('u-621', 'بدر العجمي', 2023, avatar: DemoImages.avatarAbdullah),
+      statsTitle: 'بيانات الحيوان',
+      stats: const [
+        ('النوع', 'خيل عربي أصيل'),
+        ('العمر', '4 سنوات'),
+        ('الجنس', 'فرس'),
+        ('اللون', 'أشهب'),
+      ],
+      description:
+          'فرس عربية أصيلة بسلالة موثّقة، مدرّبة وهادية.\n\n'
+          'كل تطعيماتها وفحوصاتها البيطرية محدّثة، والتوصيل داخل الكويت متاح.',
+      includes: const ['شهادة النسب', 'شهادة صحية', 'التطعيمات'],
+      reason: 'تقليل عدد الخيل',
+      licenses: const [],
+      documents: _documents('شهادة النسب.pdf', 340),
+      location: const (29.3375, 47.6581),
+      country: Country.kuwait,
     ),
   ];
 

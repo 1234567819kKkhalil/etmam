@@ -64,6 +64,27 @@ class SessionManager extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// بعد رمز التحقق: بيحفظ كل بيانات الجلسة وبعدين بيبلّغ مرة وحدة بس.
+  /// (كل إشعار بيعيد بناء التطبيق والراوتر، وكانوا 3 إشعارات ورا بعض والشاشة بتنتقل للرئيسية)
+  Future<void> completeLogin({
+    required String token,
+    required Country nationality,
+    String? businessKind,
+    String? businessName,
+  }) async {
+    await _tokenStorage.save(token);
+    if (businessKind == null) {
+      await _prefs.remove(_businessKindKey);
+      await _prefs.remove(_businessNameKey);
+    } else {
+      await _prefs.setString(_businessKindKey, businessKind);
+      await _prefs.setString(_businessNameKey, businessName ?? '');
+    }
+    await _prefs.setString(_nationalityKey, nationality.code);
+    _isLoggedIn = true;
+    notifyListeners();
+  }
+
   /// بعد تسجيل الدخول أو التحقق: الحساب التجاري (أو null لمسحه).
   Future<void> setBusinessAccount({String? kind, String? name}) async {
     if (kind == null) {

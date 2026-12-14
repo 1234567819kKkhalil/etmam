@@ -57,7 +57,7 @@ class MyAdsTab extends StatelessWidget {
               ...switch (state.status) {
                 LoadStatus.loading => [
                   for (var index = 0; index < 3; index++) ...[
-                    if (index > 0) const SizedBox(height: 12),
+                    if (index > 0) const SizedBox(height: 16),
                     const _MyAdSkeleton(),
                   ],
                 ],
@@ -85,7 +85,7 @@ class MyAdsTab extends StatelessWidget {
                 ],
                 LoadStatus.ready => [
                   for (final (index, ad) in state.items.indexed) ...[
-                    if (index > 0) const SizedBox(height: 12),
+                    if (index > 0) const SizedBox(height: 16),
                     EtmamFadeUpIn(
                       key: ValueKey('${state.filter.name}-${ad.id}'),
                       delay: Duration(milliseconds: 40 * index.clamp(0, 6)),
@@ -130,7 +130,8 @@ class MyAdCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(22),
-        boxShadow: const [BoxShadow(color: AppColors.softShadow, blurRadius: 16, offset: Offset(0, 6))],
+        border: Border.all(color: AppColors.borderFaint),
+        boxShadow: const [BoxShadow(color: AppColors.softShadow, blurRadius: 18, offset: Offset(0, 8))],
       ),
       child: Material(
         type: MaterialType.transparency,

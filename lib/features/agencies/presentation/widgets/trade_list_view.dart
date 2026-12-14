@@ -3,6 +3,7 @@ import 'package:etmam/core/constants/app_assets.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/widgets/etmam_fade_up_in.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/core/widgets/etmam_skeleton.dart';
 import 'package:etmam/features/agencies/presentation/cubit/agencies_state.dart';
 import 'package:etmam/features/agencies/presentation/widgets/trade_widgets.dart';
@@ -86,7 +87,7 @@ class TradeListView<T> extends StatelessWidget {
               if (list.loadingMore)
                 const Padding(
                   padding: EdgeInsets.all(12),
-                  child: Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2.4)),
+                  child: Center(child: EtmamLoader()),
                 ),
             ],
           ],

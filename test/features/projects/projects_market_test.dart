@@ -17,8 +17,8 @@ void main() {
     expect(ProjectsMarket.auction.defaultSort, ProjectSort.endingSoon);
     expect(ProjectsMarket.auction.hasEndingSoon, isTrue);
     for (final market in [ProjectsMarket.sale, ProjectsMarket.privateDeal, ProjectsMarket.sold]) {
-      expect(market.categories, hasLength(32));
-      expect(market.categories, contains(ProjectCategory.cars));
+      expect(market.categories, hasLength(34));
+      expect(market.categories, containsAll([ProjectCategory.cars, ProjectCategory.electronics, ProjectCategory.animals]));
       expect(market.defaultSort, ProjectSort.newest);
       expect(market.hasEndingSoon, isFalse);
     }

@@ -21,6 +21,8 @@ abstract final class AddAdLabels {
   /// السيارات وأقسامها الفرعية ما إلها cat_*.svg: بتاخد أيقونة السيارة.
   static String categoryIcon(ProjectCategory category) => switch (category) {
     ProjectCategory.cars || ProjectCategory.distinctivePlates || ProjectCategory.carWash => AppIcons.car,
+    ProjectCategory.electronics => AppIcons.smartphone,
+    ProjectCategory.animals => AppIcons.heart,
     _ => AppIcons.category(category.apiValue),
   };
 

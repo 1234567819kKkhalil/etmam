@@ -537,7 +537,7 @@ class _AuctionTimeSheetState extends State<_AuctionTimeSheet> {
                 child: Center(
                   child: Text(
                     ':',
-                    style: AppTextStyles.h2.copyWith(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary),
+                    style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.primary),
                   ),
                 ),
               ),
@@ -683,7 +683,7 @@ class _TimeBox extends StatelessWidget {
                     value,
                     textDirection: TextDirection.ltr,
                     style: AppTextStyles.h2.copyWith(
-                      fontSize: 22,
+                      fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: AppColors.primary,
                       height: 1.2,

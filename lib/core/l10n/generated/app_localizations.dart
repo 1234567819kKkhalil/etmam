@@ -2315,13 +2315,13 @@ abstract class AppLocalizations {
   /// No description provided for @projectCategory.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
+  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{صالونات كوافير} men_salon{صالونات رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي وصالات رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية وعلاج طبيعي} produce{خضار وفواكه} refreshments{المرطبات} electronics{إلكترونيات} animals{حيوانات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
   String projectCategory(String key);
 
   /// No description provided for @projectCategoryShort.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
+  /// **'{key, select, restaurant{مطاعم} cafe{مقاهي} women_salon{كوافير نساء} men_salon{كوافير رجال} company{شركات} factory{مصانع} shop{محلات} jewelry{مجوهرات} chalet{شاليهات} project{مشاريع} bakery{مخابز} kitchen{مطابخ} central_kitchen{مطابخ مركزية} platform{منصات إلكترونية} gym{نوادي رياضية} flowers{ورد} perfumes{عطور وبخور} office{مكاتب} clinic{عيادات طبية} license{رخص تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} contracting{مقاولات} carpentry{منجرة} health_institute{معاهد صحية} produce{خضار وفواكه} refreshments{مرطبات} electronics{إلكترونيات} animals{حيوانات} distinctive_plates{اللوحات المميزة} other{أخرى} car_wash{غسيل سيارات} cars{سيارات}}'**
   String projectCategoryShort(String key);
 
   /// No description provided for @projectsCount.
@@ -7067,7 +7067,7 @@ abstract class AppLocalizations {
   /// No description provided for @addAdCategoryName.
   ///
   /// In ar, this message translates to:
-  /// **'{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} distinctive_plates{لوحة مميزة} other{أخرى}}'**
+  /// **'{key, select, restaurant{مطعم} cafe{مقهى} women_salon{صالون كوافير نساء} men_salon{صالون كوافير رجال} company{شركة} factory{مصنع} shop{محل} jewelry{مجوهرات} chalet{شاليه} project{مشروع} bakery{مخبز} kitchen{مطبخ} central_kitchen{مطبخ مركزي} platform{منصة إلكترونية} gym{نادي رياضي} flowers{ورد} perfumes{عطور وبخور} office{مكتب} clinic{عيادة طبية} license{رخصة تجارية} juice{عصائر} vacant_shop{خلو} clothes{ملابس} grocery{بقالة} sweets{حلويات} car_wash{غسيل سيارات} contracting{مقاولات} carpentry{منجرة} health_institute{معهد صحي} produce{خضار وفواكه} refreshments{مرطبات} cars{سيارات} electronics{أجهزة إلكترونية} animals{حيوانات} distinctive_plates{لوحة مميزة} other{أخرى}}'**
   String addAdCategoryName(String key);
 
   /// No description provided for @addAdRentType.
@@ -9067,6 +9067,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مستخدم إتمام'**
   String get accountNoName;
+
+  /// No description provided for @errorFallbackTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صار خلل بسيط بعرض الصفحة'**
+  String get errorFallbackTitle;
+
+  /// No description provided for @errorFallbackAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع للرئيسية'**
+  String get errorFallbackAction;
+
+  /// No description provided for @categoryCarsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارات ولوحات مميزة'**
+  String get categoryCarsHint;
+
+  /// No description provided for @categoryElectronicsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'جوالات، لابتوبات، أجهزة'**
+  String get categoryElectronicsHint;
+
+  /// No description provided for @categoryAnimalsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيل، إبل، طيور'**
+  String get categoryAnimalsHint;
+
+  /// No description provided for @motivationalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام 💜'**
+  String get motivationalTitle;
+
+  /// No description provided for @motivationalChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل تحفيزية من إتمام'**
+  String get motivationalChannelName;
+
+  /// No description provided for @motivationalChannelDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة تحفيزية من منصة إتمام كل 10 دقائق'**
+  String get motivationalChannelDescription;
+
+  /// No description provided for @motivationalMessage1.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرصتك الجاية ممكن تكون بإعلان واحد! أضف إعلانك الحين 🚀'**
+  String get motivationalMessage1;
+
+  /// No description provided for @motivationalMessage2.
+  ///
+  /// In ar, this message translates to:
+  /// **'في مشاريع جديدة نزلت على إتمام، شوفها قبل غيرك 👀'**
+  String get motivationalMessage2;
+
+  /// No description provided for @motivationalMessage3.
+  ///
+  /// In ar, this message translates to:
+  /// **'السوم شغّال! زايد على المشروع اللي عاجبك وخلّيه إلك 🔨'**
+  String get motivationalMessage3;
+
+  /// No description provided for @motivationalMessage4.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل صفقة كبيرة بلّشت بخطوة صغيرة. خطوتك اليوم على إتمام ✨'**
+  String get motivationalMessage4;
+
+  /// No description provided for @motivationalMessage5.
+  ///
+  /// In ar, this message translates to:
+  /// **'وثّق حسابك وخلّي البائعين والمشترين يثقوا فيك أكتر ✅'**
+  String get motivationalMessage5;
+
+  /// No description provided for @motivationalMessage6.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك مشروع بدك تبيعه؟ آلاف المستثمرين بيدوّروا عليه 💼'**
+  String get motivationalMessage6;
+
+  /// No description provided for @motivationalMessage7.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارات ولوحات مميزة وإلكترونيات جديدة بانتظارك على إتمام 🚗'**
+  String get motivationalMessage7;
+
+  /// No description provided for @motivationalMessage8.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تفوّت الفرصة! في سومات قربت تخلص اليوم ⏳'**
+  String get motivationalMessage8;
 }
 
 class _AppLocalizationsDelegate

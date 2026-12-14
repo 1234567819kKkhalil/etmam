@@ -73,7 +73,7 @@ class SelfiePage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Text(l10n.selfieTitle, style: AppTextStyles.h2.copyWith(fontSize: 21, color: AppColors.white)),
+                  Text(l10n.selfieTitle, style: AppTextStyles.h2.copyWith(fontSize: 19, color: AppColors.white)),
                   const SizedBox(height: 6),
                   Text(
                     l10n.selfieBody,

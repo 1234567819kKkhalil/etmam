@@ -140,6 +140,14 @@ abstract final class CategoryImages {
   static const String homeLiveAuctions = '$_path/home_live_auctions.jpg';
   static const String homeFinancing = '$_path/home_financing.jpg';
   static const String homeSold = '$_path/home_sold.jpg';
+  static const String homeSale = '$_path/home_sale.jpg';
+  static const String homeRent = '$_path/home_rent.jpg';
+  static const String homeAgencies = '$_path/home_agencies.jpg';
+  static const String homeIndustries = '$_path/home_industries.jpg';
+
+  // أقسام السلع
+  static const String electronics = '$_path/electronics.jpg';
+  static const String animals = '$_path/animals.jpg';
 
   // أقسام البيع والتقبيل
   static const String company = '$_path/company.jpg';

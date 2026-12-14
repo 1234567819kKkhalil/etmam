@@ -61,7 +61,7 @@ class FollowingHeader extends StatelessWidget {
                     padding: const EdgeInsetsDirectional.only(start: 4),
                     child: Text(
                       context.l10n.followingTitle,
-                      style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white, height: 1.2),
+                      style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.white, height: 1.2),
                     ),
                   ),
                   const SizedBox(height: 5),

@@ -63,7 +63,7 @@ class VerificationSentPage extends StatelessWidget {
               Text(
                 l10n.verificationSentTitle,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.h2.copyWith(fontSize: 21, color: AppColors.ink),
+                style: AppTextStyles.h2.copyWith(fontSize: 19, color: AppColors.ink),
               ),
               const SizedBox(height: 10),
               Text(

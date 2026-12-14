@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:etmam/core/constants/app_assets.dart';
+import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
@@ -13,10 +14,13 @@ import 'package:video_player/video_player.dart';
 /// وفوقه النص والزر. بيقلب لحاله (الصورة 4 ثواني والفيديو 8)، وبيوقف لما المستخدم يمسكه،
 /// والنقطة الحالية بتطوّل وبتصير برتقالية.
 class PromoCarousel extends StatefulWidget {
-  const PromoCarousel({required this.promos, required this.onTap, super.key});
+  const PromoCarousel({required this.promos, required this.onTap, super.key, this.onAddListing});
 
   final List<Promo> promos;
   final ValueChanged<Promo> onTap;
+
+  /// زر «أضف إعلانك» الثابت فوق البانر (null = بدون زر).
+  final VoidCallback? onAddListing;
 
   @override
   State<PromoCarousel> createState() => _PromoCarouselState();
@@ -64,38 +68,17 @@ class _PromoCarouselState extends State<PromoCarousel> {
       children: [
         SizedBox(
           height: 150,
-          child: Listener(
-            // المستخدم ماسك البانر: وقّف القلب التلقائي، وبعد ما يترك رجّعه
-            onPointerDown: (_) => _autoPlay?.cancel(),
-            onPointerUp: (_) => _startAutoPlay(),
-            onPointerCancel: (_) => _startAutoPlay(),
-            child: PageView.builder(
-              controller: _controller,
-              itemCount: promos.length,
-              onPageChanged: (page) {
-                setState(() => _page = page);
-                _startAutoPlay();
-              },
-              itemBuilder: (context, index) => AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  // البانر اللي طالع بيصغر شوي (عمق خفيف)
-                  final page = _controller.hasClients && _controller.position.haveDimensions
-                      ? _controller.page ?? _page.toDouble()
-                      : _page.toDouble();
-                  final distance = (page - index).abs().clamp(0.0, 1.0);
-                  return Transform.scale(scale: 1 - (distance * 0.06), child: child);
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: _PromoSlide(
-                    promo: promos[index],
-                    active: index == _page,
-                    onTap: () => widget.onTap(promos[index]),
-                  ),
+          child: Stack(
+            children: [
+              Positioned.fill(child: _pages(promos)),
+              // زر «أضف إعلانك» ثابت فوق البانر (ما بيتحرك مع القلب) وبارز
+              if (widget.onAddListing != null)
+                PositionedDirectional(
+                  end: 34,
+                  bottom: 12,
+                  child: _PinnedAddButton(onTap: widget.onAddListing!),
                 ),
-              ),
-            ),
+            ],
           ),
         ),
         const SizedBox(height: 10),
@@ -103,6 +86,40 @@ class _PromoCarouselState extends State<PromoCarousel> {
       ],
     );
   }
+
+  Widget _pages(List<Promo> promos) => Listener(
+      // المستخدم ماسك البانر: وقّف القلب التلقائي، وبعد ما يترك رجّعه
+      onPointerDown: (_) => _autoPlay?.cancel(),
+      onPointerUp: (_) => _startAutoPlay(),
+      onPointerCancel: (_) => _startAutoPlay(),
+      child: PageView.builder(
+        controller: _controller,
+        itemCount: promos.length,
+        onPageChanged: (page) {
+          setState(() => _page = page);
+          _startAutoPlay();
+        },
+        itemBuilder: (context, index) => AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            // البانر اللي طالع بيصغر شوي (عمق خفيف)
+            final page = _controller.hasClients && _controller.position.haveDimensions
+                ? _controller.page ?? _page.toDouble()
+                : _page.toDouble();
+            final distance = (page - index).abs().clamp(0.0, 1.0);
+            return Transform.scale(scale: 1 - (distance * 0.06), child: child);
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: _PromoSlide(
+              promo: promos[index],
+              active: index == _page,
+              onTap: () => widget.onTap(promos[index]),
+            ),
+          ),
+        ),
+      ),
+  );
 }
 
 class _PromoSlide extends StatelessWidget {
@@ -405,4 +422,74 @@ class _PromoStyle {
   final Color glow;
   final String icon;
   final Color ctaColor;
+}
+
+/// «+ أضف إعلانك»: برتقالي بظل، وبينبض بهدوء عشان يلفت النظر.
+class _PinnedAddButton extends StatefulWidget {
+  const _PinnedAddButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  State<_PinnedAddButton> createState() => _PinnedAddButtonState();
+}
+
+class _PinnedAddButtonState extends State<_PinnedAddButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))
+    ..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 1, end: 1.06).animate(CurvedAnimation(parent: _pulse, curve: Curves.easeInOut)),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.white, width: 1.5),
+          boxShadow: [
+            BoxShadow(color: AppColors.secondary.withValues(alpha: 0.5), blurRadius: 16, offset: const Offset(0, 6)),
+          ],
+        ),
+        child: Material(
+          color: AppColors.secondary,
+          borderRadius: BorderRadius.circular(999),
+          child: InkWell(
+            onTap: widget.onTap,
+            borderRadius: BorderRadius.circular(999),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 10, end: 14, top: 7, bottom: 7),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 20,
+                    height: 20,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+                    child: const AppIcon(AppIcons.plus, size: 12, color: AppColors.secondary),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    context.l10n.addYourListing,
+                    style: AppTextStyles.captionMedium.copyWith(
+                      color: AppColors.white,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

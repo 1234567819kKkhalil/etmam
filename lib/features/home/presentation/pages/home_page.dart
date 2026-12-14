@@ -111,18 +111,27 @@ class _HomePageState extends State<HomePage> {
     ),
   });
 
-  void _openCategory(HomeCategory category) => unawaited(
-    context.push(switch (category) {
-      HomeCategory.liveAuctions => AppRoutes.auctions,
-      HomeCategory.salesProjects => AppRoutes.projects,
-      HomeCategory.privateProjects => AppRoutes.privateProjects,
-      HomeCategory.rentals => AppRoutes.rentals,
-      HomeCategory.financing => AppRoutes.financing,
-      HomeCategory.sold => AppRoutes.soldProjects,
-      HomeCategory.agencies => AppRoutes.agencies,
-      HomeCategory.saudiIndustries => AppRoutes.saudiIndustries,
-    }),
-  );
+  void _openCategory(HomeCategory category) {
+    // السيارات والإلكترونيات والحيوانات: «البيع والتقبيل» مفلترة على القسم
+    final goods = category.goods;
+    if (goods != null) {
+      unawaited(context.push(AppRoutes.projects, extra: (filter: ProjectsFilter(categories: {goods}), search: '')));
+      return;
+    }
+    unawaited(
+      context.push(switch (category) {
+        HomeCategory.liveAuctions => AppRoutes.auctions,
+        HomeCategory.salesProjects || HomeCategory.cars || HomeCategory.electronics || HomeCategory.animals =>
+          AppRoutes.projects,
+        HomeCategory.privateProjects => AppRoutes.privateProjects,
+        HomeCategory.rentals => AppRoutes.rentals,
+        HomeCategory.financing => AppRoutes.financing,
+        HomeCategory.sold => AppRoutes.soldProjects,
+        HomeCategory.agencies => AppRoutes.agencies,
+        HomeCategory.saudiIndustries => AppRoutes.saudiIndustries,
+      }),
+    );
+  }
 
   Future<void> _editPrice() async {
     final state = _cubit.state;
@@ -280,7 +289,11 @@ class _FeedSection extends StatelessWidget {
               ),
               if (feed.promos.isNotEmpty) ...[
                 const SizedBox(height: 2),
-                PromoCarousel(promos: feed.promos, onTap: onPromoTap),
+                PromoCarousel(
+                  promos: feed.promos,
+                  onTap: onPromoTap,
+                  onAddListing: () => context.push(AppRoutes.addListing),
+                ),
               ],
               const SizedBox(height: 18),
             ],

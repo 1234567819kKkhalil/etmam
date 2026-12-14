@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:etmam/core/bloc/load_status.dart';
 import 'package:etmam/core/extensions/context_extensions.dart';
 import 'package:etmam/core/theme/app_colors.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/features/chat/domain/entities/chat.dart';
 import 'package:etmam/features/chat/presentation/chat_actions.dart';
 import 'package:etmam/features/chat/presentation/chat_ui.dart';
@@ -118,7 +119,7 @@ class _ConversationPageState extends State<ConversationPage> {
     final l10n = context.l10n;
     final conversation = state.conversation;
     if (state.status == LoadStatus.loading && state.messages.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+      return const Center(child: EtmamLoader());
     }
     if (state.status == LoadStatus.failure || conversation == null) {
       return Center(

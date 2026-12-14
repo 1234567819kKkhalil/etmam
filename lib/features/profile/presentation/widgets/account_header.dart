@@ -51,7 +51,7 @@ class AccountHeader extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Text(l10n.profile, style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white, height: 1.2)),
+                    Text(l10n.profile, style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.white, height: 1.2)),
                     PositionedDirectional(
                       end: 0,
                       child: Semantics(

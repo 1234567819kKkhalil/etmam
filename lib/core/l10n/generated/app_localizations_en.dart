@@ -1252,6 +1252,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'health_institute': 'Health institutes',
       'produce': 'Fruit & veg',
       'refreshments': 'Refreshments',
+      'electronics': 'Electronics',
+      'animals': 'Animals',
       'distinctive_plates': 'Distinctive plates',
       'other': 'Other',
       'car_wash': 'Car wash',
@@ -1293,6 +1295,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'health_institute': 'Health institutes',
       'produce': 'Fruit & veg',
       'refreshments': 'Refreshments',
+      'electronics': 'Electronics',
+      'animals': 'Animals',
       'distinctive_plates': 'Distinctive plates',
       'other': 'Other',
       'car_wash': 'Car wash',
@@ -4224,6 +4228,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'produce': 'Fruits & vegetables',
       'refreshments': 'Refreshments',
       'cars': 'Cars',
+      'electronics': 'Electronics',
+      'animals': 'Animals',
       'distinctive_plates': 'Distinctive plate',
       'other': 'Other',
     });
@@ -5583,4 +5589,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNoName => 'ETMAM user';
+
+  @override
+  String get errorFallbackTitle => 'Something went wrong showing this page';
+
+  @override
+  String get errorFallbackAction => 'Back to home';
+
+  @override
+  String get categoryCarsHint => 'Cars & distinctive plates';
+
+  @override
+  String get categoryElectronicsHint => 'Phones, laptops, devices';
+
+  @override
+  String get categoryAnimalsHint => 'Horses, camels, birds';
+
+  @override
+  String get motivationalTitle => 'Etmam 💜';
+
+  @override
+  String get motivationalChannelName => 'Motivation from Etmam';
+
+  @override
+  String get motivationalChannelDescription =>
+      'A motivational message from Etmam every 10 minutes';
+
+  @override
+  String get motivationalMessage1 =>
+      'Your next deal could be one listing away! Post your ad now 🚀';
+
+  @override
+  String get motivationalMessage2 =>
+      'New projects just landed on Etmam. See them first 👀';
+
+  @override
+  String get motivationalMessage3 =>
+      'Auctions are live! Bid on the project you like 🔨';
+
+  @override
+  String get motivationalMessage4 =>
+      'Every big deal starts with a small step. Take yours on Etmam ✨';
+
+  @override
+  String get motivationalMessage5 =>
+      'Verify your account so buyers and sellers trust you more ✅';
+
+  @override
+  String get motivationalMessage6 =>
+      'Have a project to sell? Thousands of investors are looking 💼';
+
+  @override
+  String get motivationalMessage7 =>
+      'New cars, distinctive plates and electronics are waiting on Etmam 🚗';
+
+  @override
+  String get motivationalMessage8 =>
+      'Don\'t miss out! Some auctions end today ⏳';
 }

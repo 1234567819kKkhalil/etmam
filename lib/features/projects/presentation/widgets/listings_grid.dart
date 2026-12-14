@@ -4,6 +4,7 @@ import 'package:etmam/core/theme/app_colors.dart';
 import 'package:etmam/core/theme/app_text_styles.dart';
 import 'package:etmam/core/widgets/app_icon.dart';
 import 'package:etmam/core/widgets/etmam_fade_up_in.dart';
+import 'package:etmam/core/widgets/etmam_loader.dart';
 import 'package:etmam/core/widgets/etmam_skeleton.dart';
 import 'package:etmam/features/home/domain/entities/listing.dart';
 import 'package:etmam/features/home/presentation/widgets/listing_card.dart';
@@ -99,7 +100,7 @@ class ListingsGrid extends StatelessWidget {
                 child: loadingMore
                     ? const Padding(
                         padding: EdgeInsets.all(16),
-                        child: Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2.4)),
+                        child: Center(child: EtmamLoader()),
                       )
                     : const SizedBox(width: double.infinity),
               ),

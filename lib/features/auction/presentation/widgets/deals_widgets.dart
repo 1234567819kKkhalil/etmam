@@ -54,7 +54,7 @@ class DealsHeader extends StatelessWidget {
                       children: [
                         Text(
                           l10n.myDeals,
-                          style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.white, height: 1.2),
+                          style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.white, height: 1.2),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -131,7 +131,7 @@ class _Stat extends StatelessWidget {
             child: Text(
               value == null ? '–' : '$value',
               key: ValueKey(value),
-              style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: color, height: 1.2),
+              style: AppTextStyles.h2.copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: color, height: 1.2),
             ),
           ),
           const SizedBox(height: 2),
@@ -277,7 +277,8 @@ class DealsPhaseChips extends StatelessWidget {
   }
 }
 
-/// كرت بـ«صفقاتي»: أبيض بزوايا 20، حشوة 12، ومسافة 10 بين الأجزاء.
+/// كرت بـ«صفقاتي»: أبيض بزوايا 20 وحدود خفيفة، حشوة 14، وأعلى الكرت مفصول بخط عن الأرقام والأزرار
+/// (كل جزء واضح لحاله بدل ما يكونوا داخلين ببعض).
 class DealCard extends StatelessWidget {
   const DealCard({required this.children, super.key, this.onTap});
 
@@ -290,7 +291,8 @@ class DealCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [BoxShadow(color: AppColors.softShadow, blurRadius: 16, offset: Offset(0, 6))],
+        border: Border.all(color: AppColors.borderFaint),
+        boxShadow: const [BoxShadow(color: AppColors.softShadow, blurRadius: 18, offset: Offset(0, 8))],
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -298,12 +300,18 @@ class DealCard extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(20),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (index, child) in children.indexed) ...[
-                  if (index > 0) const SizedBox(height: 10),
+                  if (index == 1)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12),
+                      child: Divider(height: 1, thickness: 1, color: AppColors.borderFaint),
+                    )
+                  else if (index > 1)
+                    const SizedBox(height: 12),
                   child,
                 ],
               ],
@@ -315,7 +323,7 @@ class DealCard extends StatelessWidget {
   }
 }
 
-/// أعلى الكرت: الصورة 56 (زوايا 14)، العنوان 14 والوقت 12 تحته، والشيب بالنهاية.
+/// أعلى الكرت: الصورة 64 (زوايا 14)، العنوان 14.5 (سطرين) والوقت تحته بكبسولة، والشيب بالنهاية.
 class DealCardTop extends StatelessWidget {
   const DealCardTop({
     required this.title,
@@ -342,7 +350,7 @@ class DealCardTop extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(14),
-          child: SizedBox.square(dimension: 56, child: EtmamImage(imageUrl)),
+          child: SizedBox.square(dimension: 64, child: EtmamImage(imageUrl)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -351,24 +359,37 @@ class DealCardTop extends StatelessWidget {
             children: [
               Text(
                 title,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+                style: AppTextStyles.bodyMd.copyWith(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                  height: 1.35,
+                ),
               ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  AppIcon(AppIcons.clock, size: 13, color: timeColor),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(
-                      time,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700, color: timeColor, height: 1.2),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: urgent ? AppColors.expired.withValues(alpha: 0.08) : AppColors.surfaceSoft,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppIcon(AppIcons.clock, size: 12, color: timeColor),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        time,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.tiny.copyWith(fontWeight: FontWeight.w700, color: timeColor, height: 1.2),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -401,7 +422,7 @@ class DealStatusChip extends StatelessWidget {
   }
 }
 
-/// مربع رقم (#F6F4FA، زوايا 12): التسمية 11 والقيمة 14 بولد.
+/// مربع رقم (#F6F4FA، زوايا 14): التسمية 11 والقيمة 14 بولد.
 class DealNumTile extends StatelessWidget {
   const DealNumTile({required this.label, required this.value, super.key, this.highlight = false});
 
@@ -414,8 +435,8 @@ class DealNumTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(12)),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(14)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -424,7 +445,7 @@ class DealNumTile extends StatelessWidget {
             maxLines: 1,
             style: AppTextStyles.tinyMedium.copyWith(color: AppColors.textMuted, height: 1.2),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 5),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
@@ -444,7 +465,7 @@ class DealNumTile extends StatelessWidget {
   }
 }
 
-/// صف مربعات أرقام بمسافة 8.
+/// صف مربعات أرقام بمسافة 10.
 class DealNums extends StatelessWidget {
   const DealNums({required this.tiles, super.key});
 
@@ -455,7 +476,7 @@ class DealNums extends StatelessWidget {
     return Row(
       children: [
         for (final (index, tile) in tiles.indexed) ...[
-          if (index > 0) const SizedBox(width: 8),
+          if (index > 0) const SizedBox(width: 10),
           Expanded(child: tile),
         ],
       ],
@@ -582,7 +603,7 @@ class DealsMessage extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: AppTextStyles.h3.copyWith(fontSize: 20, color: AppColors.ink, height: 1.2),
+            style: AppTextStyles.h3.copyWith(fontSize: 18, color: AppColors.ink, height: 1.2),
           ),
           if (body != null) ...[
             const SizedBox(height: 10),
@@ -642,7 +663,7 @@ class DealCardSkeleton extends StatelessWidget {
       children: [
         Row(
           children: [
-            EtmamSkeleton(width: 56, height: 56),
+            EtmamSkeleton(width: 64, height: 64),
             SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -658,9 +679,9 @@ class DealCardSkeleton extends StatelessWidget {
         ),
         Row(
           children: [
-            Expanded(child: EtmamSkeleton(height: 48, radius: 12)),
-            SizedBox(width: 8),
-            Expanded(child: EtmamSkeleton(height: 48, radius: 12)),
+            Expanded(child: EtmamSkeleton(height: 54)),
+            SizedBox(width: 10),
+            Expanded(child: EtmamSkeleton(height: 54)),
           ],
         ),
         EtmamSkeleton(height: 42, radius: 21),

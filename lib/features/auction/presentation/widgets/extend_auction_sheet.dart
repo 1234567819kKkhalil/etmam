@@ -344,7 +344,7 @@ class _Stepper extends StatelessWidget {
               value,
               textAlign: TextAlign.center,
               textDirection: TextDirection.ltr,
-              style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.primary),
+              style: AppTextStyles.h2.copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary),
             ),
           ),
           _StepButton(icon: AppIcons.chevronUp, onTap: onUp),

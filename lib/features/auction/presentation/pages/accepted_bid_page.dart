@@ -52,7 +52,7 @@ class AcceptedBidPage extends StatelessWidget {
             Text(
               l10n.acceptedTitle,
               textAlign: TextAlign.center,
-              style: AppTextStyles.h2.copyWith(fontSize: 22, color: AppColors.ink, height: 1.3),
+              style: AppTextStyles.h2.copyWith(fontSize: 20, color: AppColors.ink, height: 1.3),
             ),
             const SizedBox(height: 8),
             Text(

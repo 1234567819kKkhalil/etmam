@@ -556,8 +556,8 @@
     }
   },
   "whatsAppUnavailable": "Couldn't open WhatsApp on this device",
-  "projectCategory": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
-  "projectCategoryShort": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
+  "projectCategory": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} electronics{Electronics} animals{Animals} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
+  "projectCategoryShort": "{key, select, restaurant{Restaurants} cafe{Cafés} women_salon{Women's salons} men_salon{Barbershops} company{Companies} factory{Factories} shop{Shops} jewelry{Jewelry} chalet{Chalets} project{Projects} bakery{Bakeries} kitchen{Kitchens} central_kitchen{Central kitchens} platform{Online platforms} gym{Gyms} flowers{Flowers} perfumes{Perfume & incense} office{Offices} clinic{Clinics} license{Trade licenses} juice{Juice bars} vacant_shop{Vacant shops} clothes{Clothing} grocery{Groceries} sweets{Sweets} contracting{Contracting} carpentry{Carpentry} health_institute{Health institutes} produce{Fruit & veg} refreshments{Refreshments} electronics{Electronics} animals{Animals} distinctive_plates{Distinctive plates} other{Other} car_wash{Car wash} cars{Cars}}",
   "projectsCount": "{count, plural, =0{No projects} =1{1 project} other{{formatted} projects}}",
   "projectsSectionsCount": "{count, plural, =1{1 category} other{{count} categories}}",
   "allTypes": "All types",
@@ -1365,7 +1365,7 @@
   "addAdCategorySubtitlePrivate": "Private project · short, confidential details",
   "addAdSearchCategory": "Search categories…",
   "addAdNoCategory": "No category matches",
-  "addAdCategoryName": "{key, select, restaurant{Restaurant} cafe{Café} women_salon{Women's salon} men_salon{Men's salon} company{Company} factory{Factory} shop{Shop} jewelry{Jewelry} chalet{Chalet} project{Project} bakery{Bakery} kitchen{Kitchen} central_kitchen{Central kitchen} platform{Online platform} gym{Gym} flowers{Flowers} perfumes{Perfumes & incense} office{Office} clinic{Medical clinic} license{Commercial license} juice{Juices} vacant_shop{Vacant shop} clothes{Clothes} grocery{Grocery} sweets{Sweets} car_wash{Car wash} contracting{Contracting} carpentry{Carpentry} health_institute{Health institute} produce{Fruits & vegetables} refreshments{Refreshments} cars{Cars} distinctive_plates{Distinctive plate} other{Other}}",
+  "addAdCategoryName": "{key, select, restaurant{Restaurant} cafe{Café} women_salon{Women's salon} men_salon{Men's salon} company{Company} factory{Factory} shop{Shop} jewelry{Jewelry} chalet{Chalet} project{Project} bakery{Bakery} kitchen{Kitchen} central_kitchen{Central kitchen} platform{Online platform} gym{Gym} flowers{Flowers} perfumes{Perfumes & incense} office{Office} clinic{Medical clinic} license{Commercial license} juice{Juices} vacant_shop{Vacant shop} clothes{Clothes} grocery{Grocery} sweets{Sweets} car_wash{Car wash} contracting{Contracting} carpentry{Carpentry} health_institute{Health institute} produce{Fruits & vegetables} refreshments{Refreshments} cars{Cars} electronics{Electronics} animals{Animals} distinctive_plates{Distinctive plate} other{Other}}",
   "@addAdCategoryName": {
     "placeholders": {
       "key": {
@@ -1889,5 +1889,21 @@
       }
     }
   },
-  "accountNoName": "ETMAM user"
+  "accountNoName": "ETMAM user",
+  "errorFallbackTitle": "Something went wrong showing this page",
+  "errorFallbackAction": "Back to home",
+  "categoryCarsHint": "Cars & distinctive plates",
+  "categoryElectronicsHint": "Phones, laptops, devices",
+  "categoryAnimalsHint": "Horses, camels, birds",
+  "motivationalTitle": "Etmam 💜",
+  "motivationalChannelName": "Motivation from Etmam",
+  "motivationalChannelDescription": "A motivational message from Etmam every 10 minutes",
+  "motivationalMessage1": "Your next deal could be one listing away! Post your ad now 🚀",
+  "motivationalMessage2": "New projects just landed on Etmam. See them first 👀",
+  "motivationalMessage3": "Auctions are live! Bid on the project you like 🔨",
+  "motivationalMessage4": "Every big deal starts with a small step. Take yours on Etmam ✨",
+  "motivationalMessage5": "Verify your account so buyers and sellers trust you more ✅",
+  "motivationalMessage6": "Have a project to sell? Thousands of investors are looking 💼",
+  "motivationalMessage7": "New cars, distinctive plates and electronics are waiting on Etmam 🚗",
+  "motivationalMessage8": "Don't miss out! Some auctions end today ⏳"
 }

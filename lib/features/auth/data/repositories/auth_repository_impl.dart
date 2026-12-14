@@ -29,10 +29,13 @@ class AuthRepositoryImpl implements AuthRepository {
     return safeCall<User>(() async {
       final result = await _remote.verifyOtp(challengeId: challengeId, code: code);
       final user = result.user;
-      await _session.onLoggedIn(result.token);
-      await _session.setBusinessAccount(kind: user.businessKind?.apiValue, name: user.businessName);
       // جنسية الحساب: منها بتطلع بانرات الرئيسية (سعودي ← بانرات السعودية)
-      await _session.setNationality(Country.fromCode(user.countryCode));
+      await _session.completeLogin(
+        token: result.token,
+        nationality: Country.fromCode(user.countryCode),
+        businessKind: user.businessKind?.apiValue,
+        businessName: user.businessName,
+      );
       return user;
     });
   }

@@ -384,7 +384,7 @@ class _AmountBox extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 amount,
-                style: AppTextStyles.h2.copyWith(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.primary),
+                style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.primary),
               ),
             ],
           ),

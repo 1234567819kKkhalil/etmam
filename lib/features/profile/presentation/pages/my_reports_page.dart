@@ -104,7 +104,7 @@ class _StatsCard extends StatelessWidget {
                   children: [
                     Text(
                       '${state.count(filter)}',
-                      style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.w800, color: color),
+                      style: AppTextStyles.h2.copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: color),
                     ),
                     const SizedBox(height: 2),
                     Text(

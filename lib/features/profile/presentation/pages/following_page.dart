@@ -252,7 +252,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             l10n.noFollowingTitle,
             textAlign: TextAlign.center,
-            style: AppTextStyles.h3.copyWith(fontSize: 20, color: AppColors.ink, height: 1.2),
+            style: AppTextStyles.h3.copyWith(fontSize: 18, color: AppColors.ink, height: 1.2),
           ),
           const SizedBox(height: 10),
           Text(
